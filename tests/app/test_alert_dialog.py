@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from nucleo.aplicacion.ventanas import alert_dialog
+from nucleo.aplicacion.ventanas import dialogo_alerta as alert_dialog
 from tests.support.qt import wait
 
 
