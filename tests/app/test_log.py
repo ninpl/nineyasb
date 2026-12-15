@@ -6,7 +6,7 @@ from typing import IO, Any
 
 import pytest
 
-from nucleo.aplicacion import log
+from nucleo.aplicacion import registro as log
 
 
 def test_the_colored_level_name_stays_out_of_the_record_the_next_handler_gets():
