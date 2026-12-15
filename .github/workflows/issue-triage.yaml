@@ -1,0 +1,71 @@
+name: Issue Triage & Resolution
+
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Issue number to triage manually'
+        required: true
+        type: string
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  agentic-triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pick the YASB version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.inputs.issue_number }}
+        run: |
+          answer=$(gh issue view "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --json body --jq .body \
+            | tr -d '\r' | awk '/^### YASB version$/ { found = 1; next } found && NF { print; exit }')
+          # An issue without the bug form's answer, such as a feature request, is about YASB 3
+          if [ "$answer" = "YASB 2" ]; then
+            echo "major=2" >> "$GITHUB_OUTPUT"
+            echo "ref=v2" >> "$GITHUB_OUTPUT"
+          else
+            echo "major=3" >> "$GITHUB_OUTPUT"
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.version.outputs.ref }}
+          fetch-depth: 0
+          path: main-repo # Checkout the public repo into a subfolder so it doesn't conflict
+
+      - name: Generate YASB App Token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.YASB_APP_ID }}
+          private-key: ${{ secrets.YASB_APP_PRIVATE_KEY }}
+
+      - name: Checkout Latest Agent Core
+        uses: actions/checkout@v7
+        with:
+          repository: amnweb/yasb-agent-core
+          token: ${{ secrets.YASB_AGENT_CORE }}
+          path: agent-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+
+      - name: Run YASB Agent
+        env:
+          YASB_AGENT_TOKEN: ${{ secrets.YASB_AGENT_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.inputs.issue_number }}
+          YASB_MAJOR_VERSION: ${{ steps.version.outputs.major }}
+        working-directory: ./main-repo
+        run: python ../agent-core/triage/issue_agent.py
