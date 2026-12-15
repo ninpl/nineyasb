@@ -87,7 +87,7 @@ jobs:
           path: src/nucleo/services/systray/hook
 
       - name: Show built files
-        run: dir src\\core\\services\\systray\\hook\\YASBTrayHook*.dll
+        run: Get-ChildItem 'src/nucleo/services/systray/hook/YASBTrayHook*.dll' | Format-Table Name, Length
 
       - name: Commit built DLLs (if changed)
         shell: bash
