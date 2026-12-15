@@ -17,7 +17,7 @@ from PyQt6.QtGui import QColor, QGuiApplication
 from PyQt6.QtQml import QQmlEngine
 
 from nucleo import widget_files
-from nucleo.aplicacion import watcher
+from nucleo.aplicacion import vigilante as watcher
 from nucleo.aplicacion.vigilante import ManejadorArchivoModificado
 from nucleo.bar import manager as bar_manager
 from nucleo.bar import window
