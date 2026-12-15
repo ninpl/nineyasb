@@ -11,7 +11,7 @@ from PyQt6.QtGui import QGuiApplication
 
 from nucleo.addons import operations
 from nucleo.addons import settings as addon_settings
-from nucleo.aplicacion import addon_updates
+from nucleo.aplicacion import actualizaciones_complementos as addon_updates
 from nucleo.aplicacion.actualizaciones_complementos import ADDONS_TOAST_ACTION, ComprobadorActualizacionesComplementos, Update, find_updates, message
 from tests.support.qt import wait
 
