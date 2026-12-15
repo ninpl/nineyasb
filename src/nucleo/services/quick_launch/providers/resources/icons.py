@@ -4,7 +4,7 @@ from pathlib import Path
 
 from ajustes import SCRIPT_PATH
 
-ICONS_DIR = Path(SCRIPT_PATH) / "core" / "qml" / "Yasb" / "Widgets" / "QuickLaunch" / "icons"
+ICONS_DIR = Path(SCRIPT_PATH) / "nucleo" / "qml" / "Yasb" / "Widgets" / "QuickLaunch" / "icons"
 
 
 def _icon(name: str) -> str:

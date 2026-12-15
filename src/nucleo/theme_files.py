@@ -8,7 +8,7 @@ from nucleo.widget_files import file_name
 from ajustes import DEFAULT_CONFIG_DIRECTORY, SCRIPT_PATH
 
 USER_THEMES_DIR = Path(DEFAULT_CONFIG_DIRECTORY) / "themes"
-THEME_QML = Path(SCRIPT_PATH) / "core" / "qml" / "Yasb" / "Themes" / "Theme.qml"
+THEME_QML = Path(SCRIPT_PATH) / "nucleo" / "qml" / "Yasb" / "Themes" / "Theme.qml"
 DEFAULT_THEME = "default"
 
 

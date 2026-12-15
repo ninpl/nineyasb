@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[2] / "src"
-CLOUD = SRC / "core" / "cloud"
+CLOUD = SRC / "nucleo" / "cloud"
 
 ALLOWED_PREFIXES = (
     "nucleo.cloud",
@@ -30,7 +30,7 @@ ALLOWED_PREFIXES = (
     # The argparse subclass every yasbc command uses; stdlib only.
     "nucleo.cli.parser",
     "nucleo.services.user",
-    "settings",
+    "ajustes",
 )
 """Everything else in the tree is off limits - bar, widgets, setup, validation, events."""
 
@@ -69,7 +69,7 @@ def _imported_names(path: Path) -> set[str]:
 
 
 def _is_first_party(module: str) -> bool:
-    return module.split(".")[0] in {"core", "settings"}
+    return module.split(".")[0] in {"nucleo", "ajustes"}
 
 
 def test_cloud_only_imports_allowed_first_party_modules():

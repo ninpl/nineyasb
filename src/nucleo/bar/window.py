@@ -42,7 +42,7 @@ from nucleo.validation.bar import BarConfig
 from nucleo.widget_files import bar_widget_files
 from ajustes import APP_BAR_TITLE, DEFAULT_CONFIG_DIRECTORY, SCRIPT_PATH
 
-BAR_QML = Path(SCRIPT_PATH) / "core" / "qml" / "Yasb" / "Bar" / "Bar.qml"
+BAR_QML = Path(SCRIPT_PATH) / "nucleo" / "qml" / "Yasb" / "Bar" / "Bar.qml"
 USER_LAYOUTS_DIR = Path(DEFAULT_CONFIG_DIRECTORY) / "layouts"
 DEFAULT_LAYOUT = "default"
 SCREENSHOT_DIR = Path.home() / "Pictures" / "YASB_Screenshots"

@@ -12,7 +12,7 @@ lazy from nucleo.validation.bar import BarConfig
 lazy from nucleo.validation.config import YasbConfig
 
 USER_WIDGETS_DIR = Path(DEFAULT_CONFIG_DIRECTORY) / "widgets"
-BUILTIN_WIDGETS_DIR = Path(SCRIPT_PATH) / "core" / "qml" / "Yasb" / "Widgets"
+BUILTIN_WIDGETS_DIR = Path(SCRIPT_PATH) / "nucleo" / "qml" / "Yasb" / "Widgets"
 MANIFEST = "manifest.json"
 WIDGET_LIST = "widgets.json"
 
