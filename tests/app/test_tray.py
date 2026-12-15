@@ -9,7 +9,7 @@ from typing import Any, cast
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from nucleo.aplicacion import tray as tray_module
+from nucleo.aplicacion import bandeja as tray_module
 from nucleo.aplicacion.bandeja import TRAY_MESSAGE, Bandeja
 from nucleo.utils.win32.bindings.user32 import RegisterWindowMessage, user32
 from nucleo.utils.win32.constants import NIM_ADD, NIM_DELETE, NIM_MODIFY, WM_LBUTTONUP, WM_RBUTTONUP
