@@ -14,10 +14,10 @@ from PyQt6.QtCore import QUrl
 from PyQt6.QtGui import QGuiApplication, QImage, QTextDocument
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 
-from nucleo.aplicacion.actualizacion import service
+from nucleo.aplicacion.actualizacion import servicio as service
 from nucleo.aplicacion.actualizacion.instalador import Updater, download_installer
 from nucleo.aplicacion.actualizacion.servicio import UPDATE_TOAST_ACTION, ReleaseInfo
-from nucleo.aplicacion.ventanas import about as about_module
+from nucleo.aplicacion.ventanas import acerca_de as about_module
 from nucleo.aplicacion.ventanas import toast
 from nucleo.aplicacion.ventanas.acerca_de import About
 from nucleo.qml_types import registrar_tipos_qml
