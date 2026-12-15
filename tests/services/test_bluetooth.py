@@ -9,14 +9,14 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.bluetooth import bluetooth_managers
-from core.services.bluetooth import monitor as monitor_module
-from core.services.bluetooth.bluetooth_managers import BluetoothManager
-from core.services.bluetooth.bluetooth_types import BluetoothStatus, DeviceInfo, DeviceType, ScanResultStatus
-from core.services.bluetooth.monitor import BluetoothMonitor, DeviceList, device_row
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.bluetooth import bluetooth_managers
+from nucleo.services.bluetooth import monitor as monitor_module
+from nucleo.services.bluetooth.bluetooth_managers import BluetoothManager
+from nucleo.services.bluetooth.bluetooth_types import BluetoothStatus, DeviceInfo, DeviceType, ScanResultStatus
+from nucleo.services.bluetooth.monitor import BluetoothMonitor, DeviceList, device_row
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -98,7 +98,7 @@ def names(model: DeviceList) -> list[str]:
 
 @pytest.fixture
 def widget(manager: FakeManager) -> Iterator[tuple[QQuickItem, list[str]]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

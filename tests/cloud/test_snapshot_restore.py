@@ -1,4 +1,4 @@
-"""Tests for core.cloud.snapshot and core.cloud.restore.
+"""Tests for nucleo.cloud.snapshot and nucleo.cloud.restore.
 
     python -m pytest tests/cloud/test_snapshot_restore.py -q
 
@@ -16,15 +16,15 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 
-from core.cloud.errors import QuotaExceededError, RestoreError, SnapshotError, UnsafePathError
-from core.cloud.restore import (
+from nucleo.cloud.errors import QuotaExceededError, RestoreError, SnapshotError, UnsafePathError
+from nucleo.cloud.restore import (
     create_safety_archive,
     extract_archive,
     prune_safety_archives,
     restore_archive,
     validate_member,
 )
-from core.cloud.snapshot import (
+from nucleo.cloud.snapshot import (
     UNLIMITED,
     collect_files,
     create_archive,
@@ -57,7 +57,7 @@ def test_collects_everything_including_subdirectories():
 
 
 def test_excludes_logs_including_rotated_ones():
-    """core/log.py uses RotatingFileHandler(backupCount=5), so yasb.log.1..5 exist."""
+    """nucleo/log.py uses RotatingFileHandler(backupCount=5), so yasb.log.1..5 exist."""
     with tempfile.TemporaryDirectory() as raw:
         noise = {
             "yasb.log": b"x",

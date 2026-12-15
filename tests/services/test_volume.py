@@ -11,13 +11,13 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.volume import output as output_module
-from core.services.volume import service as service_module
-from core.services.volume.output import AudioOutput
-from core.utils.icons.service import IconService
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.volume import output as output_module
+from nucleo.services.volume import service as service_module
+from nucleo.services.volume.output import AudioOutput
+from nucleo.utils.icons.service import IconService
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.audio import FakeAudioService
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
@@ -175,7 +175,7 @@ def test_the_service_forgets_a_widget_once_qml_deleted_it(service: FakeAudioServ
 
 
 def test_the_widget_shows_the_level(service: FakeAudioService):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(engine, QUrl.fromLocalFile(str(BUILTIN_WIDGETS_DIR / "Volume" / "Volume.qml")))

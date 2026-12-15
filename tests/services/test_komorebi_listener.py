@@ -12,11 +12,11 @@ import pytest
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QGuiApplication
 
-from core.services.komorebi import event_listener
-from core.services.komorebi.client import KomorebiClient
-from core.services.komorebi.event_listener import KOMOREBI_PIPE_BUFF_SIZE, KomorebiEventListener
-from core.utils.win32.bindings.kernel32 import CloseHandle, CreateFile, WriteFile
-from core.utils.win32.constants import GENERIC_WRITE, INVALID_HANDLE_VALUE, OPEN_EXISTING
+from nucleo.services.komorebi import event_listener
+from nucleo.services.komorebi.client import KomorebiClient
+from nucleo.services.komorebi.event_listener import KOMOREBI_PIPE_BUFF_SIZE, KomorebiEventListener
+from nucleo.utils.win32.bindings.kernel32 import CloseHandle, CreateFile, WriteFile
+from nucleo.utils.win32.constants import GENERIC_WRITE, INVALID_HANDLE_VALUE, OPEN_EXISTING
 
 FIRST_STATE: dict[str, Any] = {"monitors": {"elements": [], "focused": 0}}
 

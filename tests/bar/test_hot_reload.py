@@ -16,16 +16,16 @@ from PyQt6.QtCore import QEventLoop, QTimer
 from PyQt6.QtGui import QColor, QGuiApplication
 from PyQt6.QtQml import QQmlEngine
 
-from core import widget_files
-from core.app import watcher
-from core.app.watcher import FileModifiedEventHandler
-from core.bar import manager as bar_manager
-from core.bar import window
-from core.bar.manager import QML_RELOAD_DELAY_MS, BarManager
-from core.bar.window import BAR_QML, BarWindow
-from core.qml_types import register_qml_types
-from core.validation.config import YasbConfig
-from settings import QML_IMPORT_PATH
+from nucleo import widget_files
+from nucleo.aplicacion import watcher
+from nucleo.aplicacion.vigilante import ManejadorArchivoModificado
+from nucleo.bar import manager as bar_manager
+from nucleo.bar import window
+from nucleo.bar.manager import QML_RELOAD_DELAY_MS, BarManager
+from nucleo.bar.window import BAR_QML, BarWindow
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.validation.config import YasbConfig
+from ajustes import QML_IMPORT_PATH
 from tests.support.qt import find_item, wait
 from tests.support.widgets import write_widget
 
@@ -55,7 +55,7 @@ def alerts(monkeypatch: pytest.MonkeyPatch) -> list[str]:
 
 @pytest.fixture
 def make_manager(qapp: QGuiApplication, fake_app_bar: None) -> Iterator[MakeManager]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     managers: list[BarManager] = []
@@ -316,7 +316,7 @@ class _Signal:
 
 def _handler(
     uses_file: Callable[[str], bool] = lambda _path: True, named_files: set[Path] | None = None
-) -> tuple[FileModifiedEventHandler, _Signal, _Signal]:
+) -> tuple[ManejadorArchivoModificado, _Signal, _Signal]:
     qml_changed, config_modified = _Signal(), _Signal()
     manager = SimpleNamespace(
         qml_changed=qml_changed,
@@ -324,7 +324,7 @@ def _handler(
         uses_file=uses_file,
         named_files=lambda: named_files or set(),
     )
-    return FileModifiedEventHandler(cast(Any, manager)), qml_changed, config_modified
+    return ManejadorArchivoModificado(cast(Any, manager)), qml_changed, config_modified
 
 
 def test_the_watcher_passes_qml_changes_on(tmp_path: Path):
@@ -394,12 +394,12 @@ def _wait_for(done: Callable[[], bool], timeout_ms: int = 3000) -> None:
 
 @pytest.fixture
 def watch(qapp: QGuiApplication) -> Iterator[Callable[..., list[str]]]:
-    """Starts a FolderWatch on a folder and gives the list of paths it reports. Every watch is closed after the test."""
-    watches: list[watcher.FolderWatch] = []
+    """Starts a VigilanciaCarpeta on a folder and gives the list of paths it reports. Every watch is closed after the test."""
+    watches: list[watcher.VigilanciaCarpeta] = []
 
     def start(folder: Path, *, recursive: bool = True) -> list[str]:
         changed: list[str] = []
-        watches.append(watcher.FolderWatch(folder, recursive=recursive, on_change=changed.append))
+        watches.append(watcher.VigilanciaCarpeta(folder, recursive=recursive, on_change=changed.append))
         return changed
 
     yield start
@@ -410,7 +410,7 @@ def watch(qapp: QGuiApplication) -> Iterator[Callable[..., list[str]]]:
 def test_the_folder_watch_reports_files_in_subfolders_and_closes_at_once(tmp_path: Path, qapp: QGuiApplication):
     changed: list[str] = []
     (tmp_path / "widgets" / "Clock").mkdir(parents=True)
-    watch = watcher.FolderWatch(tmp_path, recursive=True, on_change=changed.append)
+    watch = watcher.VigilanciaCarpeta(tmp_path, recursive=True, on_change=changed.append)
     try:
         clock = tmp_path / "widgets" / "Clock" / "Clock.qml"
         clock.write_text("Text {}\n")
@@ -470,7 +470,7 @@ def test_the_folder_watch_reports_a_folder_moved_in(tmp_path: Path, watch: Calla
     changed = watch(config)
     late.rename(config / "widgets" / "Late")
     _wait_for(lambda: str(config / "widgets" / "Late") in changed)
-    # Only the folder is reported, FileModifiedEventHandler looks through it
+    # Only the folder is reported, ManejadorArchivoModificado looks through it
     assert str(config / "widgets" / "Late") in changed
 
 
@@ -513,7 +513,7 @@ def test_the_folder_watch_goes_on_after_the_callback_fails(
             raise RuntimeError("broken")
 
     monkeypatch.setattr(sys, "excepthook", excepthook)
-    folder_watch = watcher.FolderWatch(tmp_path, recursive=False, on_change=on_change)
+    folder_watch = watcher.VigilanciaCarpeta(tmp_path, recursive=False, on_change=on_change)
     try:
         (tmp_path / "First.qml").write_text("")
         _wait_for(lambda: bool(errors))
@@ -532,7 +532,7 @@ def test_the_folder_watch_stops_when_its_folder_is_deleted(
     folder = tmp_path / "config"
     folder.mkdir()
     changed: list[str] = []
-    folder_watch = watcher.FolderWatch(folder, recursive=True, on_change=changed.append)
+    folder_watch = watcher.VigilanciaCarpeta(folder, recursive=True, on_change=changed.append)
     shutil.rmtree(folder)
     _wait_for(lambda: "Stopped watching" in caplog.text)
     assert "Stopped watching" in caplog.text
@@ -542,7 +542,7 @@ def test_the_folder_watch_stops_when_its_folder_is_deleted(
 
 def test_the_folder_watch_refuses_a_missing_folder(tmp_path: Path, qapp: QGuiApplication):
     with pytest.raises(OSError):
-        watcher.FolderWatch(tmp_path / "missing", recursive=True, on_change=print)
+        watcher.VigilanciaCarpeta(tmp_path / "missing", recursive=True, on_change=print)
 
 
 def _open_handles() -> int:
@@ -555,7 +555,7 @@ def _open_handles() -> int:
 def test_closed_folder_watches_leave_no_handles_open(tmp_path: Path, qapp: QGuiApplication):
     before = _open_handles()
     for _ in range(100):
-        watcher.FolderWatch(tmp_path, recursive=True, on_change=print).close()
+        watcher.VigilanciaCarpeta(tmp_path, recursive=True, on_change=print).close()
     # Each watch opens two, so a leak would show as 200
     assert _open_handles() - before < 10
 
@@ -580,7 +580,7 @@ def test_the_config_watcher_watches_named_folders_outside_without_their_subfolde
     manager = SimpleNamespace(
         qml_changed=qml_changed, config_modified=_Signal(), uses_file=uses_file, qml_folders=qml_folders
     )
-    config_watcher = watcher.ConfigWatcher(cast(Any, manager))
+    config_watcher = watcher.Vigilante(cast(Any, manager))
     try:
         files = [config / "themes" / "Dark.qml", outside / "Bar.qml", nested / "Light.qml"]
         # Before the others, so it would come first if it were reported
@@ -613,7 +613,7 @@ def test_the_config_watcher_follows_a_config_that_names_another_outside_folder(
     manager = SimpleNamespace(
         qml_changed=qml_changed, config_modified=config_modified, uses_file=uses_file, qml_folders=qml_folders
     )
-    config_watcher = watcher.ConfigWatcher(cast(Any, manager))
+    config_watcher = watcher.Vigilante(cast(Any, manager))
     try:
         # config.yaml now points to a theme in another folder
         named.remove(old)

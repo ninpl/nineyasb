@@ -9,7 +9,7 @@ pytestmark = pytest.mark.sdk
 
 UNDECLARED_HINT = (
     f"Check the spelling. {MISSING_HEADER_HINT} "
-    "An undocumented Windows value goes in src/core/utils/win32/undocumented.py; "
+    "An undocumented Windows value goes in src/nucleo/utils/win32/undocumented.py; "
     "tests/win32/specs.py:CONSTANTS_NOT_IN_SDK is only for vendor SDK constants in the bindings."
 )
 
@@ -22,7 +22,7 @@ def test_values_match_sdk(module: str, sdk: ProbeResult):
         c_name = discovery.sdk_constant_name(name)
         label = name if c_name == name else f"{name} ({c_name})"
         native = sdk.constants.get(c_name)
-        listed = module != "core.utils.win32.constants" and specs.constant_not_in_sdk(name) is not None
+        listed = module != "nucleo.utils.win32.constants" and specs.constant_not_in_sdk(name) is not None
         if native is None:
             if not listed:
                 error = sdk.errors.get(constant_key(c_name))

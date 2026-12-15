@@ -11,16 +11,16 @@ from PyQt6.QtCore import QMetaObject, QObject, QUrl
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 
-from core.qml_types import register_qml_types
-from core.services.recycle_bin import recycle_bin_monitor
-from core.services.recycle_bin.recycle_bin_monitor import (
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.recycle_bin import recycle_bin_monitor
+from nucleo.services.recycle_bin.recycle_bin_monitor import (
     COOLDOWN_MS,
     BinInfo,
     RecycleBin,
     RecycleBinMonitor,
     empty_recycle_bin,
 )
-from core.utils.win32.constants import (
+from nucleo.utils.win32.constants import (
     DRIVE_CDROM,
     DRIVE_FIXED,
     DRIVE_REMOTE,
@@ -155,7 +155,7 @@ def test_the_stop_event_closes_only_after_the_thread_and_the_release(
 
 
 def test_qml_recycle_bins_share_one_monitor_while_used(qapp: QGuiApplication, no_watch: Mock) -> None:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine)
     component.setData(b"import QtQml\nimport Yasb\nQtObject {}", QUrl())

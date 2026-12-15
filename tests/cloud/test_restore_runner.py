@@ -1,4 +1,4 @@
-"""Tests for the stop/restore/start sequence in core.cloud.restore.
+"""Tests for the stop/restore/start sequence in nucleo.cloud.restore.
 
 A fake controller stands in for yasbc so nothing is spawned.
 
@@ -9,8 +9,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from core.cloud.errors import RestoreError
-from core.cloud.restore import BarController, restore_with_restart
+from nucleo.cloud.errors import RestoreError
+from nucleo.cloud.restore import BarController, restore_with_restart
 
 
 class NoYasbcController(BarController):

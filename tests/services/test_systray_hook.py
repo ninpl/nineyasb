@@ -10,9 +10,9 @@ from uuid import uuid4
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from core.services.systray import systray_hook
-from core.utils.win32.bindings.kernel32 import CloseHandle, CreateFile, WaitForSingleObject, WaitNamedPipe, WriteFile
-from core.utils.win32.constants import (
+from nucleo.services.systray import systray_hook
+from nucleo.utils.win32.bindings.kernel32 import CloseHandle, CreateFile, WaitForSingleObject, WaitNamedPipe, WriteFile
+from nucleo.utils.win32.constants import (
     ERROR_BROKEN_PIPE,
     FILE_ATTRIBUTE_NORMAL,
     GENERIC_WRITE,

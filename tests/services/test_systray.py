@@ -14,16 +14,16 @@ from PyQt6.QtGui import QGuiApplication, QImage
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.systray import model as model_module
-from core.services.systray import systray as systray_module
-from core.services.systray.model import IconList, SystrayModel
-from core.services.systray.systray import TrayIcon, merge_icon_data
-from core.services.systray.systray_monitor import IconData
-from core.utils.win32.constants import NIF_STATE, NIF_TIP, NIM_MODIFY, NIM_SETVERSION, NIS_HIDDEN, NIS_SHAREDICON
-from core.utils.win32.undocumented import TRAY_VOLUME_ICON_GUID
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.systray import model as model_module
+from nucleo.services.systray import systray as systray_module
+from nucleo.services.systray.model import IconList, SystrayModel
+from nucleo.services.systray.systray import TrayIcon, merge_icon_data
+from nucleo.services.systray.systray_monitor import IconData
+from nucleo.utils.win32.constants import NIF_STATE, NIF_TIP, NIM_MODIFY, NIM_SETVERSION, NIS_HIDDEN, NIS_SHAREDICON
+from nucleo.utils.win32.undocumented import TRAY_VOLUME_ICON_GUID
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import wait
 
@@ -310,7 +310,7 @@ def test_the_widget_shows_pinned_icons_on_the_bar(tray: FakeTray, tmp_path: Path
     _state_file(tmp_path).write_text(json.dumps({r"C:\a.exe": {"is_pinned": True, "index": 0}}))
     tray.add(1, "a")
     tray.add(2, "b")
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(engine, QUrl.fromLocalFile(str(BUILTIN_WIDGETS_DIR / "Systray" / "Systray.qml")))

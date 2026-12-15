@@ -13,13 +13,13 @@ from pathlib import Path
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from core.cloud.api import ApiClient
-from core.cloud.constants import BUSY_MESSAGE
-from core.cloud.models import Account
-from core.cloud.operations import Operations
-from core.cloud.session import Session
-from core.cloud.ui.cloud import Cloud
-from core.cloud.workers import config_lock
+from nucleo.cloud.api import ApiClient
+from nucleo.cloud.constants import BUSY_MESSAGE
+from nucleo.cloud.models import Account
+from nucleo.cloud.operations import Operations
+from nucleo.cloud.session import Session
+from nucleo.cloud.ui.cloud import Cloud
+from nucleo.cloud.workers import config_lock
 
 
 @pytest.fixture

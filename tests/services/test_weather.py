@@ -14,21 +14,21 @@ from PyQt6.QtGui import QGuiApplication, QKeyEvent
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.weather import forecast as forecast_module
-from core.services.weather.api import CURRENT_FIELDS, DAILY_FIELDS, HOURLY_FIELDS
-from core.services.weather.conditions import condition
-from core.services.weather.forecast import ForecastFeed, WeatherForecast, forecast_model
-from core.services.weather.location import (
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.weather import forecast as forecast_module
+from nucleo.services.weather.api import CURRENT_FIELDS, DAILY_FIELDS, HOURLY_FIELDS
+from nucleo.services.weather.conditions import condition
+from nucleo.services.weather.forecast import ForecastFeed, WeatherForecast, forecast_model
+from nucleo.services.weather.location import (
     LOCATION_FILE,
     load_location,
     load_weather_cache,
     save_location,
     save_weather_cache,
 )
-from core.utils.system import app_data_path
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.utils.system import app_data_path
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -411,7 +411,7 @@ def test_a_place_found_by_search_is_the_one_shown(api: WeatherApi):
 
 @pytest.fixture
 def widget(api: WeatherApi) -> Iterator[tuple[QQuickItem, list[str]]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

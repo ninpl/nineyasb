@@ -4,12 +4,12 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.memory import monitor as monitor_module
-from core.services.memory.memory_api import MemoryData, SwapMemory, VirtualMemory
-from core.services.memory.monitor import MemoryMonitor
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.memory import monitor as monitor_module
+from nucleo.services.memory.memory_api import MemoryData, SwapMemory, VirtualMemory
+from nucleo.services.memory.monitor import MemoryMonitor
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -61,7 +61,7 @@ def test_the_monitor_publishes_the_workers_data(worker: FakeWorker):
 
 
 def test_the_widget_shows_the_memory_use_and_the_alternate_label(worker: FakeWorker):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(engine, QUrl.fromLocalFile(str(BUILTIN_WIDGETS_DIR / "Memory" / "Memory.qml")))

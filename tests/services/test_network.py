@@ -18,17 +18,17 @@ from winrt.windows.devices.wifi import WiFiConnectionStatus
 from winrt.windows.networking.connectivity import NetworkConnectivityLevel, NetworkCostType, WwanDataClass
 from winrt.windows.security.authorization.appcapabilityaccess import AppCapabilityAccessStatus
 
-from core.qml_types import register_qml_types
-from core.services.network import connections as connections_module
-from core.services.network import wifi as wifi_module
-from core.services.network.adapters import Adapter
-from core.services.network.connections import DISCONNECTED, ConnectionWatcher, NetworkConnections
-from core.services.network.wifi import WifiNetworkList, WifiNetworks, network_row, sort_networks
-from core.services.network.wlan import ScanStatus, WifiNetwork
-from core.utils.win32.constants import E_ACCESSDENIED, E_INVALIDARG, WlanNotificationAcm, WlanNotificationMsm
-from core.utils.win32.structs import GUID
-from core.widget_files import BUILTIN_WIDGETS_DIR, find_widget_file
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.network import connections as connections_module
+from nucleo.services.network import wifi as wifi_module
+from nucleo.services.network.adapters import Adapter
+from nucleo.services.network.connections import DISCONNECTED, ConnectionWatcher, NetworkConnections
+from nucleo.services.network.wifi import WifiNetworkList, WifiNetworks, network_row, sort_networks
+from nucleo.services.network.wlan import ScanStatus, WifiNetwork
+from nucleo.utils.win32.constants import E_ACCESSDENIED, E_INVALIDARG, WlanNotificationAcm, WlanNotificationMsm
+from nucleo.utils.win32.structs import GUID
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR, find_widget_file
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.network import FakeWatcher, connection
 from tests.support.qt import find_item, wait
@@ -612,7 +612,7 @@ def test_the_wlan_handle_is_only_used_off_the_ui_thread(client: FakeWlan, wifi: 
 
 
 def test_watching_stops_when_the_garbage_collector_runs_before_qml_deletes_it(client: FakeWlan, radio: FakeRadio):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine)
     component.setData(b"import QtQuick\nimport Yasb\n\nItem {\n    WifiNetworks {}\n}\n", QUrl("wifi.qml"))
@@ -644,7 +644,7 @@ def make_widget(fake_watcher: FakeWatcher, client: FakeWlan) -> Iterator[Callabl
     made: list[tuple[QQmlEngine, QQuickItem, QQuickItem]] = []
 
     def create() -> QQuickItem:
-        register_qml_types()
+        registrar_tipos_qml()
         engine = QQmlEngine()
         engine.addImportPath(QML_IMPORT_PATH)
         component = QQmlComponent(engine, QUrl.fromLocalFile(str(BUILTIN_WIDGETS_DIR / "Network" / "Network.qml")))

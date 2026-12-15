@@ -9,10 +9,10 @@ from typing import Any
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from core.addons import operations
-from core.addons import settings as addon_settings
-from core.app import addon_updates
-from core.app.addon_updates import ADDONS_TOAST_ACTION, AddonUpdateChecker, Update, find_updates, message
+from nucleo.addons import operations
+from nucleo.addons import settings as addon_settings
+from nucleo.aplicacion import addon_updates
+from nucleo.aplicacion.actualizaciones_complementos import ADDONS_TOAST_ACTION, ComprobadorActualizacionesComplementos, Update, find_updates, message
 from tests.support.qt import wait
 
 
@@ -90,7 +90,7 @@ def test_an_index_that_cant_be_read_skips_the_check_and_keeps_what_was_told(
     state = app_data / addon_updates.STATE_FILE
     state.parent.mkdir(parents=True)
     state.write_text(json.dumps({"checked": 1.0, "told": {"a.note": 2}}), encoding="utf-8")
-    checker = AddonUpdateChecker()
+    checker = ComprobadorActualizacionesComplementos()
     checker._checking = True
     checker._run()
     assert not checker._checking and not toasts and not checked
@@ -100,7 +100,7 @@ def test_an_index_that_cant_be_read_skips_the_check_and_keeps_what_was_told(
 
 
 def test_each_update_is_told_once(qapp: QGuiApplication, app_data: Path, toasts: list[dict[str, Any]]):
-    checker = AddonUpdateChecker()
+    checker = ComprobadorActualizacionesComplementos()
     checker._tell([("a.note", "Notes", 2)])
     assert [(toast["title"], toast["action"]) for toast in toasts] == [("Addon update available", ADDONS_TOAST_ACTION)]
     checker._tell([("a.note", "Notes", 2)])
@@ -116,7 +116,7 @@ def test_each_update_is_told_once(qapp: QGuiApplication, app_data: Path, toasts:
 def test_a_failed_check_tells_nothing_and_checks_again_next_time(
     qapp: QGuiApplication, app_data: Path, toasts: list[dict[str, Any]]
 ):
-    checker = AddonUpdateChecker()
+    checker = ComprobadorActualizacionesComplementos()
     checker._checking = True
     checker._tell(None)
     assert not toasts and not checker._checking
@@ -134,7 +134,7 @@ def test_it_checks_only_when_the_setting_is_on_and_not_just_after_a_check(
         return []
 
     monkeypatch.setattr(addon_updates, "find_updates", find)
-    checker = AddonUpdateChecker()
+    checker = ComprobadorActualizacionesComplementos()
     addon_settings.save(addon_settings.Settings(check_updates=False))
     checker.check()
     addon_settings.save(addon_settings.Settings())

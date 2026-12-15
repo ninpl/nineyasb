@@ -2,8 +2,8 @@ from pathlib import Path
 
 from PyQt6.QtCore import QLibraryInfo, QSettings
 
-from core.qml_ini import HEADER, QML_INI_FILES, write_qml_ini
-from settings import QML_IMPORT_PATH, QML_TYPES_PATH
+from nucleo.qml_ini import HEADER, QML_INI_FILES, write_qml_ini
+from ajustes import QML_IMPORT_PATH, QML_TYPES_PATH
 
 
 def test_write_qml_ini_overwrites_both_files(tmp_path: Path):

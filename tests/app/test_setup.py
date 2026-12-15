@@ -7,13 +7,13 @@ from PyQt6.QtCore import Q_RETURN_ARG, QMetaObject, Qt, QUrl
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 
-import core.config as config_module
-from core.app.windows import setup as setup_window
-from core.app.windows.setup import Setup, register_setup_type
-from core.config import read_config
-from core.qml_ini import QML_INI_FILES
-from core.qml_types import register_qml_types
-from core.setup import (
+import nucleo.config as config_module
+from nucleo.aplicacion.ventanas import setup as setup_window
+from nucleo.aplicacion.ventanas.setup import Setup, register_setup_type
+from nucleo.config import read_config
+from nucleo.qml_ini import QML_INI_FILES
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.arranque import (
     LAYOUT_TEMPLATES,
     THEME_NAME,
     THEME_TEMPLATE,
@@ -23,10 +23,10 @@ from core.setup import (
     setup_reason,
     write_setup,
 )
-from core.theme_files import THEME_QML
-from core.validation.config import YasbConfig
-from core.widget_files import builtin_manifests
-from settings import QML_IMPORT_PATH
+from nucleo.theme_files import THEME_QML
+from nucleo.validation.config import YasbConfig
+from nucleo.widget_files import builtin_manifests
+from ajustes import QML_IMPORT_PATH
 from tests.support.qt import wait
 
 V2_CONFIG = "watch_stylesheet: true\nwatch_config: true\nbars:\n  primary-bar:\n    widgets:\n      left: [clock]\nwidgets:\n  clock:\n    type: yasb.clock.ClockWidget\n"
@@ -138,7 +138,7 @@ def test_choices_the_setup_cannot_use_write_nothing(qapp: QGuiApplication, home:
 
 
 def test_the_setup_window_starts_with_choices_yasb_loads(qapp: QGuiApplication, home: Path):
-    register_qml_types()
+    registrar_tipos_qml()
     register_setup_type()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)

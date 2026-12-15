@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from core.cloud.models import Account
-from core.cloud.ui.cloud import Cloud
+from nucleo.cloud.models import Account
+from nucleo.cloud.ui.cloud import Cloud
 
 MB = 1024 * 1024
 

@@ -8,13 +8,13 @@ from PyQt6.QtGui import QGuiApplication, QKeyEvent
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.bar.backdrop import Backdrop
-from core.qml_types import register_qml_types
-from core.services.power_menu import session as session_module
-from core.services.power_menu.session import PowerSession
-from core.services.user import account
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.bar.backdrop import Backdrop
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.power_menu import session as session_module
+from nucleo.services.power_menu.session import PowerSession
+from nucleo.services.user import account
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -62,7 +62,7 @@ def test_the_session_counts_uptime_and_runs_commands(operations: FakeOperations,
 
 
 def load_widget() -> tuple[QQuickItem, QQuickWindow, QQmlEngine, list[str]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

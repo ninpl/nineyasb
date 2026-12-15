@@ -10,15 +10,15 @@ from PyQt6.QtGui import QColor, QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-import core.services.quick_launch.providers.resources.icons as icons
-from core.qml_types import register_qml_types
-from core.services.quick_launch.base_provider import ProviderResult
-from core.services.quick_launch.search import ROLES, QuickLaunchSearch, image_url
-from core.services.quick_launch.service import QuickLaunchService
-from core.utils.icons.image_provider import _source, icon_url
-from core.utils.icons.sources import AppIcon, FileIcon, ProcessIcon, WindowIcon
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+import nucleo.services.quick_launch.providers.resources.icons as icons
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.quick_launch.base_provider import ProviderResult
+from nucleo.services.quick_launch.search import ROLES, QuickLaunchSearch, image_url
+from nucleo.services.quick_launch.service import QuickLaunchService
+from nucleo.utils.icons.image_provider import _source, icon_url
+from nucleo.utils.icons.sources import AppIcon, FileIcon, ProcessIcon, WindowIcon
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import wait
 
@@ -168,7 +168,7 @@ def test_a_preview_is_ready_for_qml(search: QuickLaunchSearch):
 
 
 def test_the_widget_searches_without_qml_warnings(qapp: QGuiApplication):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

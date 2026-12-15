@@ -5,10 +5,10 @@ import ctypes
 from PyQt6 import sip
 from PyQt6.QtGui import QGuiApplication
 
-from core.utils.win32 import window_messages
-from core.utils.win32.constants import WM_FONTCHANGE
-from core.utils.win32.structs import MSG
-from core.utils.win32.window_messages import remove_window_message, window_message
+from nucleo.utils.win32 import window_messages
+from nucleo.utils.win32.constants import WM_FONTCHANGE
+from nucleo.utils.win32.structs import MSG
+from nucleo.utils.win32.window_messages import remove_window_message, window_message
 
 OWN_MESSAGE = 0xC123
 OTHER_MESSAGE = 0xC124

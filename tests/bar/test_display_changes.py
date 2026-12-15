@@ -8,13 +8,13 @@ from PyQt6 import sip
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlEngine
 
-from core.bar import manager as bar_manager
-from core.bar.appbar import RECLAIM_DELAY_MS, AppBarManager
-from core.bar.manager import MONITOR_CHECK_DELAY_MS, BarManager
-from core.utils.win32 import app_bar
-from core.utils.win32.app_bar import AppBarEdge, AppBarMessage, AppBarNotify, Win32AppBar
-from core.utils.win32.structs import APPBARDATA
-from core.validation.config import YasbConfig
+from nucleo.bar import manager as bar_manager
+from nucleo.bar.appbar import RECLAIM_DELAY_MS, AppBarManager
+from nucleo.bar.manager import MONITOR_CHECK_DELAY_MS, BarManager
+from nucleo.utils.win32 import app_bar
+from nucleo.utils.win32.app_bar import AppBarEdge, AppBarMessage, AppBarNotify, Win32AppBar
+from nucleo.utils.win32.structs import APPBARDATA
+from nucleo.validation.config import YasbConfig
 from tests.support.qt import wait
 
 LAPTOP = r"\\?\DISPLAY#BOE0B69#5&1&0&UID4357"
@@ -52,7 +52,7 @@ def monitors(monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
 @pytest.fixture
 def reloads(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     messages: list[str] = []
-    monkeypatch.setattr(bar_manager, "reload_application", messages.append)
+    monkeypatch.setattr(bar_manager, "reiniciar_aplicacion", messages.append)
     return messages
 
 

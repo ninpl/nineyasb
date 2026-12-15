@@ -8,12 +8,12 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.dnd import status as status_module
-from core.services.dnd.dnd_api import DndService
-from core.services.dnd.status import DoNotDisturb
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.dnd import status as status_module
+from nucleo.services.dnd.dnd_api import DndService
+from nucleo.services.dnd.status import DoNotDisturb
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -114,7 +114,7 @@ def test_the_widget_stops_listening_once_qml_deleted_it(events: Events):
 
 
 def test_the_widget_stops_listening_when_the_garbage_collector_runs_before_qml_deletes_it(events: Events):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine)
     component.setData(b"import QtQuick\nimport Yasb\n\nItem {\n    DoNotDisturb {}\n}\n", QUrl("dnd.qml"))
@@ -129,7 +129,7 @@ def test_the_widget_stops_listening_when_the_garbage_collector_runs_before_qml_d
 
 
 def test_the_bar_icon_follows_the_mode(events: Events):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

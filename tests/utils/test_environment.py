@@ -3,9 +3,9 @@ from PyQt6.QtCore import QByteArray, QObject, QUrl
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 
-from core.qml_types import register_qml_types
-from core.utils.environment import Environment
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.utils.environment import Environment
+from ajustes import QML_IMPORT_PATH
 
 
 def test_a_variable_is_read_and_an_unset_one_is_empty(monkeypatch: pytest.MonkeyPatch):
@@ -18,7 +18,7 @@ def test_a_variable_is_read_and_an_unset_one_is_empty(monkeypatch: pytest.Monkey
 
 def test_qml_reads_a_variable_by_the_singleton(qapp: QGuiApplication, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("YASB_TEST_TOKEN", "from-the-environment")
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(engine)

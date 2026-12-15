@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from core.services.apps import watcher as watcher_module
-from core.services.apps.watcher import AppChanges
+from nucleo.services.apps import watcher as watcher_module
+from nucleo.services.apps.watcher import AppChanges
 from tests.support.qt import wait
 
 

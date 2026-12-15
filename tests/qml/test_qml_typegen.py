@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from PyQt6.QtCore import QObject, pyqtEnum, pyqtProperty, pyqtSignal, pyqtSlot
 
-from core.qml_typegen import GenerationError, main, module_files, render_qmltypes
-from core.qml_types import QML_SINGLETONS, QML_TYPES, QML_UNCREATABLE_TYPES
+from nucleo.qml_typegen import ErrorGeneracion, main, module_files, render_qmltypes
+from nucleo.qml_types import QML_SINGLETONS, QML_TYPES, QML_UNCREATABLE_TYPES
 
 
 class HiddenBase(QObject):
@@ -77,7 +77,7 @@ def test_a_build_leaves_out_the_python_source_files():
 
 
 def test_opaque_python_objects_are_rejected():
-    with pytest.raises(GenerationError, match="opaque Python object"):
+    with pytest.raises(ErrorGeneracion, match="opaque Python object"):
         render_qmltypes([OpaqueFixture], ())
 
 
@@ -143,7 +143,7 @@ def test_uncreatable_types_are_exported_but_not_creatable():
 
 
 def test_a_class_cannot_be_both_creatable_and_uncreatable():
-    with pytest.raises(GenerationError, match="only one of creatable, uncreatable and singleton"):
+    with pytest.raises(ErrorGeneracion, match="only one of creatable, uncreatable and singleton"):
         render_qmltypes([Handed], [Handed])
 
 

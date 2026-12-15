@@ -4,8 +4,8 @@ import pytest
 from pydantic import ValidationError
 from PyQt6.QtCore import QRect
 
-from core.bar.geometry import bar_geometry, bar_length
-from core.validation.bar import BarConfig
+from nucleo.bar.geometry import bar_geometry, bar_length
+from nucleo.validation.bar import BarConfig
 
 SCREEN = QRect(1920, 0, 1920, 1080)
 MARGIN = {"top": 4, "left": 8, "bottom": 4, "right": 8}

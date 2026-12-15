@@ -13,9 +13,9 @@ import winrt.windows.ui.notifications.management as management
 from comtypes import GUID
 from winrt.windows.ui.notifications import UserNotification
 
-from core.services.notifications import windows_notification
-from core.services.notifications.toast_activation import _manifest_activator
-from core.services.notifications.windows_notification import (
+from nucleo.services.notifications import windows_notification
+from nucleo.services.notifications.toast_activation import _manifest_activator
+from nucleo.services.notifications.windows_notification import (
     NotificationItem,
     WindowsNotificationEventListener,
     _find_image,

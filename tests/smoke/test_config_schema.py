@@ -3,7 +3,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from core.validation.config import YasbConfig
+from nucleo.validation.config import YasbConfig
 
 
 def test_yasb_config_schema_builds():

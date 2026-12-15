@@ -3,7 +3,7 @@ from typing import Any
 
 from PyQt6.QtGui import QGuiApplication
 
-from core.utils.worker import run_in_worker
+from nucleo.utils.worker import run_in_worker
 from tests.support.qt import wait
 
 

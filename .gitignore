@@ -27,5 +27,5 @@ build_x64/
 .cache
 # IDE files
 compile_commands.json
-# Generated QML type information (python -m core.qml_typegen)
+# Generated QML type information (python -m nucleo.qml_typegen)
 qmltypes/

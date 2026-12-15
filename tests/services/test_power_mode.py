@@ -11,9 +11,9 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.power_mode import power_mode_api as api
-from core.utils.win32.structs import GUID
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.power_mode import power_mode_api as api
+from nucleo.utils.win32.structs import GUID
 from tests.support.qt import wait
 
 
@@ -70,7 +70,7 @@ def test_custom_qml_can_select_and_confirm_a_mode_for_one_power_source(
     monkeypatch.setattr(api, "PowerGetUserConfiguredDCPowerMode", read_dc)
     monkeypatch.setattr(api, "PowerSetUserConfiguredACPowerMode", set_ac)
     monkeypatch.setattr(api, "PowerSetUserConfiguredDCPowerMode", set_dc)
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine)
     component.setData(

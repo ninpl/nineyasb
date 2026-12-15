@@ -17,15 +17,15 @@ from PyQt6.QtQuick import QQuickItem, QQuickWindow
 from winrt.windows.foundation import AsyncStatus
 from winrt.windows.networking.connectivity import DataUsageGranularity
 
-from core.qml_types import register_qml_types
-from core.services.network.adapters import Adapter
-from core.services.network.connections import ConnectionWatcher
-from core.services.network_traffic import monitor as monitor_module
-from core.services.network_traffic import usage as usage_module
-from core.services.network_traffic.monitor import EMPTY_DATA, EMPTY_HISTORY, NetworkTrafficMonitor, TrafficSampler
-from core.services.network_traffic.usage import Session
-from core.widget_files import BUILTIN_WIDGETS_DIR, find_widget_file
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.network.adapters import Adapter
+from nucleo.services.network.connections import ConnectionWatcher
+from nucleo.services.network_traffic import monitor as monitor_module
+from nucleo.services.network_traffic import usage as usage_module
+from nucleo.services.network_traffic.monitor import EMPTY_DATA, EMPTY_HISTORY, NetworkTrafficMonitor, TrafficSampler
+from nucleo.services.network_traffic.usage import Session
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR, find_widget_file
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import make_bar
 from tests.support.network import FakeWatcher, connection
 from tests.support.qt import find_item, wait
@@ -200,7 +200,7 @@ def test_monitor_uses_initial_settings_and_moves_to_the_adapter_it_names(sampler
 
 @pytest.fixture
 def widget(samplers: dict[str, FakeSampler], sampler: FakeSampler) -> Iterator[Callable[..., QQuickItem]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

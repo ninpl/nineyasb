@@ -2,8 +2,8 @@ import pytest
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QGuiApplication
 
-from core.services.theme import mode as mode_module
-from core.services.theme.mode import WindowsTheme
+from nucleo.services.theme import mode as mode_module
+from nucleo.services.theme.mode import WindowsTheme
 
 
 class Windows:

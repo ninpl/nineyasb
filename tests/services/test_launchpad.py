@@ -9,14 +9,14 @@ from PyQt6.QtGui import QGuiApplication, QKeyEvent, QWindow
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.apps.reader import StartApp
-from core.services.apps.service import StartApps
-from core.services.launchpad import apps as apps_module
-from core.services.launchpad.apps import LaunchpadApps, LaunchpadLayout, is_app
-from core.utils.icons.image_provider import ICON_PROVIDER, IconImageProvider
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.apps.reader import StartApp
+from nucleo.services.apps.service import StartApps
+from nucleo.services.launchpad import apps as apps_module
+from nucleo.services.launchpad.apps import LaunchpadApps, LaunchpadLayout, is_app
+from nucleo.utils.icons.image_provider import ICON_PROVIDER, IconImageProvider
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 
 CALC = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"
@@ -156,7 +156,7 @@ def test_apps_keep_the_users_order_and_groups(opened: list[tuple[Any, ...]], tmp
 
 
 def test_the_launchpad_searches_moves_apps_and_makes_a_group(opened: list[tuple[Any, ...]], start: Start):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     engine.addImageProvider(ICON_PROVIDER, IconImageProvider())

@@ -13,16 +13,16 @@ from PyQt6.QtQml import QQmlEngine
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 from PyQt6.QtTest import QTest
 
-from core import widget_files
-from core.bar import window
-from core.bar.backdrop import Backdrop
-from core.bar.hotkeys import WidgetHotkeys, widget_items
-from core.bar.window import BarWindow
-from core.qml_types import register_qml_types
-from core.utils.win32 import app_bar, composition
-from core.utils.win32.structs import APPBARDATA
-from core.validation.bar import BarConfig
-from settings import QML_IMPORT_PATH
+from nucleo import widget_files
+from nucleo.bar import window
+from nucleo.bar.backdrop import Backdrop
+from nucleo.bar.hotkeys import WidgetHotkeys, widget_items
+from nucleo.bar.window import BarWindow
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.utils.win32 import app_bar, composition
+from nucleo.utils.win32.structs import APPBARDATA
+from nucleo.validation.bar import BarConfig
+from ajustes import QML_IMPORT_PATH
 from tests.support.qt import find_item, wait
 from tests.support.widgets import write_widget
 
@@ -31,7 +31,7 @@ type MakeBar = Callable[..., BarWindow]
 
 @pytest.fixture
 def make_bar(qapp: QGuiApplication, fake_app_bar: None) -> Iterator[MakeBar]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     bars: list[BarWindow] = []

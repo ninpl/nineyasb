@@ -8,11 +8,11 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.brightness import control as control_module
-from core.services.brightness.control import DisplayBrightness, DisplayList, is_night
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.brightness import control as control_module
+from nucleo.services.brightness.control import DisplayBrightness, DisplayList, is_night
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -147,7 +147,7 @@ def test_without_a_window_or_on_a_display_without_brightness_nothing_is_set(
 
 
 def load_widget() -> tuple[QQuickItem, QQuickWindow, QQmlEngine, list[str]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

@@ -4,12 +4,12 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.battery import monitor as monitor_module
-from core.services.battery.battery_api import POWER_TIME_UNLIMITED, BatteryData
-from core.services.battery.monitor import BatteryMonitor
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.battery import monitor as monitor_module
+from nucleo.services.battery.battery_api import POWER_TIME_UNLIMITED, BatteryData
+from nucleo.services.battery.monitor import BatteryMonitor
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -47,7 +47,7 @@ def api(qapp: QGuiApplication, monkeypatch: pytest.MonkeyPatch) -> FakeApi:
 
 
 def create_widget() -> tuple[QQmlEngine, QQuickItem, QQuickItem]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(engine, QUrl.fromLocalFile(str(BUILTIN_WIDGETS_DIR / "Battery" / "Battery.qml")))

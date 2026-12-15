@@ -11,11 +11,11 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.power_plan import power_plan_api as api
-from core.utils.win32.bindings.kernel32 import SetEvent
-from core.widget_files import find_widget_file
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.power_plan import power_plan_api as api
+from nucleo.utils.win32.bindings.kernel32 import SetEvent
+from nucleo.widget_files import find_widget_file
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -62,7 +62,7 @@ def test_popup_selects_the_plan_confirmed_by_windows(qapp: QGuiApplication, monk
     monkeypatch.setattr(api, "RegNotifyChangeKeyValue", watch)
     monkeypatch.setattr(api, "_read_plans", read)
     monkeypatch.setattr(api, "_select_plan", select)
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     path = find_widget_file("PowerPlan")

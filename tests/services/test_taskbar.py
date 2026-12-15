@@ -9,23 +9,23 @@ from PyQt6.QtGui import QColor, QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.events.service import EventService
-from core.events.win32 import WinEvent
-from core.qml_types import register_qml_types
-from core.services.recycle_bin import recycle_bin_monitor
-from core.services.recycle_bin.recycle_bin_monitor import RecycleBinMonitor
-from core.services.taskbar import apps as apps_module
-from core.services.taskbar import window_manager
-from core.services.taskbar.apps import OpenWindows, TaskbarApps
-from core.services.taskbar.jump_list import jump_list
-from core.services.taskbar.pin_manager import PinManager
-from core.services.taskbar.window_manager import TaskbarWindowManager
-from core.utils.icons.image_provider import ICON_PROVIDER, IconImageProvider
-from core.utils.win32 import event_listener
-from core.utils.win32.constants import HSHELL_FLASH, HSHELL_WINDOWCREATED
-from core.utils.win32.shell_hook import shell_event
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.events.service import EventService
+from nucleo.events.win32 import WinEvent
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.recycle_bin import recycle_bin_monitor
+from nucleo.services.recycle_bin.recycle_bin_monitor import RecycleBinMonitor
+from nucleo.services.taskbar import apps as apps_module
+from nucleo.services.taskbar import window_manager
+from nucleo.services.taskbar.apps import OpenWindows, TaskbarApps
+from nucleo.services.taskbar.jump_list import jump_list
+from nucleo.services.taskbar.pin_manager import PinManager
+from nucleo.services.taskbar.window_manager import TaskbarWindowManager
+from nucleo.utils.icons.image_provider import ICON_PROVIDER, IconImageProvider
+from nucleo.utils.win32 import event_listener
+from nucleo.utils.win32.constants import HSHELL_FLASH, HSHELL_WINDOWCREATED
+from nucleo.utils.win32.shell_hook import shell_event
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -357,7 +357,7 @@ def test_a_menu_names_its_pinned_app(manager: Manager):
 
 @pytest.fixture
 def widget(manager: Manager) -> Iterator[tuple[QQuickItem, list[str]]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     engine.addImageProvider(ICON_PROVIDER, IconImageProvider())

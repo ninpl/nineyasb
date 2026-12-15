@@ -7,22 +7,22 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem
 
-from core.events.service import EventService
-from core.events.win32 import WinEvent
-from core.qml_types import register_qml_types
-from core.services.active_window import tracker as tracker_module
-from core.services.active_window.tracker import ActiveWindowTracker
-from core.utils.win32 import event_listener
-from core.utils.win32.constants import (
+from nucleo.events.service import EventService
+from nucleo.events.win32 import WinEvent
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.active_window import tracker as tracker_module
+from nucleo.services.active_window.tracker import ActiveWindowTracker
+from nucleo.utils.win32 import event_listener
+from nucleo.utils.win32.constants import (
     HSHELL_MONITORCHANGED,
     HSHELL_REDRAW,
     HSHELL_RUDEAPPACTIVATED,
     HSHELL_WINDOWACTIVATED,
     HSHELL_WINDOWDESTROYED,
 )
-from core.utils.win32.shell_hook import shell_event
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.utils.win32.shell_hook import shell_event
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -218,7 +218,7 @@ def test_a_window_moved_to_another_monitor_follows_it(desktop: Desktop, monkeypa
 
 
 def test_the_widget_shows_the_active_window(desktop: Desktop):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(

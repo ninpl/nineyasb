@@ -4,8 +4,8 @@ import pytest
 from PyQt6.QtCore import QObject
 from PyQt6.QtGui import QGuiApplication
 
-from core.bar import maximized
-from core.bar.maximized import MaximizedWindows
+from nucleo.bar import maximized
+from nucleo.bar.maximized import MaximizedWindows
 
 FOCUSED, OTHER = 101, 202
 

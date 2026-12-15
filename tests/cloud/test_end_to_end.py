@@ -13,9 +13,9 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from core.cloud.encryption.stream import decrypt_snapshot, encrypt_snapshot
-from core.cloud.restore import restore_archive
-from core.cloud.snapshot import collect_files, create_archive
+from nucleo.cloud.encryption.stream import decrypt_snapshot, encrypt_snapshot
+from nucleo.cloud.restore import restore_archive
+from nucleo.cloud.snapshot import collect_files, create_archive
 
 CONFIG_TREE = {
     "config.yaml": b"theme: yasb\nbars:\n  yasb-bar:\n    enabled: true\n",

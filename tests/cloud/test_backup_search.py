@@ -7,8 +7,8 @@ import pytest
 from PyQt6.QtCore import QObject, pyqtSignal
 from PyQt6.QtGui import QGuiApplication
 
-from core.cloud.constants import NO_BACKUP_MATCHES
-from core.cloud.ui.cloud import Cloud
+from nucleo.cloud.constants import NO_BACKUP_MATCHES
+from nucleo.cloud.ui.cloud import Cloud
 
 
 class _Call(QObject):

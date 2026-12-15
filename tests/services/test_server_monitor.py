@@ -16,11 +16,11 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.server_monitor import service
-from core.services.server_monitor.worker import _build_url, _cert_not_after, check_server
-from core.widget_files import find_widget_file
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.server_monitor import service
+from nucleo.services.server_monitor.worker import _build_url, _cert_not_after, check_server
+from nucleo.widget_files import find_widget_file
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -246,7 +246,7 @@ def test_qml_widgets_share_checks_and_offline_toasts(
     monkeypatch.setattr(service, "ToastNotifier", Toast)
     monkeypatch.setattr(service, "check_server", check)
     monkeypatch.setattr(service, "_network_disconnected", lambda: True)
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     path = find_widget_file("ServerMonitor")

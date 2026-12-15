@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from core import widget_files
-from core.validation.config import YasbConfig
-from core.widget_files import (
+from nucleo import widget_files
+from nucleo.validation.config import YasbConfig
+from nucleo.widget_files import (
     WIDGET_LIST,
     WidgetFile,
     bar_widget_files,

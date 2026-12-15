@@ -12,13 +12,13 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.notifications import center as center_module
-from core.services.notifications.center import NotificationCenter
-from core.services.notifications.windows_notification import NotificationItem
-from core.utils.icons.service import IconService
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.notifications import center as center_module
+from nucleo.services.notifications.center import NotificationCenter
+from nucleo.services.notifications.windows_notification import NotificationItem
+from nucleo.utils.icons.service import IconService
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import wait
 
@@ -166,7 +166,7 @@ def test_a_deleted_widget_stops_listening(events: Events):
 
 
 def test_the_widget_stops_listening_when_the_garbage_collector_runs_before_qml_deletes_it(events: Events):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine)
     component.setData(b"import QtQuick\nimport Yasb\n\nItem {\n    NotificationCenter {}\n}\n", QUrl("center.qml"))
@@ -181,7 +181,7 @@ def test_the_widget_stops_listening_when_the_garbage_collector_runs_before_qml_d
 
 
 def test_the_widget_shows_waiting_notifications_and_groups_by_app(events: Events):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     path = BUILTIN_WIDGETS_DIR / "Notifications" / "Notifications.qml"

@@ -9,15 +9,15 @@ from PyQt6.QtNetwork import QAbstractSocket, QHostAddress, QTcpServer, QTcpSocke
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtWebSockets import QWebSocket, QWebSocketServer
 
-from core.qml_types import register_qml_types
-from core.services.glazewm import client as glazewm_client
-from core.services.glazewm.binding_mode import GlazewmBindingModes
-from core.services.glazewm.client import GlazewmClient
-from core.services.glazewm.connection import GlazewmConnection
-from core.services.glazewm.tiling_direction import GlazewmTiling
-from core.services.glazewm.workspaces import GlazewmWorkspaceList
-from core.utils.icons.image_provider import window_icon_url
-from core.utils.icons.service import IconService
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.glazewm import client as glazewm_client
+from nucleo.services.glazewm.binding_mode import GlazewmBindingModes
+from nucleo.services.glazewm.client import GlazewmClient
+from nucleo.services.glazewm.connection import GlazewmConnection
+from nucleo.services.glazewm.tiling_direction import GlazewmTiling
+from nucleo.services.glazewm.workspaces import GlazewmWorkspaceList
+from nucleo.utils.icons.image_provider import window_icon_url
+from nucleo.utils.icons.service import IconService
 from tests.support.qt import wait
 
 
@@ -296,7 +296,7 @@ def test_workspace_icons_use_the_shared_icon_revision(glazewm: FakeGlazewm):
 
 @pytest.mark.parametrize("name", ["GlazewmTiling", "GlazewmBindingModes"])
 def test_qml_can_create_each_model(glazewm: FakeGlazewm, name: str):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine)
     source = f'import Yasb\n{name} {{ serverUri: "{glazewm.uri}" }}\n'

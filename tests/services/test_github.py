@@ -16,12 +16,12 @@ from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 from PyQt6.QtSvg import QSvgRenderer
 
-from core.qml_types import register_qml_types
-from core.services.github import auth
-from core.services.github.api import GitHubDataManager
-from core.services.github.notifications import GitHubNotifications, notification_details, notification_status
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.github import auth
+from nucleo.services.github.api import GitHubDataManager
+from nucleo.services.github.notifications import GitHubNotifications, notification_details, notification_status
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -388,7 +388,7 @@ def test_a_sign_in_saves_the_token_on_the_gui_thread_and_fetches(
 
 
 def test_qml_widget_shows_every_state_without_warnings(github: GitHub, monkeypatch: pytest.MonkeyPatch):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

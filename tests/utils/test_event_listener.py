@@ -6,13 +6,13 @@ import pytest
 from PyQt6.QtCore import QObject, pyqtSignal
 from PyQt6.QtGui import QGuiApplication
 
-from core.events.service import EventService
-from core.events.win32 import WinEvent
-from core.utils.win32 import event_listener
-from core.utils.win32.bindings.kernel32 import GetModuleHandle
-from core.utils.win32.bindings.user32 import CreateWindowEx, DestroyWindow
-from core.utils.win32.constants import WS_CHILD, WS_POPUP
-from core.utils.win32.event_listener import SystemEventListener
+from nucleo.events.service import EventService
+from nucleo.events.win32 import WinEvent
+from nucleo.utils.win32 import event_listener
+from nucleo.utils.win32.bindings.kernel32 import GetModuleHandle
+from nucleo.utils.win32.bindings.user32 import CreateWindowEx, DestroyWindow
+from nucleo.utils.win32.constants import WS_CHILD, WS_POPUP
+from nucleo.utils.win32.event_listener import SystemEventListener
 from tests.support.qt import wait
 
 OBJID_CLIENT = -4

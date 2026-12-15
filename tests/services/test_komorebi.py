@@ -10,13 +10,13 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.komorebi import workspaces as workspaces_module
-from core.services.komorebi.client import KomorebiClient
-from core.services.komorebi.workspaces import KomorebiWorkspacesModel
-from core.utils.icons.service import IconService
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.komorebi import workspaces as workspaces_module
+from nucleo.services.komorebi.client import KomorebiClient
+from nucleo.services.komorebi.workspaces import KomorebiWorkspacesModel
+from nucleo.utils.icons.service import IconService
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import make_bar
 from tests.support.qt import find_item, wait
 
@@ -292,7 +292,7 @@ def test_one_listener_runs_while_any_widget_exists(listeners: list[FakeListener]
 
 
 def make_widget(engine: QQmlEngine, properties: dict[str, Any]) -> tuple[QQuickItem, list[str]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []
 

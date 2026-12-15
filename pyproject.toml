@@ -80,11 +80,11 @@ packaging = [
 allow-direct-references = true
 
 [tool.hatch.version]
-path = "src/settings.py"
+path = "src/ajustes.py"
 pattern = "BUILD_VERSION = \"(?P<version>[^\"]+)\""
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/core"]
+packages = ["src/nucleo"]
 
 [tool.pytest]
 minversion = "9.1"

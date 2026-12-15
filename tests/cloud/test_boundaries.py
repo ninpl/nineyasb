@@ -1,4 +1,4 @@
-"""Structural guards for the core.cloud package.
+"""Structural guards for the nucleo.cloud package.
 
 YASB Cloud ships as a separate executable and must stay decoupled from the bar. These
 tests fail loudly the first time someone reaches across the line, which is much cheaper
@@ -15,27 +15,27 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 CLOUD = SRC / "core" / "cloud"
 
 ALLOWED_PREFIXES = (
-    "core.cloud",
+    "nucleo.cloud",
     # Leaf helper for exposing properties to QML; depends only on PyQt6.
-    "core.utils.qml",
-    "core.utils.win32",
-    "core.utils.system",
-    "core.app.windows.toast",
+    "nucleo.utils.qml",
+    "nucleo.utils.win32",
+    "nucleo.utils.system",
+    "nucleo.aplicacion.ventanas.toast",
     # Leaf helper for opening URLs in the browser; depends only on stdlib and
-    # core.utils.win32, so it drags nothing from the bar in behind it.
-    "core.utils.shell_utils",
-    # Same shape: a process-table lookup over core.utils.win32 and nothing else. Used to
+    # nucleo.utils.win32, so it drags nothing from the bar in behind it.
+    "nucleo.utils.shell_utils",
+    # Same shape: a process-table lookup over nucleo.utils.win32 and nothing else. Used to
     # tell whether the bar is running before a restore stops it.
-    "core.utils.process",
+    "nucleo.utils.process",
     # The argparse subclass every yasbc command uses; stdlib only.
-    "core.cli.parser",
-    "core.services.user",
+    "nucleo.cli.parser",
+    "nucleo.services.user",
     "settings",
 )
 """Everything else in the tree is off limits - bar, widgets, setup, validation, events."""
 
 ENCRYPTION_STDLIB_ONLY = CLOUD / "encryption"
-"""The encryption package must not depend on Qt or anything outside core.cloud."""
+"""The encryption package must not depend on Qt or anything outside nucleo.cloud."""
 
 
 def _encryption_modules() -> list[Path]:
@@ -81,7 +81,7 @@ def test_cloud_only_imports_allowed_first_party_modules():
             if not any(name == prefix or name.startswith(prefix + ".") for prefix in ALLOWED_PREFIXES):
                 violations.append(f"{path.relative_to(SRC)} imports {name}")
 
-    assert not violations, "core.cloud reached outside its allowed dependencies:\n  " + "\n  ".join(violations)
+    assert not violations, "nucleo.cloud reached outside its allowed dependencies:\n  " + "\n  ".join(violations)
 
 
 def test_encryption_has_no_qt_or_cross_package_dependency():
@@ -91,8 +91,8 @@ def test_encryption_has_no_qt_or_cross_package_dependency():
             root = name.split(".")[0]
             if root == "PyQt6":
                 violations.append(f"{path.relative_to(SRC)} imports {name} (encryption must stay Qt-free)")
-            elif _is_first_party(name) and not name.startswith("core.cloud"):
-                violations.append(f"{path.relative_to(SRC)} imports {name} (encryption may only use core.cloud)")
+            elif _is_first_party(name) and not name.startswith("nucleo.cloud"):
+                violations.append(f"{path.relative_to(SRC)} imports {name} (encryption may only use nucleo.cloud)")
 
     assert not violations, "encryption package dependency violations:\n  " + "\n  ".join(violations)
 
@@ -119,7 +119,7 @@ def test_encryption_uses_no_third_party_packages():
     for path in _encryption_modules():
         for name in _imported_names(path):
             root = name.split(".")[0]
-            if root in stdlib or name.startswith("core.cloud") or name.startswith("."):
+            if root in stdlib or name.startswith("nucleo.cloud") or name.startswith("."):
                 continue
             violations.append(f"{path.relative_to(SRC)} imports third-party {name}")
 
@@ -134,7 +134,7 @@ PEM_MARKERS = ("BEGIN PRIVATE KEY", "BEGIN RSA PRIVATE KEY", "BEGIN OPENSSH PRIV
 
 
 def test_no_secrets_or_credentials_are_hardcoded():
-    """core/cloud ships on GitHub. Nothing resembling embedded key material may live in it.
+    """nucleo/cloud ships on GitHub. Nothing resembling embedded key material may live in it.
 
     Only module-level constants assigned a literal are flagged: that is what an embedded
     credential actually looks like. Names of locals and parameters are irrelevant.

@@ -10,14 +10,14 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.windows_desktops import desktops as desktops_module
-from core.services.windows_desktops.com import DesktopInfo, VirtualDesktopError
-from core.services.windows_desktops.desktops import VirtualDesktops
-from core.services.windows_desktops.service import ForegroundView
-from core.utils.hotkey import Hotkey
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.windows_desktops import desktops as desktops_module
+from nucleo.services.windows_desktops.com import DesktopInfo, VirtualDesktopError
+from nucleo.services.windows_desktops.desktops import VirtualDesktops
+from nucleo.services.windows_desktops.service import ForegroundView
+from nucleo.utils.hotkey import Hotkey
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -198,7 +198,7 @@ def test_a_window_is_not_moved_to_a_missing_desktop(
 
 
 def test_renaming_by_number_opens_the_dialog_for_that_desktop(service: FakeDesktopService):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(
@@ -234,7 +234,7 @@ def test_the_service_forgets_a_type_once_qml_deleted_it(service: FakeDesktopServ
 
 
 def test_the_widget_labels_desktops_and_runs_actions_and_hotkeys(service: FakeDesktopService):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []
@@ -283,7 +283,7 @@ def test_the_widget_labels_desktops_and_runs_actions_and_hotkeys(service: FakeDe
 def test_the_menu_opens_and_closes_without_errors(service: FakeDesktopService, window_in_front: bool):
     if not window_in_front:
         service.foreground = None
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []
@@ -329,7 +329,7 @@ def test_the_menu_opens_and_closes_without_errors(service: FakeDesktopService, w
 
 
 def test_the_garbage_collector_leaves_the_open_menu_alone(service: FakeDesktopService):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     component = QQmlComponent(

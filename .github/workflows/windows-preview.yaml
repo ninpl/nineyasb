@@ -65,7 +65,7 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.unsigned_dll_name }}
-        path: src/core/services/systray/hook/${{ matrix.dll_file }}
+        path: src/nucleo/services/systray/hook/${{ matrix.dll_file }}
 
     - name: Submit DLL signing request
       id: sign_dll
@@ -94,9 +94,9 @@ jobs:
           Write-Error "No signed .dll files found in $signedDir after extraction. Failing the job."
           exit 1
         }
-        Write-Host "Copying signed DLL from $signedDir to src/core/services/systray/hook"
+        Write-Host "Copying signed DLL from $signedDir to src/nucleo/services/systray/hook"
         foreach ($f in $signedDlls) {
-          Copy-Item -Path $f.FullName -Destination (Join-Path 'src/core/services/systray/hook' $f.Name) -Force
+          Copy-Item -Path $f.FullName -Destination (Join-Path 'src/nucleo/services/systray/hook' $f.Name) -Force
         }
         # Clean up signed directory after successful copy
         try {
@@ -123,7 +123,7 @@ jobs:
     - name: Update Release Channel
       run: |
         .\venv\Scripts\Activate
-        $settingsPath = "src/settings.py"
+        $settingsPath = "src/ajustes.py"
         $content = Get-Content $settingsPath -Raw
         $replacement = 'RELEASE_CHANNEL = "' + $env:CHANNEL + '-' + $env:COMMIT_HASH + '"'
         $content = $content -replace 'RELEASE_CHANNEL = "stable"', $replacement
@@ -280,7 +280,7 @@ jobs:
         currentDateTime=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
         echo "BUILD_DATETIME=$currentDateTime" >> "$GITHUB_ENV"
         commitHash=$(git rev-parse --short HEAD)
-        baseVersion=$(grep 'BUILD_VERSION' src/settings.py | cut -d'"' -f2)
+        baseVersion=$(grep 'BUILD_VERSION' src/ajustes.py | cut -d'"' -f2)
         echo "COMMIT_HASH=$commitHash" >> "$GITHUB_ENV"
         echo "BASE_VERSION=$baseVersion" >> "$GITHUB_ENV"
         echo "COMMIT_HASH=$commitHash" >> "$GITHUB_OUTPUT"

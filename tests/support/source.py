@@ -62,4 +62,4 @@ def all_subclasses[T](cls: type[T]) -> list[type[T]]:
 
 
 def defined_in_core(cls: type) -> bool:
-    return cls.__module__ == "core" or cls.__module__.startswith("core.")
+    return cls.__module__ == "core" or cls.__module__.startswith("nucleo.")

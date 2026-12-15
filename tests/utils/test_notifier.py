@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from PyQt6.QtCore import QUrl
 
-from core.utils import notifier
-from core.utils.notifier import DEFAULT_SOUND, Notifier
+from nucleo.utils import notifier
+from nucleo.utils.notifier import DEFAULT_SOUND, Notifier
 
 FLAGS = winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT
 

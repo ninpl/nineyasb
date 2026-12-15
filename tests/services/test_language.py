@@ -7,12 +7,12 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 from PyQt6.QtQuick import QQuickItem
 
-from core.qml_types import register_qml_types
-from core.services.language import keyboard as keyboard_module
-from core.services.language.keyboard import KeyboardLanguage, layout_klid
-from core.utils.win32.constants import WM_INPUTLANGCHANGEREQUEST
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.language import keyboard as keyboard_module
+from nucleo.services.language.keyboard import KeyboardLanguage, layout_klid
+from nucleo.utils.win32.constants import WM_INPUTLANGCHANGEREQUEST
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item
 
@@ -144,7 +144,7 @@ def test_klids_come_from_the_handle_without_activating_it():
 
 
 def test_the_label_formats_placeholders_and_toggles(windows: Windows):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

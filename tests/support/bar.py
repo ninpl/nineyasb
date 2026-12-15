@@ -4,9 +4,9 @@ from PyQt6.QtCore import QByteArray, QObject, QUrl
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 
-from core.bar.revisions import Revisions
-from core.bar.window import BarContext
-from core.validation.bar import BarConfig
+from nucleo.bar.revisions import Revisions
+from nucleo.bar.window import BarContext
+from nucleo.validation.bar import BarConfig
 
 
 class BarWindow(QObject):

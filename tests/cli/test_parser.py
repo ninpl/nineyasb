@@ -4,8 +4,8 @@ import io
 import pytest
 
 import cli
-from core.cli.parser import Command, build, help_text, print_help
-from core.cloud import cli as cloud_cli
+from nucleo.cli.parser import Command, build, help_text, print_help
+from nucleo.cloud import cli as cloud_cli
 
 
 @pytest.mark.parametrize(

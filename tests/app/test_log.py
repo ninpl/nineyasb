@@ -6,12 +6,12 @@ from typing import IO, Any
 
 import pytest
 
-from core.app import log
+from nucleo.aplicacion import log
 
 
 def test_the_colored_level_name_stays_out_of_the_record_the_next_handler_gets():
     record = logging.LogRecord("yasb", logging.INFO, "file.py", 1, "hello", None, None)
-    colored = log.ColoredFormatter("%(levelname)s: %(message)s")
+    colored = log.FormateadorColoreado("%(levelname)s: %(message)s")
     assert colored.format(record) == colored.format(record) == f"{log.Format.green}    INFO{log.Format.reset}: hello"
     assert record.levelname == "INFO"
 

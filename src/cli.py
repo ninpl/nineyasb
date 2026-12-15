@@ -15,8 +15,8 @@ lazy from urllib.request import urlopen
 
 lazy from PyQt6.QtGui import QGuiApplication
 
-from core.cli.parser import Argument, Command, Option, build, print_help
-from settings import (
+from nucleo.cli.parser import Argument, Command, Option, build, print_help
+from ajustes import (
     APP_NAME,
     BUILD_VERSION,
     CLI_VERSION,
@@ -25,25 +25,25 @@ from settings import (
     SCRIPT_PATH,
     WEBSITE_DOCS_URL,
 )
-lazy from core.app.update.service import ROLLING_CHANNELS, ReleaseInfo, get_update_service
-lazy from core.cli.addons import CLIAddonsHandler
-lazy from core.cli.pipe import CLI_SERVER_PIPE_NAME, LOG_SERVER_PIPE_NAME, read_message, write_message
-lazy from core.cloud.cli import run as run_cloud
-lazy from core.qml_ini import write_qml_ini
-lazy from core.utils.process import is_process_running
-lazy from core.utils.system import app_data_path, get_architecture
-lazy from core.utils.win32.autostart import (
+lazy from nucleo.aplicacion.actualizacion.servicio import ROLLING_CHANNELS, ReleaseInfo, get_update_service
+lazy from nucleo.cli.addons import CLIAddonsHandler
+lazy from nucleo.cli.pipe import CLI_SERVER_PIPE_NAME, LOG_SERVER_PIPE_NAME, read_message, write_message
+lazy from nucleo.cloud.cli import run as run_cloud
+lazy from nucleo.qml_ini import write_qml_ini
+lazy from nucleo.utils.process import is_process_running
+lazy from nucleo.utils.system import app_data_path, get_architecture
+lazy from nucleo.utils.win32.autostart import (
     AUTOSTART_FILE,
     EXE_PATH,
     disable_autostart,
     enable_autostart,
     is_autostart_enabled,
 )
-lazy from core.utils.win32.bindings.advapi32 import get_current_user_sid
-lazy from core.utils.win32.bindings.kernel32 import CloseHandle, CreateFile, GetLastError, ReadFile, WriteFile
-lazy from core.utils.win32.bindings.ole32 import create_dispatch
-lazy from core.utils.win32.bindings.shell32 import IsUserAnAdmin
-lazy from core.utils.win32.constants import (
+lazy from nucleo.utils.win32.bindings.advapi32 import get_current_user_sid
+lazy from nucleo.utils.win32.bindings.kernel32 import CloseHandle, CreateFile, GetLastError, ReadFile, WriteFile
+lazy from nucleo.utils.win32.bindings.ole32 import create_dispatch
+lazy from nucleo.utils.win32.bindings.shell32 import IsUserAnAdmin
+lazy from nucleo.utils.win32.constants import (
     GENERIC_READ,
     GENERIC_WRITE,
     INVALID_HANDLE_VALUE,
@@ -56,7 +56,7 @@ lazy from core.utils.win32.constants import (
     MINIDUMP_WITH_UNLOADED_MODULES,
     OPEN_EXISTING,
 )
-lazy from core.utils.win32.registry_keys import WER_LOCAL_DUMPS_KEY
+lazy from nucleo.utils.win32.registry_keys import WER_LOCAL_DUMPS_KEY
 
 YASBC = Command(
     "yasbc",

@@ -16,16 +16,16 @@ from comtypes.client import CreateObject
 from comtypes.persist import IPersistFile
 from comtypes.shelllink import IShellLinkW, ShellLink
 
-from core.utils.win32.aumid import get_aumid_for_process, get_aumid_from_shortcut
-from core.utils.win32.bindings.advapi32 import (
+from nucleo.utils.win32.aumid import get_aumid_for_process, get_aumid_from_shortcut
+from nucleo.utils.win32.bindings.advapi32 import (
     OpenProcessToken,
     enable_token_privilege,
     get_current_user_sid,
     get_token_group_sids,
     get_token_user_sid,
 )
-from core.utils.win32.bindings.crypt32 import CryptProtectData, CryptUnprotectData
-from core.utils.win32.bindings.kernel32 import (
+from nucleo.utils.win32.bindings.crypt32 import CryptProtectData, CryptUnprotectData
+from nucleo.utils.win32.bindings.kernel32 import (
     CloseHandle,
     CreateFile,
     GetApplicationUserModelId,
@@ -38,14 +38,14 @@ from core.utils.win32.bindings.kernel32 import (
     _query_process_string,
     snapshot_processes,
 )
-from core.utils.win32.bindings.ole32 import CoInitialize
-from core.utils.win32.bindings.shell32 import (
+from nucleo.utils.win32.bindings.ole32 import CoInitialize
+from nucleo.utils.win32.bindings.shell32 import (
     SHGetPropertyStoreFromParsingName,
     get_shell_item_icon_location,
     get_string_property,
     read_shortcut,
 )
-from core.utils.win32.bindings.user32 import (
+from nucleo.utils.win32.bindings.user32 import (
     CreateWindowEx,
     DefWindowProc,
     DestroyWindow,
@@ -60,8 +60,8 @@ from core.utils.win32.bindings.user32 import (
     get_window_thread_process_id,
     user32,
 )
-from core.utils.win32.bindings.version import get_version_strings
-from core.utils.win32.constants import (
+from nucleo.utils.win32.bindings.version import get_version_strings
+from nucleo.utils.win32.constants import (
     ERROR_INSUFFICIENT_BUFFER,
     GPS_READWRITE,
     INVALID_HANDLE_VALUE,
@@ -75,8 +75,8 @@ from core.utils.win32.constants import (
     WS_POPUP,
     PKEY_AppUserModel_ID,
 )
-from core.utils.win32.structs import GUID, PROPERTYKEY, PROPVARIANT, WNDCLASS, WNDPROC
-from core.utils.win32.utils import get_process_path, is_window_maximized
+from nucleo.utils.win32.structs import GUID, PROPERTYKEY, PROPVARIANT, WNDCLASS, WNDPROC
+from nucleo.utils.win32.utils import get_process_path, is_window_maximized
 
 APPMODEL_ERROR_NO_PACKAGE = 15700
 ERROR_PATH_NOT_FOUND = 3

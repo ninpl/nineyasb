@@ -14,11 +14,11 @@ from PyQt6.QtCore import QMessageLogContext, QObject, QtMsgType, QUrl, qInstallM
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, qmlRegisterUncreatableType
 
-from core.addons import operations
-from core.addons import settings as addon_settings
-from core.addons.window import Addons, _installed_row, _readme
-from core.qml_types import register_qml_types
-from settings import QML_IMPORT_PATH
+from nucleo.addons import operations
+from nucleo.addons import settings as addon_settings
+from nucleo.addons.window import Addons, _installed_row, _readme
+from nucleo.qml_types import registrar_tipos_qml
+from ajustes import QML_IMPORT_PATH
 from tests.support.qt import wait
 
 # As yasb-addons' process-addon.py writes it
@@ -226,7 +226,7 @@ def test_the_popularity_copy_is_read_again_after_12_hours_and_kept_while_offline
 
 
 def test_the_addons_window_loads_every_page(qapp: QGuiApplication, monkeypatch: pytest.MonkeyPatch):
-    register_qml_types()
+    registrar_tipos_qml()
     _register_addons_type()
     # An addon's page asks for its README, which must not go to the network
     monkeypatch.setattr(operations, "download", _offline)

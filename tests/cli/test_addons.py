@@ -17,16 +17,16 @@ from PyQt6.QtCore import QByteArray, QUrl
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 
-from core import widget_files
-from core.addons import operations
-from core.addons import settings as addon_settings
-from core.addons.operations import ADDONS_RAW
-from core.addons.settings_copy import settings_copy
-from core.bar.revisions import Revisions
-from core.cli.addons import CLIAddonsHandler, builtin_widgets
-from core.qml_types import register_qml_types
-from core.theme_files import config_qml_file, load_theme
-from settings import QML_IMPORT_PATH, YASB_ADDONS, YASB_ADDONS_MIRROR
+from nucleo import widget_files
+from nucleo.addons import operations
+from nucleo.addons import settings as addon_settings
+from nucleo.addons.operations import ADDONS_RAW
+from nucleo.addons.settings_copy import settings_copy
+from nucleo.bar.revisions import Revisions
+from nucleo.cli.addons import CLIAddonsHandler, builtin_widgets
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.theme_files import config_qml_file, load_theme
+from ajustes import QML_IMPORT_PATH, YASB_ADDONS, YASB_ADDONS_MIRROR
 
 WIDGET = """pragma ComponentBehavior: Bound
 
@@ -143,7 +143,7 @@ def _publish(repository: dict[str, bytes], addon_id: str, kind: str, *versions: 
 
 @pytest.fixture
 def engine(qapp: QGuiApplication) -> Iterator[QQmlEngine]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     yield engine

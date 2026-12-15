@@ -8,10 +8,10 @@ from PyQt6.QtCore import QObject
 from PyQt6.QtGui import QColor, QGuiApplication
 from PyQt6.QtQml import QQmlEngine
 
-from core import theme_files
-from core.bar.revisions import Revisions
-from core.theme_files import find_theme_file, load_theme
-from settings import QML_IMPORT_PATH
+from nucleo import theme_files
+from nucleo.bar.revisions import Revisions
+from nucleo.theme_files import find_theme_file, load_theme
+from ajustes import QML_IMPORT_PATH
 
 
 @pytest.fixture

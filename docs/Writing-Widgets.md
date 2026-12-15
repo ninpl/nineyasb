@@ -414,8 +414,8 @@ YASB doesn't load a singleton again when you save it. Restart YASB after you cha
   [BarBase](./(Type)-BarBase), with its `edge`, `vertical` and `theme`.
 - **Qt**: everything in Qt Quick, Qt Quick Controls, Qt Quick Layouts and Qt Quick Shapes.
 
-YASB's own widgets are in `core\qml\Yasb\Widgets` in YASB's folder, or in
-[YASB's repository](https://github.com/amnweb/yasb/tree/main/src/core/qml/Yasb/Widgets). Each one is a full example.
+YASB's own widgets are in `nucleo\qml\Yasb\Widgets` in YASB's folder, or in
+[YASB's repository](https://github.com/amnweb/yasb/tree/main/src/nucleo/qml/Yasb/Widgets). Each one is a full example.
 
 ## Set up your code editor
 

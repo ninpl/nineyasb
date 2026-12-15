@@ -10,15 +10,15 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.updates import monitor as monitor_module
-from core.services.updates import scoop, winget
-from core.services.updates.monitor import SKIPPED_FILE, AvailableUpdates, SourceFeed
-from core.services.updates.terminal import quote
-from core.utils.system import app_data_path
-from core.utils.worker import run_in_worker
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.updates import monitor as monitor_module
+from nucleo.services.updates import scoop, winget
+from nucleo.services.updates.monitor import SKIPPED_FILE, AvailableUpdates, SourceFeed
+from nucleo.services.updates.terminal import quote
+from nucleo.utils.system import app_data_path
+from nucleo.utils.worker import run_in_worker
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -294,7 +294,7 @@ def test_a_new_start_checks_again_instead_of_showing_old_updates(sources: Source
 
 
 def load_widget() -> Iterator[tuple[QQuickItem, list[str]]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

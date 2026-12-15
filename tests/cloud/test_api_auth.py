@@ -20,9 +20,9 @@ from collections.abc import Callable
 import pytest
 from PyQt6.QtCore import QObject
 
-from core.cloud.api import ApiClient, ApiError
-from core.cloud.constants import SESSION_FILE
-from core.cloud.session import Session
+from nucleo.cloud.api import ApiClient, ApiError
+from nucleo.cloud.constants import SESSION_FILE
+from nucleo.cloud.session import Session
 
 
 class _Signal:

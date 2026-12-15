@@ -15,9 +15,9 @@ from PyQt6.QtCore import QUrl
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 
-from core.qml_types import register_qml_types
-from core.services.process import process as process_module
-from core.services.process.process import Process
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.process import process as process_module
+from nucleo.services.process.process import Process
 from tests.support.qt import wait
 
 PYTHON = sys.executable
@@ -248,7 +248,7 @@ def test_runs_happen_off_the_gui_thread(make: Callable[..., Process], monkeypatc
 
 
 def test_qml_widgets_use_it_with_a_list_command(qapp: QGuiApplication):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine)
     source = f"""

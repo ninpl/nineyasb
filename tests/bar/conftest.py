@@ -2,9 +2,9 @@ from typing import Any
 
 import pytest
 
-from core.bar.appbar import AppBarManager
-from core.bar.window import BarWindow
-from core.utils.win32 import app_bar
+from nucleo.bar.appbar import AppBarManager
+from nucleo.bar.window import BarWindow
+from nucleo.utils.win32 import app_bar
 
 
 class FakeAppBar:

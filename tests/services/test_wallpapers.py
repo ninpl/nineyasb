@@ -16,16 +16,16 @@ from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 from winrt.windows.ui.composition import CompositionBrush, CompositionMaskBrush, ContainerVisual, SpriteVisual, Visual
 
-from core.qml_types import register_qml_types
-from core.services.wallpapers import images, manager, thumbnails
-from core.services.wallpapers.engine import _ImageLoader
-from core.services.wallpapers.library import WallpaperLibrary
-from core.services.wallpapers.manager import WallpaperManager
-from core.services.wallpapers.thumbnails import WallpaperThumbnail, thumbnail_file
-from core.services.wallpapers.transitions import TRANSITIONS, Scene
-from core.utils.win32.composition import compositor, drawing_surface
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.wallpapers import images, manager, thumbnails
+from nucleo.services.wallpapers.engine import _ImageLoader
+from nucleo.services.wallpapers.library import WallpaperLibrary
+from nucleo.services.wallpapers.manager import WallpaperManager
+from nucleo.services.wallpapers.thumbnails import WallpaperThumbnail, thumbnail_file
+from nucleo.services.wallpapers.transitions import TRANSITIONS, Scene
+from nucleo.utils.win32.composition import compositor, drawing_surface
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -156,8 +156,8 @@ from threading import Event
 from PyQt6 import sip
 from PyQt6.QtGui import QGuiApplication
 
-from core.services.wallpapers import thumbnails
-from core.services.wallpapers.library import WallpaperLibrary
+from nucleo.services.wallpapers import thumbnails
+from nucleo.services.wallpapers.library import WallpaperLibrary
 
 app = QGuiApplication([])
 pruning = Event()
@@ -353,7 +353,7 @@ def test_a_random_wallpaper_is_never_the_last_random_one(desktop: FakeDesktop, f
 
 
 def load_widget(folder: Path) -> tuple[QQuickItem, QQuickWindow, QQmlEngine, list[str]]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

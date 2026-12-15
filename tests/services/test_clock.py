@@ -23,11 +23,11 @@ from PyQt6.QtGui import QColor, QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core import widget_files
-from core.qml_types import register_qml_types
-from core.services.clock.time_zones import TimeZones
-from core.widget_files import BUILTIN_WIDGETS_DIR, find_widget_file
-from settings import QML_IMPORT_PATH
+from nucleo import widget_files
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.clock.time_zones import TimeZones
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR, find_widget_file
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.widgets import write_widget
 
@@ -38,7 +38,7 @@ type MakeClock = Callable[..., QQuickItem]
 
 @pytest.fixture
 def engine(qapp: QGuiApplication) -> QQmlEngine:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     return engine

@@ -10,11 +10,11 @@ from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError, QQmlProperty
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 from PyQt6.QtWebSockets import QWebSocket, QWebSocketProtocol, QWebSocketServer
 
-from core.qml_types import register_qml_types
-from core.services.obs import studio as studio_module
-from core.services.obs.studio import WRONG_PASSWORD, ObsConnection, ObsStudio, authentication
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.obs import studio as studio_module
+from nucleo.services.obs.studio import WRONG_PASSWORD, ObsConnection, ObsStudio, authentication
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import create_with_bar
 from tests.support.qt import find_item, wait
 
@@ -180,7 +180,7 @@ def test_widgets_with_the_same_server_share_one_connection(obs: FakeObs):
 
 def test_the_widget_shows_a_recording(obs: FakeObs):
     obs.answers["GetRecordStatus"] = {"outputActive": True, "outputPaused": False, "outputDuration": 61000}
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

@@ -21,7 +21,7 @@ each commit.
 ## Run YASB from the source
 
 ```powershell
-python src/main.py
+python src/principal.py
 ```
 
 It uses your normal config folder, `%USERPROFILE%\.config\yasb`, and writes `yasb.log` there. Close an installed
@@ -30,7 +30,7 @@ folder before starting it:
 
 ```powershell
 $env:YASB_CONFIG_HOME = "$env:TEMP\yasb-dev"
-python src/main.py
+python src/principal.py
 ```
 
 ## Check your change

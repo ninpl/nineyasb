@@ -10,12 +10,12 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlComponent, QQmlEngine, QQmlError
 from PyQt6.QtQuick import QQuickItem, QQuickWindow
 
-from core.qml_types import register_qml_types
-from core.services.audio_visualizer import levels as levels_module
-from core.services.audio_visualizer.levels import AudioLevels
-from core.services.audio_visualizer.spectrum import FFT_SIZE, SpectrumSource
-from core.widget_files import BUILTIN_WIDGETS_DIR
-from settings import QML_IMPORT_PATH
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.services.audio_visualizer import levels as levels_module
+from nucleo.services.audio_visualizer.levels import AudioLevels
+from nucleo.services.audio_visualizer.spectrum import FFT_SIZE, SpectrumSource
+from nucleo.widget_files import BUILTIN_WIDGETS_DIR
+from ajustes import QML_IMPORT_PATH
 from tests.support.bar import make_bar
 from tests.support.qt import wait
 
@@ -147,7 +147,7 @@ def test_changing_an_option_claims_the_stream_again(capture: FakeCaptureService)
 
 
 def load_widget(**options: Any) -> tuple[QQuickItem, QQuickWindow, list[str], QQmlEngine]:
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     engine.addImportPath(QML_IMPORT_PATH)
     warnings: list[str] = []

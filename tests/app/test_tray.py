@@ -9,11 +9,11 @@ from typing import Any, cast
 import pytest
 from PyQt6.QtGui import QGuiApplication
 
-from core.app import tray as tray_module
-from core.app.tray import TRAY_MESSAGE, SystemTrayManager
-from core.utils.win32.bindings.user32 import RegisterWindowMessage, user32
-from core.utils.win32.constants import NIM_ADD, NIM_DELETE, NIM_MODIFY, WM_LBUTTONUP, WM_RBUTTONUP
-from core.utils.win32.structs import NOTIFYICONDATAW
+from nucleo.aplicacion import tray as tray_module
+from nucleo.aplicacion.bandeja import TRAY_MESSAGE, Bandeja
+from nucleo.utils.win32.bindings.user32 import RegisterWindowMessage, user32
+from nucleo.utils.win32.constants import NIM_ADD, NIM_DELETE, NIM_MODIFY, WM_LBUTTONUP, WM_RBUTTONUP
+from nucleo.utils.win32.structs import NOTIFYICONDATAW
 
 
 class Shell:
@@ -43,17 +43,17 @@ def shell(monkeypatch: pytest.MonkeyPatch) -> Shell:
 
 
 @pytest.fixture
-def tray(qapp: QGuiApplication, shell: Shell, monkeypatch: pytest.MonkeyPatch) -> Iterator[SystemTrayManager]:
+def tray(qapp: QGuiApplication, shell: Shell, monkeypatch: pytest.MonkeyPatch) -> Iterator[Bandeja]:
     def no_updates(callback: Callable[[Any], object]) -> None:
         pass
 
     monkeypatch.setattr(tray_module, "register_update_callback", no_updates)
-    tray = SystemTrayManager(cast(Any, SimpleNamespace()))
+    tray = Bandeja(cast(Any, SimpleNamespace()))
     yield tray
     tray.close()
 
 
-def test_the_icon_is_added_with_the_app_name_and_removed_on_close(tray: SystemTrayManager, shell: Shell):
+def test_the_icon_is_added_with_the_app_name_and_removed_on_close(tray: Bandeja, shell: Shell):
     tray.show()
     hwnd = tray._hwnd
     tray.close()
@@ -63,7 +63,7 @@ def test_the_icon_is_added_with_the_app_name_and_removed_on_close(tray: SystemTr
 
 
 def test_a_right_click_opens_the_menu_and_a_left_click_does_not(
-    tray: SystemTrayManager, monkeypatch: pytest.MonkeyPatch
+    tray: Bandeja, monkeypatch: pytest.MonkeyPatch
 ):
     opened: list[bool] = []
     monkeypatch.setattr(tray, "_show_context_menu", lambda: opened.append(True))
@@ -74,7 +74,7 @@ def test_a_right_click_opens_the_menu_and_a_left_click_does_not(
     assert opened == [True]
 
 
-def test_the_icon_comes_back_after_explorer_restarts(tray: SystemTrayManager, shell: Shell):
+def test_the_icon_comes_back_after_explorer_restarts(tray: Bandeja, shell: Shell):
     tray.show()
     # Explorer starts again without it
     shell.has_icon = False
@@ -83,7 +83,7 @@ def test_the_icon_comes_back_after_explorer_restarts(tray: SystemTrayManager, sh
 
 
 def test_the_systray_widgets_broadcast_updates_the_icon_and_leaves_it_to_be_removed(
-    tray: SystemTrayManager, shell: Shell, caplog: pytest.LogCaptureFixture
+    tray: Bandeja, shell: Shell, caplog: pytest.LogCaptureFixture
 ):
     tray.show()
     # Sent to have every app add its icons, while this one is still there
@@ -93,7 +93,7 @@ def test_the_systray_widgets_broadcast_updates_the_icon_and_leaves_it_to_be_remo
     assert not shell.has_icon and not [record for record in caplog.records if record.levelno >= logging.WARNING]
 
 
-def test_an_icon_the_taskbar_was_not_up_for_is_added_once_it_is(tray: SystemTrayManager, shell: Shell):
+def test_an_icon_the_taskbar_was_not_up_for_is_added_once_it_is(tray: Bandeja, shell: Shell):
     shell.ready = False
     tray.show()
     shell.ready = True
@@ -101,7 +101,7 @@ def test_an_icon_the_taskbar_was_not_up_for_is_added_once_it_is(tray: SystemTray
     assert [action for action, _, _ in shell.calls] == [NIM_ADD, NIM_ADD] and shell.has_icon
 
 
-def test_an_update_shows_a_badged_icon(tray: SystemTrayManager, shell: Shell):
+def test_an_update_shows_a_badged_icon(tray: Bandeja, shell: Shell):
     tray.show()
     plain = shell.calls[0][2]
     tray._set_update_badge(None)

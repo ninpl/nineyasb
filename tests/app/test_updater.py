@@ -14,18 +14,18 @@ from PyQt6.QtCore import QUrl
 from PyQt6.QtGui import QGuiApplication, QImage, QTextDocument
 from PyQt6.QtQml import QQmlComponent, QQmlEngine
 
-from core.app.update import service
-from core.app.update.installer import Updater, download_installer
-from core.app.update.service import UPDATE_TOAST_ACTION, ReleaseInfo
-from core.app.windows import about as about_module
-from core.app.windows import toast
-from core.app.windows.about import About
-from core.qml_types import register_qml_types
-from core.utils.markdown import fit_images
-from core.utils.win32.bindings.ole32 import create_com_object
-from core.utils.win32.bindings.shell32 import INotificationActivationCallback
-from core.utils.win32.constants import CLSCTX_LOCAL_SERVER
-from settings import QML_IMPORT_PATH
+from nucleo.aplicacion.actualizacion import service
+from nucleo.aplicacion.actualizacion.instalador import Updater, download_installer
+from nucleo.aplicacion.actualizacion.servicio import UPDATE_TOAST_ACTION, ReleaseInfo
+from nucleo.aplicacion.ventanas import about as about_module
+from nucleo.aplicacion.ventanas import toast
+from nucleo.aplicacion.ventanas.acerca_de import About
+from nucleo.qml_types import registrar_tipos_qml
+from nucleo.utils.markdown import fit_images
+from nucleo.utils.win32.bindings.ole32 import create_com_object
+from nucleo.utils.win32.bindings.shell32 import INotificationActivationCallback
+from nucleo.utils.win32.constants import CLSCTX_LOCAL_SERVER
+from ajustes import QML_IMPORT_PATH
 from tests.support.qt import wait
 
 
@@ -215,7 +215,7 @@ def test_an_available_update_opens_on_the_second_click(qapp: QGuiApplication, mo
 
 @pytest.mark.parametrize("name", ["AboutWindow", "UpdateWindow"])
 def test_the_windows_load(qapp: QGuiApplication, name: str):
-    register_qml_types()
+    registrar_tipos_qml()
     engine = QQmlEngine()
     component = QQmlComponent(engine, QUrl.fromLocalFile(str(Path(QML_IMPORT_PATH, "Yasb", "Common", f"{name}.qml"))))
     controller = About() if name == "AboutWindow" else Updater(release())
@@ -229,7 +229,7 @@ def test_a_click_on_the_update_toast_reaches_its_action(qapp: QGuiApplication, m
     monkeypatch.setattr(toast, "_actions", {})
     # A running YASB takes clicks for TOAST_ACTIVATOR_CLSID too, and Windows may hand this one to it
     clsid = GUID.create_new()
-    monkeypatch.setattr("core.app.windows.toast._Activator._reg_clsid_", clsid)
+    monkeypatch.setattr("nucleo.aplicacion.ventanas.toast._Activator._reg_clsid_", clsid)
     clicks: list[str] = []
     toast.on_toast(UPDATE_TOAST_ACTION, lambda: clicks.append(UPDATE_TOAST_ACTION))
     toast.register_activator()

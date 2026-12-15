@@ -2,9 +2,9 @@
 
 from PyQt6.QtGui import QGuiApplication
 
-from core.utils.win32 import shell_hook
-from core.utils.win32.constants import HSHELL_MONITORCHANGED, HSHELL_WINDOWCREATED
-from core.utils.win32.shell_hook import _ShellHook, _ShellSignal, shell_event
+from nucleo.utils.win32 import shell_hook
+from nucleo.utils.win32.constants import HSHELL_MONITORCHANGED, HSHELL_WINDOWCREATED
+from nucleo.utils.win32.shell_hook import _ShellHook, _ShellSignal, shell_event
 
 
 def test_each_message_for_its_window_reaches_its_signal(qapp: QGuiApplication):

@@ -5,9 +5,9 @@ from pathlib import Path
 import winrt
 from cx_Freeze import Executable, build_exe, setup  # pyright: ignore[reportUnknownVariableType, reportMissingTypeStubs]
 
-from core.qml_typegen import module_files
-from core.utils.system import detect_architecture
-from settings import APP_ID, BUILD_VERSION, MSI_UPGRADE_CODE, RELEASE_CHANNEL, TOAST_ACTIVATOR_CLSID
+from nucleo.qml_typegen import module_files
+from nucleo.utils.system import detect_architecture
+from ajustes import APP_ID, BUILD_VERSION, MSI_UPGRADE_CODE, RELEASE_CHANNEL, TOAST_ACTIVATOR_CLSID
 
 if RELEASE_CHANNEL == "stable":
     icon_name, msi_name = "app_icon", BUILD_VERSION
@@ -78,8 +78,8 @@ class BuildExe(build_exe):
                     shutil.rmtree(path)
                 elif path.exists():
                     path.unlink()
-        # Generate core/qmltypes for the QML types we register in Python
-        for path, text in module_files(Path(self.build_exe, "core", "qmltypes"), source_files=False).items():
+        # Generate nucleo/qmltypes for the QML types we register in Python
+        for path, text in module_files(Path(self.build_exe, "nucleo", "qmltypes"), source_files=False).items():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8", newline="\n")
 
@@ -104,10 +104,10 @@ build_options = {
         (icon_png, "assets/images/app_icon.png"),
         ("assets/images/app_icon_transparent.png", "assets/images/app_icon_transparent.png"),
         ("assets/sound/notification01.wav", "assets/sound/notification01.wav"),
-        ("core/qml", "core/qml"),
-        (f"core/services/quick_launch/providers/resources/{everything_dll_name}", f"lib/{everything_dll_name}"),
-        (f"core/services/systray/hook/{hook_dll_name}", f"lib/{hook_dll_name}"),
-        ("core/services/quick_launch/providers/resources/emoji.json", "lib/emoji.json"),
+        ("nucleo/qml", "nucleo/qml"),
+        (f"nucleo/services/quick_launch/providers/resources/{everything_dll_name}", f"lib/{everything_dll_name}"),
+        (f"nucleo/services/systray/hook/{hook_dll_name}", f"lib/{hook_dll_name}"),
+        ("nucleo/services/quick_launch/providers/resources/emoji.json", "lib/emoji.json"),
         *winrt_tables,
     ],
 }
@@ -186,7 +186,7 @@ bdist_msi_options = {
 
 executables = [
     Executable(
-        "main.py",
+        "principal.py",
         base="gui",
         icon=icon_ico,
         shortcut_name="YASB",
@@ -202,7 +202,7 @@ executables = [
         target_name="yasbc",
     ),
     Executable(
-        "core/cloud/app.py",
+        "nucleo/cloud/app.py",
         base="gui",
         icon=icon_ico,
         copyright=f"Copyright (C) {datetime.datetime.now().year} AmN",
@@ -210,7 +210,7 @@ executables = [
         manifest="assets/yasb.manifest",
     ),
     Executable(
-        "core/addons/app.py",
+        "nucleo/addons/app.py",
         base="gui",
         icon=icon_ico,
         copyright=f"Copyright (C) {datetime.datetime.now().year} AmN",

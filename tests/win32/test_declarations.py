@@ -13,7 +13,7 @@ _C_INT_SIZE = ctypes.sizeof(ctypes.c_int)
 _HINT = (
     "Without restype ctypes reads every result as a 4-byte C int: an 8-byte handle, pointer or LONG_PTR "
     "loses its upper half, and a 1-byte BOOLEAN picks up whatever is in the rest of the register. Declare "
-    "restype and argtypes, the way the modules in src/core/utils/win32/bindings do."
+    "restype and argtypes, the way the modules in src/nucleo/utils/win32/bindings do."
 )
 
 
@@ -60,7 +60,7 @@ def test_results_without_restype_fit_a_c_int(module: str, sdk: ProbeResult):
 
 
 _DECLARE_HINT = (
-    "Declare argtypes and restype next to the function's WinDLL in src/core/utils/win32/bindings. Without "
+    "Declare argtypes and restype next to the function's WinDLL in src/nucleo/utils/win32/bindings. Without "
     "argtypes ctypes passes every Python int as a 4-byte C int, so an 8-byte handle or pointer fails with "
     "OverflowError; without restype it reads the result as a C int."
 )
@@ -91,7 +91,7 @@ def test_every_foreign_call_is_declared(module: str):
 _SHARED_HINT = (
     "Every library in the process shares the function objects of ctypes.windll, oledll and cdll: argtypes "
     "set on them change the calls other libraries make, and calls made through them use whatever argtypes "
-    "another library set. Declare the function in a module under src/core/utils/win32/bindings, which loads "
+    "another library set. Declare the function in a module under src/nucleo/utils/win32/bindings, which loads "
     "its own WinDLL."
 )
 
@@ -185,7 +185,7 @@ def test_referenced_functions_are_exported(library: str):
 _LAST_ERROR_HINT = (
     "Every bindings handle loads with use_last_error=True, so ctypes keeps the error of a bindings call in its "
     "per-thread copy and the thread's own last error belongs to whatever ran after it. Read the error with "
-    "GetLastError() from core.utils.win32.bindings.kernel32 and raise ctypes.WinError(GetLastError())."
+    "GetLastError() from nucleo.utils.win32.bindings.kernel32 and raise ctypes.WinError(GetLastError())."
 )
 
 
