@@ -1,8 +1,8 @@
-name: PR Comment
+name: Comentario de PR
 
 on:
   workflow_run:
-    workflows: ["PR Check"]
+    workflows: ["Comprobación de PR"]
     types:
       - completed
 
@@ -17,16 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
     steps:
-      # The default branch, not the pull request: everything below runs with a write token.
-      - name: Checkout Scripts
+      # La rama predeterminada, no la solicitud de incorporación: lo siguiente se ejecuta con un token de escritura.
+      - name: Clonar scripts
         uses: actions/checkout@v6
         with:
           sparse-checkout: .github/scripts
           persist-credentials: false
 
-      # The pull request's own run wrote these artifacts. Extracted outside the workspace, they
-      # cannot replace the script the next step runs.
-      - name: Download PR Metadata
+      # La ejecución de la solicitud de incorporación generó estos artefactos. Se extraen fuera del espacio de trabajo, por lo que
+      # no pueden sustituir el script del paso siguiente.
+      - name: Descargar metadatos de PR
         uses: actions/download-artifact@v8
         with:
           name: pr-metadata
@@ -35,7 +35,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
         continue-on-error: true
 
-      - name: Download Test Reports
+      - name: Descargar informes de pruebas
         uses: actions/download-artifact@v8
         with:
           pattern: test-report-*
@@ -45,7 +45,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
         continue-on-error: true
 
-      - name: Download Pyright Report
+      - name: Descargar informe de Pyright
         uses: actions/download-artifact@v8
         with:
           name: pyright-report
@@ -54,21 +54,21 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
         continue-on-error: true
 
-      - name: Build Test Comment
+      - name: Preparar comentario de pruebas
         run: >-
           python3 .github/scripts/test_report.py comment
           --reports "$RUNNER_TEMP/test-reports"
           --out "$RUNNER_TEMP/tests_comment.md"
           --status "$RUNNER_TEMP/tests_status.txt"
 
-      - name: Build Pyright Comment
+      - name: Preparar comentario de Pyright
         run: >-
           python3 .github/scripts/pyright_report.py comment
           --report "$RUNNER_TEMP/pyright-report/pyright-report.json"
           --out "$RUNNER_TEMP/pyright_comment.md"
           --status "$RUNNER_TEMP/pyright_status.txt"
 
-      - name: Manage PR Comments
+      - name: Administrar comentarios de PR
         uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -108,7 +108,7 @@ jobs:
             const checks = [
               {
                 name: 'Ruff',
-                matches: (body) => body.includes('<!-- yasb-bot:ruff -->') || body.includes('Ruff Lint Check Failed'),
+                matches: (body) => body.includes('<!-- yasb-bot:ruff -->') || body.includes('Falló la comprobación de lint de Ruff'),
                 status: ruffStatus,
                 body: metadata('comment.txt'),
               },
@@ -119,7 +119,7 @@ jobs:
                 body: read(path.join(temp, 'pyright_comment.md')),
               },
               {
-                name: 'Tests',
+                name: 'Pruebas',
                 matches: (body) => body.includes('<!-- yasb-bot:tests -->'),
                 status: read(path.join(temp, 'tests_status.txt')),
                 body: read(path.join(temp, 'tests_comment.md')),
@@ -146,7 +146,7 @@ jobs:
               }
             }
 
-      - name: Delete Artifacts
+      - name: Eliminar artefactos
         if: always()
         uses: actions/github-script@v9
         with:

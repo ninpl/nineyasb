@@ -1,4 +1,4 @@
-name: Windows build
+name: Compilación de Windows
 
 on:
   workflow_dispatch:
@@ -33,32 +33,32 @@ jobs:
             unsigned_dll_name: unsigned-dll-arm64
             dll_file: YASBTrayHook_arm64.dll
     runs-on: ${{ matrix.runner }}
-    name: Build (${{ matrix.arch }})
+    name: Compilar (${{ matrix.arch }})
     
     steps:
-    - name: Checkout Repository
+    - name: Clonar repositorio
       uses: actions/checkout@v6
       with:
         fetch-depth: 0
         
-    - name: Set up Python
+    - name: Configurar Python
       uses: actions/setup-python@v6
       with:
         python-version: ${{ env.PYTHON_VERSION }}
         architecture: ${{ matrix.python_arch }}
 
-    - name: Create virtual environment
+    - name: Crear entorno virtual
       run: |
         python -m venv venv
       shell: pwsh
 
-    - name: Upload unsigned DLL artifact
+    - name: Subir artefacto DLL sin firmar
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.unsigned_dll_name }}
         path: src/nucleo/widgets/servicios/systray/hook/${{ matrix.dll_file }}
 
-    - name: Get unsigned-dll artifact id
+    - name: Obtener identificador del artefacto DLL sin firmar
       id: get_dll_artifact
       uses: actions/github-script@v9
       env:
@@ -71,10 +71,10 @@ jobs:
           const expectedName = process.env.ARTIFACT_NAME;
           const res = await github.rest.actions.listWorkflowRunArtifacts({ owner, repo, run_id });
           const artifact = res.data.artifacts.find(a => a.name === expectedName);
-          if (!artifact) throw new Error(`${expectedName} artifact not found`);
+          if (!artifact) throw new Error(`${expectedName} no se encontró el artefacto`);
           return artifact.id;
 
-    - name: Submit DLL signing request
+    - name: Solicitar firma de DLL
       id: sign_dll
       uses: signpath/github-action-submit-signing-request@v2
       with:
@@ -87,48 +87,48 @@ jobs:
         wait-for-completion: 'true'
         output-artifact-directory: 'src/signed'
 
-    - name: Replace unsigned DLL with signed
+    - name: Sustituir DLL sin firmar por la firmada
       if: steps.sign_dll.outcome == 'success'
       run: |
         $signedDir = 'src/signed'
         if (-not (Test-Path $signedDir)) {
-          Write-Host "Signed artifacts directory $signedDir not found. Ensure SignPath places signed files there.";
+          Write-Host "No se encontró el directorio de artefactos firmados $signedDir. Comprueba que SignPath haya colocado allí los archivos firmados.";
           exit 1
         }
-        # Copy signed DLL back to source location fail if none found
+        # Copia la DLL firmada a su ubicación de origen y falla si no se encuentra
         $signedDlls = Get-ChildItem -Path $signedDir -File -Filter '*.dll' -Recurse -ErrorAction SilentlyContinue
         if ($null -eq $signedDlls -or $signedDlls.Count -eq 0) {
-          Write-Error "No signed .dll files found in $signedDir after extraction. Failing the job."
+          Write-Error "No se encontraron archivos .dll firmados en $signedDir tras extraerlos. Se marcará el trabajo como fallido."
           exit 1
         }
-        Write-Host "Copying signed DLL from $signedDir to src/nucleo/widgets/servicios/systray/hook"
+        Write-Host "Copiando DLL firmada desde $signedDir a src/nucleo/widgets/servicios/systray/hook"
         foreach ($f in $signedDlls) {
           Copy-Item -Path $f.FullName -Destination (Join-Path 'src/nucleo/widgets/servicios/systray/hook' $f.Name) -Force
         }
-        # Clean up signed directory after successful copy
+        # Elimina el directorio de firma tras copiar los archivos correctamente
         try {
           Get-ChildItem -Path $signedDir -Recurse -Force | Remove-Item -Force -Recurse
-          Write-Host "Cleaned up $signedDir"
+          Write-Host "Se limpió $signedDir"
         } catch {
-          Write-Warning "Failed to clean up ${signedDir}: $($_.Exception.Message)"
+          Write-Warning "No se pudo limpiar ${signedDir}: $($_.Exception.Message)"
         }
       shell: pwsh
 
-    - name: Activate virtual environment and install dependencies
+    - name: Activar entorno virtual e instalar dependencias
       run: |
         .\venv\Scripts\Activate
         python -m pip install --upgrade pip
         pip install --force --no-cache .[packaging]
       shell: pwsh
 
-    - name: Build EXE
+    - name: Compilar EXE
       run: |
         .\venv\Scripts\Activate
         cd src
         python build.py build
       shell: pwsh
 
-    - name: Upload unsigned EXE artifacts
+    - name: Subir artefactos EXE sin firmar
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.unsigned_exe_name }}
@@ -138,7 +138,7 @@ jobs:
           src/dist/yasb_themes.exe
           src/dist/yasb_cloud.exe
 
-    - name: Get unsigned-exes artifact id
+    - name: Obtener identificador de artefactos EXE sin firmar
       id: get_exes_artifact
       uses: actions/github-script@v9
       env:
@@ -151,10 +151,10 @@ jobs:
           const expectedName = process.env.ARTIFACT_NAME;
           const res = await github.rest.actions.listWorkflowRunArtifacts({ owner, repo, run_id });
           const artifact = res.data.artifacts.find(a => a.name === expectedName);
-          if (!artifact) throw new Error(`${expectedName} artifact not found`);
+          if (!artifact) throw new Error(`${expectedName} no se encontró el artefacto`);
           return artifact.id;
 
-    - name: Submit EXE signing request
+    - name: Solicitar firma de EXE
       id: sign_exes
       uses: signpath/github-action-submit-signing-request@v2
       with:
@@ -167,48 +167,48 @@ jobs:
         wait-for-completion: 'true'
         output-artifact-directory: 'src/signed'
 
-    - name: Replace unsigned EXE with signed
+    - name: Sustituir EXE sin firmar por los firmados
       if: steps.sign_exes.outcome == 'success'
       run: |
         .\venv\Scripts\Activate
         $signedDir = 'src/signed'
         if (-not (Test-Path $signedDir)) {
-          Write-Host "Signed artifacts directory $signedDir not found. Ensure SignPath places signed files there.";
+          Write-Host "No se encontró el directorio de artefactos firmados $signedDir. Comprueba que SignPath haya colocado allí los archivos firmados.";
           exit 1
         }
-        # Copy signed EXEs into the distribution folder; fail if none found
+        # Copia los EXE firmados en la carpeta de distribución y falla si no se encuentra ninguno
         $signedExes = Get-ChildItem -Path $signedDir -File -Filter '*.exe' -Recurse -ErrorAction SilentlyContinue
         if ($null -eq $signedExes -or $signedExes.Count -eq 0) {
-          Write-Error "No signed .exe files found in $signedDir after extraction. Failing the job."
+          Write-Error "No se encontraron archivos .exe firmados en $signedDir tras extraerlos. Se marcará el trabajo como fallido."
           exit 1
         }
-        Write-Host "Copying signed EXEs from $signedDir to src/dist"
+        Write-Host "Copiando EXE firmados desde $signedDir a src/dist"
         foreach ($f in $signedExes) {
           Copy-Item -Path $f.FullName -Destination (Join-Path 'src/dist' $f.Name) -Force
         }
-        # Clean up signed directory after successful copy
+        # Elimina el directorio de firma tras copiar los archivos correctamente
         try {
           Get-ChildItem -Path $signedDir -Recurse -Force | Remove-Item -Force -Recurse
-          Write-Host "Cleaned up $signedDir"
+          Write-Host "Se limpió $signedDir"
         } catch {
-          Write-Warning "Failed to clean up ${signedDir}: $($_.Exception.Message)"
+          Write-Warning "No se pudo limpiar ${signedDir}: $($_.Exception.Message)"
         }
       shell: pwsh
 
-    - name: Build MSI
+    - name: Compilar MSI
       run: |
         .\venv\Scripts\Activate
         cd src
         python build.py bdist_msi
       shell: pwsh
 
-    - name: Upload unsigned MSI
+    - name: Subir MSI sin firmar
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.unsigned_msi_name }}
         path: src/dist/out/*.msi
 
-    - name: Get unsigned-msi artifact id
+    - name: Obtener identificador del MSI sin firmar
       id: get_msi_artifact
       uses: actions/github-script@v9
       env:
@@ -221,10 +221,10 @@ jobs:
           const expectedName = process.env.ARTIFACT_NAME;
           const res = await github.rest.actions.listWorkflowRunArtifacts({ owner, repo, run_id });
           const artifact = res.data.artifacts.find(a => a.name === expectedName);
-          if (!artifact) throw new Error(`${expectedName} artifact not found`);
+          if (!artifact) throw new Error(`${expectedName} no se encontró el artefacto`);
           return artifact.id;
 
-    - name: Submit MSI signing request
+    - name: Solicitar firma de MSI
       id: sign_msi
       uses: signpath/github-action-submit-signing-request@v2
       with:
@@ -237,41 +237,41 @@ jobs:
         wait-for-completion: 'true'
         output-artifact-directory: 'src/signed'
 
-    - name: Replace unsigned MSI with signed
+    - name: Sustituir MSI sin firmar por el firmado
       if: steps.sign_msi.outcome == 'success'
       run: |
         .\venv\Scripts\Activate
         $signedDir = 'src/signed'
         if (-not (Test-Path $signedDir)) {
-          Write-Host "Signed artifacts directory $signedDir not found. Ensure SignPath places signed files there.";
+          Write-Host "No se encontró el directorio de artefactos firmados $signedDir. Comprueba que SignPath haya colocado allí los archivos firmados.";
           exit 1
         }
-        # Copy signed MSIs into the output folder; fail if none found
+        # Copia los MSI firmados en la carpeta de salida y falla si no se encuentra ninguno
         $signedMsis = Get-ChildItem -Path $signedDir -File -Filter '*.msi' -Recurse -ErrorAction SilentlyContinue
         if ($null -eq $signedMsis -or $signedMsis.Count -eq 0) {
-          Write-Error "No signed .msi files found in $signedDir after extraction. Failing the job."
+          Write-Error "No se encontraron archivos .msi firmados en $signedDir tras extraerlos. Se marcará el trabajo como fallido."
           exit 1
         }
-        Write-Host "Copying signed MSIs from $signedDir to src/dist/out"
+        Write-Host "Copiando MSI firmados desde $signedDir a src/dist/out"
         foreach ($f in $signedMsis) {
           Copy-Item -Path $f.FullName -Destination (Join-Path 'src/dist/out' $f.Name) -Force
         }
-        # Clean up signed directory after successful copy
+        # Elimina el directorio de firma tras copiar los archivos correctamente
         try {
           Get-ChildItem -Path $signedDir -Recurse -Force | Remove-Item -Force -Recurse
-          Write-Host "Cleaned up $signedDir"
+          Write-Host "Se limpió $signedDir"
         } catch {
-          Write-Warning "Failed to clean up ${signedDir}: $($_.Exception.Message)"
+          Write-Warning "No se pudo limpiar ${signedDir}: $($_.Exception.Message)"
         }
       shell: pwsh
 
-    - name: Upload Built MSI
+    - name: Subir MSI compilado
       uses: actions/upload-artifact@v7
       with:
         name: built-msi-${{ matrix.artifact_suffix }}
         path: src/dist/out/*.msi
 
-    - name: Delete Artifacts
+    - name: Eliminar artefactos
       if: github.event_name == 'workflow_dispatch'
       uses: geekyeggo/delete-artifact@v6
       with:
@@ -287,36 +287,36 @@ jobs:
       contents: write
       models: read
     steps:
-    - name: Checkout Repository
+    - name: Clonar repositorio
       uses: actions/checkout@v6
       with:
         fetch-depth: 0
 
-    - name: Checkout Latest Agent Core
+    - name: Clonar el núcleo más reciente del agente
       uses: actions/checkout@v6
       with:
         repository: amnweb/yasb-agent-core
         token: ${{ secrets.YASB_AGENT_CORE }}
         path: agent-core
 
-    - name: Set up Python
+    - name: Configurar Python
       uses: actions/setup-python@v6
       with:
         python-version: ${{ env.PYTHON_VERSION }}
 
-    - name: Create virtual environment
+    - name: Crear entorno virtual
       run: |
         python -m venv venv
       shell: pwsh
 
-    - name: Download all MSI artifacts
+    - name: Descargar todos los artefactos MSI
       uses: actions/download-artifact@v8
       with:
         pattern: built-msi-*
         path: dist-msis
         merge-multiple: true
 
-    - name: Get App Info
+    - name: Obtener información de la aplicación
       id: get_version
       run: |
         .\venv\Scripts\Activate
@@ -325,7 +325,7 @@ jobs:
         echo "VERSION=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
       shell: pwsh
       
-    - name: Create Tag
+    - name: Crear etiqueta
       id: create_tag
       uses: actions/github-script@v9
       with:
@@ -352,15 +352,15 @@ jobs:
               console.log(`Tag ${version} already exists, skipping tag creation`);
             }
           } catch (error) {
-            console.error(`Error fetching tags: ${error.message}`);
+            console.error(`Error al obtener etiquetas: ${error.message}`);
             throw error;
           }
 
-    - name: Fetch all tags
+    - name: Obtener todas las etiquetas
       run: git fetch --tags
       shell: pwsh
 
-    - name: Compute Commit Range
+    - name: Calcular intervalo de commits
       id: commit_range
       shell: pwsh
       run: |
@@ -381,7 +381,7 @@ jobs:
         $commits | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
         "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
-    - name: Create Changelog
+    - name: Crear registro de cambios
       id: changelog
       uses: actions/github-script@v9
       env:
@@ -447,7 +447,7 @@ jobs:
           
           nucleo.setOutput('changes', changelog.trim());
 
-    - name: Summarize Changelog
+    - name: Resumir registro de cambios
       id: ai_summary
       env:
         YASB_AGENT_TOKEN: ${{ secrets.YASB_AGENT_TOKEN }}
@@ -458,7 +458,7 @@ jobs:
         python agent-core/release/release_agent.py
       shell: pwsh
 
-    - name: Build Release Body
+    - name: Preparar descripción de la publicación
       id: release_body
       uses: actions/github-script@v9
       env:
@@ -477,7 +477,7 @@ jobs:
           }
           nucleo.setOutput('body', body);
 
-    - name: Generate Checksum
+    - name: Generar suma de comprobación
       run: |
         .\venv\Scripts\Activate
         $checksums = Get-FileHash dist-msis/*.msi -Algorithm SHA256
@@ -489,7 +489,7 @@ jobs:
         $output -join "`n" > dist-msis/checksums.txt
       shell: pwsh
 
-    - name: Create and Upload Release
+    - name: Crear y subir publicación
       id: create_release
       uses: softprops/action-gh-release@v3
       with:
@@ -507,19 +507,19 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.PAT }}
 
-    - name: Install dependencies for schema generation
+    - name: Instalar dependencias para generar el esquema
       run: |
         .\venv\Scripts\Activate
         pip install --force --no-cache .
       shell: pwsh
 
-    - name: Generate schema.json
+    - name: Generar schema.json
       run: |
         .\venv\Scripts\Activate
         python src/nucleo/validacion/export_schema.py
       shell: pwsh
 
-    - name: Commit schema.json
+    - name: Confirmar schema.json
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -528,7 +528,7 @@ jobs:
         git push
       shell: pwsh
 
-    - name: Bump Version for Next Development Cycle
+    - name: Aumentar versión para el siguiente ciclo de desarrollo
       run: |
         .\venv\Scripts\Activate
         $version = "${{ steps.get_version.outputs.VERSION }}"

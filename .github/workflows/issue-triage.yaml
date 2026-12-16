@@ -1,4 +1,4 @@
-name: Issue Triage & Resolution
+name: Clasificación y resolución de incidencias
 
 on:
   issues:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: 'Issue number to triage manually'
+        description: 'Número de incidencia para clasificar manualmente'
         required: true
         type: string
 
@@ -18,32 +18,32 @@ jobs:
   agentic-triage:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
+      - name: Clonar repositorio
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-          path: main-repo # Checkout the public repo into a subfolder so it doesn't conflict
+          path: main-repo # Clona el repositorio público en una subcarpeta para evitar conflictos
 
-      - name: Generate YASB App Token
+      - name: Generar token de la aplicación YASB
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ secrets.YASB_APP_ID }}
           private-key: ${{ secrets.YASB_APP_PRIVATE_KEY }}
 
-      - name: Checkout Latest Agent Core
+      - name: Clonar el núcleo más reciente del agente
         uses: actions/checkout@v6
         with:
           repository: amnweb/yasb-agent-core
           token: ${{ secrets.YASB_AGENT_CORE }}
           path: agent-core
 
-      - name: Set up Python
+      - name: Configurar Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.14'
 
-      - name: Run YASB Agent
+      - name: Ejecutar agente de YASB
         env:
           YASB_AGENT_TOKEN: ${{ secrets.YASB_AGENT_TOKEN }}
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
