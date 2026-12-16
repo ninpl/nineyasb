@@ -24,7 +24,7 @@ class BluetoothWidget(BaseWidget):
         super().__init__(class_name=f"bluetooth-widget {config.class_name}")
         self.config = config
         self._show_alt_label = False
-        self.bluetooth_icon = self.config.iconos.bluetooth_off
+        self.bluetooth_icon = self.config.icons.bluetooth_off
         self.connected_devices: list[str] | None = None
         self._bt_state = "bt-off"
 
@@ -49,7 +49,7 @@ class BluetoothWidget(BaseWidget):
         self.callback_right = self.config.callbacks.on_right
         self.callback_middle = self.config.callbacks.on_middle
 
-        self._update_label(self.config.iconos.bluetooth_off)
+        self._update_label(self.config.icons.bluetooth_off)
         self._manager.start()
 
     def stop(self):
@@ -87,17 +87,17 @@ class BluetoothWidget(BaseWidget):
 
     def _update_bar(self, status: BluetoothStatus) -> None:
         if not status.radio_on:
-            self.bluetooth_icon = self.config.iconos.bluetooth_off
+            self.bluetooth_icon = self.config.icons.bluetooth_off
             self.connected_devices = None
             self._bt_state = "bt-off"
         else:
             connected = [d.name for d in status.connected_devices]
             if connected:
-                self.bluetooth_icon = self.config.iconos.bluetooth_connected
+                self.bluetooth_icon = self.config.icons.bluetooth_connected
                 self.connected_devices = connected
                 self._bt_state = "bt-connected"
             else:
-                self.bluetooth_icon = self.config.iconos.bluetooth_on
+                self.bluetooth_icon = self.config.icons.bluetooth_on
                 self.connected_devices = None
                 self._bt_state = "bt-on"
         self._update_label(self.bluetooth_icon, self.connected_devices)

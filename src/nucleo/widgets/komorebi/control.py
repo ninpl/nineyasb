@@ -135,11 +135,11 @@ class KomorebiControlWidget(BaseWidget):
         buttons_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         # Store buttons as class attributes so we can update them
-        self.start_btn = QLabel(self.config.iconos.start)
+        self.start_btn = QLabel(self.config.icons.start)
 
-        self.stop_btn = QLabel(self.config.iconos.stop)
+        self.stop_btn = QLabel(self.config.icons.stop)
 
-        self.reload_btn = QLabel(self.config.iconos.reload)
+        self.reload_btn = QLabel(self.config.icons.reload)
 
         # Connect button click events
         self._bind_click(self.start_btn, self._start_komorebi)

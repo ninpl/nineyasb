@@ -390,7 +390,7 @@ class ClockWidget(BaseWidget):
         self._label_content = self.config.label
         self._calendar = self.config.calendar
         self._label_alt_content = self.config.label_alt
-        self._icons = self.config.iconos or {}
+        self._icons = self.config.icons or {}
         self._alarm_icons = self.config.alarm_icons
         self._current_hour: str | None = None
         self._current_minute: str | None = None

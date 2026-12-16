@@ -215,15 +215,15 @@ class MicrophoneWidget(BaseWidget):
         if self.audio_endpoint is None:
             if self.config.tooltip:
                 set_tooltip(self, "No hay ningún micrófono conectado")
-            return self.config.iconos.muted
+            return self.config.icons.muted
 
         current_mute_status = self.audio_endpoint.GetMute()
         current_level = round(self.audio_endpoint.GetMasterVolumeLevelScalar() * 100)
         if current_mute_status == 1:
-            mic_icon = self.config.iconos.muted
+            mic_icon = self.config.icons.muted
             tooltip = f"Silenciado: volumen {current_level}%"
         else:
-            mic_icon = self.config.iconos.normal
+            mic_icon = self.config.icons.normal
             tooltip = f"Volumen {current_level}%"
         if self.config.tooltip:
             set_tooltip(self, tooltip)

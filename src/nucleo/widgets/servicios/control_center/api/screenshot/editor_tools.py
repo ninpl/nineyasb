@@ -111,8 +111,8 @@ def apply_blur_region(layer: QPixmap, composite: QPixmap, r: QRect, strength: in
     src = composite.toImage().copy(r)
     if src.isNull():
         return
-    if src.format() != QImage.Formato.Format_ARGB32_Premultiplied:
-        src = src.convertToFormat(QImage.Formato.Format_ARGB32_Premultiplied)
+    if src.format() != QImage.Format.Format_ARGB32_Premultiplied:
+        src = src.convertToFormat(QImage.Format.Format_ARGB32_Premultiplied)
 
     w, h = src.width(), src.height()
     s = max(1, min(10, int(strength)))

@@ -44,7 +44,7 @@ class NotesWidget(BaseWidget):
         self._show_alt_label: bool = False
         self._label_content: str = self.config.label
         self._label_alt_content: str = self.config.label_alt
-        self.iconos: dict[str, str] = self.config.iconos.model_dump(by_alias=True)
+        self.iconos: dict[str, str] = self.config.icons.model_dump(by_alias=True)
         self._start_floating: bool = config.start_floating
         self.is_floating: bool = False
         self.previous_hwnd: int = 0  # Used for restoring focus
@@ -507,7 +507,7 @@ class NotesWidget(BaseWidget):
         container_layout.setSpacing(5)
 
         # Note icon
-        icon_label = QLabel(self.config.iconos.note)
+        icon_label = QLabel(self.config.icons.note)
         icon_label.setProperty("class", "icon")
         container_layout.addWidget(icon_label)
 
@@ -552,13 +552,13 @@ class NotesWidget(BaseWidget):
         buttons_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)  # Center the buttons vertically
 
         # Copy button on top
-        copy_button = QPushButton(self.config.iconos.copy_icon)
+        copy_button = QPushButton(self.config.icons.copy_icon)
         copy_button.setProperty("class", "copy-button")
         copy_button.clicked.connect(lambda: self._copy_note(note))
         buttons_layout.addWidget(copy_button, 0, Qt.AlignmentFlag.AlignCenter)
 
         # Delete button on bottom
-        delete_button = QPushButton(self.config.iconos.delete)
+        delete_button = QPushButton(self.config.icons.delete)
         delete_button.setProperty("class", "delete-button")
         delete_button.clicked.connect(lambda: self._delete_note(note))
         buttons_layout.addWidget(delete_button, 0, Qt.AlignmentFlag.AlignCenter)

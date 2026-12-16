@@ -915,7 +915,7 @@ class TaskbarWidget(BaseWidget):
                 icon_img.tobytes(),  # pyright: ignore[reportUnknownMemberType]
                 icon_img.width,
                 icon_img.height,
-                QImage.Formato.Format_RGBA8888,
+                QImage.Format.Format_RGBA8888,
             )
             pixmap = QPixmap.fromImage(qimage)
             pixmap.setDevicePixelRatio(dpi)

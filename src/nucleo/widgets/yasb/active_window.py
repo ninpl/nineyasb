@@ -100,12 +100,12 @@ class ActiveWindowWidget(BaseWidget):
         self._event_service.registrar_evento(WinEvent.EventSystemForeground, self.foreground_change)
         self._event_service.registrar_evento(WinEvent.EventSystemMoveSizeEnd, self.foreground_change)
 
-        self.ventana_name_change.connect(self._on_window_name_change_event)
-        self._event_service.registrar_evento(WinEvent.EventObjectNameChange, self.ventana_name_change)
-        self._event_service.registrar_evento(WinEvent.EventObjectStateChange, self.ventana_name_change)
+        self.window_name_change.connect(self._on_window_name_change_event)
+        self._event_service.registrar_evento(WinEvent.EventObjectNameChange, self.window_name_change)
+        self._event_service.registrar_evento(WinEvent.EventObjectStateChange, self.window_name_change)
 
-        self.ventana_destroy.connect(self._on_window_destroy_event)
-        self._event_service.registrar_evento(WinEvent.EventObjectDestroy, self.ventana_destroy)
+        self.window_destroy.connect(self._on_window_destroy_event)
+        self._event_service.registrar_evento(WinEvent.EventObjectDestroy, self.window_destroy)
 
         self.focus_change_workspaces.connect(self._on_focus_change_workspaces)
         self._event_service.registrar_evento("workspace_update", self.focus_change_workspaces)
@@ -131,9 +131,9 @@ class ActiveWindowWidget(BaseWidget):
             # Unregister all events we registered
             self._event_service.anular_registro_evento(WinEvent.EventSystemForeground, self.foreground_change)
             self._event_service.anular_registro_evento(WinEvent.EventSystemMoveSizeEnd, self.foreground_change)
-            self._event_service.anular_registro_evento(WinEvent.EventObjectNameChange, self.ventana_name_change)
-            self._event_service.anular_registro_evento(WinEvent.EventObjectStateChange, self.ventana_name_change)
-            self._event_service.anular_registro_evento(WinEvent.EventObjectDestroy, self.ventana_destroy)
+            self._event_service.anular_registro_evento(WinEvent.EventObjectNameChange, self.window_name_change)
+            self._event_service.anular_registro_evento(WinEvent.EventObjectStateChange, self.window_name_change)
+            self._event_service.anular_registro_evento(WinEvent.EventObjectDestroy, self.window_destroy)
             self._event_service.anular_registro_evento("workspace_update", self.focus_change_workspaces)
         except Exception:
             pass

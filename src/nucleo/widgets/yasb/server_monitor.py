@@ -235,7 +235,7 @@ class ServerMonitor(BaseWidget):
         header_layout.addStretch()
 
         # Add reload button
-        reload_button = QLabel(self.config.iconos.reload)
+        reload_button = QLabel(self.config.icons.reload)
         reload_button.setProperty("class", "reload-button")
 
         def reload_pressed(ev: QMouseEvent | None) -> None:
@@ -361,16 +361,16 @@ class ServerMonitor(BaseWidget):
                 row_widget = QWidget()
                 server_status = QLabel()
                 if server_data["status"] == "Online":
-                    server_data_status = self.config.iconos.online
+                    server_data_status = self.config.icons.online
                     server_data_response_time = server_data["response_time"]
                     class_name = "online"
                 else:
-                    server_data_status = self.config.iconos.offline
+                    server_data_status = self.config.icons.offline
                     server_data_response_time = ""
                     class_name = "offline"
 
                 if isinstance(server_data.get("ssl"), int) and server_data["ssl"] < self.config.ssl_warning:
-                    server_data_status = self.config.iconos.warning
+                    server_data_status = self.config.icons.warning
                     class_name += " warning"
 
                 if (isinstance(server_data.get("ssl"), int) and server_data["ssl"] < self.config.ssl_warning) or (

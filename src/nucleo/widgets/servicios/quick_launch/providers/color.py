@@ -692,7 +692,7 @@ class _ColorPickerOverlay(QWidget):
         self._dpr = screens[0].devicePixelRatio()
         px_w = int(combined.width() * self._dpr)
         px_h = int(combined.height() * self._dpr)
-        img = QImage(px_w, px_h, QImage.Formato.Format_RGB32)
+        img = QImage(px_w, px_h, QImage.Format.Format_RGB32)
         img.setDevicePixelRatio(self._dpr)
         img.fill(Qt.GlobalColor.black)
         painter = QPainter(img)

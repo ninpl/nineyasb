@@ -138,7 +138,7 @@ class ImageLoader(QRunnable):
             side, side, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation
         )
         source = QRectF((image.width() - side) / 2, (image.height() - side) / 2, side, side)
-        result = QImage(side, side, QImage.Formato.Format_ARGB32_Premultiplied)
+        result = QImage(side, side, QImage.Format.Format_ARGB32_Premultiplied)
         result.fill(Qt.GlobalColor.transparent)
         painter = QPainter(result)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)

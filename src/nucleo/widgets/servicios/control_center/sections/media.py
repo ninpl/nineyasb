@@ -322,7 +322,7 @@ class MediaSectionWidget(QFrame):
         is_playing = session.is_playing
         if is_playing != self._current_is_playing:
             self._current_is_playing = is_playing
-            self._play_btn.setText(self.config.iconos.pause if is_playing else self.config.iconos.play)
+            self._play_btn.setText(self.config.icons.pause if is_playing else self.config.icons.play)
 
         if session.playback_ready:
             self._prev_btn.setEnabled(session.controls_prev_enabled)

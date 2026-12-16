@@ -144,7 +144,7 @@ class ServicioIconos(QObject):
     def _pixmap_vacio(self, physical: int, dpr: float) -> QPixmap:
         pixmap = self._pixmaps_vacios.get((physical, dpr))
         if pixmap is None:
-            image = QImage(physical, physical, QImage.Formato.Format_ARGB32_Premultiplied)
+            image = QImage(physical, physical, QImage.Format.Format_ARGB32_Premultiplied)
             image.fill(0)
             pixmap = QPixmap.fromImage(image)
             pixmap.setDevicePixelRatio(dpr)
@@ -283,7 +283,7 @@ def _convertir_a_qimage(image: Image.Image | None, physical: int, grayscale: boo
     if grayscale:
         image.paste(image.convert("L"), (0, 0), image)
     data = image.tobytes("raw", "RGBA")  # pyright: ignore[reportUnknownMemberType]
-    return QImage(data, physical, physical, QImage.Formato.Format_RGBA8888).copy()
+    return QImage(data, physical, physical, QImage.Format.Format_RGBA8888).copy()
 
 
 def _bytes_imagen(icon: _IconoCargado) -> int:

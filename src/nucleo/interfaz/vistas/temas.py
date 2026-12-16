@@ -387,7 +387,7 @@ def _scroll_area(
 
 
 def _tint_image(image: QImage) -> QImage | None:
-    image = image.convertToFormat(QImage.Formato.Format_RGBA8888)
+    image = image.convertToFormat(QImage.Format.Format_RGBA8888)
     if image.isNull():
         return None
     bits = image.constBits()
@@ -402,14 +402,14 @@ def _tint_image(image: QImage) -> QImage | None:
         field.width,
         field.height,
         field.width * 3,
-        QImage.Formato.Format_RGB888,
+        QImage.Format.Format_RGB888,
     ).copy()
 
 
 def _faded_pixmap(tint: QImage, size: QSize, dpr: float, stops: tuple[tuple[float, int], ...]) -> QPixmap:
     image = tint.scaled(
         size, Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation
-    ).convertToFormat(QImage.Formato.Format_ARGB32_Premultiplied)
+    ).convertToFormat(QImage.Format.Format_ARGB32_Premultiplied)
     fade = QLinearGradient(0, 0, 0, image.height())
     for position, alpha in stops:
         fade.setColorAt(position, QColor(0, 0, 0, alpha))
@@ -1125,7 +1125,7 @@ class ImageFetcher(QObject):
                 picture.width,
                 picture.height,
                 picture.width * 4,
-                QImage.Formato.Format_RGBA8888,
+                QImage.Format.Format_RGBA8888,
             ).copy()
         except Exception:
             image = QImage.fromData(data)

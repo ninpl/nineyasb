@@ -94,9 +94,9 @@ class RecycleBinWidget(BaseWidget):
     def _get_current_icon(self):
         """Get the icon based on the bin state"""
         if self._bin_info["num_items"] > 0:
-            return self.config.iconos.bin_filled
+            return self.config.icons.bin_filled
         else:
-            return self.config.iconos.bin_empty
+            return self.config.icons.bin_empty
 
     def _on_bin_update(self, bin_info: BinInfo):
         self._bin_info = bin_info

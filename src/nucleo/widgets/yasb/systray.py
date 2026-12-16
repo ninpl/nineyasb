@@ -190,7 +190,7 @@ class SystrayWidget(BaseWidget):
                 parent=self,
                 toggle_btn=self.unpinned_vis_btn,
                 popup_config=self.config.popup,
-                icons_per_row=self.config.iconos_per_row,
+                icons_per_row=self.config.icons_per_row,
                 label_collapsed=self.config.label_collapsed,
             )
 

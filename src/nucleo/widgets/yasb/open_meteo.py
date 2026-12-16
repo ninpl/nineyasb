@@ -332,7 +332,7 @@ class OpenMeteoWidget(BaseWidget):
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(0)
 
-        icon_label = QLabel(self.config.iconos.default)
+        icon_label = QLabel(self.config.icons.default)
         icon_label.setProperty("class", "no-data-icon")
         icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -430,12 +430,12 @@ class OpenMeteoWidget(BaseWidget):
         today_sunrise_sunset_container_layout.setSpacing(4)
         today_sunrise_sunset_container_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        sunrise_icon_label = QLabel(self.config.iconos.sunnyDay)
+        sunrise_icon_label = QLabel(self.config.icons.sunnyDay)
         sunrise_icon_label.setProperty("class", "label sunrisesunset-icon")
         sunrise_text_label = QLabel(f"{weather_data.get('{sunrise}', 'N/A')}")
         sunrise_text_label.setProperty("class", "label sunrisesunset")
 
-        sunset_icon_label = QLabel(self.config.iconos.clearNight)
+        sunset_icon_label = QLabel(self.config.icons.clearNight)
         sunset_icon_label.setProperty("class", "label sunrisesunset-icon")
         sunset_text_label = QLabel(f"{weather_data.get('{sunset}', 'N/A')}")
         sunset_text_label.setProperty("class", "label sunrisesunset")
@@ -675,7 +675,7 @@ class OpenMeteoWidget(BaseWidget):
                     continue
                 if "<span" in part and "</span>" in part:
                     icon_name = re.sub(r"<span.*?>|</span>", "", part).strip()
-                    active_widgets[widget_index].setText(self.config.iconos.model_dump().get(icon_name, icon_name))
+                    active_widgets[widget_index].setText(self.config.icons.model_dump().get(icon_name, icon_name))
                     if update_class:
                         class_name = re.search(r'class=(["\'])([^"\']+?)\1', part)
                         base_class = class_name.group(2) if class_name else "icon"

@@ -245,14 +245,14 @@ class VSCodeWidget(BaseWidget):
         icon_char = ""
         icon_class = ""
 
-        if is_remote and self.config.iconos.remote:
-            icon_char = self.config.iconos.remote
+        if is_remote and self.config.icons.remote:
+            icon_char = self.config.icons.remote
             icon_class = "remote-icon"
         elif is_folder:
-            icon_char = self.config.iconos.folder
+            icon_char = self.config.icons.folder
             icon_class = "folder-icon"
         else:
-            icon_char = self.config.iconos.file
+            icon_char = self.config.icons.file
             icon_class = "file-icon"
 
         if icon_char:

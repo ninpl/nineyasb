@@ -185,7 +185,7 @@ class CpuAPI:
                     pdh.PdhAddEnglishCounterW(
                         cls._query, f"\\Processor Information(0,{i})\\% Processor Time", None, byref(counter)
                     )
-                cls._counters_per_nucleo.append(counter)
+                cls._counters_per_core.append(counter)
 
             # Initial data collection
             pdh.PdhCollectQueryData(cls._query)

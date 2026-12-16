@@ -414,7 +414,7 @@ class CopilotWidget(BaseWidget):
         reset_date_str = next_reset.strftime("%b %d")
 
         label_options = {
-            "{icon}": self.config.iconos.copilot,
+            "{icon}": self.config.icons.copilot,
             "{used}": f"{used:.2f}" if isinstance(used, float) else str(used),
             "{allowance}": str(allowance),
             "{percentage}": str(pct),
@@ -494,7 +494,7 @@ class CopilotWidget(BaseWidget):
         self._menu.show()
 
     def _create_empty_state(self, layout: QVBoxLayout) -> None:
-        icon_lbl = QLabel(self.config.iconos.copilot)
+        icon_lbl = QLabel(self.config.icons.copilot)
         icon_lbl.setProperty("class", "empty-icon")
 
         msg = QLabel("Loading usage data...")
@@ -660,7 +660,7 @@ class CopilotWidget(BaseWidget):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(4)
 
-        icon = QLabel(self.config.iconos.error)
+        icon = QLabel(self.config.icons.error)
         icon.setProperty("class", "error-icon")
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(icon)

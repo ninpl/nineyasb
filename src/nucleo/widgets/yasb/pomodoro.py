@@ -220,11 +220,11 @@ class PomodoroWidget(BaseWidget):
 
     def _get_current_icon(self) -> str:
         if self._is_paused:
-            return self.config.iconos.paused
+            return self.config.icons.paused
         elif self._is_break:
-            return self.config.iconos.break_
+            return self.config.icons.break_
         else:
-            return self.config.iconos.work
+            return self.config.icons.work
 
     def _toggle_timer(self):
         if PomodoroWidget._shared_state["is_running"]:

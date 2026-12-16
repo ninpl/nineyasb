@@ -79,11 +79,11 @@ def _crop_piece_from_physical(f: ScreenFreeze, inter: QRect) -> QImage | None:
         return None
     piece.setDevicePixelRatio(1.0)
     if piece.format() not in (
-        QImage.Formato.Format_RGB32,
-        QImage.Formato.Format_ARGB32,
-        QImage.Formato.Format_ARGB32_Premultiplied,
+        QImage.Format.Format_RGB32,
+        QImage.Format.Format_ARGB32,
+        QImage.Format.Format_ARGB32_Premultiplied,
     ):
-        piece = piece.convertToFormat(QImage.Formato.Format_ARGB32)
+        piece = piece.convertToFormat(QImage.Format.Format_ARGB32)
         piece.setDevicePixelRatio(1.0)
     return piece
 
@@ -130,7 +130,7 @@ def crop_selection(freezes: list[ScreenFreeze], sel: QRect) -> QPixmap | None:
     min_y = min(min_y, sel.y())
     max_x = max(max_x, sel.x() + sel.width())
     max_y = max(max_y, sel.y() + sel.height())
-    out = QImage(max_x - min_x, max_y - min_y, QImage.Formato.Format_ARGB32)
+    out = QImage(max_x - min_x, max_y - min_y, QImage.Format.Format_ARGB32)
     out.setDevicePixelRatio(1.0)
     out.fill(QColor(0, 0, 0, 255))
     painter = QPainter(out)

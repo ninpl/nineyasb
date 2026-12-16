@@ -94,11 +94,11 @@ class DndWidget(BaseWidget):
         widget_index = 0
 
         if self._current_status == "priority":
-            icon_char = self.config.iconos.priority
+            icon_char = self.config.icons.priority
         elif self._current_status == "alarms":
-            icon_char = self.config.iconos.alarms
+            icon_char = self.config.icons.alarms
         else:
-            icon_char = self.config.iconos.disabled
+            icon_char = self.config.icons.disabled
 
         label_options = {
             "{icon}": icon_char,

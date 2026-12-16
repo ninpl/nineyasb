@@ -365,7 +365,7 @@ class PreviewPopup(QFrame):
         self._radius = 0
         probe = min(64, self.width() // 2, self.height() // 2)
         if probe > 0:
-            image = QImage(probe, probe, QImage.Formato.Format_ARGB32_Premultiplied)
+            image = QImage(probe, probe, QImage.Format.Format_ARGB32_Premultiplied)
             image.fill(Qt.GlobalColor.transparent)
             self.content.render(image, QPoint(), QRegion(0, 0, probe, probe), QWidget.RenderFlag(0))
             # A transparent inside means no background is painted, keep the plain rectangle

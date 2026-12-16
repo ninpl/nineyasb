@@ -635,7 +635,7 @@ class MediaWidget(BaseWidget):
             active_label.setText("")
             if not self.config.controls_hide:
                 if self._play_label is not None:
-                    self._play_label.setText(self.config.iconos.play)
+                    self._play_label.setText(self.config.icons.play)
                     self._play_label.setProperty("class", "btn play disabled")
                     actualizar_estilo_widget(self._play_label)
 
@@ -662,7 +662,7 @@ class MediaWidget(BaseWidget):
         self._is_playing = is_playing
 
         if not self.config.controls_hide:
-            play_icon = self.config.iconos.pause if is_playing else self.config.iconos.play
+            play_icon = self.config.icons.pause if is_playing else self.config.icons.play
             # We need to clear any inline styles: setStyleSheet("")
             # Related to https://github.com/amnweb/yasb/issues/481
             if self._play_label is not None:
@@ -989,9 +989,9 @@ class MediaWidget(BaseWidget):
 
     def _create_media_buttons(self):
         return (
-            self._create_media_button(self.config.iconos.prev_track, self.media.prev),
-            self._create_media_button(self.config.iconos.play, self.media.play_pause),
-            self._create_media_button(self.config.iconos.next_track, self.media.next),
+            self._create_media_button(self.config.icons.prev_track, self.media.prev),
+            self._create_media_button(self.config.icons.play, self.media.play_pause),
+            self._create_media_button(self.config.icons.next_track, self.media.next),
         )
 
     def execute_code(self, func: Callable[..., Any]):

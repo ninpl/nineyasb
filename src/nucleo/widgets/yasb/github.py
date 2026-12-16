@@ -300,9 +300,9 @@ class GithubWidget(BaseWidget):
         if notification_type == "Issue":
             issue_state = (notification.get("issue_state") or "").lower()
             if issue_state == "closed":
-                icon_type = self.config.iconos.issue_closed
+                icon_type = self.config.icons.issue_closed
             else:
-                icon_type = self.config.iconos.issue
+                icon_type = self.config.icons.issue
             if issue_state:
                 state_classes.append(issue_state)
         elif notification_type == "PullRequest":
@@ -311,31 +311,31 @@ class GithubWidget(BaseWidget):
             pr_is_draft = bool(notification.get("pull_request_is_draft"))
 
             if pr_is_merged:
-                icon_type = self.config.iconos.pull_request_merged
+                icon_type = self.config.icons.pull_request_merged
                 state_classes.append("merged")
             elif pr_state == "closed":
-                icon_type = self.config.iconos.pull_request_closed
+                icon_type = self.config.icons.pull_request_closed
             elif pr_is_draft:
-                icon_type = self.config.iconos.pull_request_draft
+                icon_type = self.config.icons.pull_request_draft
                 state_classes.append("draft")
             else:
-                icon_type = self.config.iconos.pull_request
+                icon_type = self.config.icons.pull_request
 
             if pr_state:
                 state_classes.append(pr_state)
         elif notification_type == "Discussion":
             discussion_answered = bool(notification.get("discussion_is_answered"))
             if discussion_answered:
-                icon_type = self.config.iconos.discussion_answered
+                icon_type = self.config.icons.discussion_answered
                 state_classes.append("answered")
             else:
-                icon_type = self.config.iconos.discussion
+                icon_type = self.config.icons.discussion
         elif notification_type == "Release":
-            icon_type = self.config.iconos.release
+            icon_type = self.config.icons.release
         elif notification_type == "CheckSuite":
-            icon_type = self.config.iconos.checksuite
+            icon_type = self.config.icons.checksuite
         else:
-            icon_type = self.config.iconos.default
+            icon_type = self.config.icons.default
 
         return icon_type, state_classes
 
@@ -414,7 +414,7 @@ class GithubWidget(BaseWidget):
             comment_wrapper_layout.setContentsMargins(8, 0, 0, 0)
             comment_wrapper_layout.setSpacing(0)
 
-            comment_icon_text = (self.config.iconos.comment or "").strip()
+            comment_icon_text = (self.config.icons.comment or "").strip()
             if comment_icon_text:
                 comment_icon_label = QLabel(comment_icon_text)
                 comment_icon_label.setProperty("class", "comment-icon")
@@ -554,7 +554,7 @@ class GithubWidget(BaseWidget):
 
                 scroll_layout.addWidget(section_widget)
         else:
-            large_label = QLabel(self.config.iconos.github_logo)
+            large_label = QLabel(self.config.icons.github_logo)
             large_label.setStyleSheet("font-size:88px;font-weight:400")
             opacity_effect = QGraphicsOpacityEffect()
             opacity_effect.setOpacity(0.4)

@@ -367,7 +367,7 @@ class TodoWidget(BaseWidget):
         header_layout.setContentsMargins(0, 0, 0, 0)
         header_layout.setSpacing(0)
 
-        add_task_button = QPushButton(self.config.iconos.add)
+        add_task_button = QPushButton(self.config.icons.add)
         add_task_button.setProperty("class", "add-task-button")
         add_task_button.clicked.connect(self._show_add_task_dialog)
 
@@ -386,7 +386,7 @@ class TodoWidget(BaseWidget):
         self._completed_btn.setProperty("class", "tab-buttons completed")
         self._completed_btn.clicked.connect(lambda: self._set_show_completed(True))
 
-        self._order_btn = QPushButton(self.config.iconos.sort)
+        self._order_btn = QPushButton(self.config.icons.sort)
         self._order_btn.setProperty("class", "tab-buttons sort")
         self._order_btn.clicked.connect(self._mostrar_menu_ordenacion)
 
@@ -542,7 +542,7 @@ class TodoWidget(BaseWidget):
             else:
                 msg = f"Todavía no hay tareas completadas{category_label}."
 
-            no_tasks_icon = QLabel(self.config.iconos.no_tasks)
+            no_tasks_icon = QLabel(self.config.icons.no_tasks)
             no_tasks_icon.setProperty("class", "no-tasks-icon")
             no_tasks_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -627,7 +627,7 @@ class TodoWidget(BaseWidget):
             self,
             task,
             completed,
-            self.config.iconos,
+            self.config.icons,
             self.config.categories,
             expand_callback=self._expand_task,
             archive_callback=self._archive_task,
@@ -647,7 +647,7 @@ class TodoWidget(BaseWidget):
         container_layout.setContentsMargins(0, 0, 0, 0)
         container_layout.setSpacing(0)
 
-        checkbox = QPushButton(self.config.iconos.checked if completed else self.config.iconos.unchecked)
+        checkbox = QPushButton(self.config.icons.checked if completed else self.config.icons.unchecked)
         checkbox.setChecked(completed)
         checkbox.setProperty("class", "task-checkbox")
         if completed:
@@ -667,7 +667,7 @@ class TodoWidget(BaseWidget):
                 cb.setEnabled(False)
                 container.setProperty("class", f"task-item completed {task.get('category', 'default')}")
                 actualizar_estilo_widget(container)
-                checkbox.setText(self.config.iconos.checked)
+                checkbox.setText(self.config.icons.checked)
 
                 def do_archive():
                     for i, existing_task in enumerate(self._tasks):
@@ -739,23 +739,23 @@ class TodoWidget(BaseWidget):
                     friendly_date = f"{delta.days} days ago"
                 else:
                     friendly_date = created_at.strftime("%Y-%m-%d")
-                date_label_icon = QLabel(self.config.iconos.date)
+                date_label_icon = QLabel(self.config.icons.date)
                 date_label_icon.setProperty("class", "date-icon")
                 date_label = QLabel(friendly_date)
                 date_label.setProperty("class", "date-text")
 
                 category = task.get("category", "default")
                 category_config = self.config.categories.get(category)
-                cat_label_icon = QLabel(self.config.iconos.category)
+                cat_label_icon = QLabel(self.config.icons.category)
                 cat_label_icon.setProperty("class", f"category-icon {category}")
                 cat_label = QLabel(category_config.label if category_config else category)
                 cat_label.setProperty("class", f"category-text {category}")
 
-                edit_btn = QPushButton(self.config.iconos.edit)
+                edit_btn = QPushButton(self.config.icons.edit)
                 edit_btn.setProperty("class", "edit-task-button")
                 edit_btn.clicked.connect(lambda: self._show_edit_task_dialog(task))
 
-                delete_btn = QPushButton(self.config.iconos.delete)
+                delete_btn = QPushButton(self.config.icons.delete)
                 delete_btn.setProperty("class", "delete-task-button")
                 delete_btn.clicked.connect(lambda: self._eliminar_tarea(task))
 

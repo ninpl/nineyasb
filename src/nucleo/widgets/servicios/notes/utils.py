@@ -143,7 +143,7 @@ class NoteTextEdit(QTextEdit):
         self._notes_widget = notes_widget
         self._force_rich_paste: bool = False
 
-        self.copy_btn = QPushButton(self._notes_widget.config.iconos.copy_icon, self)
+        self.copy_btn = QPushButton(self._notes_widget.config.icons.copy_icon, self)
         self.copy_btn.setProperty("class", "input-copy-button")
         self.copy_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.copy_btn.clicked.connect(self._copy_to_clipboard)

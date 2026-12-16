@@ -152,9 +152,9 @@ class NotificationsWidget(BaseWidget):
         active_label_content = self.config.label_alt if self._show_alt_label else self.config.label
 
         if self._notification_count > 0:
-            icon = self.config.iconos.new
+            icon = self.config.icons.new
         else:
-            icon = self.config.iconos.default
+            icon = self.config.icons.default
 
         label_parts = re.split("(<span.*?>.*?</span>)", active_label_content)
         label_parts = [part for part in label_parts if part]
@@ -343,7 +343,7 @@ class NotificationsWidget(BaseWidget):
         return section
 
     def _create_app_header(self, item: NotificationItem) -> QFrame:
-        clear = self._crear_boton(self.config.iconos.dismiss, "clear-app", lambda: self._clear_app(item.aumid))
+        clear = self._crear_boton(self.config.icons.dismiss, "clear-app", lambda: self._clear_app(item.aumid))
         header = HoverFrame(clear)
         header.setProperty("class", "section-header")
         layout = QHBoxLayout(header)
@@ -367,7 +367,7 @@ class NotificationsWidget(BaseWidget):
     def _create_notification_item(self, item: NotificationItem) -> QFrame:
         time = QLabel(obtener_tiempo_relativo(item.created_at.isoformat(), short=True))
         time.setProperty("class", "time")
-        dismiss = self._crear_boton(self.config.iconos.dismiss, "dismiss", lambda: self._dismiss(item.id))
+        dismiss = self._crear_boton(self.config.icons.dismiss, "dismiss", lambda: self._dismiss(item.id))
         card = NotificationCard(lambda: self._activate(item), time, dismiss)
         card.setProperty("class", "item")
         layout = QVBoxLayout(card)
@@ -437,7 +437,7 @@ class NotificationsWidget(BaseWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        icon = QLabel(self.config.iconos.default)
+        icon = QLabel(self.config.icons.default)
         icon.setProperty("class", "icon")
         layout.addWidget(icon, alignment=Qt.AlignmentFlag.AlignCenter)
 
@@ -490,7 +490,7 @@ class NotificationsWidget(BaseWidget):
         if not es_qobject_valido(button):
             return
         enabled = status not in ("disabled", "unknown")
-        button.setText(self.config.iconos.dnd_on if enabled else self.config.iconos.dnd_off)
+        button.setText(self.config.icons.dnd_on if enabled else self.config.icons.dnd_off)
         button.setProperty("class", "dnd active" if enabled else "dnd")
         if self.config.tooltip:
             set_tooltip(button, "Desactivar no molestar" if enabled else "Activar no molestar")

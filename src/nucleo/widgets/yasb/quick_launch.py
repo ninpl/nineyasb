@@ -158,7 +158,7 @@ class ResultListModel(QAbstractListModel):
         render_size = 128
         canvas_size = render_size * 2
 
-        img = QImage(canvas_size, canvas_size, QImage.Formato.Format_ARGB32_Premultiplied)
+        img = QImage(canvas_size, canvas_size, QImage.Format.Format_ARGB32_Premultiplied)
         img.fill(Qt.GlobalColor.transparent)
 
         p = QPainter(img)
@@ -169,7 +169,7 @@ class ResultListModel(QAbstractListModel):
         p.drawText(img.rect(), Qt.AlignmentFlag.AlignCenter, char)
         p.end()
 
-        img = img.convertToFormat(QImage.Formato.Format_ARGB32)
+        img = img.convertToFormat(QImage.Format.Format_ARGB32)
         width, height = img.width(), img.height()
         ptr = img.bits()
         if ptr is None:
