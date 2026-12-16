@@ -44,19 +44,19 @@ class BluetoothDeviceAliasConfig(CustomBaseModel):
 
 class BluetoothLabelsConfig(CustomBaseModel):
     title: str = "Bluetooth"
-    your_devices: str = "Your devices"
-    new_devices: str = "New devices"
-    not_connected: str = "Not connected"
-    connected: str = "Connected"
-    more_settings: str = "More Bluetooth settings"
-    connect: str = "Connect"
-    disconnect: str = "Disconnect"
-    connecting: str = "Connecting"
-    disconnecting: str = "Disconnecting"
-    pair: str = "Pair"
-    manage: str = "Manage"
-    power_on: str = "On"
-    power_off: str = "Off"
+    your_devices: str = "Tus dispositivos"
+    new_devices: str = "Nuevos dispositivos"
+    not_connected: str = "Desconectado"
+    connected: str = "Conectado"
+    more_settings: str = "Más opciones de Bluetooth"
+    connect: str = "Conectar"
+    disconnect: str = "Desconectar"
+    connecting: str = "Conectando"
+    disconnecting: str = "Desconectando"
+    pair: str = "Emparejar"
+    manage: str = "Administrar"
+    power_on: str = "Activado"
+    power_off: str = "Desactivado"
 
 
 class BluetoothMenuConfig(CustomBaseModel):
@@ -80,7 +80,7 @@ class BluetoothConfig(CustomBaseModel):
     label: str = "\ue702"
     label_alt: str = "\ue702"
     class_name: str = ""
-    label_no_device: str = "No devices connected"
+    label_no_device: str = "No hay dispositivos conectados"
     label_device_separator: str = ", "
     max_length: int | None = None
     max_length_ellipsis: str = "..."

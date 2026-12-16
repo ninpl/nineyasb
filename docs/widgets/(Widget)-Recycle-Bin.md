@@ -4,16 +4,17 @@ Muestra y administra la papelera de reciclaje.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|
-| `label`   | string | `{icon} {items_count} {items_size}` | Format for displaying recycle bin information. Available variables: `{icon}`, `{items_count}`, `{items_size}`. |
-| `label_alt`   | string | `{icon} {items_count} {items_size}` | Alternative label format that can be toggled with left-click (or configured callback). |
+| `label`   | string | `{icon} {items_count} {items_size}` | Formato para mostrar la información de la papelera. Variables disponibles: `{icon}`, `{items_count}` y `{items_size}`. |
+| `label_alt`   | string | `{icon} {items_count} {items_size}` | Formato alternativo que se activa con el clic izquierdo o con la acción configurada. |
 | `class_name`      | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `icons` | dict | [Ver más abajo](#icons-options) | Customize icons used for different recycle bin states. |
-| `tooltip`  | boolean  | `True`        | Whether to show the tooltip on hover. |
-| `show_confirmation` | boolean | `False` | Show Windows confirmation dialog before emptying. |
+| `icons` | dict | [Ver más abajo](#icons-options) | Personaliza los iconos de los distintos estados de la papelera. |
+| `tooltip`  | boolean  | `True`        | Si se debe mostrar el tooltip al pasar el cursor. |
+| `show_confirmation` | boolean | `False` | Muestra el cuadro de confirmación de Windows antes de vaciar la papelera. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Configure widget interaction callbacks. |
+| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Configura las acciones de interacción del widget. |
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -45,16 +46,16 @@ icons:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: Format for displaying recycle bin information. Available variables: `{icon}`, `{items_count}`, `{items_size}`.
-- **label_alt**: Alternative label format that can be toggled with left-click (or configured callback).
-- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
-- **icons**: Customize icons used for different recycle bin states. The default icons are:
-  - **bin_empty**: Icon when the recycle bin is empty.
-  - **bin_filled**: Icon when the recycle bin has items.
-- **tooltip**: Whether to show the tooltip on hover.
-- **show_confirmation**: Show Windows confirmation dialog before emptying.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
+- **label**: Formato para mostrar la información de la papelera. Variables disponibles: `{icon}`, `{items_count}` y `{items_size}`.
+- **label_alt**: Formato alternativo que se activa con el clic izquierdo o con la acción configurada.
+- **class_name**: Clase CSS adicional para aplicar estilos personalizados al widget.
+- **icons**: Personaliza los iconos de los distintos estados de la papelera. Los iconos predeterminados son:
+  - **bin_empty**: Icono cuando la papelera está vacía.
+  - **bin_filled**: Icono cuando la papelera contiene elementos.
+- **tooltip**: Indica si se muestra una ayuda emergente al pasar el cursor.
+- **show_confirmation**: Muestra el cuadro de confirmación de Windows antes de vaciar la papelera.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones disponibles](#available-callbacks).
 
 <a id="available-callbacks"></a>
 ## Acciones disponibles
@@ -69,9 +70,9 @@ callbacks:
 
 Acciones disponibles:
 
-- **toggle_label**: Toggle between main and alternative label format.
-- **empty_bin**: Empty the recycle bin.
-- **open_bin**: Open the recycle bin.
+- **toggle_label**: Toggle between main y alternative label format.
+- **empty_bin**: Empty el recycle bin.
+- **open_bin**: Open el recycle bin.
 
 
 ## Estilos disponibles

@@ -6,35 +6,35 @@ Muestra un visualizador de audio Cava.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `class_name` | string | "" | Additional CSS class names for the widget container |
-| `source` | string | "auto" | Audio input source device. Use `"auto"` for the default device, or specify a device name to capture from a specific audio device. Requires cava >= 0.10.4 with device selection support |
-| `bar_height` | integer | 20 | The height of bars in pixels |
-| `min_bar_height` | integer | 1 | The minimum height of bars in pixels |
-| `bars_number` | integer | 10 | The number of bars (0-512). 0 sets it to auto |
-| `output_bit_format` | string | "16bit" | Binary bit format, can be '8bit' (0-255) or '16bit' (0-65530) |
-| `orientation` | string | `"bottom"` | Visual orientation of the bar. Can be `"top"` or `"bottom"`. |
-| `bar_spacing` | integer | 1 | Space between bars |
-| `bar_width` | integer | 3 | Bars' width in number of characters |
-| `sleep_timer` | integer | 0 | Seconds with no input before cava goes to sleep mode. 0 to disable |
-| `sensitivity` | integer | 100 | Manual sensitivity in %. 200 means double height |
-| `lower_cutoff_freq` | integer | 50 | Lower cutoff frequencies for lowest bars |
-| `higher_cutoff_freq` | integer | 10000 | Higher cutoff frequencies for highest bars |
-| `framerate` | integer | 60 | Accepts only non-negative values |
-| `noise_reduction` | integer | 77 | Noise reduction, 0-100. Higher = smoother but slower, lower = faster but noisier |
-| `channels` | string | "stereo" | Visual channels. Can be 'stereo' or 'mono' |
-| `mono_option` | string | "average" | Set mono to take input from 'left', 'right' or 'average' |
-| `reverse` | integer | 0 | Set to 1 to display frequencies the other way around |
-| `waveform` | integer | 0 | Show waveform instead of frequency spectrum, 1 = on, 0 = off |
-| `monstercat` | integer | 1 | Disables or enables the so-called "Monstercat smoothing" with or without "waves". Set to 0 to disable. |
-| `waves` | integer | 0 | Related to monstercat, 1 = on, 0 = off |
-| `foreground` | string | "#ffffff" | Foreground color in hex format |
-| `gradient` | integer | 1 | Gradient mode, 1 = on, 0 = off |
-| `gradient_color_1` | string | `None` | First gradient color in hex format. Not set by default |
-| `gradient_color_2` | string | `None` | Second gradient color in hex format. Not set by default |
-| `gradient_color_3` | string | `None` | Third gradient color in hex format. Not set by default |
-| `hide_empty` | boolean | false | Hide widget when no audio is playing (requires `sleep_timer` to be enabled) |
-| `bar_type`         | string  | `bars`  | Type of bar display. Can be 'bars', 'bars_mirrored', 'waves', or 'waves_mirrored'. |
-| `edge_fade` | integer or array | 0 | Apply fade effect to edges in pixels. Can be a single integer (applies to both sides) or an array `[left, right]` for separate control. 0 to disable. **Note:** When both sides have fade, each is capped to half the widget width to prevent overlap. When only one side has fade, it can use the full widget width |
+| `class_name` | string | "" | Clases CSS adicionales del contenedor del widget. |
+| `source` | string | "auto" | Dispositivo de entrada de audio. Usa `"auto"` para el dispositivo predeterminado o indica el nombre de un dispositivo concreto. Requiere Cava 0.10.4 o posterior con selección de dispositivo. |
+| `bar_height` | integer | 20 | Altura de las barras en píxeles. |
+| `min_bar_height` | integer | 1 | Altura mínima de las barras en píxeles. |
+| `bars_number` | integer | 10 | Cantidad de barras (0–512). Con `0`, se ajusta automáticamente. |
+| `output_bit_format` | string | "16bit" | Formato de bits: `8bit` (0–255) o `16bit` (0–65530). |
+| `orientation` | string | `"bottom"` | Orientación visual de la barra: `"top"` o `"bottom"`. |
+| `bar_spacing` | integer | 1 | Espacio entre las barras. |
+| `bar_width` | integer | 3 | Ancho de las barras, expresado en caracteres. |
+| `sleep_timer` | integer | 0 | Tiempo en segundos sin entrada antes de que Cava entre en reposo. Usa `0` para desactivarlo. |
+| `sensitivity` | integer | 100 | Sensibilidad manual en porcentaje. `200` duplica la altura. |
+| `lower_cutoff_freq` | integer | 50 | Frecuencia de corte inferior de las barras más bajas. |
+| `higher_cutoff_freq` | integer | 10000 | Frecuencia de corte superior de las barras más altas. |
+| `framerate` | integer | 60 | Solo admite valores no negativos. |
+| `noise_reduction` | integer | 77 | Reducción de ruido (0–100). Un valor alto suaviza más la visualización, pero la ralentiza; uno bajo la hace más rápida y ruidosa. |
+| `channels` | string | "stereo" | Canales visualizados: `stereo` o `mono`. |
+| `mono_option` | string | "average" | Canal que se usa como entrada en modo mono: `left`, `right` o `average`. |
+| `reverse` | integer | 0 | Usa `1` para mostrar las frecuencias en orden inverso. |
+| `waveform` | integer | 0 | Muestra la forma de onda en lugar del espectro de frecuencias (`1` activa la opción; `0` la desactiva). |
+| `monstercat` | integer | 1 | Activa o desactiva el suavizado «Monstercat», con o sin «waves». Usa `0` para desactivarlo. |
+| `waves` | integer | 0 | Relacionado con Monstercat (`1` activa la opción; `0` la desactiva). |
+| `foreground` | string | "#ffffff" | Color del primer plano en formato hexadecimal. |
+| `gradient` | integer | 1 | Modo de degradado (`1` activado; `0` desactivado). |
+| `gradient_color_1` | string | `None` | Primer color del degradado en formato hexadecimal. No tiene valor predeterminado. |
+| `gradient_color_2` | string | `None` | Segundo color del degradado en formato hexadecimal. No tiene valor predeterminado. |
+| `gradient_color_3` | string | `None` | Tercer color del degradado en formato hexadecimal. No tiene valor predeterminado. |
+| `hide_empty` | boolean | false | Oculta el widget cuando no se reproduce audio. Requiere activar `sleep_timer`. |
+| `bar_type`         | string  | `bars`  | Tipo de visualización: `bars`, `bars_mirrored`, `waves` o `waves_mirrored`. |
+| `edge_fade` | integer o array | 0 | Aplica un fundido en los bordes, en píxeles. Acepta un entero para ambos lados o una lista `[left, right]` para configurarlos por separado. Usa `0` para desactivarlo. **Nota:** si se aplica a ambos lados, cada fundido ocupa como máximo la mitad del ancho del widget; si solo se aplica a uno, puede ocupar todo el ancho. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) |
 | `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget. |
 
@@ -52,7 +52,7 @@ callbacks:
 
 Acciones disponibles:
 
-- `reload_cava` - Stop and restart the Cava process.
+- `reload_cava`: detiene y vuelve a iniciar Cava.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -81,44 +81,45 @@ Acciones disponibles:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **class_name**: Additional CSS class names for the widget container. (optional)
-- **source**: Audio input source device. Set to `"auto"` (default) to use the system default audio device, or specify a device name to capture audio from a specific device. This is useful when you have multiple audio outputs and want to visualize a particular one. Requires cava >= 0.10.4 with device selection support.
-- **bar_height**: The height of bars in pixels.
-- **min_bar_height**: The minimum height of bars in pixels.
-- **bars_number**: The number of bars to display. Can be between 0 and 512. 0 sets it to auto.
-- **output_bit_format**: Binary bit format, can be '8bit' (0-255) or '16bit' (0-65530).
-- **orientation**: The visual orientation of the bar. Can be `'top'` (cava bars grow downwards) or `'bottom'` (cava bars grow upwards). Default is `'bottom'`.
-- **bar_spacing**: Space between bars in number of characters.
-- **bar_width**: Bars' width in number of characters.
-- **sleep_timer**: Seconds with no input before cava goes to sleep mode. 0 to disable.
-- **sensitivity**: Manual sensitivity in %. 200 means double height.
-- **lower_cutoff_freq**: Lower cutoff frequencies for lowest bars.
-- **higher_cutoff_freq**: Higher cutoff frequencies for highest bars.
-- **framerate**: Accepts only non-negative values.
-- **noise_reduction**: Noise reduction, 0-100. Higher = smoother but slower, lower = faster but noisier.
-- **channels**: Visual channels. Can be 'stereo' or 'mono'.
-- **mono_option**: Set mono to take input from 'left', 'right' or 'average'.
-- **reverse**: Set to 1 to display frequencies the other way around.
-- **waveform**: Show waveform instead of frequency spectrum, 1 = on, 0 = off.
-- **monstercat**: Disables or enables the so-called "Monstercat smoothing" (spatial bar blending) with or without "waves". Set to 0 to disable.
-- **waves**: Related to monstercat, 1 = on, 0 = off.
-- **foreground**: Foreground color in hex format.
-- **gradient**: Gradient mode, 1 = on, 0 = off.
-- **gradient_color_1**: First gradient color in hex format. (optional)
-- **gradient_color_2**: Second gradient color in hex format. (optional)
-- **gradient_color_3**: Third gradient color in hex format. (optional)
-- **hide_empty**: Hide widget when no audio is playing (requires `sleep_timer` to be enabled).
-- **bar_type**: Type of bar display. Can be 'bars', 'bars_mirrored', 'waves', or 'waves_mirrored'.
-- **edge_fade**: Apply fade effect to edges. Creates a smooth fade-out effect on the edges of the visualization. Can be configured in two ways:
-  - **Single value** (e.g., `15`): Applies the same fade width to both left and right edges
-  - **Array format** (e.g., `[10, 20]`): Applies different fade widths - first value for left edge, second for right edge
-  - Set to `0` or `[0, 0]` to disable. **Important:** When both sides have fade, each is automatically capped to half the widget width to prevent overlapping. When only one side has fade (e.g., `[180, 0]`), it can use the full widget width.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **class_name**: Clases CSS adicionales del contenedor del widget.. (optional)
+- **source**: Dispositivo de entrada de audio. Usa `"auto"` (predeterminado) para emplear el dispositivo predeterminado del sistema, o indica el nombre de un dispositivo concreto. Resulta útil si hay varias salidas de audio y quieres visualizar una en particular. Requiere Cava 0.10.4 o posterior con selección de dispositivo.
+- **bar_height**: Altura de las barras en píxeles..
+- **min_bar_height**: Altura mínima de las barras en píxeles..
+- **bars_number**: Número de barras que se muestran. Puede estar entre 0 y 512. El valor 0 selecciona el modo automático.
+- **output_bit_format**: Formato de bits: `8bit` (0–255) o `16bit` (0–65530)..
+- **orientation**: Orientación de las barras: `top` (crecen hacia abajo) o `bottom` (crecen hacia arriba). El valor predeterminado es `bottom`.
+- **bar_spacing**: Espacio entre las barras. in number of characters.
+- **bar_width**: Ancho de las barras, expresado en caracteres..
+- **sleep_timer**: Tiempo en segundos sin entrada antes de que Cava entre en reposo. Usa `0` para desactivarlo..
+- **sensitivity**: Sensibilidad manual en porcentaje. `200` duplica la altura..
+- **lower_cutoff_freq**: Frecuencia de corte inferior de las barras más bajas..
+- **higher_cutoff_freq**: Frecuencia de corte superior de las barras más altas..
+- **framerate**: Solo admite valores no negativos..
+- **noise_reduction**: Reducción de ruido (0–100). Un valor alto suaviza más la visualización, pero la ralentiza; uno bajo la hace más rápida y ruidosa..
+- **channels**: Canales visualizados: `stereo` o `mono`..
+- **mono_option**: Canal que se usa como entrada en modo mono: `left`, `right` o `average`..
+- **reverse**: Usa `1` para mostrar las frecuencias en orden inverso..
+- **waveform**: Muestra la forma de onda en lugar del espectro de frecuencias (`1` activa la opción; `0` la desactiva)..
+- **monstercat**: Activa o desactiva el suavizado «Monstercat» (mezcla espacial de barras), con o sin ondas. Usa `0` para desactivarlo.
+- **waves**: Relacionado con Monstercat (`1` activa la opción; `0` la desactiva)..
+- **foreground**: Color del primer plano en formato hexadecimal..
+- **gradient**: Modo de degradado (`1` activado; `0` desactivado)..
+- **gradient_color_1**: Primer color del degradado en formato hexadecimal (opcional).
+- **gradient_color_2**: Segundo color del degradado en formato hexadecimal (opcional).
+- **gradient_color_3**: Tercer color del degradado en formato hexadecimal (opcional).
+- **hide_empty**: Oculta el widget cuando no se reproduce audio. Requiere activar `sleep_timer`..
+- **bar_type**: Tipo de visualización: `bars`, `bars_mirrored`, `waves` o `waves_mirrored`.
+- **edge_fade**: Aplica un fundido en los bordes para crear una transición suave. Se puede configurar de dos formas:
+  - **Valor único** (por ejemplo, `15`): aplica el mismo ancho de fundido a los bordes izquierdo y derecho.
+  - **Formato de lista** (por ejemplo, `[10, 20]`): aplica un ancho distinto a cada borde; el primer valor corresponde al izquierdo y el segundo al derecho.
+  - Usa `0` o `[0, 0]` para desactivar el fundido. **Importante:** si se aplica a ambos lados, el ancho de cada fundido se limita automáticamente a la mitad del widget para evitar que se solapen. Si solo se aplica a un lado (por ejemplo, `[180, 0]`), puede abarcar todo el ancho del widget.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
-> **Nota:** The `waves` and `waves_mirrored` ignore the `bar_spacing` option.
+> **Nota:** `waves` y `waves_mirrored` ignoran la opción `bar_spacing`.
 
-### Allowed Callbacks:
+<a id="allowed-callbacks"></a>
+### Acciones admitidas:
 ```
 "reload_cava"
 "do_nothing"
@@ -126,7 +127,7 @@ Acciones disponibles:
 
 
 
-More information on this option is documented in the [example config file](https://github.com/karlstav/cava/blob/master/example_files/config)
+More information en this option es documented in el [example config file](https://github.com/karlstav/cava/blob/master/example_files/config)
 
 ## Estilos
 ```css

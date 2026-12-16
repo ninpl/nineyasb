@@ -2,19 +2,19 @@
 
 Crea y administra notas.
 
-| Opción | Tipo | Default Value                                                                   | Descripción |
+| Opción | Tipo | Predeterminado                                                                   | Descripción |
 | --------------------- | -------- | -----------------------------------------                                       | --------------------------------------------------------------------------------------------------------------------------                      |
-| `label`               | String   | `<span>\udb82\udd0c</span> {count}`                                             | Primary label template, supports the `{count}` placeholder which is replaced with the number of notes.                                          |
-| `label_alt`           | String   | `{count} notes`                                                                 | Alternative label format used when switching widget modes.                                                                                      |
+| `label`               | String   | `<span>\udb82\udd0c</span> {count}`                                             | Plantilla de la etiqueta principal. Admite `{count}`, que se sustituye por la cantidad de notas.                                          |
+| `label_alt`           | String   | `{count} notes`                                                                 | Formato alternativo que se muestra al cambiar el modo del widget.                                                                                      |
 | `class_name`          | String   | `""`                                                                            | Clase CSS adicional del widget.                                                                                                       |
-| `data_path`           | String   | `""`                                                                            | Custom path to JSON file for storing notes. Leave empty to use default location (`~/.config/yasb/notes.json`). Supports `~` for home directory. |
-| `start_floating`      | Boolean  | `false`                                                                         | Whether the menu should start in floating mode.                                                                                                 |
-| `paste_plain_text`    | Boolean  | `false`                                                                         | If true, the widget will paste plain text from the clipboard by default, while Shift+Ctrl+V will paste rich text.                               |
-| `enter_to_add_note`   | Boolean  | `true`                                                                          | If true, pressing Enter in the input field will add a new note and Shift+Enter will add a new line.                                             |
-| `menu`                | Dict     | [Ver más abajo](#menu-options) | Popup menu settings. See details below.                                                                                                         |
-| `icons`               | Dict     | [Ver más abajo](#icons-options) | Icons used within the widget. See details below.                                                                                                |
+| `data_path`           | String   | `""`                                                                            | Ruta personalizada al archivo JSON donde se guardan las notas. Déjala vacía para usar la ruta predeterminada (`~/.config/yasb/notes.json`). Admite `~` para indicar la carpeta personal. |
+| `start_floating`      | Boolean  | `false`                                                                         | Indica si el menú se abre en modo flotante.                                                                                                 |
+| `paste_plain_text`    | Boolean  | `false`                                                                         | Si es `true`, el widget pega texto sin formato del portapapeles de manera predeterminada; usa `Mayús+Ctrl+V` para pegar texto enriquecido.                               |
+| `enter_to_add_note`   | Boolean  | `true`                                                                          | Si es `true`, al pulsar Intro en el campo de entrada se añade una nota y con `Mayús+Intro` se inserta una línea nueva.                                             |
+| `menu`                | Dict     | [Ver más abajo](#menu-options) | Ajustes del menú emergente. Consulta los detalles más abajo.                                                                                                         |
+| `icons`               | Dict     | [Ver más abajo](#icons-options) | Iconos que usa el widget. Consulta los detalles más abajo.                                                                                                |
 | `keybindings`         | List     | `[]`                                                                            | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                                                                             |
-| `callbacks`           | Dict     | [Ver más abajo](#callbacks) | Maps mouse actions to widget functions (e.g., toggling the menu or label).                                                                      |
+| `callbacks`           | Dict     | [Ver más abajo](#callbacks) | Asigna acciones del ratón a funciones del widget (por ejemplo, mostrar el menú o cambiar la etiqueta).                                                                      |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -31,7 +31,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu`: abre o cierra el menú emergente.
 - `update_label`: actualiza la etiqueta ahora.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
@@ -39,31 +39,32 @@ Acciones disponibles:
 <a id="menu-options"></a>
 ## Opciones del menú
 
-| Opción | Tipo | Default Value   | Descripción |
+| Opción | Tipo | Predeterminado   | Descripción |
 | --------------------- | ---------- | --------------- | ---------------------------------------------------------------------------------------------- |
-| `blur`                | Boolean    | `true`          | Enables a blur effect in the menu popup.                                                       |
-| `round_corners`       | Boolean    | `true`          | If `true`, the menu has rounded corners.                                                       |
-| `round_corners_type`  | String     | `"normal"`      | Determines the corner style; allowed values are `normal` and `small`.                          |
-| `border_color`        | String     | `"System"`      | Sets the border color for the menu.                                                            |
-| `alignment`           | String     | `"right"`       | Horizontal alignment of the menu relative to the widget (e.g., left, right, center).           |
-| `direction`           | String     | `"down"`        | Direction in which the menu opens.                                                             |
-| `offset_top`          | Integer    | `6`             | Vertical offset for fine positioning of the menu.                                              |
-| `offset_left`         | Integer    | `0`             | Horizontal offset for fine positioning.                                                        |
-| `show_date_time`      | Boolean    | `true`          | Indicates whether to display the note’s timestamp.                                             |
+| `blur`                | Boolean    | `true`          | Activa el efecto de desenfoque en el menú emergente.                                                       |
+| `round_corners`       | Boolean    | `true`          | Si es `true`, el menú tiene las esquinas redondeadas.                                                       |
+| `round_corners_type`  | String     | `"normal"`      | Determines el corner style; allowed values son `normal` y `small`.                          |
+| `border_color`        | String     | `"System"`      | Sets el border color para el menu.                                                            |
+| `alignment`           | String     | `"right"`       | Horizontal alignment of el menu relative to el widget (e.g., left, right, center).           |
+| `direction`           | String     | `"down"`        | Direction in which el menu opens.                                                             |
+| `offset_top`          | Integer    | `6`             | Vertical offset para fine positioning of el menu.                                              |
+| `offset_left`         | Integer    | `0`             | Horizontal offset para fine positioning.                                                        |
+| `show_date_time`      | Boolean    | `true`          | Indicates whether to display el note’s timestamp.                                             |
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
-| Opción | Tipo | Default Value    | Descripción |
+| Opción | Tipo | Predeterminado    | Descripción |
 | --------------------- | ---------- | ---------------  | ---------------------------------------------------------------------------------------------- |
 | `note`                | String     | `"\ue70b"`      | Icon representing a note.                                                                      |
-| `delete`              | String     | `"\ue74d"`      | Icon used for the delete action.                                                               |
-| `copy`                | String     | `"\ue8c8"`      | Icon for copying text.                                                                         |
+| `delete`              | String     | `"\ue74d"`      | Icon used para el delete action.                                                               |
+| `copy`                | String     | `"\ue8c8"`      | Icon para copying text.                                                                         |
 | `float_on`            | String     | `"\ue922"`      | Icon shown when floating can be enabled.                                                       |
 | `float_off`           | String     | `"\ue923"`      | Icon shown when floating can be disabled.                                                      |
-| `close`               | String     | `"\ue8bb"`      | Icon for the close button in the header.                                                       |
+| `close`               | String     | `"\ue8bb"`      | Icon para el close button in el header.                                                       |
 
 > [!IMPORTANT]
-> This widget will save notes in JSON format in `.config/yasb/notes.json`. You can just backup this file to save your notes and restore them later.
+> Este widget guarda las notas en formato JSON en `.config/yasb/notes.json`. Puedes hacer una copia de seguridad de este archivo para conservarlas y restaurarlas más adelante.
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -100,30 +101,30 @@ notes:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label** Primary label template. It can include the `{count}` placeholder, which is dynamically replaced with the number of notes.
-- **label_alt** Alternative label format used when switching modes.
-- **class_name** Clase CSS adicional del widget. This allows for custom styling.
-- **data_path** Optional custom path to the JSON file where notes are stored. If empty or not specified, uses the default location (`~/.config/yasb/notes.json`). Supports `~` for home directory expansion (e.g., `~/Documents/my-notes.json` or `C:/Users/YourName/my-notes.json`).
-- **enter_to_add_note** If true, pressing Enter in the input field will add a new note and Shift+Enter will add a new line. If false it's reversed.
-- **paste_plain_text** If true, the widget will paste plain text from the clipboard by default, while Shift+Ctrl+V will paste rich text. If false it's reversed
-- **start_floating** If true, the menu will start in floating mode.
-- **menu** Settings for the popup menu displayed when interacting with notes:
-  - **blur**: Enables a blur effect in the menu.
-  - **round_corners**: If true, the menu is displayed with rounded corners.
-  - **round_corners_type**: Determines the corner style. Allowed values are `normal` and `small`.
-  - **border_color**: Color for the menu border.
-  - **alignment**: The horizontal alignment of the menu relative to the widget.
-  - **direction**: The direction in which the menu opens (typically "down").
-  - **offset_top** and **offset_left**: Numeric offsets for fine control of the menu’s position.
-  - **show_date_time**: Indicates whether the note’s timestamp is displayed.
-- **icons** Defines the icons used within the widget:
+- **label**: Plantilla de la etiqueta principal. Puede incluir `{count}`, que se sustituye dinámicamente por el número de notas.
+- **label_alt**: Formato alternativo que se usa al cambiar de modo.
+- **class_name**: Clase CSS adicional para aplicar estilos personalizados al widget.
+- **data_path**: Ruta personalizada opcional del archivo JSON donde se guardan las notas. Si está vacía o no se indica, se usa la ubicación predeterminada (`~/.config/yasb/notes.json`). Admite `~` para indicar la carpeta personal, por ejemplo `~/Documents/my-notes.json` o `C:/Users/YourName/my-notes.json`.
+- **enter_to_add_note**: Si es `true`, la tecla Intro añade una nota y Mayús+Intro inserta una línea nueva. Si es `false`, el comportamiento se invierte.
+- **paste_plain_text**: Si es `true`, el widget pega texto sin formato de forma predeterminada; usa Mayús+Ctrl+V para pegar texto enriquecido. Si es `false`, el comportamiento se invierte.
+- **start_floating**: Si es `true`, el menú se abre inicialmente en modo flotante.
+- **menu**: Ajustes del menú emergente que se muestra al interactuar con las notas:
+  - **blur**: Activa el efecto de desenfoque del menú.
+  - **round_corners**: Indica si el menú tiene esquinas redondeadas.
+  - **round_corners_type**: Estilo de las esquinas (`normal` o `small`).
+  - **border_color**: Color del borde del menú.
+  - **alignment**: Alineación horizontal del menú respecto al widget.
+  - **direction**: Dirección de apertura del menú (normalmente `down`).
+  - **offset_top** y **offset_left**: Desplazamientos numéricos para ajustar la posición del menú.
+  - **show_date_time**: Indicates whether el note’s timestamp es displayed.
+- **icons** Defines el icons used within el widget:
   - **note**: Icon representing a note.
-  - **delete**: Icon used for the delete action.
-  - **copy**: Icon for copying text.
+  - **delete**: Icon used para el delete action.
+  - **copy**: Icon para copying text.
   - **float_on**: Icon shown when floating can be enabled.
   - **float_off**: Icon shown when floating can be disabled.
-  - **close**: Icon for the close button in the header.
-- **keybindings** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
+  - **close**: Icon para el close button in el header.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
 ## Estilos disponibles

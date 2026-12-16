@@ -31,8 +31,8 @@ class QuickActionsSectionConfig(CustomBaseModel):
         ControlCenterActionConfig(id="toggle_dnd", label="Do Not Disturb", icon="\uf285"),
         ControlCenterActionConfig(id="toggle_theme", label="Dark Mode", icon="\ue708"),
         ControlCenterActionConfig(id="touch_keyboard", label="Keyboard", icon="\ue765"),
-        ControlCenterActionConfig(id="toggle_mute", label="Mute", icon="\ue74f"),
-        ControlCenterActionConfig(id="toggle_mic_mute", label="Mic Mute", icon="\uf12e"),
+        ControlCenterActionConfig(id="toggle_mute", label="Silenciar", icon="\ue74f"),
+        ControlCenterActionConfig(id="toggle_mic_mute", label="Silenciar micrófono", icon="\uf12e"),
         ControlCenterActionConfig(id="screenshot", label="Screenshot", icon="\ue91b"),
     ]
 
@@ -63,8 +63,8 @@ class SlidersSectionConfig(CustomBaseModel):
 
 class PowerSectionConfig(CustomBaseModel):
     show: bool = True
-    power_plan_title: str = "Power Plan"
-    power_mode_title: str = "Power Mode"
+    power_plan_title: str = "Plan de energía"
+    power_mode_title: str = "Modo de energía"
     button_menu_icon: str = "\ue76c"
 
 

@@ -176,7 +176,7 @@ class WiFiWorker(QThread):
         for connection in connections:
             if connection.get_network_connectivity_level() == NetworkConnectivityLevel.INTERNET_ACCESS:
                 return connection.profile_name
-        return "Disconnected"
+        return "Desconectado"
 
     def _get_exact_quality(self) -> int:
         """Get exact WiFi quality via WLAN API. Returns -1 if unavailable."""

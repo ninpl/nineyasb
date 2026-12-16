@@ -4,26 +4,27 @@ Temporizador Pomodoro.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|
-| `label`   | string | `\uf252 {remaining}` | The label format for displaying timer information. |
-| `label_alt`   | string | `{session}/{total_sessions} - {remaining}` | Alternative label format that can be toggled. |
+| `label`   | string | `\uf252 {remaining}` | Plantilla de la etiqueta para mostrar la información del temporizador. |
+| `label_alt`   | string | `{session}/{total_sessions} - {remaining}` | Formato alternativo de la etiqueta que se puede activar. |
 | `class_name`      | string  | `""` | Clase CSS adicional del widget. |
-| `work_duration` | integer | `25` | The duration of work sessions in minutes. |
-| `break_duration` | integer | `5` | The duration of regular breaks in minutes. |
-| `long_break_duration` | integer | `15` | The duration of long breaks in minutes. |
-| `long_break_interval` | integer | `4` | Number of work sessions before a long break. |
-| `auto_start_breaks` | boolean | `true` | Automatically start break timer after work session ends. |
-| `auto_start_work` | boolean | `true` | Automatically start work timer after break ends. |
-| `sound_notification` | boolean | `true` | Play sound when a timer finishes. |
-| `show_notification` | boolean | `true` | Show Windows notification when a timer finishes. |
-| `session_target` | integer | `0` | Target number of sessions (0 means unlimited). |
-| `hide_on_break` | boolean | `false` | Hide the widget during break sessions. |
-| `icons` | dict | [Ver más abajo](#icons-options) | Icons used for different timer states. |
+| `work_duration` | integer | `25` | Duración de las sesiones de trabajo, en minutos. |
+| `break_duration` | integer | `5` | Duración de los descansos normales, en minutos. |
+| `long_break_duration` | integer | `15` | Duración de los descansos largos, en minutos. |
+| `long_break_interval` | integer | `4` | Cantidad de sesiones de trabajo antes de un descanso largo. |
+| `auto_start_breaks` | boolean | `true` | Inicia automáticamente el temporizador del descanso al terminar una sesión de trabajo. |
+| `auto_start_work` | boolean | `true` | Inicia automáticamente el temporizador de trabajo al terminar el descanso. |
+| `sound_notification` | boolean | `true` | Reproduce un sonido al terminar el temporizador. |
+| `show_notification` | boolean | `true` | Muestra una notificación de Windows al terminar el temporizador. |
+| `session_target` | integer | `0` | Cantidad de sesiones objetivo (`0` significa que no hay límite). |
+| `hide_on_break` | boolean | `false` | Oculta el widget durante los descansos. |
+| `icons` | dict | [Ver más abajo](#icons-options) | Iconos para los distintos estados del temporizador. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Configure widget interaction callbacks. |
-| `menu` | dict | [Ver más abajo](#menu-options) | Configure the appearance and behavior of the timer menu. |
+| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Configura las acciones de interacción del widget. |
+| `menu` | dict | [Ver más abajo](#menu-options) | Configura el aspecto y el comportamiento del menú del temporizador. |
 | `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -120,55 +121,55 @@ pomodoro:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: Format for displaying timer information. Available variables: `{remaining}`, `{elapsed}`, `{session}`, `{total_sessions}`, `{status}`, `{icon}`.
-  - `{remaining}` - Time left in the current phase (work or break), counting down. Example: `24:15`
-  - `{elapsed}` - Total accumulated **work** time across all completed sessions plus the current work session progress. Break time is excluded. Holds steady during breaks. Example: after 2 full 25-min sessions and 10 min into the 3rd -> `01:00:00`
+- **label**: Format para mostrar timer information. Available variables: `{remaining}`, `{elapsed}`, `{session}`, `{total_sessions}`, `{status}`, `{icon}`.
+  - `{remaining}` - Time left in el current phase (work o break), counting down. Example: `24:15`
+  - `{elapsed}` - Total accumulated **work** time across all completed sessions plus el current work session progress. Break time es excluded. Holds steady during breaks. Example: after 2 full 25-min sessions y 10 min into el 3rd -> `01:00:00`
   - `{session}` - Current session number (1-based).
-  - `{total_sessions}` - Target number of sessions, or `∞` if unlimited (`session_target: 0`).
-  - `{status}` - Current timer state: `Work`, `Break`, or `Paused`.
-  - `{icon}` - Icon for the current state, as configured in the `icons` option.
-- **label_alt**: Alternative label format that can be toggled with right-click (or configured callback). Supports the same variables as `label`.
-- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
-- **work_duration**: The duration of work sessions in minutes (minimum 1).
-- **break_duration**: The duration of regular breaks in minutes (minimum 1).
-- **long_break_duration**: The duration of long breaks in minutes (minimum 1).
-- **long_break_interval**: Number of work sessions before taking a long break (minimum 1).
-- **auto_start_breaks**: Automatically start break timer when work session ends.
-- **auto_start_work**: Automatically start work timer when break ends.
-- **sound_notification**: Play a sound notification when timer finishes.
-- **show_notification**: Display a Windows notification when timer finishes.
-- **session_target**: Target number of completed sessions (0 means unlimited).
-- **hide_on_break**: Hide the widget during break sessions.
-- **icons**: Customize icons used for different timer states.
-    - **work**: Icon for work sessions.
-    - **break**: Icon for break sessions.
-    - **paused**: Icon for paused timer.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
-- **menu**: Configure the appearance and behavior of the timer menu including the circular progress indicator.
-    - **blur:** Whether to enable blur effect.
-    - **round_corners:** Whether to round corners.
-    - **round_corners_type:** Type of rounding ("Normal", "Small").
-    - **border_color:** Border color ("System", None, "Hex Color").
-    - **alignment:** Alignment of the menu (left, right, center).
-    - **direction:** Direction of the menu (up, down).
-    - **offset_top:** Top offset for the menu.
-    - **offset_left:** Left offset for the menu.
-    - **circle_background_color:** Background color of the circular progress indicator.
-    - **circle_work_progress_color:** Color of the work progress in the circular indicator.
-    - **circle_break_progress_color:** Color of the break progress in the circular indicator.
-    - **circle_thickness:** Thickness of the circular progress indicator.
-    - **circle_size:** Size of the circular progress indicator.
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
+  - `{total_sessions}` - Target number of sessions, o `∞` if unlimited (`session_target: 0`).
+  - `{status}` - Current timer state: `Work`, `Break`, o `Paused`.
+  - `{icon}` - Icon para el current state, as configured in el `icons` option.
+- **label_alt**: Formato alternativo de la etiqueta que se activa con el clic derecho (o mediante la acción configurada). Admite las mismas variables que `label`.
+- **class_name**: Clase CSS adicional para aplicar estilos personalizados al widget.
+- **work_duration**: Duración de las sesiones de trabajo en minutos (mínimo: 1).
+- **break_duration**: Duración de los descansos normales en minutos (mínimo: 1).
+- **long_break_duration**: Duración de los descansos largos en minutos (mínimo: 1).
+- **long_break_interval**: Número de sesiones de trabajo antes de tomar un descanso largo (mínimo: 1).
+- **auto_start_breaks**: Inicia automáticamente el temporizador del descanso cuando termina una sesión de trabajo.
+- **auto_start_work**: Inicia automáticamente el temporizador de trabajo cuando termina un descanso.
+- **sound_notification**: Reproduce una notificación sonora cuando termina el temporizador.
+- **show_notification**: Muestra una notificación de Windows cuando termina el temporizador.
+- **session_target**: Número objetivo de sesiones completadas (0 significa ilimitadas).
+- **hide_on_break**: Oculta el widget durante los descansos.
+- **icons**: Personaliza los iconos de los distintos estados del temporizador.
+    - **work**: Icono de las sesiones de trabajo.
+    - **break**: Icono de las sesiones de descanso.
+    - **paused**: Icono del temporizador pausado.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones disponibles](#available-callbacks).
+- **menu**: Configura la apariencia y el comportamiento del menú del temporizador, incluido el indicador circular de progreso.
+    - **blur:** Activa el efecto de desenfoque.
+    - **round_corners:** Activa las esquinas redondeadas.
+    - **round_corners_type:** Tipo de redondeado (`Normal` o `Small`).
+    - **border_color:** Color del borde (`System`, `None` o hexadecimal).
+    - **alignment:** Alineación del menú (`left`, `right` o `center`).
+    - **direction:** Dirección de apertura (`up` o `down`).
+    - **offset_top:** Desplazamiento superior del menú.
+    - **offset_left:** Desplazamiento izquierdo del menú.
+    - **circle_background_color:** Color de fondo del indicador circular.
+    - **circle_work_progress_color:** Color del progreso de trabajo en el indicador circular.
+    - **circle_break_progress_color:** Color del progreso del descanso en el indicador circular.
+    - **circle_thickness:** Grosor del indicador circular.
+    - **circle_size:** Tamaño del indicador circular.
+- **progress_bar**: Diccionario con los ajustes de la barra de progreso. Incluye:
+  - **enabled**: Indica si la barra de progreso está activada.
+  - **progress_type**: Tipo de barra: `"circular"`, `"linear_horizontal"` o `"linear_vertical"`.
+  - **position**: Posición de la barra: `"left"` o `"right"`.
+  - **size**: Longitud de la barra (o diámetro si es circular). El mínimo es 1 y el máximo, 200.
+  - **thickness**: Grosor de la barra. El mínimo es 1 y el máximo, 100.
+  - **radius**: Radio de las esquinas de la barra lineal. El mínimo es 0 y el máximo, 100.
+  - **color**: Color de la barra. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra.
+  - **animation**: Indica si se activa la transición suave del valor de la barra de progreso.
 
 <a id="available-callbacks"></a>
 ## Acciones disponibles
@@ -183,10 +184,10 @@ callbacks:
 
 Acciones disponibles:
 
-- **toggle_timer**: Start or pause the timer.
-- **reset_timer**: Reset the current timer.
-- **toggle_label**: Switch between main and alternative label format.
-- **toggle_menu**: Show the timer management menu.
+- **toggle_timer**: Start o pause el timer.
+- **reset_timer**: Reset el current timer.
+- **toggle_label**: Switch between main y alternative label format.
+- **toggle_menu**: Show el timer management menu.
 
 
 ## Estilos disponibles

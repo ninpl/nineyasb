@@ -4,17 +4,17 @@ Muestra espacios de trabajo recientes de VS Code.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|
-| `label`             | string  | `'<span>\udb82\ude1e</span>'` | The format string for the widget. |
-| `label_alt`         | string  | `'<span>\udb82\ude1e</span> recents'` | The alternative format string for the widget. |
-| `menu_title`         | string  | `<span style='font-weight:bold'>VS code</span> recents` | The title of the menu. |
-| `icons` | dict | `{'folder': '\uf114', 'file': '\uf016', 'remote': ''}` | The icons for folders, files, and remote sessions. Setting any icon to `""` will hide it. |
-| `truncate_to_root_dir` | bool    | `false`                        | Whether to truncate the path to the projects root directory. |
-| `max_number_of_folders` | int | `30` | The maximum number of folders to display in the menu. |
-| `max_number_of_files` | int | `30` | The maximum number of files to display in the menu. |
-| `state_storage_path` | string | `''` | Absolute path to the folder containing editor data, examples are shown below. |
-| `modified_date_format` | string | `'Date modified: %Y-%m-%d %H:%M'` | The format for the modified date of the files and folders. |
-| `cli_command` | string | `'code'` | The CLI command to execute when a workspace is clicked, doesn't need to contain folder name. For example, `code`, `windsurf`. |
-| `menu`              | dict    | [Ver más abajo](#menu-options) | Menu settings for the widget. |
+| `label`             | string  | `'<span>\udb82\ude1e</span>'` | Formato de texto del widget. |
+| `label_alt`         | string  | `'<span>\udb82\ude1e</span> recents'` | El formato alternativo del widget. |
+| `menu_title`         | string  | `<span style='font-weight:bold'>VS code</span> recents` | Título del menú. |
+| `icons` | dict | `{'folder': '\uf114', 'file': '\uf016', 'remote': ''}` | Iconos para carpetas, archivos y sesiones remotas. Si el valor de un icono es `""`, se oculta. |
+| `truncate_to_root_dir` | bool    | `false`                        | Indica si se recorta la ruta hasta la carpeta raíz del proyecto. |
+| `max_number_of_folders` | int | `30` | Cantidad máxima de carpetas que se muestran en el menú. |
+| `max_number_of_files` | int | `30` | Cantidad máxima de archivos que se muestran en el menú. |
+| `state_storage_path` | string | `''` | Ruta absoluta a la carpeta que contiene los datos del editor. Consulta los ejemplos más abajo. |
+| `modified_date_format` | string | `'Date modified: %Y-%m-%d %H:%M'` | Formato de la fecha de modificación de los archivos y carpetas. |
+| `cli_command` | string | `'code'` | Comando de la CLI que se ejecuta al seleccionar un espacio de trabajo. No es necesario incluir el nombre de la carpeta. Por ejemplo: `code` o `windsurf`. |
+| `menu`              | dict    | [Ver más abajo](#menu-options) | Ajustes del menú del widget. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 | `callbacks` | dict | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget. |
 
@@ -33,7 +33,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu` - Open o close el popup menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -84,19 +84,19 @@ vscode:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the widget.
-- **label_alt:** The alternative format string for the widget.
-- **menu_title:** The title of the menu.
-- **icons:** The icons for the folders, files, and remote sessions (WSL/SSH). Setting any icon string to `""` (empty) acts as a hide option.
-- **truncate_to_root_dir:** Whether to truncate the path to the projects root directory. Example `C:\Users\user\Documents\Projects\ProjectName` will be truncated to `ProjectName`.
-- **max_number_of_folders:** The maximum number of folders to display in the menu.
-- **max_number_of_files:** The maximum number of files to display in the menu (set to 0 if you only want folders).
-- **max_field_size:** *Deprecated (ignored).* Previously used to limit path string length before truncation. It is now handled dynamically and natively using font-aware elision (`...` suffix).
-- **state_storage_path:** Absolute path to the folder containing editor data. For example, `C:\Users\user\.vscode-shared\sharedStorage\state.vscdb` for Visual Studio Code, `C:\Users\user\AppData\Roaming\Windsurf\User\globalStorage\state.vscdb` for Windsurf, etc. If left empty, it will use the default VSCode path.
-- **modified_date_format:** The date format for the modified date of the files and folders. It uses Python's `strftime` format. For example, '%Y-%m-%d %H:%M' for `2025-06-01 12:00`.
-- **cli_command:** The cli command to execute when a workspace is clicked, doesn't need to contain folder name. For example, `code`, `windsurf`.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Formato de texto del widget.
+- **label_alt:** El formato alternativo del widget.
+- **menu_title:** Título del menú.
+- **icons:** Iconos de carpetas, archivos y sesiones remotas (WSL/SSH). Si se establece una cadena vacía (`""`), se oculta el icono correspondiente.
+- **truncate_to_root_dir:** Indica si se recorta la ruta hasta la carpeta raíz del proyecto. Por ejemplo, `C:\Users\user\Documents\Projects\ProjectName` se mostrará como `ProjectName`.
+- **max_number_of_folders:** Cantidad máxima de carpetas que se muestran en el menú.
+- **max_number_of_files:** Número máximo de archivos que se muestran en el menú (usa `0` para mostrar solo carpetas).
+- **max_field_size:** Obsoleto (se ignora). Antes limitaba la longitud de las rutas; ahora estas se recortan dinámicamente según la fuente y se añade `...`.
+- **state_storage_path:** Ruta absoluta de la carpeta que contiene los datos del editor. Por ejemplo: `C:\Users\user\.vscode-shared\sharedStorage\state.vscdb` para Visual Studio Code o `C:\Users\user\AppData\Roaming\Windsurf\User\globalStorage\state.vscdb` para Windsurf. Si se deja vacía, se usa la ruta predeterminada de VS Code.
+- **modified_date_format:** Formato de fecha de modificación de archivos y carpetas. Utiliza el formato `strftime` de Python. Por ejemplo, `%Y-%m-%d %H:%M` produce `2025-06-01 12:00`.
+- **cli_command:** Comando de consola que se ejecuta al hacer clic en un espacio de trabajo; no es necesario incluir el nombre de la carpeta. Por ejemplo, `code` o `windsurf`.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 ## Estilos del widget
 ```css
@@ -122,7 +122,8 @@ vscode:
 .vscode-menu .no-recent {}
 ```
 
-## Ejemplo de estilos for the Visual Studio Code Widget
+<a id="ejemplo-de-estilos-for-the-visual-studio-code-widget"></a>
+## Ejemplo de estilos para el widget de Visual Studio Code
 
 ```css
 .vscode-widget .icon {

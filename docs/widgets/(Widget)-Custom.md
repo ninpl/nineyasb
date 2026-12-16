@@ -1,19 +1,19 @@
-# Configuración del widget: Custom
+# Configuración del widget: Personalizado
 
 Permite crear widgets personalizados.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`         | string  | Required                                | The format string for data, for example `"{data}"` |
-| `label_alt`     | string  | `""`    | The alternative format string. |
-| `label_max_length`          | int     | `None`                                                                     | The maximum length of the label. |
-| `label_placeholder` | string  | `"Loading..."`                                                          | Placeholder text when data is not available. |
-| `tooltip`       | boolean | `false`                                                                | Whether to show the tooltip on hover. |
-| `tooltip_label` | string  | `None`                                                                 | Custom format string for the tooltip. If not specified, shows raw data. |
-| `class_name`    | string  | Required                                                      | The CSS class name for the widget. |
-| `exec_options`  | dict    | [Ver más abajo](#exec-options) | Execution options for custom widget. |
+| `label`         | string  | Required                                | Plantilla de texto para los datos; por ejemplo, `"{data}"`. |
+| `label_alt`     | string  | `""`    | Plantilla alternativa de texto. |
+| `label_max_length`          | int     | `None`                                                                     | Longitud máxima de la etiqueta. |
+| `label_placeholder` | string  | `"Loading..."`                                                          | Texto provisional que se muestra cuando los datos no están disponibles. |
+| `tooltip`       | boolean | `false`                                                                | Si se debe mostrar el tooltip al pasar el cursor. |
+| `tooltip_label` | string  | `None`                                                                 | Plantilla personalizada para la ayuda emergente. Si no se especifica, muestra los datos sin formato. |
+| `class_name`    | string  | Required                                                      | El nombre de clase CSS del widget. |
+| `exec_options`  | dict    | [Ver más abajo](#exec-options) | Opciones de ejecución del widget personalizado. |
 | `keybindings`   | list    | `[]`                                                                   | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events. |
+| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Acciones asociadas a eventos del ratón. |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -30,11 +30,12 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `exec_custom` - Run the command from `exec_options` now.
+- `exec_custom`: ejecuta ahora el comando definido en `exec_options`.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Exec Options
+<a id="exec-options"></a>
+## Opciones de ejecución
 
 La opción `exec_options` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -106,23 +107,23 @@ weather:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: (Required) The format string.
-- **label_alt**: The alternative format string. Default is `""`.
-- **label_placeholder**: Placeholder text when data is not available. Default is `"Loading..."`.
-- **label_max_length**: The maximum length of the label. Minimum value is 1. Default is `None`.
-- **tooltip**: Whether to show the tooltip on hover. Default is `false`.
-- **tooltip_label**: Custom format string for the tooltip. Use `{data}` to reference the command output data. If not specified, shows the raw data representation (JSON for dict, string for other types).
-- **class_name**: (Required) The CSS class name for the widget.
-- **exec_options**: A dictionary specifying the execution options. The keys are:
-  - **run_cmd**: The command or executable path to run. Put double quotes around a path or argument that contains spaces, for example `run_cmd: '"C:\Program Files\Tool\tool.exe" --json'`. Default is `None`.
-  - **run_once**: (boolean) If set to `true`, the command runs only once on startup and the repeat interval timer is disabled. Default is `false`.
-  - **run_interval**: The repeat execution interval in milliseconds. Must be `0` or greater. Default is `120000` (2 minutes).
-  - **return_format**: The format expected from the command output, either `"json"` or `"string"`. Default is `"json"`.
-  - **hide_empty**: (boolean) If true, the widget hides itself when the output is empty or parsing fails. Default is `false`.
-  - **use_shell**: (boolean) Whether to run the command inside a system shell. Default is `true`.
-  - **encoding**: (string) Custom character encoding to decode the output (e.g., `utf-8`, `cp1252`). Default is `None`.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label**: (Obligatorio) Plantilla de formato del texto.
+- **label_alt**: Plantilla alternativa de texto. El valor predeterminado es `""`.
+- **label_placeholder**: Texto provisional que se muestra mientras los datos no están disponibles. El valor predeterminado es `"Loading..."`.
+- **label_max_length**: Longitud máxima de la etiqueta. El valor mínimo es 1. El valor predeterminado es `None`.
+- **tooltip**: Indica si se muestra una ayuda emergente al pasar el cursor. El valor predeterminado es `false`.
+- **tooltip_label**: Plantilla personalizada para la ayuda emergente. Usa `{data}` para insertar la salida del comando. Si no se especifica, muestra la representación sin procesar (JSON para diccionarios o texto para otros valores).
+- **class_name**: (Obligatorio) Nombre de clase CSS del widget.
+- **exec_options**: Diccionario que define las opciones de ejecución:
+  - **run_cmd**: Comando o ruta del ejecutable. Usa comillas para las rutas o argumentos que contengan espacios. Por ejemplo: `run_cmd: '"C:\Program Files\Tool\tool.exe" --json'`. El valor predeterminado es `None`.
+  - **run_once**: Valor booleano. Si es `true`, el comando se ejecuta una sola vez al inicio y se desactiva el temporizador de repetición. Predeterminado: `false`.
+  - **run_interval**: Intervalo de repetición en milisegundos. Debe ser `0` o superior. Predeterminado: `120000` (2 minutos).
+  - **return_format**: Formato esperado de la salida: `"json"` o `"string"`. Predeterminado: `"json"`.
+  - **hide_empty**: Valor booleano. Si es `true`, el widget se oculta cuando la salida está vacía o no se puede analizar. Predeterminado: `false`.
+  - **use_shell**: Valor booleano. Indica si el comando se ejecuta dentro del intérprete de comandos del sistema. Predeterminado: `true`.
+  - **encoding**: Codificación de caracteres personalizada para interpretar la salida (por ejemplo, `utf-8` o `cp1252`). Predeterminado: `None`.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 ## Ejemplo de estilos
 ```css

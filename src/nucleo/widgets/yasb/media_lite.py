@@ -274,7 +274,7 @@ class MediaWidget(BaseWidget):
         self._volume_icon = self.volume_hover.icon
         self.app_volume_slider = self.volume_hover.deslizador
         self.app_volume_slider.valueChanged.connect(self._on_app_volume_slider_changed)
-        self._set_tip(self.volume_hover, "Mute")
+        self._set_tip(self.volume_hover, "Silenciar")
         header.addWidget(self.volume_hover, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         header.addStretch(1)
 
@@ -988,7 +988,7 @@ class MediaWidget(BaseWidget):
             self._volume_icon.setProperty("class", "volume-button muted" if is_muted else "volume-button")
             actualizar_estilo_widget(self._volume_icon)
             if es_qobject_valido(self.volume_hover):
-                self._set_tip(self.volume_hover, "Unmute" if is_muted else "Mute")
+                self._set_tip(self.volume_hover, "Activar sonido" if is_muted else "Silenciar")
                 self.volume_hover.setCursor(Qt.CursorShape.PointingHandCursor)
         except Exception as e:
             logger.error("Failed to update volume icon: %s", e)

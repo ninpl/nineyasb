@@ -25,6 +25,12 @@ from nucleo.widgets.servicios.weather.widgets import (
 )
 
 
+MESES_ES = (
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+)
+
+
 class WeatherWidget(BaseWidget):
     validation_schema = WeatherWidgetConfig
 
@@ -37,7 +43,7 @@ class WeatherWidget(BaseWidget):
         self._api_key = config.api_key if config.api_key != "env" else os.getenv("YASB_WEATHER_API_KEY")
 
         if not self._api_key or not self._location:
-            logging.error("API key or location is missing. Please provide a valid API key and location.")
+            logging.error("Falta la clave de API o la ubicación. Indica una clave de API y una ubicación válidas.")
             self.hide()
             return
 
@@ -71,7 +77,7 @@ class WeatherWidget(BaseWidget):
         self.build_widget_label(
             self._label_content,
             self._label_alt_content,
-            label_placeholder="weather update...",
+            label_placeholder="Actualizando el tiempo...",
             hide_icons=True,
         )
         self.register_callback("toggle_label", self._toggle_label)
@@ -206,7 +212,7 @@ class WeatherWidget(BaseWidget):
 
         today_label2 = QLabel(
             f"{self._weather_data['{alert_title}']}"
-            f"{'<br>Alert expires ' + self._weather_data['{alert_end_date}'] if self._weather_data['{alert_end_date}'] else ''}"
+            f"{'<br>La alerta caduca el ' + self._weather_data['{alert_end_date}'] if self._weather_data['{alert_end_date}'] else ''}"
             f"<br>{self._weather_data['{alert_desc}']}"
         )
         today_label2.setProperty("class", "label alert")
@@ -274,7 +280,7 @@ class WeatherWidget(BaseWidget):
                 name = self._weather_data[f"{{day{i}_name}}"]
                 min_temp = self._weather_data[f"{{day{i}_min_temp}}"]
                 max_temp = self._weather_data[f"{{day{i}_max_temp}}"]
-            row_day_label = QLabel(f"{name}\nMin: {min_temp}\nMax: {max_temp}", frame_day)
+            row_day_label = QLabel(f"{name}\nMín.: {min_temp}\nMáx.: {max_temp}", frame_day)
             row_day_label.setProperty("class", "label")
 
             # Create the icon label and pixmap
@@ -379,7 +385,7 @@ class WeatherWidget(BaseWidget):
 
         if self.config.tooltip:
             tooltip = (
-                f"<strong>{self._weather_data['{location}']}</strong><br><br>Temperature<br>"
+                f"<strong>{self._weather_data['{location}']}</strong><br><br>Temperatura<br>"
                 f"Mín. {self._weather_data['{min_temp}']} / Máx. {self._weather_data['{max_temp}']}"
             )
 
@@ -393,7 +399,7 @@ class WeatherWidget(BaseWidget):
                         precip.append(f"Lluvia {rain}")
                     if float(snow.rstrip("%")) > 0:
                         precip.append(f"Nieve {snow}")
-                    tooltip += f"<br><br>Precipitation<br>{' / '.join(precip)}"
+                    tooltip += f"<br><br>Precipitación<br>{' / '.join(precip)}"
             except (ValueError, KeyError) as e:
                 logging.debug("Could not parse precipitation for tooltip: %s", e)
 
@@ -432,13 +438,13 @@ class WeatherWidget(BaseWidget):
 
     def _format_date_string(self, date_str: str):
         date_obj = datetime.strptime(date_str, "%Y-%m-%d")
-        return date_obj.strftime("%B %d")
+        return f"{date_obj.day} de {MESES_ES[date_obj.month - 1]}"
 
     def _format_alert_datetime(self, iso_datetime: str | None):
         if iso_datetime is None:
-            return "Unknown"
+            return "Desconocido"
         dt = datetime.fromisoformat(iso_datetime)
-        return dt.strftime("%B %d, %Y at %H:%M")
+        return f"{dt.day} de {MESES_ES[dt.month - 1]} de {dt.year} a las {dt:%H:%M}"
 
     def _format_temp(self, temp_f: float, temp_c: float) -> str:
         temp = temp_f if self.config.units == "imperial" else temp_c
@@ -526,7 +532,7 @@ class WeatherWidget(BaseWidget):
                 "{localtime}": location.localtime,
                 "{conditions}": conditions_data,
                 "{condition_text}": weather_text,
-                "{is_day}": "Day" if current.is_day else "Night",
+                "{is_day}": "Día" if current.is_day else "Noche",
                 # Icons
                 "{icon}": weather_icon_string,
                 "{icon_class}": weather_icon_string,
@@ -623,19 +629,19 @@ def get_weather(code: int, day: bool) -> tuple[str, str]:
     time = "Day" if day else "Night"
     if code in sunny_codes:
         if day:
-            return "sunnyDay", "Sunny"
-        return "clearNight", "Clear"
+            return "sunnyDay", "Soleado"
+        return "clearNight", "Despejado"
     if code in cloudy_codes:
-        return f"cloudy{time}", "Cloudy"
+        return f"cloudy{time}", "Nublado"
     if code in foggy_codes:
-        return f"foggy{time}", "Foggy"
+        return f"foggy{time}", "Con niebla"
     if code in rainy_codes:
-        return f"rainy{time}", "Rainy"
+        return f"rainy{time}", "Lluvioso"
     if code in snowy_codes:
-        return f"snowy{time}", "Snowy"
+        return f"snowy{time}", "Nevado"
     if code in thunderstorm_codes:
-        return f"thunderstorm{time}", "Thunderstorm"
+        return f"thunderstorm{time}", "Tormenta eléctrica"
     if code in blizzard_codes:
-        return f"blizzard{time}", "Blizzard"
+        return f"blizzard{time}", "Ventisca"
 
-    return "default", "Cloudy"
+    return "default", "Nublado"

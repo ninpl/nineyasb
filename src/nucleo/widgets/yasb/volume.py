@@ -105,7 +105,7 @@ class VolumeWidget(BaseWidget):
         if self._slider_tooltip is not None:
             self._slider_tooltip.hide()
             self._slider_tooltip = None
-        if self.config.deslizador_beep:
+        if self.config.slider_beep:
             # Play a beep sound when slider is released
             try:
                 user32.MessageBeep(0)
@@ -214,14 +214,14 @@ class VolumeWidget(BaseWidget):
             toggle_btn.setText(self.config.audio_menu.app_icons.toggle_up)
             toggle_btn.setProperty("class", "toggle-apps expanded")
             if self.config.tooltip:
-                set_tooltip(toggle_btn, "Collapse application volumes")
+                set_tooltip(toggle_btn, "Contraer volúmenes de aplicaciones")
         else:
             target_height = 0
             current_height = container.height()
             toggle_btn.setText(self.config.audio_menu.app_icons.toggle_down)
             toggle_btn.setProperty("class", "toggle-apps")
             if self.config.tooltip:
-                set_tooltip(toggle_btn, "Expand application volumes")
+                set_tooltip(toggle_btn, "Expandir volúmenes de aplicaciones")
 
         actualizar_estilo_widget(toggle_btn)
 
@@ -417,7 +417,7 @@ class VolumeWidget(BaseWidget):
                 self.app_toggle_btn.setProperty("class", "toggle-apps")
                 self.app_toggle_btn.clicked.connect(lambda: self._toggle_app_volumes())
                 if self.config.tooltip:
-                    set_tooltip(self.app_toggle_btn, "Expand application volumes")
+                    set_tooltip(self.app_toggle_btn, "Expandir volúmenes de aplicaciones")
                 slider_row.addWidget(self.app_toggle_btn)
 
         global_layout.addLayout(slider_row)
@@ -565,8 +565,8 @@ class VolumeWidget(BaseWidget):
                 if self.config.icons
                 else ""
             )
-            mute_status, icon_volume, level_volume = None, fallback_icon, "No Device"
-            set_tooltip(self, "No audio device connected.")
+            mute_status, icon_volume, level_volume = None, fallback_icon, "Sin dispositivo"
+            set_tooltip(self, "No hay ningún dispositivo de audio conectado.")
         else:
             try:
                 mute_status = self.volume.GetMute()
@@ -579,7 +579,7 @@ class VolumeWidget(BaseWidget):
 
             except Exception as e:
                 logging.error("Failed to get volume info: %s", e)
-                mute_status, icon_volume, level_volume = None, "", "No Device"
+                mute_status, icon_volume, level_volume = None, "", "Sin dispositivo"
 
         label_options = {"{icon}": icon_volume, "{level}": level_volume}
 
@@ -636,7 +636,7 @@ class VolumeWidget(BaseWidget):
         current_mute_status = volume.GetMute()
         current_volume = round(volume.GetMasterVolumeLevelScalar() * 100)
         if self.config.tooltip:
-            set_tooltip(self, f"Volume {current_volume}% {'(Muted)' if current_mute_status == 1 else ''}")
+            set_tooltip(self, f"Volumen {current_volume}% {'(silenciado)' if current_mute_status == 1 else ''}")
 
         if isinstance(self.config.icons, dict):
             if current_mute_status == 1 and "muted" in self.config.icons:

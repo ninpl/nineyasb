@@ -2,28 +2,29 @@
 
 Muestra el estado de Bluetooth y los dispositivos.
 
-**You only need the minimal config below.** Every option has a built-in default, omit anything you do not want to change. The full example later is a reference of those defaults, not something you must copy into your config.
+**Solo necesitas la configuración mínima de abajo.** Todas las opciones tienen un valor predeterminado; omite las que no quieras cambiar. El ejemplo completo posterior sirve como referencia de esos valores y no hace falta copiarlo en tu configuración.
 
-**Icons:** Default icon glyphs (bar `icons`, popup `device_icons`, battery, scan) use **Segoe Fluent Icons**. Set `font-family: 'Segoe Fluent Icons'` in CSS for those elements, or override the icon strings in config if you prefer another icon font.
+**Iconos:** Los glifos predeterminados (iconos de la barra, `icons`, `device_icons` de la ventana emergente, batería y búsqueda) usan **Segoe Fluent Icons**. Define `font-family: 'Segoe Fluent Icons'` en CSS para esos elementos o cambia las cadenas de iconos en la configuración si prefieres otra fuente.
 
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `label` | string | `"\ue702"` | Format string for the bar widget. |
-| `label_alt` | string | `"\ue702"` | Alternative format string. |
-| `class_name` | string | `""` | Extra CSS class for the widget. |
-| `label_no_device` | string | `"No devices connected"` | Text for `{device_name}` when nothing is connected. |
-| `label_device_separator` | string | `", "` | Separator between device names. |
-| `max_length` | integer | `null` | Max label length before truncation. |
-| `max_length_ellipsis` | string | `"..."` | Ellipsis used when truncating. |
-| `tooltip` | boolean | `true` | Show tooltip on hover. |
-| `icons` | dict | [Ver más abajo](#icons-options) | Bar icons for on / off / connected (Segoe Fluent by default; all three use `\ue702`). |
-| `device_aliases` | list | `[]` | Rename devices in the bar label. Each item has two required string keys: `name` (the device name as reported by Windows) and `alias` (the name to show). |
-| `keybindings` | list | `[]` | Optional keyboard shortcuts. See [Keybindings](../Keybindings.md). |
-| `callbacks` | dict | [Ver más abajo](#callbacks) | Mouse callbacks (`on_middle` / `on_right` default to `do_nothing`). |
-| `menu_config` | dict | [Ver más abajo](#menu-config) | Popup menu options. Nested keys (`labels`, `device_icons`, ...) can also be set partially - only override what you need. |
+| `label` | string | `"\ue702"` | Plantilla de texto del widget de la barra. |
+| `label_alt` | string | `"\ue702"` | Plantilla de texto alternativa. |
+| `class_name` | string | `""` | Clase CSS adicional del widget. |
+| `label_no_device` | string | `"No devices connected"` | Texto de `{device_name}` cuando no hay dispositivos conectados. |
+| `label_device_separator` | string | `", "` | Separador entre los nombres de dispositivos. |
+| `max_length` | integer | `null` | Longitud máxima de la etiqueta antes de recortarla. |
+| `max_length_ellipsis` | string | `"..."` | Texto de puntos suspensivos que se añade al recortar. |
+| `tooltip` | boolean | `true` | Muestra la ayuda emergente al pasar el cursor. |
+| `icons` | dict | [Ver más abajo](#icons-options) | Iconos de la barra para los estados activado, desactivado y conectado (Segoe Fluent de forma predeterminada; los tres usan `\ue702`). |
+| `device_aliases` | list | `[]` | Cambia el nombre de los dispositivos en la etiqueta de la barra. Cada elemento requiere dos claves de texto: `name` (nombre que informa Windows) y `alias` (nombre que se mostrará). |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Atajos de teclado](../Keybindings.md). |
+| `callbacks` | dict | [Ver más abajo](#callbacks) | Acciones del ratón (`on_middle` y `on_right` ejecutan `do_nothing` de forma predeterminada). |
+| `menu_config` | dict | [Ver más abajo](#menu-config) | Opciones del menú emergente. También puedes definir parcialmente las claves anidadas (`labels`, `device_icons`, etc.) y cambiar solo lo que necesites. |
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -34,9 +35,10 @@ icons:
   bluetooth_connected: "\ue702"
 ```
 
-## Minimal Configuration
+<a id="minimal-configuration"></a>
+## Configuración mínima
 
-Add only the keys you care about. Everything else stays at the default.
+Añade solo las claves que quieras cambiar. Las demás conservan sus valores predeterminados.
 
 ```yaml
 bluetooth:
@@ -52,9 +54,9 @@ bluetooth:
       alignment: "center"
 ```
 
-## Full Configuration
+## Configuración completa
 
-Complete configuration for copy/paste or comparison. You do **not** need this block for a working widget, the minimal config already uses these values.
+Complete configuration para copy/paste o comparison. You do **not** need this block para a working widget, el minimal config already uses these values.
 
 ```yaml
 bluetooth:
@@ -147,8 +149,8 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_menu` - open/close the Bluetooth devices popup
-- `toggle_label` - switch between `label` and `label_alt`
+- `toggle_menu` - open/close el Bluetooth devices popup
+- `toggle_label` - switch between `label` y `label_alt`
 - `exec cmd.exe /c start ms-settings:bluetooth` - open Windows Bluetooth settings
 
 <a id="menu-config"></a>
@@ -156,7 +158,7 @@ Acciones disponibles:
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `blur` | boolean | `true` | Acrylic blur on the popup. |
+| `blur` | boolean | `true` | Acrylic blur en el popup. |
 | `round_corners` | boolean | `true` | Rounded popup corners. |
 | `round_corners_type` | string | `"normal"` | Corner style. |
 | `border_color` | string | `"System"` | Popup border color. |
@@ -164,23 +166,23 @@ Acciones disponibles:
 | `direction` | string | `"down"` | `up` / `down`. |
 | `offset_top` | integer | `6` | Vertical offset. |
 | `offset_left` | integer | `0` | Horizontal offset. |
-| `labels` | object | see defaults | Popup strings (`title`, `your_devices`, `new_devices`, `not_connected`, `connected`, `more_settings`, `connect`, `disconnect`, `connecting`, `disconnecting`, `pair`, `manage`, `power_on`, `power_off`). Partial overrides keep the rest of the defaults. |
-| `device_icons` | dict | see defaults | Device-type icons (`headphones`, `headset`, `speaker`, `phone`, `tablet`, `laptop`, `computer`, `keyboard`, `mouse`, `controller`, `watch`, `camera`, `generic`), `scan` (footer search for new devices), and `battery` (`empty` / `low` / `medium` / `high` / `full`). Segoe Fluent Icons by default. |
+| `labels` | object | see defaults | Textos de la ventana emergente (`title`, `your_devices`, `new_devices`, `not_connected`, `connected`, `more_settings`, `connect`, `disconnect`, `connecting`, `disconnecting`, `pair`, `manage`, `power_on`, `power_off`). Puedes cambiar solo algunas claves; el resto conserva los valores predeterminados. |
+| `device_icons` | dict | see defaults | Iconos según el tipo de dispositivo (`headphones`, `headset`, `speaker`, `phone`, `tablet`, `laptop`, `computer`, `keyboard`, `mouse`, `controller`, `watch`, `camera`, `generic`), el icono `scan` para buscar dispositivos y los iconos `battery` (`empty`, `low`, `medium`, `high`, `full`). Se usa Segoe Fluent Icons de forma predeterminada. |
 
 
 ### Cómo funciona
 
-The bar and popup talk to Windows Bluetooth APIs for radio power, the paired list, live connection status, battery when available, and scanning for new devices. Opening the popup refreshes your paired list (usually quick). The footer scan icon runs a real Bluetooth inquiry for nearby unpaired devices (that part is slower by nature).
+La barra y la ventana emergente usan las API Bluetooth de Windows para consultar el estado de la radio, los dispositivos emparejados, la conexión y la batería, si está disponible, además de buscar dispositivos nuevos. Al abrir la ventana se actualiza la lista de dispositivos emparejados. El icono de búsqueda inicia una exploración Bluetooth de dispositivos cercanos no emparejados, que puede tardar más.
 
-**Connect / Disconnect** is different, and only applies to classic headphones, headsets, and speakers. Windows does not give apps a clean public “connect this headset” switch that works reliably for audio. What actually brings audio online or offline is the Bluetooth audio stack behind Core Audio: the same path Sound settings uses when an endpoint goes Active or Unplugged. The widget sends a short reconnect/disconnect oneshot to those audio endpoints (grouped as one physical device when Windows exposes a container id), then waits briefly until the endpoint state matches.
+**Conectar y desconectar** funciona de otra manera y solo se aplica a auriculares, cascos y altavoces Bluetooth clásicos. Windows no ofrece una opción pública y fiable para que las aplicaciones conecten directamente estos dispositivos de audio. El widget solicita la reconexión o desconexión a los puntos de conexión de audio de Core Audio, el mismo sistema que usa la configuración de sonido de Windows, y espera a que se actualice su estado.
 
-That is **not** loading or unloading drivers, and it is not ripping the adapter in and out. Nothing is installed or replaced. It asks the already-present Bluetooth audio filters to connect or disconnect, the way Windows itself does for that class of device.
+Esto **no** carga ni descarga controladores, ni desconecta físicamente el adaptador. No se instala ni sustituye nada: se solicita al filtro de audio Bluetooth ya disponible que conecte o desconecte el dispositivo, igual que hace Windows.
 
 **Limitations worth knowing:**
 
-- Connect/Disconnect only targets classic audio devices (headphones / headset / speaker). Phones, keyboards, mice, controllers, and similar use **Pair** or **Manage**, which opens Windows Bluetooth settings pairing and profiles there are still Windows’ job.
-- After you click Connect or Disconnect, the UI may wait a few seconds while Windows settles the audio endpoints. That delay is the stack catching up, not the widget spinning on purpose.
-- Status in the list follows Windows connection events. Audio can look connected or disconnected a moment before or after the Bluetooth ACL flag flips, the widget prefers the live Bluetooth status for the row, and uses audio state mainly to know when a connect/disconnect action finished.
+- Conectar o desconectar solo se aplica a dispositivos de audio clásicos (auriculares, cascos o altavoces). Para teléfonos, teclados, ratones y mandos, usa **Emparejar** o **Administrar**, que abre la configuración Bluetooth de Windows.
+- Después de conectar o desconectar, la interfaz puede tardar unos segundos en reflejar el nuevo estado de los dispositivos de audio mientras Windows lo actualiza.
+- El estado de la lista sigue los eventos de conexión de Windows. El audio puede aparecer conectado o desconectado antes de que cambie el indicador Bluetooth ACL. El widget prioriza el estado Bluetooth en tiempo real y usa el estado del audio para saber cuándo termina una acción.
 
 
 ## Clases de estilo disponibles
@@ -193,7 +195,7 @@ That is **not** loading or unloading drivers, and it is not ripping the adapter 
 .bluetooth-widget .label.alt {}
 .bluetooth-widget .icon {}
 
-/* State classes are applied to both .icon and .label */
+/* Las clases de estado se aplican a .icon y .label */
 .bluetooth-widget .icon.bt-off,
 .bluetooth-widget .label.bt-off {}
 .bluetooth-widget .icon.bt-on,
@@ -202,7 +204,8 @@ That is **not** loading or unloading drivers, and it is not ripping the adapter 
 .bluetooth-widget .label.bt-connected {}
 ```
 
-## Clases de estilo disponibles for the Menu
+<a id="clases-de-estilo-disponibles-for-the-menu"></a>
+## Clases de estilo disponibles para el menú
 
 ```css
 .bluetooth-menu {}

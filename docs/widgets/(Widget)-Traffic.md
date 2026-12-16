@@ -4,19 +4,19 @@ Muestra el tráfico de red.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`         | string  | `'\ueb01 \ueab4 {download_speed} \| \ueab7 {upload_speed}'`                | The format string for the traffic widget. Displays download and upload speeds. |
-| `label_alt`     | string  | `'\ueb01 \ueab4 {upload_speed} \| \ueab7 {download_speed}'`                | The alternative format string for the traffic widget. Displays upload and download speeds. |
+| `label`         | string  | `'\ueb01 \ueab4 {download_speed} \| \ueab7 {upload_speed}'`                | Plantilla de texto del widget de tráfico. Muestra las velocidades de descarga y subida. |
+| `label_alt`     | string  | `'\ueb01 \ueab4 {upload_speed} \| \ueab7 {download_speed}'`                | Plantilla alternativa del widget de tráfico. Muestra las velocidades de subida y descarga. |
 | `class_name`    | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `update_interval` | integer | `1000`                                                                 | The interval in milliseconds to update the traffic data. |
-| `interface`       | string  | `auto`                                                                  | The network interface to monitor. If not specified, the widget will use the default interface. |
-| `hide_if_offline` | boolean | `false`                                                                 | Hide the widget if the network interface is offline.                        |
-| `max_label_length` | integer | `0`                                                                    | The maximum length of the label.                                           |
-| `max_label_length_align` | string  | `'left'`                                                               | The alignment of the label when it exceeds the maximum length. Can be `left`, `center`, or `right`. |
-| `speed_unit`     | string  | `'bits'`                                                                | The unit of speed to display. Can be `bits` or `bytes`. |
-| `hide_decimal` | boolean | `False`                                                                 | Hide decimal in the label. If set to `True`, the label will not show decimal places in the speed values. |
-| `speed_threshold` | dict   | `{'min_upload': 1000, 'min_download': 1000}` | Minimum speed threshold for upload and download in bits. If the speed is below this threshold, the widget will not display the speed values. |
-| `callbacks`     | dict    | [Ver más abajo](#available-callbacks) | Callbacks for mouse events on the traffic widget. |
-| `menu`          | dict    | [Ver más abajo](#menu-options) | Menu options for the widget. |
+| `update_interval` | integer | `1000`                                                                 | Intervalo en milisegundos para actualizar los datos de tráfico. |
+| `interface`       | string  | `auto`                                                                  | Interfaz de red que se supervisa. Si no se indica, se usa la interfaz predeterminada. |
+| `hide_if_offline` | boolean | `false`                                                                 | Oculta el widget si la interfaz de red no está conectada.                        |
+| `max_label_length` | integer | `0`                                                                    | Longitud máxima de la etiqueta.                                           |
+| `max_label_length_align` | string  | `'left'`                                                               | Alineación de la etiqueta cuando supera la longitud máxima: `left`, `center` o `right`. |
+| `speed_unit`     | string  | `'bits'`                                                                | Unidad de velocidad que se muestra: `bits` o `bytes`. |
+| `hide_decimal` | boolean | `False`                                                                 | Oculta los decimales de la etiqueta si se establece en `True`. |
+| `speed_threshold` | dict   | `{'min_upload': 1000, 'min_download': 1000}` | Velocidad mínima de subida y descarga, en bits. Si la velocidad es inferior, no se muestran esos valores. |
+| `callbacks`     | dict    | [Ver más abajo](#available-callbacks) | Acciones del ratón para el widget de tráfico. |
+| `menu`          | dict    | [Ver más abajo](#menu-options) | Opciones del menú del widget. |
 | `keybindings`   | list    | `[]`                       | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 
@@ -24,16 +24,16 @@ Muestra el tráfico de red.
 ## Opciones del menú
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------|---------|------------|--------------------------------------------------------------|
-| `blur`               | bool    | `true`     | Blur background behind the popup.                            |
-| `round_corners`      | bool    | `true`     | Enable rounded corners on the popup.                         |
+| `blur`               | bool    | `true`     | Desenfoca el fondo detrás de la ventana emergente.                            |
+| `round_corners`      | bool    | `true`     | Redondea las esquinas de la ventana emergente.                         |
 | `round_corners_type` | string  | `"normal"` | Rounding style: `"small"`, `"normal"`.         |
-| `border_color`       | string  | `"system"` | Border color can be `None`, `system` or `Hex Color` `"#ff0000"`       |
-| `alignment`          | string  | `"left"`   | Horizontal alignment of the menu relative to the widget (e.g., left, right, center)                 |
-| `direction`          | string  | `"down"`   | Vertical opening direction: `"up"` or `"down"`.              |
-| `offset_top`         | int     | `6`        | Vertical offset in pixels.                                   |
-| `offset_left`        | int     | `0`        | Horizontal offset in pixels.                                 |
-| `show_interface_name` | bool    | `true`     | Show the name of the network interface in the menu.          |
-| `show_internet_info` | bool    | `true`     | Show the internet connection information in the menu. Connected or disconnected status. |
+| `border_color`       | string  | `"system"` | Border color can be `None`, `system` o `Hex Color` `"#ff0000"`       |
+| `alignment`          | string  | `"left"`   | Horizontal alignment of el menu relative to el widget (e.g., left, right, center)                 |
+| `direction`          | string  | `"down"`   | Vertical opening direction: `"up"` o `"down"`.              |
+| `offset_top`         | int     | `6`        | Vertical offset en píxeles.                                   |
+| `offset_left`        | int     | `0`        | Horizontal offset en píxeles.                                 |
+| `show_interface_name` | bool    | `true`     | Show el name of el network interface in el menu.          |
+| `show_internet_info` | bool    | `true`     | Show el internet connection information in el menu. Connected o disconnected status. |
 
 <a id="available-callbacks"></a>
 ## Acciones disponibles
@@ -48,19 +48,20 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_label`: Toggles the label between the main and alternative formats.
-- `toggle_menu`: Toggles the visibility of the menu.
-- `reset_data`: Resets all traffic data.
-- `update_label`: Refreshes the label now.
+- `toggle_label`: Alterna entre el formato principal y el alternativo de la etiqueta.
+- `toggle_menu`: Muestra u oculta el menú.
+- `reset_data`: Restablece todos los datos de tráfico.
+- `update_label`: Actualiza la etiqueta inmediatamente.
 
-## Marcadores disponibles- `{download_speed}` - Current download speed
-- `{upload_speed}` - Current upload speed
-- `{session_uploaded}` - Data uploaded during the current session
-- `{session_downloaded}` - Data downloaded during the current session
-- `{today_uploaded}` - Data uploaded today
-- `{today_downloaded}` - Data downloaded today
-- `{alltime_uploaded}` - Total data uploaded (all time)
-- `{alltime_downloaded}` - Total data downloaded (all time)
+## Marcadores disponibles
+- `{download_speed}`: Velocidad actual de descarga.
+- `{upload_speed}`: Velocidad actual de subida.
+- `{session_uploaded}`: Datos subidos durante la sesión actual.
+- `{session_downloaded}`: Datos descargados durante la sesión actual.
+- `{today_uploaded}`: Datos subidos hoy.
+- `{today_downloaded}`: Datos descargados hoy.
+- `{alltime_uploaded}`: Total de datos subidos.
+- `{alltime_downloaded}`: Total de datos descargados.
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -87,26 +88,27 @@ traffic:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the traffic widget. Displays download and upload speeds.
-- **label_alt:** The alternative format string for the traffic widget. Displays upload and download speeds.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **update_interval:** The interval in milliseconds to update the traffic data.
-- **interface:** The network interface to monitor. If not specified, the widget will use the default interface.
-- **hide_if_offline:** Hide the widget if the network interface is offline.
-- **max_label_length:** The maximum length of the label.
-- **max_label_length_align:** The alignment of the label when it exceeds the maximum length. Can be `left`, `center`, or `right`.
-- **speed_unit:** The unit of speed to display. Can be `bits` or `bytes`.
-- **hide_decimal:** Hide decimal in the label. If set to `True`, the label will not show decimal places in the speed values.
-- **speed_threshold:** A dictionary specifying the minimum speed threshold for upload and download in bits. If the speed is below this threshold, the widget will not display the speed values.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
-- **menu:** A dictionary specifying the menu options for the widget. See **Menu Options** above for details.
+- **label:** Plantilla de texto del widget de tráfico. Muestra las velocidades de descarga y subida.
+- **label_alt:** Plantilla alternativa del widget de tráfico. Muestra las velocidades de subida y descarga.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **update_interval:** Intervalo en milisegundos para actualizar los datos de tráfico.
+- **interface:** Interfaz de red que se supervisa. Si no se indica, se usa la interfaz predeterminada.
+- **hide_if_offline:** Oculta el widget si la interfaz de red no está conectada.
+- **max_label_length:** Longitud máxima de la etiqueta.
+- **max_label_length_align:** Alineación de la etiqueta cuando supera la longitud máxima: `left`, `center` o `right`.
+- **speed_unit:** Unidad de velocidad que se muestra: `bits` o `bytes`.
+- **hide_decimal:** Oculta los decimales de la etiqueta si se establece en `True`.
+- **speed_threshold:** Diccionario con el umbral mínimo de velocidad de subida y descarga, en bits. Si la velocidad es inferior al umbral, el widget no muestra los valores.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones disponibles](#available-callbacks).
+- **menu:** Diccionario con las opciones del menú. Consulta la sección **Opciones del menú** para obtener más información.
 
 > [!NOTE]
-> YASB stores traffic data in the `%LOCALAPPDATA%\Yasb` directory, including all-time upload/download statistics and daily totals. Session data is temporary and resets when YASB restarts.
+> YASB guarda los datos de tráfico en `%LOCALAPPDATA%\Yasb`, incluidas las estadísticas totales y diarias de subida y descarga. Los datos de sesión son temporales y se restablecen al reiniciar YASB.
 
 
-## Clases CSS disponibles```css
+## Clases CSS disponibles
+```css
 /* Main widget styling */
 .traffic-widget { }
 .traffic-widget.your_class {} /* If you are using class_name option */
@@ -173,7 +175,8 @@ traffic:
 ```
 
 
-## Ejemplo de estilos```css
+## Ejemplo de estilos
+```css
 .traffic-menu {
     background-color: rgba(24, 25, 27, 0.85);
     min-width: 280px;

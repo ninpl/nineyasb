@@ -32,8 +32,8 @@ class NotificationsCallbacksConfig(CallbacksConfig):
 
 
 class NotificationsConfig(CustomBaseModel):
-    label: str = "{count} new notifications"
-    label_alt: str = "{count} new notifications"
+    label: str = "{count} notificaciones nuevas"
+    label_alt: str = "{count} notificaciones nuevas"
     class_name: str = ""
     hide_empty: bool = False
     tooltip: bool = True

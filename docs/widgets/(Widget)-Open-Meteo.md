@@ -1,23 +1,23 @@
-# Opciones del widget: Open-Meteo Weather
+# Opciones del widget: Tiempo de Open-Meteo
 
 Consulta la previsión meteorológica de Open-Meteo.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | ------------------ | ------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `label`            | string  | `'{icon}'`                                                                         | The format string for the weather label. You can use placeholders like `{temp}`, `{icon}`, etc. |
-| `label_alt`        | string  | `'{temp}'`                                                                         | The alternative format string for the weather label.                                            |
+| `label`            | string  | `'{icon}'`                                                                         | Formato de la etiqueta. Admite marcadores como `{temp}`, `{icon}` y otros. |
+| `label_alt`        | string  | `'{temp}'`                                                                         | Formato alternativo de la etiqueta meteorológica.                                            |
 | `class_name`       | string  | `""`                                                                               | Clase CSS adicional del widget.                                                       |
-| `tooltip`          | boolean | `true`                                                                             | Whether to show a tooltip with the min and max temperatures.                                    |
-| `update_interval`  | integer | `3600`                                                                             | The interval in seconds to update the weather data. Must be between 60 and 36000000.            |
-| `hide_decimal`     | boolean | `false`                                                                            | Whether to hide the decimal part of the temperature.                                            |
-| `units`            | string  | `'metric'`                                                                         | The units for the weather data. Can be `'metric'` or `'imperial'`.                              |
-| `forecast_days`    | integer | `7`                                                                                | Number of days to fetch and display in the forecast popup. Must be between 1 and 14.            |
-| `icons`            | dict    | [Ver más abajo](#icons)                                                        | A dictionary of icons for different weather conditions.                                         |
+| `tooltip`          | boolean | `true`                                                                             | Muestra información emergente con las temperaturas mínima y máxima.                                    |
+| `update_interval`  | integer | `3600`                                                                             | Intervalo de actualización en segundos, entre 60 y 36000000.            |
+| `hide_decimal`     | boolean | `false`                                                                            | Oculta la parte decimal de la temperatura.                                            |
+| `units`            | string  | `'metric'`                                                                         | Unidades: `'metric'` o `'imperial'`.                              |
+| `forecast_days`    | integer | `7`                                                                                | Número de días de previsión, entre 1 y 14.            |
+| `icons`            | dict    | [Ver más abajo](#icons)                                                        | Diccionario de iconos para las distintas condiciones meteorológicas.                                         |
 | `keybindings`      | list    | `[]`                                                                               | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                             |
-| `callbacks`        | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the weather widget.                                               |
-| `weather_card`     | dict    | [Ver más abajo](#advanced-configuration)                                               | Configuration for the weather card popup display.                                               |
+| `callbacks`        | dict    | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón en el widget.                                               |
+| `weather_card`     | dict    | [Ver más abajo](#advanced-configuration)                                               | Ajustes de la tarjeta meteorológica emergente.                                               |
 
-> **Nota:** This widget uses the free [Open-Meteo API](https://open-meteo.com/) - **no API key required**. Location is set through the built-in geocoding search when you first open the weather card.
+> **Nota:** Este widget usa la [API gratuita de Open-Meteo](https://open-meteo.com/); **no requiere una clave de API**. La ubicación se establece con la búsqueda integrada que aparece al abrir la tarjeta por primera vez.
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -34,7 +34,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_card` - Open or close the weather card.
+- `toggle_card`: abre o cierra la tarjeta meteorológica.
 - `update_label`: actualiza la etiqueta ahora.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
@@ -44,26 +44,26 @@ Acciones disponibles:
 
 | Placeholder                   | Descripción |
 | ----------------------------- | ----------------------------------------------------------------- |
-| `{temp}`                      | Current temperature                                               |
-| `{feelslike}`                 | Feels like temperature                                            |
-| `{min_temp}`                  | Today's minimum temperature                                       |
-| `{max_temp}`                  | Today's maximum temperature                                       |
-| `{humidity}`                  | Current relative humidity                                         |
-| `{pressure}`                  | Current pressure in hPa                                           |
-| `{precipitation}`             | Current precipitation in mm                                       |
-| `{precipitation_probability}` | Today's max precipitation probability                             |
-| `{wind}`                      | Current wind speed                                                |
-| `{wind_dir}`                  | Current wind direction in degrees                                 |
-| `{cloud}`                     | Current cloud cover percentage                                    |
-| `{uv}`                        | Today's max UV index                                              |
-| `{location}`                  | Selected location name                                            |
-| `{condition_text}`            | Weather condition description (e.g. "Clear sky", "Moderate rain") |
-| `{icon}`                      | Weather condition icon (maps to icon config)                      |
-| `{is_day}`                    | "Day" or "Night"                                                  |
+| `{temp}`                      | Temperatura actual                                               |
+| `{feelslike}`                 | Sensación térmica                                            |
+| `{min_temp}`                  | Temperatura mínima de hoy                                       |
+| `{max_temp}`                  | Temperatura máxima de hoy                                       |
+| `{humidity}`                  | Humedad relativa actual                                         |
+| `{pressure}`                  | Presión actual en hPa                                           |
+| `{precipitation}`             | Precipitación actual en mm                                       |
+| `{precipitation_probability}` | Probabilidad máxima de precipitación de hoy                             |
+| `{wind}`                      | Velocidad actual del viento                                                |
+| `{wind_dir}`                  | Dirección del viento en grados                                 |
+| `{cloud}`                     | Porcentaje de nubosidad                                    |
+| `{uv}`                        | Índice UV máximo de hoy                                              |
+| `{location}`                  | Nombre de la ubicación seleccionada                                            |
+| `{condition_text}`            | Descripción del tiempo (por ejemplo, «cielo despejado» o «lluvia moderada») |
+| `{icon}`                      | Icono de la condición meteorológica                      |
+| `{is_day}`                    | «Día» o «Noche»                                                  |
 
-## Icons
+## Iconos
 
-Default icon mapping (using Nerd Font glyphs):
+Asignación predeterminada de iconos (glifos Nerd Font):
 
 | Icon Key            | Predeterminado | Weather Conditions                            |
 | ------------------- | -------------- | --------------------------------------------- |
@@ -83,14 +83,14 @@ Default icon mapping (using Nerd Font glyphs):
 | `thunderstormNight` | `\ue338`       | Thunderstorm (night)                          |
 | `default`           | `\uebaa`       | Unknown/fallback                              |
 
-## Custom Icons for Popup Menu
+## Iconos personalizados para el menú emergente
 
-You can use custom PNG or SVG icons for the weather card popup and hourly forecast. The widget checks for custom icons in your configuration directory before falling back to the default SVGs.
+Puedes usar iconos PNG o SVG personalizados en la tarjeta meteorológica y la previsión por horas. Antes de usar los SVG predeterminados, el widget busca iconos personalizados en la carpeta de configuración.
 
-To use custom icons, place your files in:
+Para usar iconos personalizados, coloca los archivos en:
 `C:/Users/{username}/.config/yasb/icons/openmeteo/`
 
-The file names must match the following icon keys (with `.png` or `.svg` extension):
+Los nombres deben coincidir con las siguientes claves y llevar la extensión `.png` o `.svg`:
 
 *   `sunnyDay`, `clearNight`
 *   `cloudyDay`, `cloudyNight`
@@ -101,18 +101,18 @@ The file names must match the following icon keys (with `.png` or `.svg` extensi
 *   `thunderstormDay`, `thunderstormNight`
 *   `default`
 
-For example, `sunnyDay.png` or `sunnyDay.svg` in that folder will override the default icon for clear skies.
+Por ejemplo, `sunnyDay.png` o `sunnyDay.svg` reemplazará el icono predeterminado para cielos despejados.
 
-> **Nota:** Custom icons are cached in memory. If you add or change your custom icon files, you will need to **restart YASB** for the changes to take effect.
+> **Nota:** Los iconos personalizados se guardan en la memoria caché. Si añades o modificas archivos, tendrás que **reiniciar YASB** para aplicar los cambios.
 
-## Minimal Configuration
+## Configuración mínima
 
 ```yaml
 open_meteo:
   type: "yasb.open_meteo.OpenMeteoWidget"
   options:
     label: "<span>{icon}</span> {temp}"
-    label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
+    label_alt: "{location}: mín. {min_temp}, máx. {max_temp}, humedad {humidity}"
     tooltip: true
     update_interval: 600
     hide_decimal: true
@@ -124,14 +124,15 @@ open_meteo:
       on_right: "toggle_label"
 ```
 
-## Advanced Configuration
+<a id="advanced-configuration"></a>
+## Configuración avanzada
 
 ```yaml
 open_meteo:
   type: "yasb.open_meteo.OpenMeteoWidget"
   options:
     label: "<span>{icon}</span> {temp}"
-    label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
+    label_alt: "{location}: mín. {min_temp}, máx. {max_temp}, humedad {humidity}"
     tooltip: true
     update_interval: 600
     hide_decimal: true
@@ -196,75 +197,75 @@ open_meteo:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the weather label. See [Label Placeholders](#label-placeholders) for available placeholders.
-- **label_alt:** The alternative format string for the weather label. Toggled via `toggle_label` callback.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **update_interval:** The interval in seconds to update the weather data. Must be between 60 and 36000000.
-- **hide_decimal:** Whether to hide the decimal part of the temperature.
-- **tooltip:** Whether to show a tooltip with the min/max temperatures and precipitation info.
-- **units:** The units for the weather data. Can be `'metric'` (°C, km/h) or `'imperial'` (°F, mph).
-- **forecast_days:** Number of days to fetch from the Open-Meteo API and show in the forecast popup. Must be between `1` and `14`. Defaults to `7`.
-- **icons:** A dictionary of icons for different weather conditions. The icon keys are mapped from WMO weather codes. See [Icons](#icons) for the full list.
-- **weather_card:** Configuration for the weather card popup display.
-  - **blur:** Enable blur effect for the weather card.
-  - **round_corners:** Enable round corners for weather card.
-  - **round_corners_type:** Border type for weather card can be `normal` and `small`. Default is `normal`.
-  - **border_color:** Border color for weather card can be `None`, `System` or `Hex Color` `"#ff0000"`.
-  - **alignment:** Alignment of the weather card. Possible values are `left`, `center`, and `right`.
-  - **direction:** Direction of the weather card. Possible values are `up` and `down`.
-  - **offset_top:** Offset from the top of the widget in pixels.
-  - **offset_left:** Offset from the left of the widget in pixels.
-  - **icon_size:** Size of the weather icon in pixels.
-  - **show_hourly_forecast:** Whether to show the hourly forecast in the weather card. Set to `false` to disable.
-  - **time_format:** Time format for the weather card. Possible values are `12h` and `24h`.
-  - **hourly_point_spacing:** Spacing between hourly points on the curve.
-  - **hourly_icon_size:** Size of the hourly icon (8-64). Better to set 16, 32 or 64 for better quality.
-  - **icon_smoothing:** Whether to smooth the icon on hourly view.
-  - **temp_line_width:** Width of the temperature line (0-10). Setting this to `0` will hide the temperature line.
-  - **current_line_color:** Color of the current hour line.
-  - **current_line_width:** Width of the current hour line (0-10). Setting this to `0` will hide it.
-  - **current_line_style:** Style of the current hour line. Possible values are `solid`, `dash`, `dot`, `dashDot`, `dashDotDot`.
-  - **hourly_gradient:** Configuration for the gradient effect under the hourly line.
-    - **enabled:** Whether to enable the gradient effect under the hourly line.
-    - **top_color:** Top color of the gradient.
-    - **bottom_color:** Bottom color of the gradient.
-  - **hourly_forecast_buttons:** Configuration for the data type toggle buttons in the hourly forecast view.
-    - **enabled:** Whether to show the toggle buttons.
-    - **default_view:** Which data type to show by default. Options: `"temperature"` (default), `"rain"`, or `"snow"`.
-    - **temperature_icon:** Icon for the temperature button.
-    - **rain_icon:** Icon for the rain chance button.
-    - **snow_icon:** Icon for the snow chance button.
-  - **weather_animation:** Configuration for the weather animation effects.
-    - **enabled:** Whether to enable rain/snow animation effects.
-    - **snow_overrides_rain:** Whether to override the rain animation with the snow animation (if overlapping).
-    - **temp_line_animation_style:** Which animation style to use for the temperature line. Options: `rain`, `snow`, `both`, or `none`.
-    - **rain_effect_intensity:** Intensity of the rain animation. (0.01 - 10.0, Default: 1.0)
-    - **snow_effect_intensity:** Intensity of the snow animation. (0.01 - 10.0, Default: 1.0)
-    - **scale_with_chance:** Whether to scale the animation intensity with the chance of rain/snow.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Formato de texto de la etiqueta meteorológica. Consulta [Marcadores de etiqueta](#label-placeholders) para ver los marcadores disponibles.
+- **label_alt:** Formato alternativo de la etiqueta meteorológica. Se activa mediante la acción `toggle_label`.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **update_interval:** Intervalo de actualización de los datos meteorológicos, en segundos. Debe estar entre 60 y 36 000 000.
+- **hide_decimal:** Indica si se oculta la parte decimal de la temperatura.
+- **tooltip:** Indica si se muestra una ayuda emergente con las temperaturas mínima y máxima y la información sobre precipitaciones.
+- **units:** Unidades de los datos meteorológicos: `metric` (°C, km/h) o `imperial` (°F, mph).
+- **forecast_days:** Número de días que se obtienen de la API de Open-Meteo y se muestran en la previsión emergente. Debe estar entre `1` y `14`. El valor predeterminado es `7`.
+- **icons:** Diccionario de iconos para las distintas condiciones meteorológicas. Las claves corresponden a los códigos meteorológicos WMO. Consulta [Iconos](#icons) para ver la lista completa.
+- **weather_card:** Configuración de la tarjeta meteorológica emergente.
+  - **blur:** Activa el efecto de desenfoque de la tarjeta.
+  - **round_corners:** Activa las esquinas redondeadas de la tarjeta.
+  - **round_corners_type:** Tipo de esquinas de la tarjeta: `normal` o `small`. El valor predeterminado es `normal`.
+  - **border_color:** Color del borde de la tarjeta: `None`, `System` o un color hexadecimal como `#ff0000`.
+  - **alignment:** Alineación de la tarjeta: `left`, `center` o `right`.
+  - **direction:** Dirección de apertura de la tarjeta: `up` o `down`.
+  - **offset_top:** Desplazamiento desde la parte superior del widget, en píxeles.
+  - **offset_left:** Desplazamiento desde el lado izquierdo del widget, en píxeles.
+  - **icon_size:** Tamaño del icono meteorológico, en píxeles.
+  - **show_hourly_forecast:** Indica si se muestra la previsión por horas en la tarjeta. Usa `false` para ocultarla.
+  - **time_format:** Formato de hora de la tarjeta: `12h` o `24h`.
+  - **hourly_point_spacing:** Separación entre los puntos de la curva horaria.
+  - **hourly_icon_size:** Tamaño de los iconos horarios (8–64). Se recomiendan 16, 32 o 64 para obtener mejor calidad.
+  - **icon_smoothing:** Indica si se suavizan los iconos de la vista horaria.
+  - **temp_line_width:** Grosor de la línea de temperatura (0–10). Usa `0` para ocultarla.
+  - **current_line_color:** Color of el current hour line.
+  - **current_line_width:** Width of el current hour line (0-10). Setting this to `0` will hide it.
+  - **current_line_style:** Style of el current hour line. Possible values son `solid`, `dash`, `dot`, `dashDot`, `dashDotDot`.
+  - **hourly_gradient:** Configuration para el gradient effect under el hourly line.
+    - **enabled:** Si se debe activar el gradient effect under el hourly line.
+    - **top_color:** Top color of el gradient.
+    - **bottom_color:** Bottom color of el gradient.
+  - **hourly_forecast_buttons:** Configuration para el data type toggle buttons in el hourly forecast view.
+    - **enabled:** Si se debe mostrar el toggle buttons.
+    - **default_view:** Which data type to show by default. Options: `"temperature"` (default), `"rain"`, o `"snow"`.
+    - **temperature_icon:** Icon para el temperature button.
+    - **rain_icon:** Icon para el rain chance button.
+    - **snow_icon:** Icon para el snow chance button.
+  - **weather_animation:** Configuration para el weather animation effects.
+    - **enabled:** Si se debe activar rain/snow animation effects.
+    - **snow_overrides_rain:** Whether to override el rain animation con el snow animation (if overlapping).
+    - **temp_line_animation_style:** Which animation style to use para el temperature line. Options: `rain`, `snow`, `both`, o `none`.
+    - **rain_effect_intensity:** Intensity of el rain animation. (0.01 - 10.0, Default: 1.0)
+    - **snow_effect_intensity:** Intensity of el snow animation. (0.01 - 10.0, Default: 1.0)
+    - **scale_with_chance:** Whether to scale el animation intensity con el chance of rain/snow.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
-## Location Setup
+## Configuración de la ubicación
 
-When you first open the weather card (click on the widget), a location search dialog appears:
+La primera vez que abras la tarjeta meteorológica (al hacer clic en el widget), aparecerá un diálogo para buscar una ubicación:
 
-1. Type a city name (minimum 3 characters)
-2. A dropdown list of matching locations appears
-3. Click on a location to select it
-4. The widget saves the location and starts fetching weather data
+1. Escribe el nombre de una ciudad (mínimo 3 caracteres).
+2. Aparecerá una lista desplegable de ubicaciones coincidentes.
+3. Haz clic en una ubicación para seleccionarla.
+4. El widget guardará la ubicación y empezará a obtener los datos meteorológicos.
 
-The location is stored in `%LOCALAPPDATA%/YASB/weather.json`. Each widget instance on different screens gets its own entry, so you can have different locations for different monitors.
+La ubicación se guarda en `%LOCALAPPDATA%/YASB/weather.json`. Cada instancia del widget en una pantalla distinta tiene su propia entrada, por lo que puedes asignar ubicaciones diferentes a cada monitor.
 
-To change the location, click on the **location name / current temperature** displayed at the very top of the weather card. This will reset the widget and show the location search dialog again.
+Para cambiar la ubicación, haz clic en el **nombre de la ubicación o la temperatura actual** que aparece en la parte superior de la tarjeta. El widget se reiniciará y volverá a mostrar el diálogo de búsqueda.
 
-## Forecast Tarjeta
+## Tarjeta de previsión
 
-The weather card shows:
+La tarjeta meteorológica muestra:
 
-- **Current conditions**: Location, temperature, feels-like, humidity, pressure, cloud cover, wind, precipitation, UV index
-- **Forecast row**: Day name, weather icon, min/max temperature for each day (1-14 days, controlled by `forecast_days`)
-- **Hourly chart** (if `show_hourly_forecast` is enabled): Temperature curve, rain/snow toggle, weather icons, wind speed
-- Clicking a day in the forecast row switches the hourly chart to that day's data
+- **Condiciones actuales**: ubicación, temperatura, sensación térmica, humedad, presión, nubosidad, viento, precipitación e índice UV.
+- **Previsión diaria**: nombre del día, icono meteorológico y temperaturas mínima y máxima para cada día (de 1 a 14 días, según `forecast_days`).
+- **Gráfico por horas** (si `show_hourly_forecast` está activado): curva de temperatura, selector de lluvia o nieve, iconos meteorológicos y velocidad del viento.
+Al hacer clic en un día de la previsión, el gráfico por horas muestra los datos de ese día.
 
 ## Ejemplo de estilos
 

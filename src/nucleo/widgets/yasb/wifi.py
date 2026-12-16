@@ -29,7 +29,7 @@ class WifiWidget(BaseWidget):
 
         # Worker thread that will fetch wifi info on an interval
         self._wifi_worker = WiFiWorker(self.config.get_exact_wifi_strength, self.config.update_interval)
-        self._cached_wifi_info = self._wifi_worker.last_result or WiFiInfo(0, "Disconnected", -1)
+        self._cached_wifi_info = self._wifi_worker.last_result or WiFiInfo(0, "Desconectado", -1)
         self._wifi_worker.result.connect(self._on_wifi_info_result)
         self._wifi_worker.start()
 

@@ -65,7 +65,7 @@ class GpuWidget(BaseWidget):
         """Display placeholder (zero/default) GPU data."""
         data = GpuData(
             gpu_index=self.config.gpu_index,
-            name="Unknown",
+            name="Desconocida",
             utilization=0.0,
             mem_total=0,
             mem_used=0,
@@ -221,10 +221,10 @@ class GpuWidget(BaseWidget):
 
         stat_rows: list[StatRow] = [
             (
-                "Usage",
+                "Uso",
                 "usage",
                 f"{data.utilization:.0f}%" if data else "\u2014",
-                "Memory",
+                "Memoria",
                 "mem",
                 f"{format_size(data.mem_used)} / {format_size(data.mem_total)}" if data else "\u2014",
             ),
@@ -258,7 +258,7 @@ class GpuWidget(BaseWidget):
             parent=self,
             menu_config=menu,
             popup_class_name="gpu-popup",
-            title="<b>GPU</b> Usage",
+            title="<b>GPU</b> · Uso",
             history=self._history,
             stat_rows=stat_rows,
             graph_class="gpu-graph",

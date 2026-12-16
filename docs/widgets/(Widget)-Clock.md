@@ -1,23 +1,24 @@
-# Configuración del widget: Clock
+# Configuración del widget: Reloj
 
 Muestra la hora, la fecha, alarmas y temporizadores.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | ------------------- | ------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `label`             | string  | `'\uf017 {%H:%M:%S}'`                                                                 | The format string for the clock. You can use placeholders like `{%H:%M:%S}`, `{icon}`, or `{alarm}` to dynamically insert time information. |
-| `label_alt`         | string  | `'\uf017 {%d-%m-%y %H:%M:%S}'`                                                        | The alternative format string for the clock. Useful for displaying additional time details.                         |
+| `label`             | string  | `'\uf017 {%H:%M:%S}'`                                                                 | Plantilla de texto del reloj. Puedes usar marcadores como `{%H:%M:%S}`, `{icon}` o `{alarm}` para insertar datos de hora. |
+| `label_alt`         | string  | `'\uf017 {%d-%m-%y %H:%M:%S}'`                                                        | Plantilla alternativa del reloj, útil para mostrar más información de hora.                         |
 | `class_name`        | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `tooltip`           | boolean | `true`                                                                                | Whether to show the tooltip on hover.                                                                               |
-| `locale`            | string  | `""`                                                                                  | The locale to use for the clock. If not specified, it defaults to an empty string.                                  |
-| `update_interval`   | integer | `1000`                                                                                | The interval in milliseconds to update the clock. Must be between 0 and 60000.                                      |
-| `timezones`         | list    | `[]`                                                                                  | A list of timezones to cycle through. Each timezone should be a valid timezone string.                              |
-| `icons`         | dict    | `{}`                                                                                      | A dictionary of icons for the different times of day. Keys should be in format `clock_HH` where HH is 00-23. |
-| `alarm_icons`       | dict    | [Ver más abajo](#alarm-icons-options) | Icons for alarm states (enabled, disabled, snooze).                                                                  |
-| `calendar` | dict | [Ver más abajo](#calendar-options) | Calendar settings for the widget. |
+| `tooltip`           | boolean | `true`                                                                                | Si se debe mostrar el tooltip al pasar el cursor.                                                                               |
+| `locale`            | string  | `""`                                                                                  | Configuración regional del reloj. Si no se indica, se deja vacía.                                  |
+| `update_interval`   | integer | `1000`                                                                                | Intervalo en milisegundos para actualizar el reloj (de 0 a 60 000).                                      |
+| `timezones`         | list    | `[]`                                                                                  | Lista de zonas horarias que se recorren. Cada zona debe ser un identificador válido.                              |
+| `icons`         | dict    | `{}`                                                                                      | Diccionario de iconos para las distintas horas del día. Las claves deben seguir el formato `clock_HH`, donde HH va de `00` a `23`. |
+| `alarm_icons`       | dict    | [Ver más abajo](#alarm-icons-options) | Iconos para los estados de alarma (activada, desactivada y pospuesta).                                                                  |
+| `calendar` | dict | [Ver más abajo](#calendar-options) | Ajustes del calendario del widget. |
 | `keybindings`       | list    | `[]`                                                                                  | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                                                 |
 | `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el reloj.                                                                     |
 
-## Alarm Icons Options
+<a id="alarm-icons-options"></a>
+## Opciones de iconos de alarma
 
 La opción `alarm_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -44,15 +45,16 @@ Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
 - `update_label`: actualiza la etiqueta ahora.
-- `next_timezone` - Switch to the next timezone in `timezones`.
-- `toggle_calendar` - Open or close the calendar popup.
-- `context_menu` - Show the context menu.
-- `toggle_timer` - Open the timer dialog.
-- `toggle_alarm` - Open the alarm dialog.
+- `next_timezone` - Switch to el next timezone in `timezones`.
+- `toggle_calendar` - Open o close el calendar popup.
+- `context_menu` - Show el context menu.
+- `toggle_timer` - Open el timer dialog.
+- `toggle_alarm` - Open el alarm dialog.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Calendar Options
+<a id="calendar-options"></a>
+## Opciones del calendario
 
 La opción `calendar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -132,43 +134,43 @@ clock:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the clock. You can use placeholders like `{%H:%M:%S}`, `{icon}`, or `{alarm}` to dynamically insert time information and icons.
-- **label_alt:** The alternative format string for the clock. Useful for displaying additional time details.
-- **class_name:** Clase CSS adicional del widget. This can be used to apply custom styles.
-- **locale:** The locale to use for the clock. If not specified, it defaults to an empty string.
-- **tooltip:** Whether to show the tooltip on hover. When enabled, shows date, time, timezone, and active alarms information.
-- **update_interval:** The interval in milliseconds to update the clock. Must be between 0 and 60000.
-- **timezones:** A list of timezones to cycle through. If the value is empty, YASB will look up time zone info from the registry.
-- **icons:** A dictionary mapping clock hours to icons. Keys are in the format clock_HH where HH is the hour in 24h format (00-23). By default, `clock_13` to `clock_23` reuse the icons from `clock_01` to `clock_11`, unless explicitly defined.
-- **alarm_icons:** A dictionary specifying icons for alarm states:
-  - **enabled:** Icon shown when an alarm is enabled.
-  - **disabled:** Icon shown when an alarm is disabled or in the active alarm popup.
-  - **snooze:** Icon shown when an alarm is snoozed.
-- **calendar:** A dictionary specifying the calendar settings for the widget. It contains the following keys:
-  - **blur:** Enable blur effect for the calendar.
-  - **round_corners:** Enable round corners for the calendar (this option is not supported on Windows 10).
-  - **round_corners_type:** Set the type of round corners for the calendar (normal, small) (this option is not supported on Windows 10).
-  - **border_color:** Set the border color for the calendar (this option is not supported on Windows 10).
-  - **alignment:** Set the alignment of the calendar (left, right, center).
-  - **direction:** Set the direction of the calendar (up, down).
-  - **offset_top:** Set the offset from the top of the widget container.
-  - **offset_left:** Set the offset from the left of the widget container.
-  - **country_code:** The country code for holidays (e.g., "US", "AR").
-  - **subdivision:** The subdivision code for holidays (e.g., "CA" for California, "Z" for Buenos Aires).
-  - **show_holidays:** Whether to show holidays in the calendar.
-  - **holiday_color:** The color used to highlight holidays in the calendar (hex format, e.g., "#00A300").
-  - **show_week_numbers:** Whether to show week numbers in the calendar.
-  - **show_years:** Whether to show the year label in the calendar popup.
-  - **extended:** Show extended calendar with alarm/timer controls and upcoming holidays.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Formato de texto del reloj. Puedes usar marcadores como `{%H:%M:%S}`, `{icon}` o `{alarm}` para insertar la hora y los iconos dinámicamente.
+- **label_alt:** Plantilla alternativa del reloj, útil para mostrar más información de hora.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **locale:** Configuración regional del reloj. Si no se indica, se deja vacía.
+- **tooltip:** Indica si se muestra una ayuda emergente al pasar el cursor. Si está activada, muestra la fecha, la hora, la zona horaria y las alarmas activas.
+- **update_interval:** Intervalo en milisegundos para actualizar el reloj (de 0 a 60 000).
+- **timezones:** Lista de zonas horarias que se pueden recorrer. Si está vacía, YASB obtiene la información de zonas horarias del Registro de Windows.
+- **icons:** Diccionario que asigna iconos a las horas del reloj. Las claves usan el formato `clock_HH`, donde `HH` es la hora en formato de 24 horas (00-23). De forma predeterminada, `clock_13` a `clock_23` reutilizan los iconos de `clock_01` a `clock_11`, salvo que se definan explícitamente.
+- **alarm_icons:** Diccionario con los iconos de los estados de alarma:
+  - **enabled:** Icono que se muestra cuando una alarma está activada.
+  - **disabled:** Icono que se muestra cuando una alarma está desactivada o en la ventana emergente de alarma activa.
+  - **snooze:** Icono que se muestra cuando una alarma está pospuesta.
+- **calendar:** Diccionario con las opciones del calendario del widget. Incluye:
+  - **blur:** Activa el efecto de desenfoque del calendario.
+  - **round_corners:** Activa las esquinas redondeadas del calendario. (No se admite en Windows 10.)
+  - **round_corners_type:** Define el tipo de esquinas redondeadas (`normal` o `small`). (No se admite en Windows 10.)
+  - **border_color:** Define el color del borde del calendario. (No se admite en Windows 10.)
+  - **alignment:** Alineación del calendario: `left`, `right` o `center`.
+  - **direction:** Dirección de apertura del calendario: `up` o `down`.
+  - **offset_top:** Desplazamiento desde la parte superior del contenedor del widget.
+  - **offset_left:** Desplazamiento desde el lado izquierdo del contenedor del widget.
+  - **country_code:** Código de país para los festivos (por ejemplo, `US` o `AR`).
+  - **subdivision:** Código de subdivisión para los festivos (por ejemplo, `CA` para California o `Z` para Buenos Aires).
+  - **show_holidays:** Indica si se muestran los festivos en el calendario.
+  - **holiday_color:** Color para resaltar los festivos en el calendario (formato hexadecimal, por ejemplo, `#00A300`).
+  - **show_week_numbers:** Indica si se muestran los números de semana.
+  - **show_years:** Indica si se muestra la etiqueta del año en el calendario.
+  - **extended:** Muestra un calendario ampliado con controles de alarmas y temporizadores, y los próximos festivos.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
-Clock format https://docs.python.org/3/library/time.html#time.strftime
+Formato de reloj: https://docs.python.org/3/library/time.html#time.strftime
 
-**Note about holidays:**
-- `country_code` specifies the country for which holidays are shown (e.g., "US" for United States, "AR" for Argentina). If you do not specify a country code, YASB will try to use the default country code based on your system settings.
-- `subdivision` allows you to select a specific region or state within the country (e.g., "CA" for California, "Z" for Buenos Aires).
-- For a full list of supported country codes and subdivisions, see the [holidays available countries documentation](https://github.com/vacanza/holidays?tab=readme-ov-file#available-countries).
+**Nota sobre los festivos:**
+- `country_code` indica el país cuyos festivos se muestran (por ejemplo, `US` o `AR`). Si no se especifica, YASB intentará usar el código de país predeterminado según la configuración del sistema.
+- `subdivision` permite seleccionar una región o estado concreto dentro del país (por ejemplo, `CA` para California o `Z` para Buenos Aires).
+- Consulta la [lista de países y subdivisiones admitidos](https://github.com/vacanza/holidays?tab=readme-ov-file#available-countries).
 
 ## Ejemplo de estilos
 
@@ -237,7 +239,7 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
 /* Context menu styles use global styles. For more info, see ../Styling.md#context-menu-styling */
 ```
 
-## Ejemplo de estilos for the Calendar
+## Ejemplo de estilos para el Calendar
 
 ```css
 /* Clock Widget Styles */

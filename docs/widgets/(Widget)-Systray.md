@@ -3,36 +3,37 @@ Muestra iconos del área de notificación.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | --------------------------- | --------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `class_name`                | string    | `'systray'`   | The class name for the base widget.                                                                                           |
-| `label_collapsed`           | string    | `'▼'`         | Label used for the collapse button when unpinned container is hidden.                                                         |
-| `label_expanded`            | string    | `'▶'`         | Label used for the collapse button when unpinned container is shown.                                                          |
-| `label_position`            | string    | `'left'`      | The position of the button that collapses unpinned container. Can be "left" or "right".                                       |
-| `icon_size`                 | integer   | `16`          | The size of the icons in the systray. Can be any integer between 8 and 64.                                                    |
-| `pin_click_modifier`        | string    | `'alt'`       | The modifier key used to pin/unpin icons. Can be "ctrl", "alt" or "shift".                                                    |
-| `show_unpinned`             | boolean   | `true`        | Whether to show unpinned container on startup.                                                                                |
-| `show_unpinned_button`      | boolean   | `true`        | Whether to show the collapse unpinned icons button.                                                                           |
-| `show_in_popup`             | boolean   | `false`       | Show unpinned icons in a popup grid instead of inline in the bar.                                                             |
-| `icons_per_row`             | integer   | `5`           | Number of icon columns in the popup grid, 1-12 (only used when `show_in_popup` is true).                                      |
-| `popup`                     | dict      | [Ver más abajo](#popup-options) | Popup appearance settings (only used when `show_in_popup` is true).                                                           |
-| `show_battery`              | boolean   | `false`       | Whether to show battery icon (from the original systray).                                                                     |
-| `show_volume`               | boolean   | `false`       | Whether to show volume icon (from the original systray).                                                                      |
-| `show_network`              | boolean   | `false`       | Whether to show network icon (from the original systray).                                                                     |
-| `hide_icons`                | list      | `[]`          | List of process names to hide from the systray (exact match, case-insensitive).                                               |
-| `tooltip`                   | boolean   | `true`        | Whether to show tooltips when hovering over systray icons.                                                                    |
-| `use_hook`                  | boolean   | `true`       | Whether to use the systray hook. Default is false. False will use legacy systray monitor, true will use the new systray hook. |
+| `class_name`                | string    | `'systray'`   | Nombre de clase del widget principal.                                                                                           |
+| `label_collapsed`           | string    | `'▼'`         | Etiqueta del botón para contraer cuando el contenedor de iconos sin fijar está oculto.                                                         |
+| `label_expanded`            | string    | `'▶'`         | Etiqueta del botón para contraer cuando el contenedor de iconos sin fijar está visible.                                                          |
+| `label_position`            | string    | `'left'`      | Posición del botón que contrae el contenedor de iconos sin fijar: `"left"` o `"right"`.                                       |
+| `icon_size`                 | integer   | `16`          | Tamaño de los iconos de la bandeja del sistema (de 8 a 64).                                                    |
+| `pin_click_modifier`        | string    | `'alt'`       | Tecla modificadora para fijar o liberar iconos: `"ctrl"`, `"alt"` o `"shift"`.                                                    |
+| `show_unpinned`             | boolean   | `true`        | Indica si se muestra al iniciar el contenedor de iconos sin fijar.                                                                                |
+| `show_unpinned_button`      | boolean   | `true`        | Indica si se muestra el botón para contraer los iconos sin fijar.                                                                           |
+| `show_in_popup`             | boolean   | `false`       | Muestra los iconos sin fijar en una cuadrícula emergente en vez de en la barra.                                                             |
+| `icons_per_row`             | integer   | `5`           | Cantidad de columnas de iconos en la cuadrícula emergente (de 1 a 12). Solo se usa si `show_in_popup` está activado.                                      |
+| `popup`                     | dict      | [Ver más abajo](#popup-options) | Ajustes de apariencia de la ventana emergente. Solo se usan si `show_in_popup` está activado.                                                           |
+| `show_battery`              | boolean   | `false`       | Indica si se muestra el icono de batería de la bandeja original.                                                                     |
+| `show_volume`               | boolean   | `false`       | Indica si se muestra el icono de volumen de la bandeja original.                                                                      |
+| `show_network`              | boolean   | `false`       | Indica si se muestra el icono de red de la bandeja original.                                                                     |
+| `hide_icons`                | list      | `[]`          | Lista de procesos que se ocultan de la bandeja. La coincidencia es exacta y no distingue mayúsculas.                                               |
+| `tooltip`                   | boolean   | `true`        | Indica si se muestra una ayuda emergente al pasar el cursor sobre un icono.                                                                    |
+| `use_hook`                  | boolean   | `true`       | Indica si se usa el enganche de la bandeja del sistema. Con `false` se utiliza el monitor anterior; con `true`, el nuevo enganche. |
 
 
-## Popup Options
+<a id="popup-options"></a>
+## Opciones de la ventana emergente
 | Opción | Tipo | Predeterminado | Descripción |
 | ---------------------- | --------- | ------------ | ---------------------------------------------------------------------------- |
-| `blur`                 | boolean   | `true`       | Apply blur/acrylic effect to the popup background.                           |
-| `round_corners`        | boolean   | `true`       | Round the corners of the popup window.                                       |
-| `round_corners_type`   | string    | `'normal'`   | Round corner type. Can be "normal" or "small".                               |
-| `border_color`         | string    | `'System'`   | Border color for the popup window. Use "System" for the system color.        |
-| `alignment`            | string    | `'right'`    | Popup alignment relative to the button. Can be "left", "right", or "center". |
-| `direction`            | string    | `'down'`     | Popup direction. Can be "up" or "down".                                      |
-| `offset_top`           | integer   | `6`          | Vertical offset in pixels.                                                   |
-| `offset_left`          | integer   | `0`          | Horizontal offset in pixels.                                                 |
+| `blur`                 | boolean   | `true`       | Aplica desenfoque o efecto acrílico al fondo de la ventana emergente.                           |
+| `round_corners`        | boolean   | `true`       | Redondea las esquinas de la ventana emergente.                                       |
+| `round_corners_type`   | string    | `'normal'`   | Tipo de redondeado: `"normal"` o `"small"`.                               |
+| `border_color`         | string    | `'System'`   | Color del borde de la ventana emergente. Usa `"System"` para el color del sistema.        |
+| `alignment`            | string    | `'right'`    | Alineación de la ventana respecto al botón: `"left"`, `"right"` o `"center"`. |
+| `direction`            | string    | `'down'`     | Dirección de apertura: `"up"` o `"down"`.                                      |
+| `offset_top`           | integer   | `6`          | Desplazamiento vertical en píxeles.                                                   |
+| `offset_left`          | integer   | `0`          | Horizontal offset en píxeles.                                                 |
 
 
 <a id="example-configuration"></a>
@@ -82,36 +83,38 @@ systray:
       offset_left: 0
 ```
 
-## Systray Widget Limitations:
-There are some limitations with the systray widget:
-- Systray widget will not show icons for apps if they ignore "TaskbarCreated" message. Meaning that if the original developers decided to ignore this message - their systray icons will not be shown. It's rare, but there are such cases (NVIDIA App for example). This is NOT a YASB bug.
-- In rare cases systray icon might ignore click events if the original application was already running before YASB was started. Example: Epic Games Launcher. No solution for this so far.
+<a id="systray-widget-limitations"></a>
+## Limitaciones de la bandeja del sistema
+El widget de bandeja del sistema tiene algunas limitaciones:
+- El widget no muestra los iconos de las aplicaciones que ignoran el mensaje `TaskbarCreated`. En ese caso, tampoco se mostrarán sus iconos en la bandeja del sistema. Es poco frecuente, pero ocurre, por ejemplo, con NVIDIA App. No es un error de YASB.
+- En raras ocasiones, el icono puede ignorar los clics si la aplicación ya estaba en ejecución antes de iniciar YASB. Ocurre, por ejemplo, con Epic Games Launcher. Por ahora no hay una solución.
 
-## Systray Hook vs Monitor
-The systray hook is a more reliable and performant way to monitor systray icons. However, since it's an `explorer.exe` process hook (dll injection) it can potentially have some issues with Defender or other AV programs. Setting `use_hook: false` will completely bypass this method and revert back to the original systray monitor window method that is much less intrusive, but has plenty of compatibility issues with other apps. If your AV blocks the dll (or deletes it) systray widget will automatically use legacy mode.
+## Hook de bandeja frente a monitor
+El hook de bandeja es una forma más fiable y eficiente de supervisar los iconos. Sin embargo, al conectarse al proceso `explorer.exe` mediante inyección de DLL, puede causar problemas con Defender u otros antivirus. Si estableces `use_hook: false`, se desactiva este método y se vuelve al método original de supervisión de la ventana de bandeja, menos intrusivo pero con más problemas de compatibilidad. Si el antivirus bloquea o elimina la DLL, el widget cambia automáticamente al modo heredado.
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **class_name:** The class name for the base widget. Can be changed if multiple systray widgets need to have different styling.
-- **label_collapsed:** Label used for the collapse button when unpinned container is hidden.
-- **label_expanded:** Label used for the collapse button when unpinned container is shown.
-- **label_position:** The position of the button that collapses unpinned container.
-- **icon_size:** The size of the icons in the systray. Can be any integer between 8 and 64.
-- **pin_click_modifier:** The modifier key used to pin/unpin icons. Can be "ctrl", "alt" or "shift".
-- **show_unpinned:** Whether to show unpinned container on startup.
-- **show_unpinned_button:** Whether to show the 'collapse unpinned icons' button.
-- **show_in_popup:** When enabled, unpinned icons are shown in a popup grid (like Windows system tray overflow) instead of inline. Clicking the expand/collapse button opens the popup. Pinned icons remain in the bar.
-- **icons_per_row:** Number of columns in the popup icon grid. Only used when `show_in_popup` is true. Can be 1-12.
-- **popup:** Popup window appearance settings. Only used when `show_in_popup` is true. See Popup Options table above.
-- **show_battery:** Whether to show battery icon (from the original systray).
-- **show_volume:** Whether to show volume icon (from the original systray).
-- **show_network:** Whether to show network icon (from the original systray).
-- **hide_icons:** A list of process names to hide from the systray. Each entry is matched exactly (case-insensitive) against the executable name without extension. For example, to hide Discord set `hide_icons: ["discord"]` which matches `Discord.exe`.
-- **tooltip:** Whether to show tooltips when hovering over systray icons.
-- **use_hook:** Whether to use the systray hook. Default is true. False will use legacy systray monitor, true will use the new systray hook.
+- **class_name:** Nombre de clase del widget principal. Puedes cambiarlo si varias instancias de la bandeja necesitan estilos distintos.
+- **label_collapsed:** Etiqueta del botón para contraer cuando el contenedor de iconos sin fijar está oculto.
+- **label_expanded:** Etiqueta del botón para contraer cuando el contenedor de iconos sin fijar está visible.
+- **label_position:** Posición del botón que contrae el contenedor de iconos sin fijar.
+- **icon_size:** Tamaño de los iconos de la bandeja del sistema (de 8 a 64).
+- **pin_click_modifier:** Tecla modificadora para fijar o liberar iconos: `"ctrl"`, `"alt"` o `"shift"`.
+- **show_unpinned:** Indica si se muestra al iniciar el contenedor de iconos sin fijar.
+- **show_unpinned_button:** Indica si se muestra el botón para contraer los iconos sin fijar.
+- **show_in_popup:** Si está activado, los iconos sin fijar se muestran en una cuadrícula emergente (como el desbordamiento de la bandeja de Windows) en lugar de aparecer en línea. El botón de expansión o contracción abre el menú. Los iconos fijados permanecen en la barra.
+- **icons_per_row:** Número de columnas de la cuadrícula emergente. Solo se usa cuando `show_in_popup` es `true`. Admite valores de 1 a 12.
+- **popup:** Apariencia de la ventana emergente. Solo se usa cuando `show_in_popup` es `true`. Consulta la tabla de opciones de ventanas emergentes.
+- **show_battery:** Indica si se muestra el icono de batería de la bandeja original.
+- **show_volume:** Indica si se muestra el icono de volumen de la bandeja original.
+- **show_network:** Indica si se muestra el icono de red de la bandeja original.
+- **hide_icons:** Lista de nombres de procesos cuyos iconos se ocultarán. Cada nombre se compara exactamente (sin distinguir mayúsculas) con el nombre del ejecutable sin extensión. Por ejemplo, `hide_icons: ["discord"]` coincide con `Discord.exe`.
+- **tooltip:** Indica si se muestra una ayuda emergente al pasar el cursor sobre un icono.
+- **use_hook:** Indica si se usa el hook de bandeja del sistema. El valor predeterminado es `true`. `false` usa el monitor heredado; `true` usa el nuevo hook.
 
-## Debug Options
-Show unpinned button has a right click menu that allows you to refresh the systray icons.
+<a id="debug-options"></a>
+## Opciones de depuración
+Show unpinned button has a right click menu that allows you to refresh el systray icons.
 
 ## Estilos
 ```css
@@ -129,7 +132,8 @@ Show unpinned button has a right click menu that allows you to refresh the systr
 .systray-popup-container {} /* Style for the popup grid container (when show_in_popup is true) */
 ```
 
-## Ejemplo de CSS```css
+## Ejemplo de CSS
+```css
 .systray {
     background: transparent;
     border: none;

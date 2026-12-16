@@ -4,16 +4,16 @@ Permite controlar Komorebi.
 
 | Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`           | string  | `"\udb80\uddd9"`                        | Icon or text label. |
-| `icons`           | dict  | `{'start': "\uead3", 'stop': "\uead7", 'reload': "\uead2"}`        | Boton icons. |
-| `run_ahk`         | boolean | `false`                                                                  | Whether to run AutoHotKey.                                          |
-| `run_whkd`        | boolean | `false`                                                                  | Whether to run WHKD.                                                |
-| `run_masir`       | boolean | `false`                                                                  | Whether to run Masir.                                                |
-| `config_path`     | string  | `None`                                                                   | Path to the Komorebi configuration file. If not set, uses default location. |
-| `show_version`    | boolean | `true`                                                                   | Whether to show the komorebi version.                                          |
-| `komorebi_menu`   | dict | [Ver más abajo](#komorebi-menu-options) | Settings for the Komorebi menu. |
+| `label`           | string  | `"\udb80\uddd9"`                        | Icono o texto de la etiqueta. |
+| `icons`           | dict  | `{'start': "\uead3", 'stop': "\uead7", 'reload': "\uead2"}`        | Iconos de los botones. |
+| `run_ahk`         | boolean | `false`                                                                  | Indica si se inicia AutoHotkey.                                          |
+| `run_whkd`        | boolean | `false`                                                                  | Indica si se inicia WHKD.                                                |
+| `run_masir`       | boolean | `false`                                                                  | Indica si se inicia Masir.                                                |
+| `config_path`     | string  | `None`                                                                   | Ruta al archivo de configuración de Komorebi. Si no se indica, se usa la ubicación predeterminada. |
+| `show_version`    | boolean | `true`                                                                   | Indica si se muestra la versión de Komorebi.                                          |
+| `komorebi_menu`   | dict | [Ver más abajo](#komorebi-menu-options) | Ajustes del menú de Komorebi. |
 | `keybindings`     | list    | `[]`                                                                     | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events. |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón. |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -29,11 +29,12 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu` - Open o close el popup menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Komorebi Menu Options
+<a id="komorebi-menu-options"></a>
+## Opciones del menú de Komorebi
 
 La opción `komorebi_menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -79,27 +80,27 @@ komorebi_menu:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** Icon or text label.
-- **icons:** Boton icons.
-  - **start:** Icon for the start button.
-  - **stop:** Icon for the stop button.
-  - **reload:** Icon for the reload button.
-- **run_ahk:** Whether to run AutoHotKey.
-- **run_whkd:** Whether to run WHKD.
-- **run_masir:** Whether to run Masir.
-- **config_path:** Path to the Komorebi configuration file. If not set, uses the default location. (e.g., `C:/Users/username/.config/komorebi.json`).
-- **show_version:** Whether to show the komorebi version.
-- **komorebi_menu:** Settings for the Komorebi menu.
-  - **blur:** Whether to enable blur effect.
-  - **round_corners:** Whether to round corners.
-  - **round_corners_type:** Type of rounding (`normal`, `small`).
-  - **border_color:** Border color ("System", None, "Hex Color").
-  - **alignment:** Alignment of the menu (left, right, center).
-  - **direction:** Direction of the menu (up, down).
-  - **offset_top:** Top offset for the menu.
-  - **offset_left:** Left offset for the menu.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Icono o texto de la etiqueta.
+- **icons:** Iconos de los botones.
+  - **start:** Icon para el start button.
+  - **stop:** Icon para el stop button.
+  - **reload:** Icon para el reload button.
+- **run_ahk:** Indica si se inicia AutoHotkey.
+- **run_whkd:** Indica si se inicia WHKD.
+- **run_masir:** Indica si se inicia Masir.
+- **config_path:** Ruta del archivo de configuración de Komorebi. Si no se indica, se usa la ubicación predeterminada (por ejemplo, `C:/Users/username/.config/komorebi.json`).
+- **show_version:** Indica si se muestra la versión de Komorebi.
+- **komorebi_menu:** Ajustes del menú de Komorebi.
+  - **blur:** Indica si se activa el efecto de desenfoque.
+  - **round_corners:** Indica si se redondean las esquinas.
+  - **round_corners_type:** Tipo de redondeado (`normal` o `small`).
+  - **border_color:** Color del borde (`System`, `None` o un color hexadecimal).
+  - **alignment:** Alineación del menú (`left`, `right` o `center`).
+  - **direction:** Dirección de apertura del menú (`up` o `down`).
+  - **offset_top:** Desplazamiento superior del menú.
+  - **offset_left:** Desplazamiento izquierdo del menú.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 ## Estilos del widget
 ```css

@@ -110,10 +110,10 @@ Consulta la [documentación de Pydantic](https://docs.pydantic.dev/latest/usage/
 
 ## 6. Consulta ejemplos reales
 
--   [`CustomWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/custom.py)
--   [`ApplicationsWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/applications.py)
--   [`HomeWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/home.py)
--   [`CpuWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/cpu.py)
+-   [`CustomWidget`](https://github.com/ninpl/nineyasb/blob/v2/src/nucleo/widgets/yasb/custom.py)
+-   [`ApplicationsWidget`](https://github.com/ninpl/nineyasb/blob/v2/src/nucleo/widgets/yasb/applications.py)
+-   [`HomeWidget`](https://github.com/ninpl/nineyasb/blob/v2/src/nucleo/widgets/yasb/home.py)
+-   [`CpuWidget`](https://github.com/ninpl/nineyasb/blob/v2/src/nucleo/widgets/yasb/cpu.py)
 
 ## 7. Registra las acciones de retorno y los métodos
 
@@ -153,14 +153,14 @@ PopupWidget(
 
 | Opción | Predeterminado | Notes |
 |---|---|---|
-| `blur` | `False` | Blur effect |
-| `round_corners` | `False` | Rounded window corners |
-| `persistent` | `False` | Widget is hidden on close, not destroyed - good for popups that are expensive to build |
-| `pinnable` | `False` | Uses the `Tool` window type so the popup is not auto-dismissed by Qt. Enables `set_pinned(bool)` |
+| `blur` | `False` | Efecto de desenfoque |
+| `round_corners` | `False` | Esquinas redondeadas de la ventana |
+| `persistent` | `False` | Al cerrar la ventana emergente, el widget se oculta en lugar de destruirse. Útil si su creación es costosa. |
+| `pinnable` | `False` | Usa el tipo de ventana `Tool` para evitar que Qt cierre automáticamente el menú. Activa `set_pinned(bool)`. |
 
-### Example 1 - Basic popup
+### Ejemplo 1: ventana emergente básica
 
-Build the popup, add your content, call `adjustSize()` and `setPosition()`, then `show()`.
+Crea la ventana emergente, añade el contenido, llama a `adjustSize()` y `setPosition()` y, por último, a `show()`.
 
 ```py
 from PyQt6.QtWidgets import QLabel, QVBoxLayout
@@ -189,15 +189,15 @@ def show_menu(self):
     self._menu.show()
 ```
 
-The popup closes when the user clicks outside it or switches to another window.
+La ventana emergente se cierra cuando el usuario hace clic fuera de ella o cambia a otra ventana.
 
-### Example 2 - Persistent popup
+### Ejemplo 2: ventana emergente persistente
 
-Use `persistent=True` when building the popup is slow (network calls, heavy layout, etc.) and you want to reuse the same widget instead of rebuilding it each time.
+Usa `persistent=True` si crear la ventana emergente es lento (por ejemplo, por solicitudes de red o una disposición compleja) y quieres reutilizar el mismo widget en lugar de reconstruirlo cada vez.
 
 ```py
 def show_menu(self):
-    # build once, reuse afterwards
+    # crear una vez y reutilizar después
     if not hasattr(self, "_menu") or self._menu is None:
         self._menu = PopupWidget(
             self,
@@ -224,9 +224,9 @@ def show_menu(self):
     self._menu.show()
 ```
 
-### Example 3 - Pinnable popup
+### Ejemplo 3: ventana emergente fijable
 
-Use `pinnable=True` when you want a pin button that keeps the popup open. When pinned the popup ignores outside clicks and can be dragged by the user. When unpinned it goes back to closing normally on outside click or focus loss - no flickering or rebuilding happens.
+Usa `pinnable=True` si quieres un botón para fijar la ventana emergente y mantenerla abierta. Al fijarla, ignora los clics externos y se puede arrastrar. Al soltarla, vuelve a cerrarse al hacer clic fuera o perder el foco; no parpadea ni se reconstruye.
 
 ```py
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout
@@ -308,17 +308,17 @@ Say where the icon comes from with one of these:
 
 | Origen | Uso |
 |---|---|
-| `WindowIcon(hwnd)` | An open window: the icon the window shows, as on the Windows taskbar. |
-| `ProcessIcon(pid)` | Any running process: the icon of the program it runs, or of its Store app. A process of another account, such as a system service, gives the icon of one of its windows, else the default app icon. |
-| `AppIcon(aumid)` | An app by its App User Model ID, as listed in `shell:AppsFolder`: Store apps and desktop apps such as `MSEdge`. An unknown ID gives the default app icon. |
-| `FileIcon(path)` | A file, folder or shortcut, or a shell item such as `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` (This PC). |
+| `WindowIcon(hwnd)` | Una ventana abierta: el icono que muestra, como en la barra de tareas de Windows. |
+| `ProcessIcon(pid)` | Cualquier proceso en ejecución: el icono del programa que ejecuta o de su aplicación de Microsoft Store. Para un proceso de otra cuenta, como un servicio del sistema, devuelve el icono de una de sus ventanas o, si no hay ninguna, el icono predeterminado. |
+| `AppIcon(aumid)` | Una aplicación identificada por su App User Model ID, como aparece en `shell:AppsFolder`: aplicaciones de Microsoft Store y aplicaciones de escritorio como `MSEdge`. Si el identificador es desconocido, devuelve el icono predeterminado. |
+| `FileIcon(path)` | Un archivo, una carpeta, un acceso directo o un elemento de shell como `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` (Este equipo). |
 
-Use the source that matches what the widget shows:
+Usa la fuente que corresponda a lo que muestra el widget:
 
--   A button or row for an open window, as in the taskbar, window switcher and workspace widgets: `WindowIcon(hwnd)`. A window can show an icon of its own, such as an Explorer window showing the folder it is in, so do not use its process instead.
--   Something that has a process but no window, such as an app in the volume mixer or a program listening on a port: `ProcessIcon(pid)`.
--   An app known by its ID, such as a pinned Store app or an app from `shell:AppsFolder`: `AppIcon(aumid)`.
--   Something the user opens from a path, such as a Start menu shortcut, a pinned folder or an exe: `FileIcon(path)`. Pass the shortcut itself, not its target: a shortcut can have an icon of its own.
+-   Para un botón o fila de una ventana abierta, como en la barra de tareas, el selector de ventanas o los widgets de escritorios: `WindowIcon(hwnd)`. Una ventana puede tener su propio icono —por ejemplo, el Explorador muestra el de la carpeta abierta—, así que no uses el icono de su proceso.
+-   Para algo que tiene un proceso pero no una ventana, como una aplicación del mezclador de volumen o un programa que escucha en un puerto: `ProcessIcon(pid)`.
+-   Para una aplicación identificada por su ID, como una aplicación de Microsoft Store fijada o una aplicación de `shell:AppsFolder`: `AppIcon(aumid)`.
+-   Para algo que el usuario abre desde una ruta, como un acceso directo del menú Inicio, una carpeta fijada o un ejecutable: `FileIcon(path)`. Pasa el propio acceso directo, no su destino; puede tener un icono distinto.
 
 ```py
 from nucleo.utilidades.iconos.service import IconService, WindowIcon
@@ -336,46 +336,46 @@ class MyWidget(BaseWidget):
             self._icon_label.setPixmap(pixmap)
 ```
 
--   `get_icon(source, size, dpr, grayscale=False)` returns a `QPixmap` at once: the icon when it is in memory, otherwise a transparent pixmap of the same size while it loads, so the widget keeps its size. `icons_changed` is emitted when the icon is ready, and the widget asks again. Use the same method to show the icon and to handle `icons_changed`, as above.
+-   `get_icon(source, size, dpr, grayscale=False)` devuelve inmediatamente un `QPixmap`: el icono si está en memoria o, mientras se carga, un mapa transparente del mismo tamaño para que el widget conserve sus dimensiones. Cuando el icono está listo se emite `icons_changed` y el widget vuelve a solicitarlo. Usa el mismo método para mostrar el icono y gestionar `icons_changed`, como en el ejemplo anterior.
 -   `get_icon` returns `None` only when there is no icon to show: a size of 0, or a source that names nothing, such as `ProcessIcon(0)` or `AppIcon("")`.
--   `size` is in logical pixels, like the `icon_size` options. `dpr` is the screen's device pixel ratio: `self.devicePixelRatioF()` or `self.screen().devicePixelRatio()`.
--   Do not keep your own icon cache. Asking again is cheap, and the service notices when a window handle or process ID is reused by another app.
--   `preload(sources, size, dpr)` loads icons the widget will show later, such as the items of a popup, after the icons widgets show now.
--   `grayscale=True` returns a gray version, for example for a muted app.
--   Call these from the UI thread.
+-   `size` se expresa en píxeles lógicos, igual que las opciones `icon_size`. `dpr` es la relación de píxeles del dispositivo de la pantalla: `self.devicePixelRatioF()` o `self.screen().devicePixelRatio()`.
+-   No mantengas una caché de iconos propia. Volver a solicitarlos tiene un coste bajo y el servicio detecta si otra aplicación reutiliza un identificador de ventana o proceso.
+-   `preload(sources, size, dpr)` carga por adelantado los iconos que el widget mostrará más tarde —por ejemplo, los elementos de un menú emergente—, después de cargar los iconos que muestra en ese momento.
+-   `grayscale=True` devuelve una versión en escala de grises, por ejemplo, para una aplicación silenciada.
+-   Llama a estos métodos desde el hilo de la interfaz.
 
-To save an icon to a file, for example when the user adds an app, use `load_icon(source, size).image` from `nucleo.utilidades.iconos.sources`. It returns a PIL image and waits for Windows, so do not call it while painting or on a timer.
+Para guardar un icono en un archivo, por ejemplo, cuando el usuario añade una aplicación, usa `load_icon(source, size).image` de `nucleo.utilidades.iconos.sources`. Devuelve una imagen PIL y espera a Windows; no lo llames durante el pintado ni desde un temporizador.
 
-## 11. Python Code Style
+## 11. Estilo del código Python
 
--  Format and lint with Ruff, see [Contributing](Contributing.md) for the commands.
--  Add type hints. Pyright runs in strict mode.
--  Keep methods focused and concise.
+-  Aplica el formato y el análisis estático con Ruff. Consulta [Contribuir](Contributing.md) para ver los comandos.
+-  Añade anotaciones de tipos. Pyright se ejecuta en modo estricto.
+-  Mantén los métodos concretos y concisos.
 
-## 12. Test your widget:
+## 12. Prueba tu widget
 
--   Ensure it behaves as expected in the application.
--   Check for any errors or issues in the console.
--   Validate the widget's functionality with different configurations.
--   Ensure the widget is responsive and works well with different screen sizes.
--   Be sure that the widget does not cause any memory leaks or performance issues.
--   Use thread-safe methods for any background tasks or long-running processes.
--   Ensure that the widget does not block the main thread and remains responsive to user interactions.
+-   Comprueba que se comporta como esperas dentro de la aplicación.
+-   Revisa si aparecen errores o problemas en la consola.
+-   Comprueba el funcionamiento del widget con distintas configuraciones.
+-   Comprueba que el widget responde correctamente y funciona en pantallas de distintos tamaños.
+-   Asegúrate de que el widget no provoque fugas de memoria ni problemas de rendimiento.
+-   Usa métodos seguros para hilos en las tareas en segundo plano y los procesos de larga duración.
+-   Asegúrate de que el widget no bloquee el hilo principal y siga respondiendo a las interacciones.
 
-## 13. Document your widget:
+## 13. Documenta tu widget
 
--   Write clear documentation for your widget, including its purpose, options, and styling.
--   Doc file should be located in `docs/` folder and linked in the main documentation and readme.
+-   Escribe documentación clara que explique el propósito del widget, sus opciones y sus estilos.
+-   Guarda el archivo de documentación en `docs/` y enlázalo desde la documentación principal y el README.
 
-## 14. Submit PR:
+## 14. Envía una solicitud de cambios
 
--   Once your widget is complete and tested, submit a pull request to the main repository.
--   Ensure that your code follows the project's coding standards and guidelines.
--   Include a description of your changes and any relevant information for reviewers.
--   Address any feedback or changes requested by reviewers.
--   Use clear, descriptive commit messages
--   Ensure your code is well-documented and follows the project's coding standards.
--   Include tests for your widget if applicable.
--   If your PR contains multiple commits, they should be squashed into a single commit before merging
--   The final commit message should summarize the entire change, not individual development steps
--   Be responsive to feedback and make requested changes promptly.
+-   Cuando el widget esté terminado y probado, envía una solicitud de cambios al repositorio principal.
+-   Asegúrate de que el código cumple las normas y directrices del proyecto.
+-   Describe los cambios e incluye la información que pueda ser útil para quienes revisen la propuesta.
+-   Atiende los comentarios y cambios que solicite la revisión.
+-   Usa mensajes de commit claros y descriptivos.
+-   Documenta bien el código y comprueba que sigue las normas del proyecto.
+-   Incluye pruebas para el widget cuando corresponda.
+-   Si la solicitud de cambios contiene varios commits, combínalos en uno antes de integrar los cambios.
+-   El mensaje del commit final debe resumir todos los cambios, no cada paso del desarrollo.
+-   Responde a los comentarios y aplica los cambios solicitados cuanto antes.

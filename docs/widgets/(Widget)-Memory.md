@@ -1,19 +1,19 @@
-# Configuración del widget: Memory
+# Configuración del widget: Memoria
 
 Muestra el uso de memoria.
 
 | Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`           | string  | `'\uf4bc {virtual_mem_free}/{virtual_mem_total}'`                        | The format string for the memory widget. Displays free and total virtual memory. |
-| `label_alt`       | string  | `'\uf4bc VIRT: {virtual_mem_percent}% SWAP: {swap_mem_percent}%'`        | The alternative format string for the memory widget. Displays virtual and swap memory percentages. |
+| `label`           | string  | `'\uf4bc {virtual_mem_free}/{virtual_mem_total}'`                        | Plantilla de texto del widget de memoria. Muestra la memoria virtual libre y total. |
+| `label_alt`       | string  | `'\uf4bc VIRT: {virtual_mem_percent}% SWAP: {swap_mem_percent}%'`        | Plantilla alternativa del widget de memoria. Muestra los porcentajes de memoria virtual y de intercambio. |
 | `class_name`        | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `update_interval` | integer | `5000`                                                                  | The interval in milliseconds to update the memory widget. Must be between 1000 and 60000. |
-| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the memory widget. |
-| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactly 9 icons representing RAM usage histograms.                                    |
-| `memory_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Thresholds for memory usage levels. |
+| `update_interval` | integer | `5000`                                                                  | Intervalo en milisegundos para actualizar el widget (de 1000 a 60000). |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón. |
+| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactamente 9 iconos que representan el uso de la memoria RAM.                                    |
+| `memory_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Umbrales de uso de la memoria. |
 | `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
-| `hide_decimal`       | boolean    | `false`                                                                 | Whether to hide decimal places in the memory widget. |
-| `menu`               | dict    | [Ver más abajo](#menu-options) | Configuration for the popup menu with graph and stats. |
+| `hide_decimal`       | boolean    | `false`                                                                 | Indica si se ocultan los decimales en el widget de memoria. |
+| `menu`               | dict    | [Ver más abajo](#menu-options) | Configuración del menú emergente con gráfico y estadísticas. |
 | `keybindings`        | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="callbacks"></a>
@@ -31,7 +31,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu` - Open o close el popup menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -58,9 +58,10 @@ menu:
   unpin_icon: "\ue77a"
 ```
 
-## Histogram Icons
+<a id="histogram-icons"></a>
+## Iconos del histograma
 
-The default value of `histogram_icons` is:
+El valor predeterminado de `histogram_icons` es:
 
 ```yaml
 histogram_icons:
@@ -130,42 +131,42 @@ memory:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the memory widget. Displays free and total virtual memory.
-- **label_alt:** The alternative format string for the memory widget. Displays virtual and swap memory percentages.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **update_interval:** The interval in milliseconds to update the memory widget. Must be between 1000 and 60000.
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **memory_thresholds:** A dictionary specifying the thresholds for memory usage levels. The keys are `low`, `medium`, and `high`, and the values are the percentage thresholds.
-- **hide_decimal:** Whether to hide decimal places in the memory widget.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **histogram_icons**: A list of icons representing different levels of memory usage in the histogram. Exactly 9 icons are required, representing usage from 0% to 80%+. Can be used by putting `{histogram}` in the label.
-- **menu**: Configuration for the popup menu that displays a usage graph and detailed memory statistics. It includes:
-  - **enabled**: Whether the popup menu is enabled. Default: `false`.
-  - **blur**: Whether to apply a blur effect to the popup background. Default: `true`.
-  - **round_corners**: Whether the popup has rounded corners. Default: `true`.
-  - **round_corners_type**: The type of rounded corners, either `"normal"` or `"small"`. Default: `"normal"`.
-  - **border_color**: The border color of the popup. Default: `"System"`.
-  - **alignment**: Horizontal alignment of the popup relative to the widget: `"left"`, `"center"`, or `"right"`. Default: `"right"`.
-  - **direction**: Whether the popup opens `"up"` or `"down"`. Default: `"down"`.
-  - **offset_top**: Vertical offset in pixels from the widget. Default: `6`.
-  - **offset_left**: Horizontal offset in pixels from the widget. Default: `0`.
-  - **show_graph**: Whether to show the usage history graph. Default: `true`.
-  - **show_graph_grid**: Whether to display a square grid overlay on the graph. Default: `false`.
-  - **graph_history_size**: Number of data points to keep in the graph history. Must be between 10 and 180. Default: `60`.
-  - **pin_icon**: Icon displayed on the pin button when the popup is unpinned. Default: `"\ue718"`.
-  - **unpin_icon**: Icon displayed on the pin button when the popup is pinned. Default: `"\ue77a"`.
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
+- **label:** Plantilla de texto del widget de memoria. Muestra la memoria virtual libre y total.
+- **label_alt:** Plantilla alternativa del widget de memoria. Muestra los porcentajes de memoria virtual y de intercambio.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **update_interval:** Intervalo en milisegundos para actualizar el widget (de 1000 a 60000).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **memory_thresholds:** Diccionario que define los umbrales de uso de memoria. Las claves son `low`, `medium` y `high`; sus valores indican porcentajes.
+- **hide_decimal:** Indica si se ocultan los decimales en el widget de memoria.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **histogram_icons**: Lista de iconos que representan distintos niveles de uso de memoria en el histograma. Se requieren exactamente 9 iconos, correspondientes a valores desde el 0 % hasta más del 80 %. Puedes incluir `{histogram}` en la etiqueta.
+- **menu**: Configuración del menú emergente con un gráfico del historial de uso y estadísticas de memoria. Incluye:
+  - **enabled**: Indica si el menú emergente está activado. Predeterminado: `false`.
+  - **blur**: Indica si se aplica un efecto de desenfoque al fondo del menú. Predeterminado: `true`.
+  - **round_corners**: Indica si el menú tiene esquinas redondeadas. Predeterminado: `true`.
+  - **round_corners_type**: Tipo de esquinas redondeadas: `"normal"` o `"small"`. Predeterminado: `"normal"`.
+  - **border_color**: Color del borde del menú. Predeterminado: `"System"`.
+  - **alignment**: Alineación horizontal del menú respecto al widget: `"left"`, `"center"` o `"right"`. Predeterminado: `"right"`.
+  - **direction**: Dirección de apertura del menú: `"up"` o `"down"`. Predeterminado: `"down"`.
+  - **offset_top**: Desplazamiento vertical respecto al widget, en píxeles. Predeterminado: `6`.
+  - **offset_left**: Desplazamiento horizontal respecto al widget, en píxeles. Predeterminado: `0`.
+  - **show_graph**: Indica si se muestra el gráfico del historial de uso. Predeterminado: `true`.
+  - **show_graph_grid**: Indica si se superpone una cuadrícula al gráfico. Predeterminado: `false`.
+  - **graph_history_size**: Número de puntos de datos conservados en el historial del gráfico. Debe estar entre 10 y 180. Predeterminado: `60`.
+  - **pin_icon**: Icono del botón para fijar el menú cuando está desbloqueado. Predeterminado: `"\ue718"`.
+  - **unpin_icon**: Icono del botón para desbloquear el menú cuando está fijado. Predeterminado: `"\ue77a"`.
+- **progress_bar**: Diccionario con los ajustes de la barra de progreso. Incluye:
+  - **enabled**: Indica si el menú emergente está activado. Predeterminado: `false`.
+  - **progress_type**: Tipo de barra de progreso: `"circular"`, `"linear_horizontal"` o `"linear_vertical"`.
+  - **position**: Posición de la barra: `"left"` o `"right"`.
+  - **size**: Longitud de la barra (o diámetro si es circular). El mínimo es `1` y el máximo, `200`.
+  - **thickness**: Grosor de la barra. El mínimo es `1` y el máximo, `100`.
+  - **radius**: Radio de las esquinas de la barra lineal. El mínimo es `0` y el máximo, `100`.
+  - **color**: Color de la barra de progreso. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra de progreso.
+  - **animation**: Si se debe activar smooth change of el progress bar value.
 
-The `label` and `label_alt` options use format strings that can include placeholders for memory metrics. These placeholders will be replaced with actual values when the widget is rendered. You can use `{virtual_mem_free}`, `{virtual_mem_percent}`, `{virtual_mem_total}`, `{virtual_mem_avail}`, `{virtual_mem_used}`, `{virtual_mem_outof}`, `{swap_mem_free}`, `{swap_mem_percent}`, `{swap_mem_total}`
+Las opciones `label` y `label_alt` aceptan marcadores de formato para las métricas de memoria. Estos se sustituyen por valores reales al mostrar el widget. Puedes usar `{virtual_mem_free}`, `{virtual_mem_percent}`, `{virtual_mem_total}`, `{virtual_mem_avail}`, `{virtual_mem_used}`, `{virtual_mem_outof}`, `{swap_mem_free}`, `{swap_mem_percent}` y `{swap_mem_total}`.
 
 
 ## Ejemplo de estilos
@@ -196,7 +197,8 @@ The `label` and `label_alt` options use format strings that can include placehol
 .memory-widget.your-class-name .label {}
 ```
 
-### Popup Menu Styles
+<a id="popup-menu-styles"></a>
+### Estilos del menú emergente
 ```css
 .memory-popup {
     background-color: rgba(28, 28, 28, 0.7);
@@ -271,7 +273,8 @@ The `label` and `label_alt` options use format strings that can include placehol
 }
 ```
 
-## Full CSS Example
+<a id="full-css-example"></a>
+## Ejemplo completo de CSS
 ```css
 .memory-widget {
     padding: 0 8px;

@@ -3,20 +3,20 @@ Comprueba el estado de servidores.
 
 | Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`           | string  | `'{icon}'`                        | The format string for the widget. |
-| `label_alt`       | string  | `'{online}/{offline} of {total}'`        | The alternative format string for the widget. |
-| `update_interval` | integer | `300`                                                                  | The interval in seconds to update the widget. Must be between 10 and 36000.   |
-| `tooltip`         | boolean | `true`                                                                 | Whether to show the tooltip. |
-| `ssl_check`       | boolean | `true`                                                                 | Whether to check SSL certificates. |
-| `ssl_warning`     | integer | `30`                                                                   | The number of days before expiration to show SSL warnings (1-365). |
-| `ssl_verify`     | boolean | `true`                                                                 | Whether to verify SSL certificates. |
-| `desktop_notifications`  | dict | `{'ssl': false, 'offline': false}` | Desktop notification settings. Show desktop notifications for SSL warnings and offline servers. |
-| `timeout`         | integer | `5`                                                                 | The timeout in seconds for server checks. Must be between 1 and 30. |
-| `servers`         | list    | `[]`                                                                   | A list of server entries, each with `name` and `url`. |
-| `menu` | dict | [Ver más abajo](#menu-options) | Menu settings for the widget. |
-| `icons`          | dict     | [Ver más abajo](#icons-options) | Icons for different server states and actions. |
+| `label`           | string  | `'{icon}'`                        | Formato de texto del widget. |
+| `label_alt`       | string  | `'{online}/{offline} of {total}'`        | El formato alternativo del widget. |
+| `update_interval` | integer | `300`                                                                  | Intervalo en segundos para actualizar el widget (de 10 a 36 000).   |
+| `tooltip`         | boolean | `true`                                                                 | Si se debe mostrar el tooltip. |
+| `ssl_check`       | boolean | `true`                                                                 | Indica si se comprueban los certificados SSL. |
+| `ssl_warning`     | integer | `30`                                                                   | Días de antelación para avisar de la caducidad de un certificado SSL (de 1 a 365). |
+| `ssl_verify`     | boolean | `true`                                                                 | Indica si se verifican los certificados SSL. |
+| `desktop_notifications`  | dict | `{'ssl': false, 'offline': false}` | Opciones de notificaciones del escritorio para avisos SSL y servidores desconectados. |
+| `timeout`         | integer | `5`                                                                 | Tiempo de espera de las comprobaciones, en segundos (de 1 a 30). |
+| `servers`         | list    | `[]`                                                                   | Lista de servidores. Cada elemento incluye `name` y `url`. |
+| `menu` | dict | [Ver más abajo](#menu-options) | Ajustes del menú del widget. |
+| `icons`          | dict     | [Ver más abajo](#icons-options) | Iconos para los distintos estados y acciones del servidor. |
 | `keybindings`     | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the server monitor widget. |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón. |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -33,7 +33,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu` - Open o close el popup menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -54,7 +54,8 @@ menu:
   offset_left: 0
 ```
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -109,32 +110,32 @@ icons:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the widget.
-- **label_alt:** The alternative format string for the widget.
-- **update_interval:** The interval in seconds to update the widget. Must be between 10 and 36000.
-- **tooltip:** Whether to show the tooltip.
-- **ssl_check:** Whether to check SSL certificates.
-- **ssl_warning:** The number of days before expiration to show SSL warnings (1-365).
-- **ssl_verify:** Whether a server with an untrusted certificate (self-signed, expired, or for another hostname) shows as Offline. Set it to `false` for self-signed certificates. The SSL days are shown either way.
-- **desktop_notifications:** Desktop notification settings. Show desktop notifications for SSL warnings and offline servers.
-  - **ssl:** Show a notification for SSL certificate warnings.
-  - **offline:** Show a notification when a server goes offline.
-- **timeout:** The timeout in seconds for server checks. Must be between 1 and 30.
-- **servers:** A list of server entries. Each entry has:
-  - **name:** The display name shown in the menu.
-  - **url:** The server to check. Use a hostname (`example.com`), a hostname with a port (`example.com:8443`), or a full URL (`http://192.168.1.10:8080`). Without `http://` or `https://`, the widget uses `https://` when `ssl_check` is `true` and `http://` when it is `false`. A server written with `http://` is never SSL checked, so use it for servers that don't support HTTPS, such as a router, or to skip the SSL check for one server.
-- **menu:** A dictionary specifying the menu settings for the widget. It contains the following keys:
-  - **blur:** Enable blur effect for the menu.
-  - **round_corners:** Enable round corners for the menu (this option is not supported on Windows 10).
-  - **round_corners_type:** Set the type of round corners for the menu (normal, small) (this option is not supported on Windows 10).
-  - **border_color:** Set the border color for the menu (this option is not supported on Windows 10).
-  - **alignment:** Set the alignment of the menu (left, right).
-  - **direction:** Set the direction of the menu (up, down).
-  - **offset_top:** Set the offset from the top of the widget.
-  - **offset_left:** Set the offset from the left of the widget.
-- **icons:** Icons for different server states and actions.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Formato de texto del widget.
+- **label_alt:** El formato alternativo del widget.
+- **update_interval:** Intervalo en segundos para actualizar el widget (de 10 a 36 000).
+- **tooltip:** Si se debe mostrar el tooltip.
+- **ssl_check:** Indica si se comprueban los certificados SSL.
+- **ssl_warning:** Días de antelación para avisar de la caducidad de un certificado SSL (de 1 a 365).
+- **ssl_verify:** Indica si un servidor con un certificado no confiable (autofirmado, caducado o emitido para otro nombre de host) se marca como desconectado. Desactiva esta opción para certificados autofirmados. Los días restantes del certificado se muestran igualmente.
+- **desktop_notifications:** Opciones de notificaciones del escritorio para avisos SSL y servidores desconectados.
+  - **ssl:** Muestra una notificación sobre los avisos del certificado SSL.
+  - **offline:** Muestra una notificación cuando un servidor se desconecta.
+- **timeout:** Tiempo de espera de las comprobaciones, en segundos (de 1 a 30).
+- **servers:** Lista de servidores. Cada elemento incluye:
+  - **name:** Nombre que se muestra en el menú.
+  - **url:** Dirección del servidor. Puede ser un nombre de host (`example.com`), un nombre de host con puerto (`example.com:8443`) o una URL completa (`http://192.168.1.10:8080`). Si no se especifica `http://` ni `https://`, el widget usa `https://` cuando `ssl_check` es `true` y `http://` cuando es `false`. Las direcciones que empiezan por `http://` no se comprueban mediante SSL; úsalas para servidores sin HTTPS, como un router, o para omitir la comprobación SSL en un servidor.
+- **menu:** Diccionario con los ajustes del menú:
+  - **blur:** Activa el efecto de desenfoque del menú.
+  - **round_corners:** Activa las esquinas redondeadas. (No se admite en Windows 10.)
+  - **round_corners_type:** Define el tipo de esquinas redondeadas (`normal` o `small`). (No se admite en Windows 10.)
+  - **border_color:** Define el color del borde del menú. (No se admite en Windows 10.)
+  - **alignment:** Alineación del menú (`left` o `right`).
+  - **direction:** Dirección de apertura del menú (`up` o `down`).
+  - **offset_top:** Desplazamiento desde la parte superior del widget.
+  - **offset_left:** Desplazamiento desde el lado izquierdo del widget.
+- **icons:** Iconos para los distintos estados y acciones del servidor.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 ## Ejemplo de estilos
 ```css

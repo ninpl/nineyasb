@@ -2,47 +2,50 @@
 Comprueba actualizaciones de Windows, Winget y Scoop.
 
 > [!IMPORTANT]
-> - [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/) must be installed and configured for Winget update checking to work.
-> - [Scoop](https://scoop.sh/) must be installed and configured for Scoop update checking to work.
-> - Each source can be enabled or disabled independently.
+> - Para comprobar actualizaciones con Winget, debes instalarlo y configurarlo. Consulta la [documentación de Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/).
+> - Para comprobar actualizaciones con Scoop, debes instalarlo y configurarlo. Consulta [Scoop](https://scoop.sh/).
+> - Puedes activar o desactivar cada fuente por separado.
 
 ## Opciones
 
-### Windows Update Options
+<a id="windows-update-options"></a>
+### Opciones de Windows Update
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|------------|--------------------------------------------------------------|
-| `enabled`       | boolean | `false`    | Enable Windows Update checking.                              |
-| `label`         | string  | `'{count}'`| Format string for the widget label. `{count}` shows update count. |
-| `tooltip`       | boolean | `true`     | Whether to show the tooltip on hover.                        |
-| `interval`      | integer | `1440`     | Check interval in minutes (30 to 10080).                     |
-| `exclude`       | list    | `[]`       | List of updates to exclude (matched against name).           |
+| `enabled`       | boolean | `false`    | Activa la comprobación de Windows Update.                              |
+| `label`         | string  | `'{count}'`| Plantilla de texto de la etiqueta. `{count}` se sustituye por la cantidad de actualizaciones. |
+| `tooltip`       | boolean | `true`     | Si se debe mostrar el tooltip al pasar el cursor.                        |
+| `interval`      | integer | `1440`     | Intervalo de comprobación en minutos (de 30 a 10 080).                     |
+| `exclude`       | list    | `[]`       | Lista de actualizaciones que se excluyen, según su nombre.           |
 
-### Winget Update Options
-
-| Opción | Tipo | Predeterminado | Descripción |
-|-----------------|---------|------------|--------------------------------------------------------------|
-| `enabled`       | boolean | `false`    | Enable Winget package update checking.                       |
-| `label`         | string  | `'{count}'`| Format string for the widget label. `{count}` shows update count. |
-| `tooltip`       | boolean | `true`     | Whether to show the tooltip on hover.                        |
-| `interval`      | integer | `240`      | Check interval in minutes (10 to 10080).                     |
-| `exclude`       | list    | `[]`       | List of packages to exclude (matched against name and id).   |
-
-### Scoop Update Options
+<a id="winget-update-options"></a>
+### Opciones de Winget
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|------------|--------------------------------------------------------------|
-| `enabled`       | boolean | `false`    | Enable Scoop package update checking.                        |
-| `label`         | string  | `'{count}'`| Format string for the widget label. `{count}` shows update count. |
-| `tooltip`       | boolean | `true`     | Whether to show the tooltip on hover.                        |
-| `interval`      | integer | `240`      | Check interval in minutes (10 to 10080).                     |
+| `enabled`       | boolean | `false`    | Activa la comprobación de actualizaciones de paquetes de Winget.                       |
+| `label`         | string  | `'{count}'`| Plantilla de texto de la etiqueta. `{count}` se sustituye por la cantidad de actualizaciones. |
+| `tooltip`       | boolean | `true`     | Si se debe mostrar el tooltip al pasar el cursor.                        |
+| `interval`      | integer | `240`      | Intervalo de comprobación en minutos (de 10 a 10 080).                     |
+| `exclude`       | list    | `[]`       | Lista de paquetes que se excluirán (se compara con el nombre y el identificador).   |
+
+<a id="scoop-update-options"></a>
+### Opciones de Scoop
+
+| Opción | Tipo | Predeterminado | Descripción |
+|-----------------|---------|------------|--------------------------------------------------------------|
+| `enabled`       | boolean | `false`    | Activa la comprobación de actualizaciones de paquetes de Scoop.                        |
+| `label`         | string  | `'{count}'`| Plantilla de texto de la etiqueta. `{count}` se sustituye por la cantidad de actualizaciones. |
+| `tooltip`       | boolean | `true`     | Si se debe mostrar el tooltip al pasar el cursor.                        |
+| `interval`      | integer | `240`      | Intervalo de comprobación en minutos (de 10 a 10 080).                     |
 | `exclude`       | list    | `[]`       | List of packages to exclude (matched against name).          |
 
-## Click Handlers
-- **Left-click** on Winget container: opens a terminal to upgrade all detected Winget packages.
-- **Left-click** on Scoop container: opens a terminal to upgrade all detected Scoop packages.
-- **Left-click** on Windows Update container: opens Windows Update settings.
-- **Right-click** on any container: forces a re-check for that source.
+## Acciones al hacer clic
+- **Clic izquierdo** en el contenedor de Winget: abre una terminal para actualizar todos los paquetes detectados de Winget.
+- **Clic izquierdo** en el contenedor de Scoop: abre una terminal para actualizar todos los paquetes detectados de Scoop.
+- **Clic izquierdo** en el contenedor de Windows Update: abre la configuración de Windows Update.
+- **Clic derecho** en cualquier contenedor: vuelve a comprobar esa fuente inmediatamente.
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -81,14 +84,15 @@ update_check:
 .update-check-widget .icon {}
 ```
 
-### State Classes
+<a id="state-classes"></a>
+### Clases de estado
 
-When two or more source containers are visible, each container gets positional classes based on its neighbors:
+Cuando hay dos o más contenedores de fuentes visibles, cada uno recibe clases de posición según sus contenedores vecinos:
 
-- `paired-left` - has a visible container to the left
-- `paired-right` - has a visible container to the right
+- `paired-left`: tiene un contenedor visible a su izquierda.
+- `paired-right`: tiene un contenedor visible a su derecha.
 
-This allows you to add margin only on the side that faces another container, keeping outer edges untouched.
+Así puedes añadir margen únicamente en los lados que están junto a otro contenedor y mantener intactos los bordes exteriores.
 
 | Visible Sources | winget | scoop | windows |
 |---|---|---|---|
@@ -98,7 +102,7 @@ This allows you to add margin only on the side that faces another container, kee
 | scoop + windows | - | `paired-right` | `paired-left` |
 | 1 only | (none) | (none) | (none) |
 
-Example:
+Ejemplo:
 
 ```css
 .update-check-widget .widget-container.paired-left {

@@ -1,20 +1,21 @@
 <a id="button-labels-options"></a>
-# Configuración del widget: Window Controls
+# Configuración del widget: Controles de ventana
 
 Minimiza, maximiza y cierra la ventana activa.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `class_name`        | string  | `""`                                                                    | Clase CSS adicional del widget.                                   |
-| `show_app_name`     | boolean | `false`                                                                 | Show the friendly application name (e.g., "Firefox", "Windows Terminal") as a label next to the buttons. |
-| `app_name_position` | string  | `"right"`                                                               | Position of the app name label relative to buttons. Valid values: `left`, `right`. |
-| `maximized_only`    | boolean | `true`                                                                  | When `true`, widget only appears for maximized windows. When `false`, appears for any focused window. |
-| `buttons`           | list    | `["minimize", "maximize", "close"]`                                     | Ordered list of buttons to display. Valid values: `minimize`, `maximize`, `close`. |
-| `button_labels`     | dict    | [Ver más abajo](#button-labels-options) | Custom labels/icons for each button. |
-| `monitor_exclusive` | boolean | `true`                                                                  | Whether the widget should only respond to windows on the same monitor. |
-| `animation_duration`| integer | `120`                                                                   | The duration of the show/hide animation in milliseconds. Must be between 0 and 2000. Set to 0 to disable animation. |
+| `show_app_name`     | boolean | `false`                                                                 | Muestra junto a los botones el nombre descriptivo de la aplicación (por ejemplo, «Firefox» o «Windows Terminal»). |
+| `app_name_position` | string  | `"right"`                                                               | Posición del nombre de la aplicación respecto a los botones: `left` o `right`. |
+| `maximized_only`    | boolean | `true`                                                                  | Con `true`, el widget solo aparece para ventanas maximizadas; con `false`, aparece para cualquier ventana enfocada. |
+| `buttons`           | list    | `["minimize", "maximize", "close"]`                                     | Lista ordenada de botones que se muestran. Valores válidos: `minimize`, `maximize` y `close`. |
+| `button_labels`     | dict    | [Ver más abajo](#button-labels-options) | Etiquetas o iconos personalizados para cada botón. |
+| `monitor_exclusive` | boolean | `true`                                                                  | Indica si el widget solo responde a ventanas del mismo monitor. |
+| `animation_duration`| integer | `120`                                                                   | Duración de la animación al mostrar u ocultar el widget, en milisegundos (de 0 a 2000). Usa `0` para desactivarla. |
 
-## Boton Labels Options
+<a id="boton-labels-options"></a>
+## Opciones de etiquetas de botones
 
 La opción `button_labels` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -49,17 +50,18 @@ window_controls:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **show_app_name:** When `true`, displays the friendly application name (e.g., "Firefox", "Windows Terminal", "Visual Studio Code") as a label next to the buttons.
-- **app_name_position:** Controls where the app name label appears relative to the buttons. Use `left` to show title before buttons, `right` (default) to show it after buttons.
-- **maximized_only:** When `true` (default), the widget only appears when a maximized window is focused, and hides when the window is restored. When `false`, the widget appears for any focused window regardless of its state.
-- **buttons:** An ordered list of buttons to display. You can include any combination of `minimize`, `maximize`, and `close` in any order. The `maximize` button automatically toggles between maximize and restore icons based on window state.
-- **button_labels:** A dictionary mapping each button name to its display text or icon. The `maximize` button uses `maximize` label when the window is normal and `restore` label when maximized.
-- **monitor_exclusive:** When `true`, the widget only appears when the focused window is on the same monitor as the bar containing this widget. When `false`, it appears for any focused window regardless of monitor.
-- **animation_duration:** The duration of the slide+fade animation when the widget appears or disappears, in milliseconds. Must be between 0 and 2000. Set to `0` to disable animation (instant show/hide).
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **show_app_name:** Si es `true`, muestra junto a los botones el nombre descriptivo de la aplicación (por ejemplo, "Firefox", "Windows Terminal" o "Visual Studio Code").
+- **app_name_position:** Define dónde aparece el nombre de la aplicación respecto a los botones. Usa `left` para mostrarlo antes o `right` (predeterminado) para mostrarlo después.
+- **maximized_only:** Si es `true` (predeterminado), el widget solo aparece cuando la ventana enfocada está maximizada y se oculta al restaurarla. Si es `false`, aparece para cualquier ventana enfocada, independientemente de su estado.
+- **buttons:** Lista ordenada de botones que se mostrarán. Puedes incluir `minimize`, `maximize` y `close` en cualquier orden. El botón `maximize` alterna automáticamente entre los iconos de maximizar y restaurar según el estado de la ventana.
+- **button_labels:** Diccionario que asigna a cada botón el texto o icono que se mostrará. El botón `maximize` usa la etiqueta `maximize` cuando la ventana está en estado normal y `restore` cuando está maximizada.
+- **monitor_exclusive:** Si es `true`, el widget solo aparece cuando la ventana enfocada está en el mismo monitor que la barra que lo contiene. Si es `false`, aparece para cualquier ventana enfocada, sin importar el monitor.
+- **animation_duration:** Duración en milisegundos de la animación de desplazamiento y fundido al mostrar u ocultar el widget. Debe estar entre 0 y 2000. Usa `0` para desactivarla y mostrar u ocultar el widget inmediatamente.
 
 
-## Estilos disponibles```css
+## Estilos disponibles
+```css
 .ventana-controls-widget {}
 .ventana-controls-widget.your_class {} /* If you are using class_name option */
 .ventana-controls-widget .widget-container {}

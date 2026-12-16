@@ -27,6 +27,11 @@ from nucleo.utilidades.ayuda_emergente import AyudaEmergente, set_tooltip
 from nucleo.utilidades.herramientas import WidgetEmergente, actualizar_estilo_widget
 from nucleo.validacion.widgets.yasb.copilot import CopilotConfig
 from nucleo.widgets.base import BaseWidget
+
+MESES_ES = (
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+)
 from nucleo.widgets.servicios.copilot.api import CopilotDataManager, CopilotUsageData, DailyUsage
 from nucleo.widgets.servicios.github.auth import get_saved_token, save_token
 from nucleo.widgets.servicios.github.auth_dialog import GitHubAuthDialog
@@ -235,8 +240,7 @@ class UsageChartWidget(QFrame):
         date_str = item.get("date", "")
         try:
             dt = datetime.strptime(date_str, "%Y-%m-%d")
-            fmt = "%#d %b %Y" if os.name == "nt" else "%-d %b %Y"
-            formatted = dt.strftime(fmt)
+            formatted = f"{dt.day} de {MESES_ES[dt.month - 1]} de {dt.year}"
         except ValueError:
             formatted = date_str
 
@@ -244,7 +248,7 @@ class UsageChartWidget(QFrame):
             self._tooltip = AyudaEmergente()
             self._tooltip.position = "top"
 
-        self._tooltip.label.setText(f"{formatted}\n{item.get('credits', 0.0):.2f} credits")
+        self._tooltip.label.setText(f"{formatted}\n{item.get('credits', 0.0):.2f} créditos")
         self._tooltip.adjustSize()
         pos = self.mapToGlobal(self._points[idx].toPoint())
 
@@ -411,7 +415,7 @@ class CopilotWidget(BaseWidget):
 
         now = datetime.now(UTC)
         next_reset = datetime(now.year + 1, 1, 1) if now.month == 12 else datetime(now.year, now.month + 1, 1)
-        reset_date_str = next_reset.strftime("%b %d")
+        reset_date_str = f"{next_reset.day} de {MESES_ES[next_reset.month - 1]}"
 
         label_options = {
             "{icon}": self.config.icons.copilot,
@@ -531,7 +535,7 @@ class CopilotWidget(BaseWidget):
 
         now = datetime.now(UTC)
         next_reset = datetime(now.year + 1, 1, 1) if now.month == 12 else datetime(now.year, now.month + 1, 1)
-        reset_lbl = QLabel(f"Se reinicia el {next_reset.strftime('%b %d')}")
+        reset_lbl = QLabel(f"Se reinicia el {next_reset.day} de {MESES_ES[next_reset.month - 1]}")
         reset_lbl.setProperty("class", "reset-date")
         title_row.addWidget(reset_lbl)
         layout.addLayout(title_row)
@@ -570,8 +574,8 @@ class CopilotWidget(BaseWidget):
 
         overage = max(0.0, data.total_credits - data.allowance)
 
-        layout.addWidget(self._stat_row("Incluido:", f"{min(data.total_credits, data.allowance):.2f} credits"))
-        layout.addWidget(self._stat_row("Exceso:", f"{overage:.2f} credits (${overage * 0.01:.2f})"))
+        layout.addWidget(self._stat_row("Incluido:", f"{min(data.total_credits, data.allowance):.2f} créditos"))
+        layout.addWidget(self._stat_row("Exceso:", f"{overage:.2f} créditos (${overage * 0.01:.2f})"))
         total_row = self._stat_row("Coste total:", f"${data.total_cost:.2f}")
         total_row.setProperty("class", "stat-row total")
         layout.addWidget(total_row)

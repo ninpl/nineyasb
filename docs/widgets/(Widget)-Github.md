@@ -1,24 +1,24 @@
-# Opciones del widget: Github
+# Opciones del widget: GitHub
 
 Muestra notificaciones de GitHub.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `label`             | string  | `'{icon}'` | The format string for the label. You can use placeholders like `{icon}` to dynamically insert icon information. |
-| `label_alt`         | string  | `'{data} Notifications'` | The alternative format string for the label. Useful for displaying additional notification details.             |
-| `tooltip`           | boolean | `true` | Whether to show the tooltip on hover.                                                                           |
-| `update_interval`   | integer | `600` | The interval in seconds to update the notifications. Must be between 60 and 3600.                               |
-| `token`             | string  | `""` | GitHub personal access token. Leave empty to use OAuth sign-in, or set to `"env"` to read from `YASB_GITHUB_TOKEN`.   |
-| `max_notification`  | integer | `30` | The maximum number of notifications to display in the menu.                                                     |
-| `notification_dot`  | dict    | [Ver más abajo](#notification-dot-options) | A dictionary specifying the notification dot settings for the widget. |
-| `hide_empty`        | boolean | `false` | Whether to hide the widget when there are no unread notifications.                                              |
-| `only_unread`       | boolean | `false` | Whether to show only unread notifications.                                                                      |
-| `show_comment_count`| boolean | `false` | Whether to request and display aggregated comment counts for supported notifications.                           |
-| `reason_filters`    | list    | `[]` | Optional list of notification reasons to include (e.g. `['mention', 'assign']`). Empty list returns all reasons. |
-| `max_field_size`    | integer | `100` | The maximum number of characters in the title before truncation.                                                |
-| `menu`              | dict    | [Ver más abajo](#menu-options) | Menu settings for the widget.                                                                                   |
+| `label`             | string  | `'{icon}'` | Plantilla de texto de la etiqueta. Puedes usar marcadores como `{icon}` para insertar el icono correspondiente. |
+| `label_alt`         | string  | `'{data} Notifications'` | Plantilla alternativa de la etiqueta, útil para mostrar más información de las notificaciones.             |
+| `tooltip`           | boolean | `true` | Indica si se muestra la ayuda emergente al pasar el cursor.                                                                           |
+| `update_interval`   | integer | `600` | Intervalo en segundos para actualizar las notificaciones (de 60 a 3600).                               |
+| `token`             | string  | `""` | Token de acceso personal de GitHub. Déjalo vacío para usar OAuth o indica `"env"` para leer `YASB_GITHUB_TOKEN`.   |
+| `max_notification`  | integer | `30` | Cantidad máxima de notificaciones que se muestran en el menú.                                                     |
+| `notification_dot`  | dict    | [Ver más abajo](#notification-dot-options) | Opciones del indicador de notificaciones del widget. |
+| `hide_empty`        | boolean | `false` | Indica si se oculta el widget cuando no hay notificaciones sin leer.                                              |
+| `only_unread`       | boolean | `false` | Indica si se muestran solo las notificaciones sin leer.                                                                      |
+| `show_comment_count`| boolean | `false` | Indica si se solicitan y muestran los recuentos de comentarios de las notificaciones compatibles.                           |
+| `reason_filters`    | list    | `[]` | Lista opcional de motivos de notificación que se incluyen (por ejemplo, `['mention', 'assign']`). Si está vacía, se incluyen todos los motivos. |
+| `max_field_size`    | integer | `100` | Longitud máxima del título antes de recortarlo.                                                |
+| `menu`              | dict    | [Ver más abajo](#menu-options) | Ajustes del menú del widget.                                                                                   |
 | `keybindings`       | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `icons`             | dict    | [Ver más abajo](#icons-options) | Icons for different types of notifications in the menu.                                                         |
+| `icons`             | dict    | [Ver más abajo](#icons-options) | Iconos para los distintos tipos de notificación del menú.                                                         |
 
 ```yaml
 github:
@@ -48,7 +48,8 @@ github:
       show_categories: false
       categories_order: ["PullRequest", "Issue", "CheckSuite", "Release", "Discussion"]
 ```
-## Notification Dot Options
+<a id="notification-dot-options"></a>
+## Opciones del indicador de notificaciones
 
 La opción `notification_dot` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -86,7 +87,8 @@ menu:
     - "Discussion"
 ```
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -110,64 +112,64 @@ icons:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the label. You can use placeholders like `{icon}` to dynamically insert icon information.
-- **label_alt:** The alternative format string for the label. Useful for displaying additional notification details.
-- **icons:** A dictionary specifying the icons for different types of notifications in the menu. All icons have defaults defined in validation. The available keys are:
-  - **issue:** The icon for open issue notifications.
-  - **issue_closed:** The icon for closed issues.
-  - **pull_request:** The icon for open pull request notifications.
-  - **pull_request_closed:** The icon for closed pull requests (not merged).
-  - **pull_request_merged:** The icon for merged pull requests.
-  - **pull_request_draft:** The icon for draft pull requests.
-  - **release:** The icon for release notifications.
-  - **discussion:** The icon for open discussion notifications.
-  - **discussion_answered:** The icon for discussions with an accepted answer.
-  - **checksuite:** The icon for check suite notifications.
-  - **default:** The default icon for notification types not explicitly handled.
-  - **github_logo:** The icon for the GitHub logo (used in empty state).
-  - **comment:** The icon that prefixes the comment count badge when `show_comment_count` is enabled.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **tooltip:** Whether to show the tooltip on hover.
-- **update_interval:** The interval in seconds to update the notifications. Must be between 60 and 3600.
-- **token:** The GitHub personal access token. You can set `token: env` to read from the `YASB_GITHUB_TOKEN` environment variable, paste a [Personal Access Token (classic)](https://github.com/settings/tokens) directly, or leave it empty to sign in via OAuth when you click the widget.
-- **max_notification:** The maximum number of notifications to display in the menu, max 50.
-- **notification_dot:** A dictionary specifying the notification dot settings for the widget. This will show a dot on the icon (enclosed with the <span> tag).
-  - **enabled:** Enable notification dot.
-  - **corner:** Set the corner where the dot should appear.
-  - **color:** Set the color of the notification dot. Can be hex or string color.
-  - **margin:** Set the x, y margin for the notification dot.
-- **hide_empty:** Whether to hide the widget when there are no unread notifications.
-- **only_unread:** Whether to show only unread notifications.
-- **show_comment_count:** When enabled, the widget performs a single batched GraphQL request to fetch comment totals for issues, pull requests, and discussions. Pull request counts include review threads. The comment count is displayed alongside each notification item.
-- **reason_filters:** Optional list of notification reasons to include. Leave empty to show all reasons. Supported values include `assign`, `author`, `comment`, `ci_activity`, `invitation`, `manual`, `mention`, `review_requested`, `security_alert`, `state_change`, `subscribed`, and `team_mention`.
-- **max_field_size:** The maximum number of characters in the title before truncation.
-- **menu:** A dictionary specifying the menu settings for the widget. It contains the following keys:
-  - **blur:** Enable blur effect for the menu.
-  - **round_corners:** Enable round corners for the menu (this option is not supported on Windows 10).
-  - **round_corners_type:** Set the type of round corners for the menu (normal, small) (this option is not supported on Windows 10).
-  - **border_color:** Set the border color for the menu (this option is not supported on Windows 10).
-  - **alignment:** Set the alignment of the menu (left, right).
-  - **direction:** Set the direction of the menu (up, down).
-  - **offset_top:** Set the offset from the top of the screen.
-  - **offset_left:** Set the offset from the left of the screen.
-  - **show_categories:** Toggle grouping notifications by their GitHub type. When enabled, each group renders inside a `.section` container with a `.section-header` label.
-  - **categories_order:** Optional list that defines the preferred order of categories when `show_categories` is enabled. Default `["PullRequest", "Issue", "CheckSuite", "Release", "Discussion"]`. Values are case-insensitive and must match GitHub notification types (for example `PullRequest`, `Issue`). Any categories not listed appear after the configured ones. Available categories include `PullRequest`, `Issue`, `CheckSuite`, `Release`, and `Discussion`.
+- **label:** Plantilla de texto de la etiqueta. Puedes usar marcadores como `{icon}` para insertar el icono correspondiente.
+- **label_alt:** Plantilla alternativa de la etiqueta, útil para mostrar más información de las notificaciones.
+- **icons:** Diccionario con iconos para los distintos tipos de notificaciones del menú. Todos tienen valores predeterminados en el esquema de validación. Claves disponibles:
+  - **issue:** Icono de las notificaciones de incidencias abiertas.
+  - **issue_closed:** Icono de las incidencias cerradas.
+  - **pull_request:** Icono de las solicitudes de incorporación de cambios abiertas.
+  - **pull_request_closed:** Icono de las solicitudes de incorporación de cambios cerradas (sin fusionar).
+  - **pull_request_merged:** Icono de las solicitudes de incorporación de cambios fusionadas.
+  - **pull_request_draft:** Icono de los borradores de solicitudes de incorporación de cambios.
+  - **release:** Icono de las notificaciones de versiones.
+  - **discussion:** Icono de las discusiones abiertas.
+  - **discussion_answered:** Icono de las discusiones con una respuesta aceptada.
+  - **checksuite:** Icono de las notificaciones de conjuntos de comprobaciones.
+  - **default:** Icono predeterminado para los tipos de notificación no especificados.
+  - **github_logo:** Icono de GitHub que se muestra cuando la lista está vacía.
+  - **comment:** Icono que precede al contador de comentarios cuando `show_comment_count` está activado.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **tooltip:** Indica si se muestra la ayuda emergente al pasar el cursor.
+- **update_interval:** Intervalo en segundos para actualizar las notificaciones (de 60 a 3600).
+- **token:** Token de acceso personal de GitHub. Puedes usar `token: env` para leer la variable de entorno `YASB_GITHUB_TOKEN`, pegar directamente un [token clásico de acceso personal](https://github.com/settings/tokens) o dejarlo vacío para iniciar sesión mediante OAuth al hacer clic en el widget.
+- **max_notification:** Número máximo de notificaciones que se muestran en el menú (máximo: 50).
+- **notification_dot:** Opciones del indicador de notificaciones del widget. Muestra un punto sobre el icono (dentro de la etiqueta `<span>`).
+  - **enabled:** Activa el indicador de notificaciones.
+  - **corner:** Esquina en la que aparece el indicador.
+  - **color:** Color del indicador (hexadecimal o nombre de color).
+  - **margin:** Márgenes horizontal y vertical del indicador.
+- **hide_empty:** Indica si se oculta el widget cuando no hay notificaciones sin leer.
+- **only_unread:** Indica si se muestran solo las notificaciones sin leer.
+- **show_comment_count:** Al activarse, el widget realiza una única solicitud GraphQL agrupada para obtener el número de comentarios de incidencias, solicitudes de incorporación de cambios y discusiones. El recuento de las solicitudes incluye los hilos de revisión y aparece junto a cada notificación.
+- **reason_filters:** Lista opcional de motivos de notificación que se incluirán. Déjala vacía para mostrar todos. Valores admitidos: `assign`, `author`, `comment`, `ci_activity`, `invitation`, `manual`, `mention`, `review_requested`, `security_alert`, `state_change`, `subscribed` y `team_mention`.
+- **max_field_size:** Longitud máxima del título antes de recortarlo.
+- **menu:** Diccionario con los ajustes del menú emergente. Incluye:
+  - **blur:** Activa el efecto de desenfoque del menú.
+  - **round_corners:** Activa las esquinas redondeadas del menú. (No se admite en Windows 10.)
+  - **round_corners_type:** Tipo de esquinas del menú: `normal` o `small`. (No se admite en Windows 10.)
+  - **border_color:** Color del borde del menú.
+  - **alignment:** Alineación del menú: `left` o `right`.
+  - **direction:** Dirección de apertura del menú: `up` o `down`.
+  - **offset_top:** Desplazamiento desde la parte superior de la pantalla.
+  - **offset_left:** Desplazamiento desde el lado izquierdo de la pantalla.
+  - **show_categories:** Agrupa las notificaciones por tipo de GitHub. Si está activado, cada grupo se muestra en un contenedor `.section` con una etiqueta `.section-header`.
+  - **categories_order:** Lista opcional que define el orden de las categorías cuando `show_categories` está activado. El valor predeterminado es `["PullRequest", "Issue", "CheckSuite", "Release", "Discussion"]`. No distingue mayúsculas de minúsculas y los valores deben coincidir con los tipos de notificación de GitHub. Las categorías que no se indiquen aparecen después. Categorías disponibles: `PullRequest`, `Issue`, `CheckSuite`, `Release` y `Discussion`.
 
-  When `show_categories` is enabled, the first and last notification card within each section gains the `.first` and `.last` classes. If categories are hidden, those classes are applied to the first and last items in the flat list instead. Use them to fine-tune spacing or borders.
+  Cuando `show_categories` está activado, la primera y la última tarjeta de notificación de cada sección reciben las clases `.first` y `.last`. Si las categorías están ocultas, estas clases se aplican al primer y al último elemento de la lista completa. Úsalas para ajustar los márgenes o los bordes.
 
 ## Autenticación
 
-The GitHub widget supports three ways to authenticate:
+El widget de GitHub admite tres formas de autenticación:
 
-1. **OAuth sign-in (recommended)** - Leave the `token` option empty. When you click the widget it will open a sign-in dialog where you authorize with GitHub through your browser. The token is saved automatically and persists across restarts.
+1. **Inicio de sesión mediante OAuth (recomendado)**: deja vacía la opción `token`. Al hacer clic en el widget, se abre un diálogo de inicio de sesión para autorizar el acceso a GitHub desde el navegador. El token se guarda automáticamente y se conserva al reiniciar YASB.
 
-2. **Personal Access Token** - Generate a [Personal Access Token (classic)](https://github.com/settings/tokens) with the `notifications` scope and paste it into the `token` option.
+2. **Token de acceso personal**: genera un [token clásico de acceso personal](https://github.com/settings/tokens) con el ámbito `notifications` y pégalo en la opción `token`.
 
-3. **Environment variable** - Set `token: env` and define the `YASB_GITHUB_TOKEN` environment variable with your token.
+3. **Variable de entorno**: establece `token: env` y define `YASB_GITHUB_TOKEN` con tu token.
 
 ### Almacenamiento del token
 
-OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_token`. To sign out, simply delete this file and restart YASB.
+Los tokens OAuth se guardan en `%LOCALAPPDATA%\YASB\github_token`. Para cerrar sesión, elimina este archivo y reinicia YASB.
 
 ## Estilos del widget
 ```css
@@ -205,7 +207,8 @@ OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_token`. To sign out, simp
 .github-menu .contents .item .comment-icon {} /* Comment icon */
 ```
 
-## Ejemplo de estilos for the Popup Menu
+<a id="ejemplo-de-estilos-for-the-popup-menu"></a>
+## Ejemplo de estilos para el menú emergente
 ```css
 .github-menu    {
     background-color:  rgba(17, 17, 27, 0.2);

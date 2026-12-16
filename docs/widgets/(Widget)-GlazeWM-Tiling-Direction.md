@@ -3,9 +3,9 @@ Muestra la dirección de mosaico de GlazeWM.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------|--------|-------------------------|-------------------------------------------------|
-| `horizontal_label`   | string | `'\udb81\udce1'`        | The label used for horizontal tiling direction. |
-| `vertical_label`     | string | `'\udb81\udce2'`        | The label used for vertical tiling direction.   |
-| `glazewm_server_uri` | string | `'ws://localhost:6123'` | Optional GlazeWM server uri.                    |
+| `horizontal_label`   | string | `'\udb81\udce1'`        | Etiqueta para la disposición horizontal de ventanas. |
+| `vertical_label`     | string | `'\udb81\udce2'`        | Etiqueta para la disposición vertical de ventanas.   |
+| `glazewm_server_uri` | string | `'ws://localhost:6123'` | URI opcional del servidor de GlazeWM.                    |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -20,9 +20,9 @@ glazewm_tiling_direction:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **horizontal_label:** Label used for horizontal tiling direction.
-- **vertical_label:** Label for vertical tiling direction.
-- **glazewm_server_uri:** Optional GlazeWM server uri if it ever changes on GlazeWM side.
+- **horizontal_label:** Etiqueta de la dirección de mosaico horizontal.
+- **vertical_label:** Etiqueta de la dirección de mosaico vertical.
+- **glazewm_server_uri:** URI opcional del servidor de GlazeWM, por si cambia en la configuración de GlazeWM.
 
 ## Estilos
 ```css
@@ -30,7 +30,8 @@ glazewm_tiling_direction:
 .glazewm-tiling-direction .btn {} /*Style for tiling direction button.*/
 ```
 
-## Ejemplo de CSS```css
+## Ejemplo de CSS
+```css
 .glazewm-tiling-direction {
     background-color: transparent;
     padding: 0;

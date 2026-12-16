@@ -1,14 +1,14 @@
-# Opciones del widget: Applications
+# Opciones del widget: Aplicaciones
 
 Abre aplicaciones configuradas.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|
-| `label`   | string | Required | The label for the applications widget.                                      |
-| `class_name` | string | `""` | The CSS class name for styling the widget. Optional.                        |
-|  `image_icon_size` | int | `14` | The size of the icon in pixels if the icon is an image.                      |
-| `app_list`  | list   | Required | Application list with command. |
-| `tooltip`  | bool   | `True`| Enable or disable tooltips for application names. |
+| `label`   | string | Obligatorio | Etiqueta del widget de aplicaciones.                                      |
+| `class_name` | string | `""` | Nombre de clase CSS opcional para aplicar estilos al widget.                        |
+|  `image_icon_size` | int | `14` | Tamaño en píxeles del icono cuando se usa una imagen.                      |
+| `app_list`  | list   | Obligatorio | Lista de aplicaciones y sus comandos de inicio. |
+| `tooltip`  | bool   | `True`| Activa o desactiva las ayudas emergentes de los nombres de aplicaciones. |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -31,17 +31,17 @@ apps:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The label for the applications widget.
-- **class_name:** The CSS class name for styling the widget. Optional.
-- **image_icon_size:** The size of the icon in pixels if the icon is an image.
-- **app_list:** A list of applications to display in the widget. Each application is a dictionary with the following keys:
-  - **icon:** (Required) The icon for the application. This can be a Unicode character (e.g., `\uf0a2`), an image path (e.g., `C:\\path\\to\\icon.png`), or an icon name that can be resolved by the system.
-  - **launch:** (Required) The command to launch the application. This can include arguments and should be properly quoted if necessary.
-  - **name:** (Optional, default `None`) The name of the application to display as a tooltip when hovering over the icon.
-- **tooltip:** A boolean to enable or disable tooltips for application names.
+- **label:** Etiqueta del widget de aplicaciones.
+- **class_name:** Nombre de clase CSS opcional para aplicar estilos al widget.
+- **image_icon_size:** Tamaño en píxeles del icono cuando se usa una imagen.
+- **app_list:** Lista de aplicaciones que se mostrarán en el widget. Cada aplicación es un diccionario con las siguientes claves:
+  - **icon:** (Obligatorio) Icono de la aplicación. Puede ser un carácter Unicode (por ejemplo, `\uf0a2`), la ruta de una imagen (por ejemplo, `C:\\path\\to\\icon.png`) o el nombre de un icono que el sistema pueda resolver.
+  - **launch:** (Obligatorio) Comando para iniciar la aplicación. Puede incluir argumentos; añade comillas correctamente cuando sea necesario.
+  - **name:** (Opcional; valor predeterminado: `None`) Nombre de la aplicación que se muestra como ayuda emergente al pasar el cursor sobre el icono.
+- **tooltip:** Valor booleano que activa o desactiva las ayudas emergentes con los nombres de las aplicaciones.
 
 > [!NOTE]
-> If you use image as icon, you need to provide the full path to the image. Recommended to use small images.
+> Si usas una imagen como icono, indica su ruta completa. Se recomienda usar imágenes pequeñas.
 
 ## Ejemplo de estilos
 ```css

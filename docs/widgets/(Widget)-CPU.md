@@ -8,13 +8,13 @@ Muestra el uso y la información del procesador.
 | `label_alt`           | string  | `"\uf200 CPU: {info[percent][total]}% \| freq: {info[freq][current]:.2f} Mhz"` | Formato de la etiqueta alternativa.                                               |
 | `class_name`        | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `update_interval`     | integer | `1000`                                                                  | Intervalo en milisegundos para actualizar el widget (1000–60000).             |
-| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactly 9 icons representing CPU usage histograms.                          |
-| `histogram_num_columns` | integer | `10`                                                                    | The number of columns in the histogram (0–128).                             |
+| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactamente 9 iconos que representan el uso de la CPU.                          |
+| `histogram_num_columns` | integer | `10`                                                                    | Cantidad de columnas del histograma (0–128).                             |
 | `callbacks`           | dict    | [Ver más abajo](#callbacks) | Funciones asociadas a los botones del ratón.                      |
-| `cpu_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Thresholds for CPU usage levels. |
+| `cpu_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Umbrales de uso de la CPU. |
 | `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
-| `hide_decimal`       | bool    | `false`                                                                 | Whether to hide decimal places in the CPU widget.                          |
-| `menu`               | dict    | [Ver más abajo](#menu-options) | Configuration for the popup menu with graph and stats. |
+| `hide_decimal`       | bool    | `false`                                                                 | Indica si se ocultan los decimales en el widget de CPU.                          |
+| `menu`               | dict    | [Ver más abajo](#menu-options) | Configuración del menú emergente con gráfico y estadísticas. |
 | `keybindings`        | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
 
 <a id="callbacks"></a>
@@ -32,7 +32,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu`: abre o cierra el menú emergente.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -59,9 +59,10 @@ menu:
   unpin_icon: "\ue77a"
 ```
 
-## Histogram Icons
+<a id="histogram-icons"></a>
+## Iconos del histograma
 
-The default value of `histogram_icons` is:
+El valor predeterminado de `histogram_icons` es:
 
 ```yaml
 histogram_icons:
@@ -132,41 +133,41 @@ cpu:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: The format string for the CPU usage label. You can use placeholders like `{info[percent][total]}` to dynamically insert CPU information.
-- **label_alt**: The alternative format string for the CPU usage label. Useful for displaying additional CPU details.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **update_interval**: The interval in milliseconds at which the widget updates its information. Must be between 1000 and 60000 ms.
-- **cpu_thresholds:** A dictionary specifying the thresholds for CPU usage levels. The keys are `low`, `medium`, and `high`, and the values are the percentage thresholds.
-- **hide_decimal**: Whether to hide decimal places in the CPU widget.
-- **histogram_icons**: A list of icons representing different levels of CPU usage in the histogram. Exactly 9 icons are required, representing usage from 0% to 80%+.
-- **histogram_num_columns**: The number of columns to display in the CPU usage histogram (0–128).
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
+- **label**: Formato de texto de la etiqueta de uso de CPU. Puedes usar marcadores como `{info[percent][total]}` para insertar datos de CPU dinámicamente.
+- **label_alt**: El formato alternativo para el CPU usage label. Useful para mostrar additional CPU details.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **update_interval**: El intervalo en milisegundos at which el widget updates its information. Must be between 1000 y 60000 ms.
+- **cpu_thresholds:** Diccionario que define los umbrales de uso de CPU. Las claves son `low`, `medium` y `high`; sus valores indican porcentajes.
+- **hide_decimal**: Indica si se ocultan los decimales en el widget de CPU.
+- **histogram_icons**: Lista de iconos que representan distintos niveles de uso de CPU en el histograma. Se requieren exactamente 9 iconos, correspondientes a valores desde el 0 % hasta más del 80 %.
+- **histogram_num_columns**: La cantidad de columns to display in el CPU usage histogram (0–128).
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
-- **menu**: Configuration for the popup menu that displays a usage graph and detailed CPU statistics. It includes:
-  - **enabled**: Whether the popup menu is enabled. Default: `false`.
-  - **blur**: Whether to apply a blur effect to the popup background. Default: `true`.
-  - **round_corners**: Whether the popup has rounded corners. Default: `true`.
-  - **round_corners_type**: The type of rounded corners, either `"normal"` or `"small"`. Default: `"normal"`.
-  - **border_color**: The border color of the popup. Default: `"System"`.
-  - **alignment**: Horizontal alignment of the popup relative to the widget: `"left"`, `"center"`, or `"right"`. Default: `"right"`.
-  - **direction**: Whether the popup opens `"up"` or `"down"`. Default: `"down"`.
-  - **offset_top**: Vertical offset in pixels from the widget. Default: `6`.
-  - **offset_left**: Horizontal offset in pixels from the widget. Default: `0`.
-  - **show_graph**: Whether to show the usage history graph. Default: `true`.
-  - **show_graph_grid**: Whether to display a square grid overlay on the graph. Default: `false`.
-  - **graph_history_size**: Number of data points to keep in the graph history. Must be between 10 and 180. Default: `60`.
-  - **pin_icon**: Icon displayed on the pin button when the popup is unpinned. Default: `"\ue718"`.
-  - **unpin_icon**: Icon displayed on the pin button when the popup is pinned. Default: `"\ue77a"`.
+- **progress_bar**: Diccionario con los ajustes de la barra de progreso. Incluye:
+  - **enabled**: Whether el progress bar es enabled.
+  - **progress_type**: Tipo de barra de progreso. Las opciones son `"circular"`, `"linear_horizontal"` o `"linear_vertical"`.
+  - **position**: Posición de la barra de progreso: `"left"` o `"right"`.
+  - **size**: Longitud de la barra de progreso (o diámetro si es circular). El mínimo es 1 y el máximo, 200.
+  - **thickness**: Grosor de la barra de progreso. El mínimo es 1 y el máximo, 100.
+  - **radius**: Radio de las esquinas de la barra lineal. El mínimo es 0 y el máximo, 100.
+  - **color**: Color de la barra de progreso. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra de progreso.
+  - **animation**: Si se debe activar smooth change of el progress bar value.
+- **menu**: Configuration para el popup menu that displays a usage graph y detailed CPU statistics. It includes:
+  - **enabled**: Indica si el menú emergente está activado. Predeterminado: `false`.
+  - **blur**: Indica si se aplica un efecto de desenfoque al fondo del menú. Predeterminado: `true`.
+  - **round_corners**: Indica si el menú tiene esquinas redondeadas. Predeterminado: `true`.
+  - **round_corners_type**: Tipo de esquinas redondeadas: `"normal"` o `"small"`. Predeterminado: `"normal"`.
+  - **border_color**: Color del borde del menú. Predeterminado: `"System"`.
+  - **alignment**: Alineación horizontal del menú respecto al widget: `"left"`, `"center"` o `"right"`. Predeterminado: `"right"`.
+  - **direction**: Dirección de apertura del menú: `"up"` o `"down"`. Predeterminado: `"down"`.
+  - **offset_top**: Desplazamiento vertical respecto al widget. Predeterminado: `6`.
+  - **offset_left**: Desplazamiento horizontal respecto al widget. Predeterminado: `0`.
+  - **show_graph**: Indica si se muestra el gráfico del historial de uso. Predeterminado: `true`.
+  - **show_graph_grid**: Indica si se superpone una cuadrícula al gráfico. Predeterminado: `false`.
+  - **graph_history_size**: Número de puntos que se conservan en el historial del gráfico. Debe estar entre 10 y 180. Predeterminado: `60`.
+  - **pin_icon**: Icono del botón para fijar el menú cuando está desbloqueado. Predeterminado: `"\ue718"`.
+  - **unpin_icon**: Icono del botón para desbloquear el menú cuando está fijado. Predeterminado: `"\ue77a"`.
 
 ## Marcadores disponibles
 ### Core Information
@@ -177,7 +178,8 @@ cpu:
 - `{info[freq][current]}` - Current CPU frequency in MHz (includes turbo boost, matches Windows Task Manager)
 - `{info[freq][max]}` - Base/nominal CPU frequency in MHz
 
-### Usage Percentages
+<a id="usage-percentages"></a>
+### Porcentajes de uso
 - `{info[percent][total]}` - Total CPU usage percentage (0-100)
 - `{info[percent][core]}` - List of per-core CPU usage percentages
 
@@ -186,7 +188,7 @@ cpu:
 - `{info[histograms][cpu_percent]}` - CPU percentage histogram using configured icons
 - `{info[histograms][cores]}` - Per-core usage histogram using configured icons
 
-> **Nota:** The CPU widget uses Windows Performance Data Helper (PDH) API for accurate real-time metrics. If PDH counters are corrupted, the widget will display default values. To repair broken PDH counters, run `lodctr /r` as Administrator.
+> **Nota:** El widget de CPU utiliza la API Windows Performance Data Helper (PDH) para obtener métricas precisas en tiempo real. Si los contadores PDH están dañados, el widget mostrará valores predeterminados. Para repararlos, ejecuta `lodctr /r` como administrador.
 
 ## Ejemplo de estilos
 ```css
@@ -216,7 +218,8 @@ cpu:
 .cpu-widget.your-class-name .label {}
 ```
 
-### Popup Menu Styles
+<a id="popup-menu-styles"></a>
+### Estilos del menú emergente
 ```css
 .cpu-popup {
     background-color: rgba(28, 28, 28, 0.7);
@@ -291,7 +294,8 @@ cpu:
 }
 ```
 
-## Full CSS Example
+<a id="full-css-example"></a>
+## Ejemplo completo de CSS
 ```css
 .cpu-widget {
     padding: 0 8px;

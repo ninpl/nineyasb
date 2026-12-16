@@ -1,24 +1,24 @@
-# Opciones del widget: WiFi
+# Opciones del widget: Wi-Fi
 
 Muestra el estado y las redes Wi-Fi disponibles.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | ---------------------     | --------- | -------------------------------------------------------------------------                | --------------------------------------------------------------- |
-| `label`                   | string    | `"{wifi_icon}"`                                                                          | The label format for the WiFi widget.                           |
-| `label_alt`               | string    | `"{wifi_icon} {wifi_name}"`                                                              | The alternative label format for the WiFi widget.               |
-| `update_interval`         | integer   | `1000`                                                                                   | Update interval in milliseconds (0-60000).                      |
+| `label`                   | string    | `"{wifi_icon}"`                                                                          | Plantilla de texto del widget de Wi-Fi.                           |
+| `label_alt`               | string    | `"{wifi_icon} {wifi_name}"`                                                              | Plantilla alternativa de texto del widget de Wi-Fi.               |
+| `update_interval`         | integer   | `1000`                                                                                   | Intervalo de actualización en milisegundos (de 0 a 60 000).                      |
 | `class_name`              | string    | `""`                                                                                     | Clase CSS adicional del widget.                       |
-| `wifi_icons`              | list      | [Ver más abajo](#wifi-icons) | Icons for different WiFi signal strengths.                      |
-| `ethernet_label`          | string    | `"{wifi_icon}"`                                                                          | The label format during active Ethernet connection.             |
-| `ethernet_label_alt`      | string    | `"{wifi_icon} {ip_addr}"`                                                                | The alternative label format during active Ethernet connection. |
-| `ethernet_icon`           | string    | `"\ueba9"`                                                                               | The icon to indicate Ethernet connection.                       |
-| `get_exact_wifi_strength` | boolean   | `false`                                                                                  | Whether to get the exact WiFi signal strength.                  |
-| `hide_if_ethernet`        | boolean   | `false`                                                                                  | Whether to hide the widget if an Ethernet connection is active. |
+| `wifi_icons`              | list      | [Ver más abajo](#wifi-icons) | Iconos para los distintos niveles de señal Wi-Fi.                      |
+| `ethernet_label`          | string    | `"{wifi_icon}"`                                                                          | Etiqueta que se muestra cuando hay una conexión Ethernet activa.             |
+| `ethernet_label_alt`      | string    | `"{wifi_icon} {ip_addr}"`                                                                | Etiqueta alternativa que se muestra cuando hay una conexión Ethernet activa. |
+| `ethernet_icon`           | string    | `"\ueba9"`                                                                               | Icono que indica una conexión Ethernet.                       |
+| `get_exact_wifi_strength` | boolean   | `false`                                                                                  | Indica si se obtiene el nivel exacto de la señal Wi-Fi.                  |
+| `hide_if_ethernet`        | boolean   | `false`                                                                                  | Indica si se oculta el widget cuando hay una conexión Ethernet activa. |
 | `callbacks`               | dict      | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                       |
 | `menu_config`             | dict      | [Ver más abajo](#menu-config-options) | Popup menu configuration.                                       |
 | `keybindings`             | list      | `[]`                                                                                     | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).             |
 
-> **Nota:** Available label replacements: "{wifi_icon}", "{wifi_name}", "{wifi_strength}", "{ip_addr}"
+> **Nota:** Marcadores disponibles para la etiqueta: `{wifi_icon}`, `{wifi_name}`, `{wifi_strength}` e `{ip_addr}`.
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -35,12 +35,12 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu`: abre o cierra el menú emergente.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 <a id="menu-config-options"></a>
-## Configuración del menú Options
+## Opciones de configuración del menú
 
 La opción `menu_config` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -66,9 +66,9 @@ menu_config:
     - "\uec3f"
 ```
 
-## WiFi Icons
+## Iconos de Wi-Fi
 
-The default value of `wifi_icons` is:
+El valor predeterminado de `wifi_icons` es:
 
 ```yaml
 wifi_icons:
@@ -129,26 +129,27 @@ wifi:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the WiFi Widget. Default is `"{wifi_icon}"`.
-- **label_alt:** The format string for the WiFi Widget when the it's in the alternative state. Default is `"{wifi_icon} {wifi_name}"`.
-- **update_interval:** The interval in milliseconds at which the widget updates (0-60000). Default is `1000`.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling. Default is `""`.
-- **get_exact_wifi_strength:** A boolean value that determines whether to get the exact WiFi signal strength. This may require location access permissions in Windows 11. Default is `False`.
-- **ethernet_label:** The format string for the WiFi Widget during active Ethernet connection. Default is `"{wifi_icon}"`.
-- **ethernet_label_alt:** The format string for the WiFi Widget during active Ethernet connection when the widget is in the alternative state. Default is `"{wifi_icon} {ip_addr}"`.
-- **ethernet_icon**: The icon that indicates an active Ethernet connection. It will be used as `{wifi_icon}` whenever there's no active WiFi connection. Default is "\ueba9".
-- **hide_if_ethernet:** A boolean value that determines whether to hide the widget if an Ethernet connection is active. Default is `False`.
-- **wifi_icons:** A list of icons to use for different WiFi signal strengths. Default is `["\udb82\udd2e","\udb82\udd1f","\udb82\udd22","\udb82\udd25","\udb82\udd28",]`.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **menu_config:** A dictionary of options for the popup menu. It contains the following keys: `blur`, `round_corners`, `round_corners_type`, `border_color`, `alignment`, `direction`, `offset_top`, `offset_left`, `wifi_icons_secured`, and `wifi_icons_unsecured`.
+- **label:** Formato de texto del widget Wi-Fi. El valor predeterminado es `"{wifi_icon}"`.
+- **label_alt:** Formato de texto del widget Wi-Fi cuando está en el estado alternativo. El valor predeterminado es `"{wifi_icon} {wifi_name}"`.
+- **update_interval:** Intervalo con el que se actualiza el widget, en milisegundos (0-60000). El valor predeterminado es `1000`.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget. El valor predeterminado es `""`.
+- **get_exact_wifi_strength:** Valor booleano que indica si se debe obtener la intensidad exacta de la señal Wi-Fi. Puede requerir permiso de ubicación en Windows 11. El valor predeterminado es `False`.
+- **ethernet_label:** Formato de texto del widget cuando hay una conexión Ethernet activa. El valor predeterminado es `"{wifi_icon}"`.
+- **ethernet_label_alt:** Formato de texto del widget cuando hay una conexión Ethernet activa y está en el estado alternativo. El valor predeterminado es `"{wifi_icon} {ip_addr}"`.
+- **ethernet_icon**: Icono que indica una conexión Ethernet activa. Se usa como `{wifi_icon}` cuando no hay una conexión Wi-Fi activa. El valor predeterminado es `"\ueba9"`.
+- **hide_if_ethernet:** Valor booleano que indica si se debe ocultar el widget cuando hay una conexión Ethernet activa. El valor predeterminado es `False`.
+- **wifi_icons:** Lista de iconos para los distintos niveles de señal Wi-Fi. El valor predeterminado es `["\udb82\udd2e","\udb82\udd1f","\udb82\udd22","\udb82\udd25","\udb82\udd28",]`.
+- **keybindings:** Lista de atajos globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **menu_config:** Diccionario de opciones del menú emergente. Incluye estas claves: `blur`, `round_corners`, `round_corners_type`, `border_color`, `alignment`, `direction`, `offset_top`, `offset_left`, `wifi_icons_secured` y `wifi_icons_unsecured`.
 
-## Notes on WiFi "Location Access" permissions
-- YASB might request a "location access" permission from the user. This is the default security behavior of wifi scanning and exact wifi details access in Windows 11. **YASB does not collect or store any location data**.
-- Optional exact wifi strength will not work if the location access is disabled in the Windows 11 settings.
-- WiFi popup menu will not work if the location access is disabled in the Windows 11 settings and will show an error message.
+## Notas sobre el permiso «Acceso a la ubicación» de Wi-Fi
+- YASB puede solicitar permiso para acceder a la ubicación. Este es el comportamiento de seguridad predeterminado de Windows 11 al buscar redes Wi-Fi y consultar sus detalles exactos. **YASB no recopila ni almacena datos de ubicación**.
+- La lectura opcional de la intensidad exacta de la señal Wi-Fi no funciona si el acceso a la ubicación está desactivado en la configuración de Windows 11.
+- El menú emergente de Wi-Fi no funciona si el acceso a la ubicación está desactivado en la configuración de Windows 11 y mostrará un mensaje de error.
 
-## Clases de estilo disponibles for the Widget
+<a id="clases-de-estilo-disponibles-for-the-widget"></a>
+## Clases de estilo disponibles para el widget
 ```css
 .wifi-widget {}
 .wifi-widget.your_class {} /* If you are using class_name option */
@@ -158,7 +159,8 @@ wifi:
 .wifi-widget .widget-container .icon {}
 ```
 
-## Clases de estilo disponibles for the Menu
+<a id="clases-de-estilo-disponibles-for-the-menu"></a>
+## Clases de estilo disponibles para el menú
 ```css
 .wifi-menu {}
 .wifi-menu .progress-bar {}
@@ -185,7 +187,8 @@ wifi:
 .context-menu::item {}
 ```
 
-## Ejemplo de estilos for the Menu
+<a id="ejemplo-de-estilos-for-the-menu"></a>
+## Ejemplo de estilos para el menú
 ```css
 .wifi-menu {
     font-family: 'Segoe UI';

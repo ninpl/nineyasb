@@ -42,6 +42,12 @@ from nucleo.widgets.servicios.open_meteo.widgets import (
 )
 
 
+MESES_ES = (
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+)
+DIAS_ES = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
+
 class OpenMeteoWidget(BaseWidget):
     validation_schema = OpenMeteoWidgetConfig
 
@@ -82,7 +88,7 @@ class OpenMeteoWidget(BaseWidget):
         self.build_widget_label(
             self._label_content,
             self._label_alt_content,
-            label_placeholder="weather update...",
+            label_placeholder="Actualizando el tiempo...",
             hide_icons=True,
         )
         self.register_callback("toggle_label", self._toggle_label)
@@ -283,7 +289,7 @@ class OpenMeteoWidget(BaseWidget):
                 self.dialog.adjustSize()
                 return
             for r in results:
-                parts = [r.get("name", "Unknown")]
+                parts = [r.get("name", "Desconocido")]
                 if r.get("admin3"):
                     parts.append(r["admin3"])
                 if r.get("admin2"):
@@ -419,7 +425,7 @@ class OpenMeteoWidget(BaseWidget):
         today_label0 = QLabel(f"{weather_data['{location}']} {weather_data['{temp}']}")
         today_label0.setProperty("class", "label location")
         today_label0.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        set_tooltip(today_label0, "Click to change location", delay=400, position="bottom")
+        set_tooltip(today_label0, "Haz clic para cambiar la ubicación", delay=400, position="bottom")
 
         today_label0.mousePressEvent = self.reset_location
 
@@ -450,9 +456,9 @@ class OpenMeteoWidget(BaseWidget):
         snow_c = weather_data.get("{snow_chance}", 0)
         precip_parts: list[str] = []
         if rain_c != "N/A" and isinstance(rain_c, (int, float)) and rain_c > 0:
-            precip_parts.append(f"Rain chance {rain_c}%")
+            precip_parts.append(f"Probabilidad de lluvia {rain_c}%")
         if snow_c != "N/A" and isinstance(snow_c, (int, float)) and snow_c > 0:
-            precip_parts.append(f"Snow chance {snow_c}%")
+            precip_parts.append(f"Probabilidad de nieve {snow_c}%")
 
         if not precip_parts:
             precip_str = ""
@@ -460,13 +466,13 @@ class OpenMeteoWidget(BaseWidget):
             precip_str = " \u2022 ".join(precip_parts) + " \u2022 "
 
         today_label1 = QLabel(
-            f"Feels like {weather_data['{feelslike}']} \u2022 "
+            f"Sensación térmica {weather_data['{feelslike}']} \u2022 "
             f"{weather_data['{condition_text}']} \u2022 "
-            f"Humidity {weather_data['{humidity}']} \u2022 "
-            f"Pressure {weather_data['{pressure}']}\n"
-            f"Cloud {weather_data['{cloud}']}% \u2022 "
+            f"Humedad {weather_data['{humidity}']} \u2022 "
+            f"Presión {weather_data['{pressure}']}\n"
+            f"Nubosidad {weather_data['{cloud}']}% \u2022 "
             f"{precip_str}"
-            f"UV Index {weather_data['{uv}']}"
+            f"Índice UV {weather_data['{uv}']}"
         )
         today_label1.setProperty("class", "label")
         today_label1.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -660,8 +666,8 @@ class OpenMeteoWidget(BaseWidget):
 
         if self.config.tooltip:
             tooltip = (
-                f"<strong>{self._weather_data['{location}']}</strong><br><br>Temperature<br>"
-                f"Min {self._weather_data['{min_temp}']} / Max {self._weather_data['{max_temp}']}"
+                f"<strong>{self._weather_data['{location}']}</strong><br><br>Temperatura<br>"
+                f"Mín. {self._weather_data['{min_temp}']} / Máx. {self._weather_data['{max_temp}']}"
             )
             set_tooltip(self, tooltip)
 
@@ -792,9 +798,9 @@ class OpenMeteoWidget(BaseWidget):
 
             daily_uv = daily.get("uv_index_max", [])
 
-            location_name = "Unknown"
+            location_name = "Desconocido"
             if self._location_data:
-                location_name = self._location_data.get("name", "Unknown")
+                location_name = self._location_data.get("name", "Desconocido")
 
             today_precip_prob = hourly_precip_prob[:24] if hourly_precip_prob else []
             today_rain_vol = hourly_rain_vol[:24] if hourly_rain_vol else []
@@ -824,7 +830,7 @@ class OpenMeteoWidget(BaseWidget):
                 "{precipitation}": f"{current.get('precipitation', 0)} mm",
                 "{wind}": fmt_wind(current.get("wind_speed_10m", 0)),
                 "{wind_dir}": f"{current.get('wind_direction_10m', 0)}°",
-                "{is_day}": "Day" if is_day else "Night",
+                "{is_day}": "Día" if is_day else "Noche",
                 "{condition_text}": condition_text,
                 "{icon}": icon_class,
                 "{icon_class}": icon_class,
@@ -846,9 +852,9 @@ class OpenMeteoWidget(BaseWidget):
             for i in range(self.config.forecast_days):
                 if i < len(daily_times):
                     date_obj = datetime.strptime(daily_times[i], "%Y-%m-%d")
-                    day_name = date_obj.strftime("%B %d")
-                    day_short = date_obj.strftime("%a")
-                    day_full = date_obj.strftime("%A")
+                    day_name = f"{date_obj.day} de {MESES_ES[date_obj.month - 1]}"
+                    day_short = DIAS_ES[date_obj.weekday()][:3].capitalize()
+                    day_full = DIAS_ES[date_obj.weekday()].capitalize()
                     day_number = date_obj.strftime("%d").lstrip("0")
                 else:
                     day_name = "N/A"

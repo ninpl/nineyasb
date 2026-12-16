@@ -1,39 +1,39 @@
-# Opciones del widget: Media
+# Opciones del widget: Multimedia
 
 Muestra información y controles multimedia.
 
 > [!NOTE]
-> Timeline and seeking only work if the player reports position and duration through the Windows media API. A lot of browsers and some apps don't, or they send junk values, so the seek slider can sit disabled, jump around, or not move at all. YASB just shows what the system gives us - if the source app doesn't expose a usable timeline, there isn't much we can do about it.
+> La línea de tiempo y el desplazamiento solo funcionan si el reproductor informa de la posición y la duración mediante la API multimedia de Windows. Muchos navegadores y aplicaciones no proporcionan esos datos o envían valores incorrectos; por eso, el control de búsqueda puede permanecer desactivado o funcionar de forma imprecisa. YASB muestra los datos que proporciona el sistema. Si la aplicación de origen no ofrece una línea de tiempo válida, el widget no puede habilitar esta función.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | -------------------------             | --------- | ---------                                                 | -------------------------------------                               |
-| `label`                               | string    | `"{title}"`                                               | The main label format for the media widget.                         |
-| `label_alt`                           | string    | `"{artist} - {title}"`                                    | The alternative label format for the media widget.                  |
-| `separator`                           | string    | `" - "`                                                   | The dynamic separator. Automatically stripped. More below.          |
-| `class_name`                          | string    | `""`                                                      | The custom CSS class name for the widget.                           |
-| `max_field_size`                      | dict      |                                                           | Maximum field sizes for labels.                                     |
-| `max_field_size.label`                | integer   | 15                                                        | Maximum size for the main label.                                    |
-| `max_field_size.label_alt`            | integer   | 30                                                        | Maximum size for the alternative label.                             |
-| `max_field_size.truncate_whole_label` | boolean   | true                                                      | Whether to truncate the whole label if it exceeds the maximum size. |
-| `show_thumbnail`                      | boolean   | true                                                      | Whether to show the media thumbnail.                                |
-| `controls_only`                       | boolean   | false                                                     | Whether to show only the media controls.                            |
-| `controls_left`                       | boolean   | true                                                      | Whether to position the controls on the left.                       |
-| `controls_hide`                       | boolean   | false                                                     | Whether to hide the media controls buttons                          |
-| `hide_empty`                          | boolean   | false                                                     | Whether to hide the widget when there is no media information.      |
-| `thumbnail_alpha`                     | integer   | 50                                                        | The alpha transparency value for the thumbnail.                     |
-| `thumbnail_padding`                   | integer   | 8                                                         | The padding around the thumbnail.                                   |
-| `thumbnail_corner_radius`             | integer   | 0                                                         | The corner radius for the thumbnail.                                |
-| `symmetric_corner_radius`             | boolean   | false                                                     | Whether to use symmetric corner radius for the thumbnail.           |
-| `thumbnail_edge_fade`                 | boolean   | false                                                     | Whether to apply an edge fade effect to the thumbnail.              |
-| `icons`                               | dict      |                                                           | Icons for media controls.                                           |
-| `icons.prev_track`                    | string    | `\uf048`                                                  | Icon for the previous track button.                                 |
-| `icons.next_track`                    | string    | `\uf051`                                                  | Icon for the next track button.                                     |
-| `icons.play`                          | string    | `\uf04b`                                                  | Icon for the play button.                                           |
-| `icons.pause`                         | string    | `\uf04c`                                                  | Icon for the pause button.                                          |
-| `media_menu`                          | dict      | [Ver más abajo](#media-menu-options)                          | Media menu popup.                                                   |
-| `media_menu_icons`                    | dict      | [Ver más abajo](#media-menu-icons)                            | Media menu icons for popup.                                         |
-| `scrolling_label`                     | dict      | [Ver más abajo](#scrolling-label-options)                             | Widget label scrolling options                                      |
-| `progress_bar`                        | dict      | [Ver más abajo](#widget-progress-bar)                                | On widget progress bar options.                                     |
+| `label`                               | string    | `"{title}"`                                               | Plantilla de texto de la etiqueta principal del widget multimedia.                         |
+| `label_alt`                           | string    | `"{artist} - {title}"`                                    | Plantilla alternativa de texto del widget multimedia.                  |
+| `separator`                           | string    | `" - "`                                                   | Separador dinámico. Se elimina automáticamente cuando no se usa. Consulta más abajo.          |
+| `class_name`                          | string    | `""`                                                      | Clase CSS personalizada del widget.                           |
+| `max_field_size`                      | dict      |                                                           | Tamaño máximo de los campos de etiqueta.                                     |
+| `max_field_size.label`                | integer   | 15                                                        | Tamaño máximo de la etiqueta principal.                                    |
+| `max_field_size.label_alt`            | integer   | 30                                                        | Tamaño máximo de la etiqueta alternativa.                             |
+| `max_field_size.truncate_whole_label` | boolean   | true                                                      | Indica si se recorta toda la etiqueta cuando supera el tamaño máximo. |
+| `show_thumbnail`                      | boolean   | true                                                      | Indica si se muestra la miniatura multimedia.                                |
+| `controls_only`                       | boolean   | false                                                     | Indica si solo se muestran los controles multimedia.                            |
+| `controls_left`                       | boolean   | true                                                      | Indica si los controles se colocan a la izquierda.                       |
+| `controls_hide`                       | boolean   | false                                                     | Indica si se ocultan los botones de control multimedia.                          |
+| `hide_empty`                          | boolean   | false                                                     | Indica si se oculta el widget cuando no hay información multimedia.      |
+| `thumbnail_alpha`                     | integer   | 50                                                        | Nivel de transparencia de la miniatura.                     |
+| `thumbnail_padding`                   | integer   | 8                                                         | Margen interior alrededor de la miniatura.                                   |
+| `thumbnail_corner_radius`             | integer   | 0                                                         | Radio de las esquinas de la miniatura.                                |
+| `symmetric_corner_radius`             | boolean   | false                                                     | Indica si se usa el mismo radio en todas las esquinas de la miniatura.           |
+| `thumbnail_edge_fade`                 | boolean   | false                                                     | Indica si se aplica un fundido en los bordes de la miniatura.              |
+| `icons`                               | dict      |                                                           | Iconos de los controles multimedia.                                           |
+| `icons.prev_track`                    | string    | `\uf048`                                                  | Icono del botón de pista anterior.                                 |
+| `icons.next_track`                    | string    | `\uf051`                                                  | Icono del botón de pista siguiente.                                     |
+| `icons.play`                          | string    | `\uf04b`                                                  | Icono del botón de reproducción.                                           |
+| `icons.pause`                         | string    | `\uf04c`                                                  | Icono del botón de pausa.                                          |
+| `media_menu`                          | dict      | [Ver más abajo](#media-menu-options)                          | Menú multimedia emergente.                                                   |
+| `media_menu_icons`                    | dict      | [Ver más abajo](#media-menu-icons)                            | Iconos del menú multimedia emergente.                                         |
+| `scrolling_label`                     | dict      | [Ver más abajo](#scrolling-label-options)                             | Opciones de desplazamiento de la etiqueta del widget.                                      |
+| `progress_bar`                        | dict      | [Ver más abajo](#widget-progress-bar)                                | Opciones de la barra de progreso del widget.                                     |
 | `keybindings`                         | list      | `[]`                                                      | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                 |
 | `callbacks`                           | dict      | [Ver más abajo](#available-callbacks) | Acciones para los eventos del ratón en el widget.                           |
 
@@ -100,7 +100,8 @@ media:
       ease_pos: 0.8
       ease_min: 0.5
 ```
-## Media Menu Options
+<a id="media-menu-options"></a>
+## Opciones del menú multimedia
 ```yaml
     media_menu:
       blur: false                  # Whether to apply a blur effect to the popup background.
@@ -120,7 +121,8 @@ media:
       show_volume_slider: false    # Whether to show the volume slider in the popup. Volume control per application.
 ```
 
-## Media Menu Icons
+<a id="media-menu-icons"></a>
+## Iconos del menú multimedia
 ```yaml
     media_menu_icons:
       play: "\ue768"        # Icon for the play button in the popup.
@@ -131,7 +133,8 @@ media:
       unmute: "\ue74f"      # Icon for the unmute button in the popup.
 ```
 
-## Scrolling Label Options
+<a id="scrolling-label-options"></a>
+## Opciones de desplazamiento de etiquetas
 ```yaml
     scrolling_label:
       enabled: false          # Whether to enable the scrolling label.
@@ -145,7 +148,8 @@ media:
       ease_min: 0.5           # The minimum value for the bounce effect easing curve.
 ```
 
-## Widget Progress Bar
+<a id="widget-progress-bar"></a>
+## Barra de progreso del widget
 ```yaml
     progress_bar:
       enabled: false       # Whether to enable the progress bar on the widget.
@@ -165,81 +169,82 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_label`: Toggles the visibility of the label.
-- `toggle_play_pause`: Toggles between play and pause states.
-- `toggle_media_menu`: Toggles the visibility of the media menu popup.
-- `open_media_source`: Opens the source that is playing the media.
+- `toggle_label`: Toggles el visibility of el label.
+- `toggle_play_pause`: Toggles between play y pause states.
+- `toggle_media_menu`: Toggles el visibility of el media menu popup.
+- `open_media_source`: Opens el source that es playing el media.
 - `do_nothing`: A placeholder callback that does nothing when triggered.
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the media label. You can use placeholders like `{title}` and `{artist}` to dynamically insert media information.
-- **label_alt:** The alternative format string for the media label. Useful for displaying additional media details.
-- **separator:** The dynamic separator `{s}` that will be stripped from the label if it's at the end or start of the label. Useful when parts of the label are not present at the source to avoid having separator at the end/beginning of the label.
-- **class_name:** The CSS class name for the widget. This allows you to apply custom styles to the widget. (optional)
-- **hide_empty:** Whether to hide the widget when there is no media information available.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
-- **max_field_size:** Maximum field sizes for the labels.
-  - **label:** Maximum size for the main label. If the label exceeds this size, it will be truncated.
-  - **label_alt:** Maximum size for the alternative label. If the label exceeds this size, it will be truncated.
-  - **truncate_whole_label:** Whether to truncate the whole label or separated `{title} {artist}` if it exceeds the maximum size. If set to false, only the part that exceeds the maximum size will be truncated.
-- **show_thumbnail:** Whether to show the media thumbnail.
-- **controls_only:** Whether to show only the media controls.
-- **controls_left:** Whether to place the media controls on the left.
-- **controls_hide:** Whether to hide the media controls buttons.
-- **thumbnail_alpha:** The alpha (transparency) value for the media thumbnail.
-- **thumbnail_padding:** The padding around the media thumbnail.
-- **thumbnail_corner_radius:** The corner radius for the media thumbnail. Set to 0 for square corners.
-- **symmetric_corner_radius:** Whether to use symmetric corner radius for the thumbnail. If set to true, the corner radius will be applied equally on all corners.
-- **thumbnail_edge_fade:** Whether to apply an edge fade effect to the thumbnail. This can create a smoother transition between the thumbnail and the background.
-- **icons:** Icons for the media controls.
-  - **prev_track:** Icon for the previous track button.
-  - **next_track:** Icon for the next track button.
-  - **play:** Icon for the play button.
-  - **pause:** Icon for the pause button.
-- **media_menu:** A dictionary specifying the media menu popup options.
-  - **blur:** Whether to apply a blur effect to the popup background.
-  - **round_corners:** Whether to round the corners of the popup.
-  - **round_corners_type:** Corner style for the popup: `normal` or `small` (not supported on Windows 10).
-  - **border_color:** The border color of the popup. Can be a HEX value, None, or `system`.
-  - **alignment:** The alignment of the popup relative to the widget. Can be `left`, `center`, or `right`.
-  - **direction:** The direction in which the popup opens. Can be `up` or `down`.
-  - **offset_top:** The vertical offset of the popup from the widget.
-  - **offset_left:** The horizontal offset of the popup from the widget.
-  - **thumbnail_corner_radius:** The corner radius for the thumbnail in the popup.
-  - **thumbnail_size:** The size of the thumbnail in the popup.
-  - **max_title_size:** The maximum size for the title in the popup.
-  - **max_artist_size:** The maximum size for the artist name in the popup.
-  - **max_source_size:** The maximum size for the source app name in the popup.
-  - **show_source:** Whether to show the media source in the popup. The name is resolved from Windows/app metadata (e.g. Spotify, Firefox).
-  - **show_volume_slider:** Whether to show the volume slider in the popup. Volume control per application.
-- **media_menu_icons:** A dictionary specifying the icons for the media menu popup. It contains
-  - **play:** Icon for the play button in the popup.
-  - **pause:** Icon for the pause button in the popup.
-  - **prev_track:** Icon for the previous track button in the popup.
-  - **next_track:** Icon for the next track button in the popup.
-  - **mute:** Icon for the mute button in the popup.
-  - **unmute:** Icon for the unmute button in the popup.
-- **scrolling_label:** A dictionary specifying the scrolling label options for the widget.
-  - **enabled:** Whether to enable the scrolling label.
-  - **update_interval_ms:** The update interval for the scrolling label in milliseconds. Min 4 max 1000.
-  - **style:** The style of the scrolling label. Can be `left`, `right`, `bounce`, or `bounce-ease`.
-  - **separator:** The separator between repeating text in `left` or `right` scrolling style.
-  - **label_padding:** The padding around the label in `bounce` and `bounce-ease` style. By default it's one character on each side.
-  - **always_scroll:** Whether to always scroll the label regardless of the text length in `left` or `right` style.
-  - **ease_slope:** The easing slope for the bounce effect. Easing curve params: https://www.desmos.com/calculator/j7eamemxzi
-  - **ease_pos:** The easing curve position for the bounce effect.
-  - **ease_min:** The minimum value for the bounce effect easing curve.
-- **progress_bar:** A dictionary specifying the progress bar options for the widget.
-  - **enabled:** Whether to enable the progress bar on the widget.
-  - **alignment:** The alignment of the progress bar inside the widget container.
+- **label:** Formato de texto de la etiqueta multimedia. Puedes usar `{title}` y `{artist}` para insertar información multimedia.
+- **label_alt:** Formato alternativo de la etiqueta multimedia, útil para mostrar información adicional.
+- **separator:** Separador dinámico `{s}` que se elimina si queda al principio o al final de la etiqueta. Resulta útil cuando faltan algunos datos en el origen y evita que aparezca un separador sobrante.
+- **class_name:** Nombre de clase CSS del widget para aplicar estilos personalizados (opcional).
+- **hide_empty:** Indica si se oculta el widget cuando no hay información multimedia disponible.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **max_field_size:** Longitud máxima de los campos de la etiqueta.
+  - **label:** Longitud máxima de la etiqueta principal. Si se supera, se recorta.
+  - **label_alt:** Longitud máxima de la etiqueta alternativa. Si se supera, se recorta.
+  - **truncate_whole_label:** Indica si se recorta toda la etiqueta o por separado `{title}` y `{artist}`. Si es `false`, solo se recorta la parte que supera el límite.
+- **show_thumbnail:** Indica si se muestra la miniatura multimedia.
+- **controls_only:** Indica si solo se muestran los controles multimedia.
+- **controls_left:** Indica si los controles multimedia se colocan a la izquierda.
+- **controls_hide:** Indica si se ocultan los botones de control multimedia..
+- **thumbnail_alpha:** Nivel de transparencia de la miniatura multimedia.
+- **thumbnail_padding:** Relleno alrededor de la miniatura.
+- **thumbnail_corner_radius:** Radio de las esquinas de la miniatura. Usa `0` para esquinas rectas.
+- **symmetric_corner_radius:** Indica si se aplica el mismo radio a las cuatro esquinas.
+- **thumbnail_edge_fade:** Indica si se aplica un fundido en los bordes de la miniatura para suavizar la transición con el fondo.
+- **icons:** Iconos de los controles multimedia.
+  - **prev_track:** Icono del botón de pista anterior.
+  - **next_track:** Icono del botón de pista siguiente.
+  - **play:** Icono del botón de reproducción.
+  - **pause:** Icono del botón de pausa.
+- **media_menu:** Diccionario con las opciones del menú multimedia emergente.
+  - **blur:** Indica si se aplica desenfoque al fondo del menú.
+  - **round_corners:** Indica si se redondean las esquinas del menú.
+  - **round_corners_type:** Estilo de las esquinas (`normal` o `small`; no se admite en Windows 10).
+  - **border_color:** Color del borde del menú (hexadecimal, `None` o `system`).
+  - **alignment:** Alineación del menú respecto al widget: `left`, `center` o `right`.
+  - **direction:** Dirección de apertura del menú: `up` o `down`.
+  - **offset_top:** Desplazamiento vertical del menú respecto al widget.
+  - **offset_left:** Desplazamiento horizontal del menú respecto al widget.
+  - **thumbnail_corner_radius:** Radio de las esquinas de la miniatura del menú.
+  - **thumbnail_size:** Tamaño de la miniatura del menú.
+  - **max_title_size:** Longitud máxima del título del menú.
+  - **max_artist_size:** Longitud máxima del nombre del artista.
+  - **max_source_size:** Longitud máxima del nombre de la aplicación de origen.
+  - **show_source:** Indica si se muestra el origen multimedia en el menú. El nombre se obtiene de los metadatos de Windows o de la aplicación (por ejemplo, Spotify o Firefox).
+  - **show_volume_slider:** Si se debe mostrar el volume slider in el popup. Volume control per application.
+- **media_menu_icons:** Diccionario con los iconos del menú multimedia emergente. Incluye:
+  - **play:** Icon para el play button in el popup.
+  - **pause:** Icon para el pause button in el popup.
+  - **prev_track:** Icon para el previous track button in el popup.
+  - **next_track:** Icon para el next track button in el popup.
+  - **mute:** Icon para el mute button in el popup.
+  - **unmute:** Icon para el unmute button in el popup.
+- **scrolling_label:** Diccionario con las opciones de la etiqueta desplazable:
+  - **enabled:** Si se debe activar el scrolling label.
+  - **update_interval_ms:** Intervalo de actualización de la etiqueta desplazable, en milisegundos. Mínimo: 4; máximo: 1000.
+  - **style:** Estilo de desplazamiento: `left`, `right`, `bounce` o `bounce-ease`.
+  - **separator:** Separador entre repeticiones del texto en los estilos `left` o `right`.
+  - **label_padding:** Relleno alrededor de la etiqueta en los estilos `bounce` y `bounce-ease`. De forma predeterminada, se añade un carácter a cada lado.
+  - **always_scroll:** Whether to always scroll el label regardless of el text length in `left` o `right` style.
+  - **ease_slope:** Pendiente de la curva de aceleración del efecto de rebote. Consulta https://www.desmos.com/calculator/j7eamemxzi.
+  - **ease_pos:** Posición de la curva de aceleración del efecto de rebote.
+  - **ease_min:** Valor mínimo de la curva de aceleración del efecto de rebote.
+- **progress_bar:** Diccionario con las opciones de la barra de progreso del widget.
+  - **enabled:** Si se debe activar el progress bar en el widget.
+  - **alignment:** Alineación del menú respecto al widget: `left`, `center` o `right`.
 
-## Scrolling Label Notes
-- The scrolling label uses `max_field_size` to limit its size.
-- The scrolling label will disable `thumbnail_padding` option and `.media-widget .label { margin: ... }` should be used instead.
+## Notas sobre las etiquetas desplazables
+- La etiqueta desplazable utiliza `max_field_size` para limitar su longitud.
+- La etiqueta desplazable desactiva `thumbnail_padding`. En su lugar, utiliza `.media-widget .label { margin: ... }`.
 
-## Estilos disponibles```css
+## Estilos disponibles
+```css
 .media-widget {}
 .media-widget .widget-container {}
 .media-widget .label {}
@@ -325,7 +330,8 @@ Acciones disponibles:
 }
 ```
 
-## Ejemplo de estilos de la ventana emergente```css
+## Ejemplo de estilos de la ventana emergente
+```css
 .media-menu {
     min-width: 440px;
     max-width: 440px;
@@ -528,7 +534,7 @@ Example: "Windows Media" becomes "windows-media" */
 ```
 
 > [!NOTE]
-> The style example above uses the Segoe Fluent Icons font for buttons, you can use any other icon font or custom icons as per your design requirements.
+> El ejemplo de estilo anterior utiliza la fuente Segoe Fluent Icons para los botones. Puedes usar otra fuente de iconos o iconos personalizados según tus preferencias.
 
 
 ## Vista previa del widget

@@ -287,7 +287,7 @@ class WhkdWidget(BaseWidget):
             mostrar_alerta_informativa(
                 title="Error",
                 msg=f"El archivo indicado no existe\n{file_path}",
-                informative_msg="Please make sure the file exists and try again.",
+                informative_msg="Comprueba que el archivo exista e inténtalo de nuevo.",
                 rich_text=True,
             )
             return

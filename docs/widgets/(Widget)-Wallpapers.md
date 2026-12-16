@@ -4,16 +4,16 @@ Administra los fondos de pantalla.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------|----------|----------------|-----------------------------------------------------------------------------|
-| `label`           | string   | `"{icon}"`     | The format string for the wallpaper widget label. |
-| `tooltip`  | boolean  | `true`        | Whether to show the tooltip on hover. |
-| `update_interval`  | integer  | 60        | The interval in seconds to update the wallpaper. Must be between 60 and 86400. |
-| `change_automatically` | boolean | `false`       | Whether to automatically change the wallpaper. |
-| `image_path`      | string/list   | Required    | The path(s) to the folder(s) containing images for the wallpaper. Can be a single string or a list of strings. This field is required. |
-| `engine`          | object   | `{}`        | The wallpaper transition engine options. |
-| `gallery`         | object   | `{}`        | The gallery options for the wallpaper widget. |
-| `run_after`       | list     | `[]`        | A list of commands to run after the wallpaper is changed. |
-| `keybindings`     | list     | `[]`        | Hotkeys that open the gallery without clicking the widget. |
-| `callbacks`         | dict   | [Ver más abajo](#callbacks) | Dictionary of callbacks to run when the widget is clicked.                 |
+| `label`           | string   | `"{icon}"`     | Plantilla de texto de la etiqueta del widget de fondos de pantalla. |
+| `tooltip`  | boolean  | `true`        | Si se debe mostrar el tooltip al pasar el cursor. |
+| `update_interval`  | integer  | 60        | Intervalo en segundos para actualizar el fondo (de 60 a 86 400). |
+| `change_automatically` | boolean | `false`       | Indica si el fondo se cambia automáticamente. |
+| `image_path`      | string/list   | Required    | Ruta o rutas de las carpetas con imágenes para los fondos. Acepta una cadena o una lista. Este campo es obligatorio. |
+| `engine`          | object   | `{}`        | Opciones del motor de transición de fondos. |
+| `gallery`         | object   | `{}`        | Opciones de la galería de fondos. |
+| `run_after`       | list     | `[]`        | Lista de comandos que se ejecutan después de cambiar el fondo. |
+| `keybindings`     | list     | `[]`        | Atajos de teclado que abren la galería sin hacer clic en el widget. |
+| `callbacks`         | dict   | [Ver más abajo](#callbacks) | Acciones que se ejecutan al hacer clic en el widget.                 |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -29,12 +29,13 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_gallery` - Open or close the wallpaper gallery.
-- `change_wallpaper` - Change the wallpaper to another image from `image_path`.
+- `toggle_gallery` - Open o close el wallpaper gallery.
+- `change_wallpaper` - Change el wallpaper to another image de `image_path`.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Minimal Configuration
+<a id="minimal-configuration"></a>
+## Configuración mínima
 ```yaml
 wallpapers:
   type: "yasb.wallpapers.WallpapersWidget"
@@ -47,7 +48,8 @@ wallpapers:
       image_corner_radius: 8
 ```
 
-## Advanced Configuration
+<a id="advanced-configuration"></a>
+## Configuración avanzada
 ```yaml
 wallpapers:
   type: "yasb.wallpapers.WallpapersWidget"
@@ -84,49 +86,50 @@ wallpapers:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the wallpaper widget label.
-- **update_interval:** The interval in seconds to update the wallpaper. Must be between 60 and 86400.
-- **tooltip:** Whether to show the tooltip on hover.
-- **change_automatically:** Whether to automatically change the wallpaper.
-- **image_path:** The path(s) to the folder(s) containing images for the wallpaper. Can be a single string or a list of strings. This field is required.
-- **engine:** YASB wallpaper transition engine options. Experimental and subject to change.
-  - **enabled:** Whether to enable the transition engine animations when changing wallpapers.
-  - **animation:** The animation style used when transitioning between wallpapers. Supported values: `circle`, `slide_top`, `diamond`, `split`. Default is `circle`.
-- **gallery:** The gallery options for the wallpaper widget.
-  - **type:** (default `default`) How the wallpapers are shown. `default`, `magnified`, `strip` or `slide`. See [Gallery types](#gallery-types).
-  - **image_width:** The width of each thumbnail, in pixels (32-640). Default `100`.
-  - **orientation:** The shape of the thumbnails, `landscape` (default) or `portrait`.
-  - **image_corner_radius:** The corner radius of the thumbnails (0-50). Default `0`. (Note: This is not the same as the css border-radius property.)
-  - **accent_color:** The colour of the selection border. `auto` (default) follows the Windows accent colour, or give a hex value such as `"#89b4fa"`. `slide` ignores this.
-- **run_after:** A list of commands to run after the wallpaper is changed. `{image}` is replaced with the path of the new wallpaper.
-- **keybindings:** Hotkeys that open the gallery. Each entry takes `keys`, `action` (`toggle_gallery`) and `screen`. `screen` can be `active` (default), `cursor` or `primary`.
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Plantilla de texto de la etiqueta del widget de fondos de pantalla.
+- **update_interval:** Intervalo en segundos para actualizar el fondo (de 60 a 86 400).
+- **tooltip:** Si se debe mostrar el tooltip al pasar el cursor.
+- **change_automatically:** Indica si el fondo se cambia automáticamente.
+- **image_path:** Ruta o rutas de las carpetas con imágenes para los fondos. Acepta una cadena o una lista. Este campo es obligatorio.
+- **engine:** Opciones del motor de transición de fondos de YASB. Es experimental y puede cambiar.
+  - **enabled:** Indica si se activan las animaciones del motor de transición al cambiar de fondo.
+  - **animation:** Estilo de transición entre fondos: `circle`, `slide_top`, `diamond` o `split`. Predeterminado: `circle`.
+- **gallery:** Opciones de la galería de fondos.
+  - **type:** Forma de mostrar los fondos (`default`, `magnified`, `strip` o `slide`). Predeterminado: `default`. Consulta [Tipos de galería](#gallery-types).
+  - **image_width:** Ancho de cada miniatura en píxeles (32–640). Predeterminado: `100`.
+  - **orientation:** Orientación de las miniaturas: `landscape` (predeterminada) o `portrait`.
+  - **image_corner_radius:** Radio de las esquinas de las miniaturas (0–50). Predeterminado: `0`. No es lo mismo que la propiedad CSS `border-radius`.
+  - **accent_color:** Color del borde de selección. `auto` (predeterminado) usa el color de énfasis de Windows; también se puede indicar un color hexadecimal como `#89b4fa`. No se aplica a `slide`.
+- **run_after:** Lista de comandos que se ejecutan después de cambiar el fondo. `{image}` se sustituye por la ruta del fondo nuevo.
+- **keybindings:** Atajos que abren la galería. Cada entrada incluye `keys`, `action` (`toggle_gallery`) y `screen`, que puede ser `active` (predeterminado), `cursor` o `primary`.
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 
-## Transition engine
+## Motor de transición
 
-The engine draws its animation into the window Windows uses to paint the desktop wallpaper. That window only exists while Windows animations are turned on.
+El motor dibuja la animación en la ventana que Windows utiliza para pintar el fondo del escritorio. Esa ventana solo existe cuando las animaciones de Windows están activadas.
 
-If you turn off **Settings > Accessibility > Visual effects > Animation effects**, Windows stops creating that window. The engine has nothing to draw into, so it skips the animation and the wallpaper changes instantly. The same setting also removes the short fade Windows plays when the wallpaper changes. You cannot keep one and lose the other, they both come from the same place.
+Si desactivas **Configuración > Accesibilidad > Efectos visuales > Efectos de animación**, Windows deja de crear esa ventana. El motor no tiene dónde dibujar, por lo que omite la animación y cambia el fondo de inmediato. El mismo ajuste también elimina el breve fundido que Windows aplica al cambiar el fondo; ambos efectos dependen de la misma opción.
 
-### Known issues
+<a id="known-issues"></a>
+### Problemas conocidos
 
-**Flashing on large images.** The engine runs its animation first, then sets the wallpaper. Windows tears down the engine window as part of applying it, and then plays its own fade from the old image to the new one. With a large image that fade lands after the engine window is already gone, so you see a flash of the old wallpaper before the new one settles.
+**Parpadeo con imágenes grandes.**
 
-It shows up around 4K and above, and not on every change. Smaller images are applied fast enough that the engine window is usually still covering the screen. There is no fix for it right now, it is how Windows applies the wallpaper. Turning off `engine.enabled`, or turning off Windows animation effects, both avoid it.
+El problema puede aparecer con imágenes de 4K o superiores, aunque no en todos los cambios. Las imágenes más pequeñas se aplican lo bastante rápido como para que la ventana del motor siga cubriendo la pantalla. Por ahora no hay una solución; así aplica Windows los fondos. Desactivar `engine.enabled` o los efectos de animación de Windows evita el parpadeo.
 
-**Animation not working** Animation is not working if you have **Settings > Accessibility > Visual effects > Animation effects** turned off.
+**La animación no funciona** si desactivas **Configuración > Accesibilidad > Efectos visuales > Efectos de animación**.
 
-## Gallery types
+## Tipos de galería
 
-The gallery opens as a single row across the middle of the screen. Your desktop stays visible around it. Set `gallery.type`:
+La galería se abre en una sola fila en el centro de la pantalla; el escritorio permanece visible alrededor. Configura `gallery.type`:
 
-| Tipo | Looks like |
+| Tipo | Aspecto |
 |------|------------|
-| `default` | Thumbnails at a fixed size, with a border on the selected one. |
-| `magnified` | A tight row. The selected thumbnail grows and pushes its neighbours aside. |
-| `strip` | Thumbnails tile edge to edge with leaning edges. The selected one stays bright, the rest are darkened. |
-| `slide` | Upright thumbnails that shrink and fade towards the edges. |
+| `default` | Miniaturas de tamaño fijo, con un borde alrededor de la seleccionada. |
+| `magnified` | Fila compacta. La miniatura seleccionada aumenta de tamaño y desplaza a las contiguas. |
+| `strip` | Miniaturas contiguas con bordes inclinados. La seleccionada permanece iluminada y las demás se oscurecen. |
+| `slide` | Miniaturas verticales que se reducen y desvanecen hacia los extremos. |
 
 ```yaml
 wallpapers:
@@ -145,24 +148,24 @@ wallpapers:
 
 | Input | Action |
 |-------|--------|
-| Left / Right | Move the selection |
-| Page Up / Page Down | Select the last thumbnail visible on the left / right |
+| Left / Right | Move el selection |
+| Page Up / Page Down | Select el last thumbnail visible en el left / right |
 | Home / End | First / last wallpaper |
-| Enter | Set the selected wallpaper |
+| Enter | Set el selected wallpaper |
 | Escape | Close |
-| Mouse wheel | Move the selection |
-| Double click | Set the wallpaper under the cursor |
-| Right click | Menu to set the wallpaper on one screen or all screens |
+| Mouse wheel | Move el selection |
+| Double click | Set el wallpaper under el cursor |
+| Right click | Menu to set el wallpaper en one screen o all screens |
 
-Single clicking does nothing, so double click and right click always act on the wallpaper you pointed at.
+Single clicking does nothing, so double click y right click always act en el wallpaper you pointed at.
 
-The row slides rather than paging, so Page Up and Page Down do not replace everything on screen. They move the selection to the thumbnail at the far edge of the row, which is about 6 wallpapers on a 1920px screen with `image_width: 220`, and more on a wider screen or with smaller thumbnails.
+La fila se desplaza en lugar de avanzar por páginas: `Page Up` y `Page Down` no sustituyen todo lo que aparece en pantalla, sino que llevan la selección a la miniatura del extremo opuesto. En una pantalla de 1920 px y con `image_width: 220`, se recorren unas seis miniaturas; en pantallas más anchas o con miniaturas más pequeñas, serán más.
 
-Clicking outside the gallery closes it.
+Al hacer clic fuera de la galería, esta se cierra.
 
-The gallery opens on the wallpaper currently set on the screen it opens on, so with a different wallpaper per screen, each screen starts on its own. Wallpapers are listed by name, in the same order as File Explorer.
+La galería se abre en el fondo configurado para la pantalla en la que aparece. Si cada pantalla tiene un fondo distinto, cada galería comienza en el suyo. Los fondos se ordenan por nombre, igual que en el Explorador de archivos.
 
-Thumbnails are cached in `%LOCALAPPDATA%\YASB\wallpaper_thumbnails`, so reopening the gallery does not decode every image again. The cache is kept under 100 MB, and thumbnails older than 30 days are removed. It is safe to delete the folder at any time.
+Las miniaturas se guardan en caché en `%LOCALAPPDATA%\YASB\wallpaper_thumbnails`, por lo que al reabrir la galería no hay que volver a decodificar todas las imágenes. La caché se limita a 100 MB y elimina las miniaturas de más de 30 días. Puedes borrar la carpeta cuando quieras.
 
 
 ## Ejemplo de estilos
@@ -179,35 +182,38 @@ Thumbnails are cached in `%LOCALAPPDATA%\YASB\wallpaper_thumbnails`, so reopenin
 }
 ```
 
-The gallery is not styled with CSS. Use `image_width`, `image_corner_radius` and `accent_color` instead.
+La galería no se personaliza con CSS. En su lugar, usa `image_width`, `image_corner_radius` y `accent_color`.
 
-If your stylesheet has `.wallpapers-gallery-window`, `.wallpapers-gallery-image` or `.wallpapers-gallery-buttons`, they no longer do anything and can be removed.
+Si tu hoja de estilos contiene `.wallpapers-gallery-window`, `.wallpapers-gallery-image` o `.wallpapers-gallery-buttons`, esas clases ya no tienen efecto y puedes eliminarlas.
 
-## Using Pywal with Wallpapers
-You can use [pywal](https://github.com/eylles/pywal16) to change the colors of `YASB` by generating them from your wallpaper. You can also switch wallpapers directly with pywal.
+<a id="using-pywal-with-wallpapers"></a>
+## Uso de Pywal con Wallpapers
+Puedes usar [pywal](https://github.com/eylles/pywal16) para cambiar los colores de `YASB` a partir de tu fondo de pantalla. También puedes cambiar el fondo directamente con pywal.
 
-### Installation
-1. Install [ImageMagick](https://imagemagick.org/) either through their website or winget if you want to use the default `wal` backend:
+<a id="installation"></a>
+### Instalación
+1. Instala [ImageMagick](https://imagemagick.org/) desde su sitio web o con winget si quieres usar el backend `wal` predeterminado:
 ```powershell
 winget install ImageMagick.ImageMagick
 ```
-2. Install [pywal](https://github.com/eylles/pywal16) via pip
+2. Instala [pywal](https://github.com/eylles/pywal16) mediante pip
 ```powershell
 pip install pywal16
 ```
-After this, you should be ready to use Pywal.
+Después de instalarlo, Pywal estará listo para usarse.
 
-### Usage
-Run `wal` and point it to either a directory `wal -i "path/to/dir"` or an image `wal -i "/path/to/img.jpg"` and that's all. `wal` will change your wallpaper for you.
+<a id="usage"></a>
+### Uso
+Ejecuta `wal` e indica una carpeta (`wal -i "path/to/dir"`) o una imagen (`wal -i "/path/to/img.jpg"`). `wal` cambiará el fondo de pantalla por ti.
 
-- For more information, please visit pywal's [getting started page](https://github.com/eylles/pywal16/wiki/Getting-Started)
+- Para obtener más información, consulta la [guía de inicio de pywal](https://github.com/eylles/pywal16/wiki/Getting-Started).
 
-wal stores the color schemes in `C:\Users\YOURUSERNAME\.cache\wal\` and your wal templates must be stored in `C:\Users\YOURUSERNAME\.config\wal\templates\`
+wal guarda los esquemas de color en `C:\Users\YOURUSERNAME\.cache\wal\` y las plantillas en `C:\Users\YOURUSERNAME\.config\wal\templates\`.
 
-- Check the official documentation for creating a template file [here](https://github.com/eylles/pywal16/wiki/User-Template-Files)
+- Consulta la [documentación oficial para crear archivos de plantilla](https://github.com/eylles/pywal16/wiki/User-Template-Files).
 
-### Using the colors in YASB
-wal generates `colors.css` in `C:\Users\YOURUSERNAME\.cache\wal\`. Import it at the top of your `styles.css` and use the colors as CSS variables:
+### Uso de los colores en YASB
+wal genera `colors.css` en `C:\Users\YOURUSERNAME\.cache\wal\`. Impórtalo al principio de `styles.css` y usa los colores como variables CSS:
 
 ```css
 @import "../../.cache/wal/colors.css";
@@ -223,15 +229,15 @@ wal generates `colors.css` in `C:\Users\YOURUSERNAME\.cache\wal\`. Import it at 
 }
 ```
 
-The path is relative to the folder that contains `styles.css` (by default `C:\Users\YOURUSERNAME\.config\yasb\`), so `../../.cache/wal/colors.css` points to `.cache\wal\colors.css` in your user folder. An absolute path works too.
+La ruta es relativa a la carpeta que contiene `styles.css` (de forma predeterminada, `C:\Users\YOURUSERNAME\.config\yasb\`), por lo que `../../.cache/wal/colors.css` apunta a `.cache\wal\colors.css` dentro de tu carpeta de usuario. También puedes usar una ruta absoluta.
 
-wal's default `colors.css` defines `--background`, `--foreground`, `--cursor` and `--color0` to `--color15`. Open the generated file to see the exact variable names, they differ if you use your own template.
+El archivo `colors.css` predeterminado de wal define `--background`, `--foreground`, `--cursor` y las variables desde `--color0` hasta `--color15`. Abre el archivo generado para consultar los nombres exactos; pueden variar si usas una plantilla propia.
 
-When `watch_stylesheet` is enabled (the default), YASB also watches imported files. When `wal` writes a new `colors.css` the bar reloads its styles automatically, no restart is needed.
+Cuando `watch_stylesheet` está activado (de forma predeterminada), YASB también supervisa los archivos importados. Al generar wal un nuevo `colors.css`, la barra recarga automáticamente sus estilos y no hace falta reiniciar.
 
-### Backends
+### Backends disponibles
 
-`pywal` supports several color backends from which you can choose from:
+`pywal` admite varios backends de color:
 
 - [colorz](https://github.com/metakirby5/colorz)
 
@@ -246,4 +252,4 @@ When `watch_stylesheet` is enabled (the default), YASB also watches imported fil
 
 `go install github.com/thefryscorer/schemer2@latest`
 
-You can then use the `--backend [backend]` flag to use a specific backend.
+Después, puedes usar el argumento `--backend [backend]` para elegir uno en concreto.

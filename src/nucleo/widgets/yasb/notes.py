@@ -309,7 +309,7 @@ class NotesWidget(BaseWidget):
             "float-button",
             self._floating_controller.toggle_floating,
         )
-        set_tooltip(self.float_btn, "Float window")
+        set_tooltip(self.float_btn, "Ventana flotante")
         header_layout.addWidget(self.float_btn)
 
         self.close_btn = self._build_menu_button(
@@ -451,7 +451,7 @@ class NotesWidget(BaseWidget):
                 if current_pos is not None:
                     self.menu.move(current_pos)
                 self.float_btn.setText(self.iconos["float_off"])
-                set_tooltip(self.float_btn, "Dock window", position="top")
+                set_tooltip(self.float_btn, "Acoplar ventana", position="top")
                 self.close_btn.setVisible(True)
             elif self._start_floating:
                 self._floating_controller.toggle_floating()

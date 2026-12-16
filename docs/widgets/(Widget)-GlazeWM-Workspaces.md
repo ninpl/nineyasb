@@ -3,21 +3,22 @@ Muestra los espacios de trabajo de GlazeWM.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------------------------|---------|--------------------------------------------------|-----------------------------------------------------------------------------|
-| `offline_label`          | string  | `'GlazeWM Offline'`                              | The label to display when GlazeWM is offline.                               |
-| `populated_label`        | string  | `None`                                       | Optional label for populated workspaces.                                    |
-| `empty_label`            | string  | `None`                                       | Optional label for empty workspaces.                                        |
-| `active_populated_label` | string  | `None`                                       | Optional label for the currently active workspace (has opened windows).    |
-| `active_empty_label`     | string  | `None`                                       | Optional label for the currently active workspace (has no windows opened). |
-| `focused_populated_label`| string  | `None`                                       | Optional label for the currently focused workspace (has opened windows). Falls back to `active_populated_label` if not set.  |
-| `focused_empty_label`    | string  | `None`                                       | Optional label for the currently focused workspace (has no windows opened). Falls back to `active_empty_label` if not set. |
-| `hide_if_offline`        | boolean | `false`                                          | Whether to hide workspaces widget if GlazeWM is offline.                    |
-| `monitor_exclusive`      | boolean | `true`                                           | If `true`, show monitor-local workspaces (default). If `false`, aggregate active workspaces from GlazeWM IPC and show them on every bar. |
-| `glazewm_server_uri`     | string  | `'ws://localhost:6123'`                          | Optional GlazeWM server uri.                                                |
-| `enable_scroll_switching` | boolean | `true`      | Enable scroll switching between workspaces.                                 |
-| `reverse_scroll_direction` | boolean | `false`      | Reverse scroll direction.                                                  |
-| `app_icons`    | dict    | [Ver más abajo](#app-icons-options) | Controls the display of opened app icons per workspace. `enabled_focused` falls back to `enabled_active` if not explicitly set to a non-None bool value.  |
+| `offline_label`          | string  | `'GlazeWM Offline'`                              | Etiqueta que se muestra cuando GlazeWM no está conectado.                               |
+| `populated_label`        | string  | `None`                                       | Etiqueta opcional para los espacios de trabajo ocupados.                                    |
+| `empty_label`            | string  | `None`                                       | Etiqueta opcional para los espacios de trabajo vacíos.                                        |
+| `active_populated_label` | string  | `None`                                       | Etiqueta opcional para el espacio de trabajo activo que contiene ventanas.    |
+| `active_empty_label`     | string  | `None`                                       | Etiqueta opcional para el espacio de trabajo activo vacío. |
+| `focused_populated_label`| string  | `None`                                       | Etiqueta opcional para el espacio de trabajo enfocado que contiene ventanas. Si no se define, se usa `active_populated_label`.  |
+| `focused_empty_label`    | string  | `None`                                       | Etiqueta opcional para el espacio de trabajo enfocado que está vacío. Si no se define, se usa `active_empty_label`. |
+| `hide_if_offline`        | boolean | `false`                                          | Indica si se oculta el widget cuando GlazeWM no está conectado.                    |
+| `monitor_exclusive`      | boolean | `true`                                           | Con `true`, muestra los espacios de trabajo del monitor actual. Con `false`, reúne los espacios activos de GlazeWM IPC y los muestra en todas las barras. |
+| `glazewm_server_uri`     | string  | `'ws://localhost:6123'`                          | URI opcional del servidor GlazeWM.                                                |
+| `enable_scroll_switching` | boolean | `true`      | Activa el cambio de espacio de trabajo con la rueda del ratón.                                 |
+| `reverse_scroll_direction` | boolean | `false`      | Invierte la dirección de desplazamiento.                                                  |
+| `app_icons`    | dict    | [Ver más abajo](#app-icons-options) | Controla la visualización de los iconos de las aplicaciones abiertas en cada espacio de trabajo. Si `enabled_focused` no tiene un valor booleano, se usa `enabled_active`.  |
 
-## App Icons Options
+<a id="app-icons-options"></a>
+## Opciones de iconos de aplicaciones
 
 La opción `app_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -64,34 +65,34 @@ glazewm_workspaces:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **offline_label:** The label to display when GlazeWM is offline.
-- **populated_label:** Optional label for populated workspaces. If not set, name or display_name from GlazeWM will be used.
-- **empty_label:** Optional label for empty workspaces. If not set, name or display_name from GlazeWM will be used.
-- **active_populated_label:** Optional label for the currently active workspace (has windows opened). If not set, name or display_name from GlazeWM will be used.
-- **active_empty_label:** Optional label for the currently active workspace (has no windows opened). If not set, name or display_name from GlazeWM will be used.
-- **focused_populated_label:** Optional label for the currently focused workspace (has windows opened). If not set, **active_populated_label** will be used, falling back to name or display_name from GlazeWM.
-- **focused_empty_label:** Optional label for the currently focused workspace (has no windows opened). If not set, **active_empty_label** will be used, falling back to name or display_name from GlazeWM.
-- **hide_if_offline:** Whether to hide workspaces widget if GlazeWM is offline.
-- **monitor_exclusive:** If enabled (default), follows monitor-local workspace rendering. If disabled, the widget renders active workspaces from GlazeWM IPC on all bars and highlights the globally focused workspace using IPC focus state.
-- **glazewm_server_uri:** Optional GlazeWM server uri if it ever changes on GlazeWM side.
-- **enable_scroll_switching:** Enable scroll switching between workspaces.
-- **reverse_scroll_direction:** Reverse scroll direction for switching workspaces.
-- **app_icons:** Controls the display of opened app icons per workspace.
-  - **enabled_populated:** Whether to show app icons in populated workspaces.
-  - **enabled_active:** Whether to show app icons in the active workspace.
-  - **enabled_focused:** Whether to show app icons in the focused workspace. If not set, **enabled_active** will be used.
-  - **size:** The size of the app icons.
-  - **max_icons:** The maximum number of app icons to display (0 for no limit).
-  - **hide_label:** Whether to hide the label of the workspace buttons that app icons are displayed.
+- **offline_label:** Etiqueta que se muestra cuando GlazeWM no está conectado.
+- **populated_label:** Etiqueta opcional para los espacios de trabajo ocupados. Si no se define, se usa el `name` o `display_name` de GlazeWM.
+- **empty_label:** Etiqueta opcional para los espacios de trabajo vacíos. Si no se define, se usa el `name` o `display_name` de GlazeWM.
+- **active_populated_label:** Etiqueta opcional para el espacio de trabajo activo que contiene ventanas. Si no se define, se usa el `name` o `display_name` de GlazeWM.
+- **active_empty_label:** Etiqueta opcional para el espacio de trabajo activo vacío. Si no se define, se usa el `name` o `display_name` de GlazeWM.
+- **focused_populated_label:** Etiqueta opcional para el espacio de trabajo enfocado que contiene ventanas. Si no se define, se usa **active_populated_label** y, si tampoco está definido, el `name` o `display_name` de GlazeWM.
+- **focused_empty_label:** Etiqueta opcional para el espacio de trabajo enfocado sin ventanas. Si no se define, se usa **active_empty_label** y, si tampoco está definido, el `name` o `display_name` de GlazeWM.
+- **hide_if_offline:** Indica si se oculta el widget cuando GlazeWM no está conectado.
+- **monitor_exclusive:** Si está activada (predeterminado), muestra los espacios de trabajo del monitor correspondiente. Si se desactiva, el widget muestra en todas las barras los espacios de trabajo activos recibidos por IPC de GlazeWM y resalta el que tiene el foco global según el estado de foco de IPC.
+- **glazewm_server_uri:** URI opcional del servidor de GlazeWM, por si cambia en la configuración de GlazeWM.
+- **enable_scroll_switching:** Activa el cambio de espacio de trabajo con la rueda del ratón.
+- **reverse_scroll_direction:** Invierte la dirección del desplazamiento al cambiar de espacio de trabajo.
+- **app_icons:** Controla la visualización de los iconos de las aplicaciones abiertas en cada espacio de trabajo.
+  - **enabled_populated:** Indica si se muestran los iconos de aplicaciones en los espacios de trabajo ocupados.
+  - **enabled_active:** Indica si se muestran los iconos de aplicaciones en el espacio de trabajo activo.
+  - **enabled_focused:** Indica si se muestran los iconos de aplicaciones en el espacio de trabajo enfocado. Si no se define, se usa **enabled_active**.
+  - **size:** Tamaño de los iconos de las aplicaciones.
+  - **max_icons:** La cantidad máxima de app icons to display (0 para no limit).
+  - **hide_label:** Whether to hide el label of el workspace buttons that app icons son displayed.
   - **hide_duplicates:** Whether to hide duplicate app icons.
   - **hide_floating:** Whether to hide floating window app icons.
 
-## Note on Workspace Names
-In GlazeWM config use "1", "2", "3" for workspace "name" and NOT some custom string. This will ensure proper sorting of workspaces.
+## Nota sobre los nombres de espacios de trabajo
+En la configuración de GlazeWM, usa `"1"`, `"2"`, `"3"`, etc. como valor de `name` del espacio de trabajo; no uses texto personalizado. Así se ordenarán correctamente los espacios.
 
-If you need a custom name for each workspace - use "display_name".
+Para asignar un nombre personalizado a cada espacio, usa `display_name`.
 
-**Example:**
+**Ejemplo:**
 
 ```yaml
 workspaces:
@@ -116,9 +117,9 @@ workspaces:
 .glazewm-workspaces .ws-btn.empty {} /*Style for empty workspace button.*/
 .glazewm-workspaces .offline-status {} /*Style for offline status label.*/
 ```
-Note: `focused_populated` and `focused_empty` MUST COME AFTER `active_populated` and `active_empty`, respectively, otherwise the `active_*` classes will override any CSS conflicting properties set by their `focused_*` counterparts. Any property that you do not want the `focused_*` classes to inherit from their `active_*` counterparts will need to be set to an explicit value or **unset** if you both do not want to inherit a specific property and you do not want to set it to something.
+Note: `focused_populated` y `focused_empty` MUST COME AFTER `active_populated` y `active_empty`, respectively, otherwise el `active_*` classes will override any CSS conflicting properties set by their `focused_*` counterparts. Any property that you do not want el `focused_*` classes to inherit de their `active_*` counterparts will need to be set to an explicit value o **unset** if you both do not want to inherit a specific property y you do not want to set it to something.
 
-If `app_icons` is enabled (either `enabled_populated`, `enabled_active`, or `enabled_focused`), the following styles are available:
+If `app_icons` es enabled (either `enabled_populated`, `enabled_active`, o `enabled_focused`), el following styles son available:
 ```css
 .glazewm-workspaces .ws-btn .label {} /*Style for workspace label in buttons.*/
 .glazewm-workspaces .ws-btn .icon {} /*Style for icon in buttons.*/
@@ -127,7 +128,8 @@ If `app_icons` is enabled (either `enabled_populated`, `enabled_active`, or `ena
 ...
 ```
 
-## Ejemplo de CSS```css
+## Ejemplo de CSS
+```css
 .glazewm-workspaces {
     margin: 0;
 }

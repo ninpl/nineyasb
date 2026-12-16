@@ -4,22 +4,23 @@ Muestra información de OBS Studio.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `connection` | dict | `{host: "localhost", port: 4455, password: ""}` | Connection info for OBS WebSocket Server |
-| `icons` | dict | [Ver más abajo](#icons-options) | Icons for recording states, virtual camera, studio mode, and streaming |
-| `hide_when_not_recording` | boolean | `false` | Hide widget when not recording |
-| `blinking_icon` | boolean | `true` | Blink record/stream icon when active |
-| `show_record_time` | boolean | `false` | Show recording duration |
-| `show_virtual_cam` | boolean | `false` | Show virtual camera status button |
-| `show_studio_mode` | boolean | `false` | Show studio mode status button |
-| `show_stream` | boolean | `false` | Show stream status button |
-| `show_stream_time` | boolean | `false` | Show streaming duration |
-| `show_scene_name` | boolean | `false` | Show current OBS program scene name |
-| `show_stream_stats` | boolean | `false` | Show stream bitrate (kbps) and dropped frames while streaming |
-| `tooltip` | boolean | `true` | Enable or disable tooltips for buttons |
-| `keybindings` | list | `[]` | Optional hotkeys, see [Callbacks (Hotkey Only)](#callbacks-hotkey-only) and [Keybindings](../Keybindings.md) |
+| `connection` | dict | `{host: "localhost", port: 4455, password: ""}` | Datos de conexión al servidor OBS WebSocket. |
+| `icons` | dict | [Ver más abajo](#icons-options) | Iconos para la grabación, la cámara virtual, el modo de estudio y la transmisión. |
+| `hide_when_not_recording` | boolean | `false` | Oculta el widget cuando no se está grabando. |
+| `blinking_icon` | boolean | `true` | Hace parpadear el icono de grabación o transmisión cuando está activo. |
+| `show_record_time` | boolean | `false` | Muestra la duración de la grabación. |
+| `show_virtual_cam` | boolean | `false` | Muestra el estado de la cámara virtual. |
+| `show_studio_mode` | boolean | `false` | Muestra el estado del modo de estudio. |
+| `show_stream` | boolean | `false` | Muestra el estado de la transmisión. |
+| `show_stream_time` | boolean | `false` | Muestra la duración de la transmisión. |
+| `show_scene_name` | boolean | `false` | Muestra el nombre de la escena actual de OBS. |
+| `show_stream_stats` | boolean | `false` | Muestra la tasa de bits de la transmisión (kb/s) y los fotogramas perdidos. |
+| `tooltip` | boolean | `true` | Activa o desactiva las ayudas emergentes de los botones. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Acciones (solo atajos)](#callbacks-hotkey-only) y [Combinaciones de teclas](../Keybindings.md). |
 
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -72,38 +73,38 @@ obs:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **connection:** Connection info for OBS WebSocket Server. Go to Tools -> WebSocket Server Settings in OBS to enable the WebSocket server.
-- **icons:** Icons for different states:
+- **connection:** Datos de conexión al servidor OBS WebSocket.. Go to Tools -> WebSocket Server Settings in OBS to enable el WebSocket server.
+- **icons:** Icons para different states:
   - `recording`, `stopped`, `paused` - Record button states
   - `virtual_cam_on`, `virtual_cam_off` - Virtual camera button states
   - `studio_mode_on`, `studio_mode_off` - Studio mode button states
   - `streaming`, `streaming_stopped` - Stream button states
-- **hide_when_not_recording:** Hide the entire widget when not recording.
-- **blinking_icon:** Blink the record/stream icon when active (opacity toggles between 0.6 and 1.0).
-- **show_record_time:** Display recording duration next to the record button.
-- **show_virtual_cam:** Show a clickable button for virtual camera status.
-- **show_studio_mode:** Show a clickable button for studio mode status.
-- **show_stream:** Show a clickable button for stream status.
-- **show_stream_time:** Display streaming duration next to the stream button.
-- **show_scene_name:** Display the current OBS program scene name. Updates automatically when the scene changes.
-- **show_stream_stats:** Display stream bitrate (kbps) and dropped frames count (e.g. `3500 kbps 5/2400 dropped`) while streaming. Updates every second.
-- **tooltip:** Enable or disable tooltips on hover for all buttons.
+- **hide_when_not_recording:** Hide el entire widget cuando no hayt recording.
+- **blinking_icon:** Blink el record/stream icon cuando está activo (opacity toggles between 0.6 y 1.0).
+- **show_record_time:** Display recording duration next to el record button.
+- **show_virtual_cam:** Show a clickable button para virtual camera status.
+- **show_studio_mode:** Show a clickable button para studio mode status.
+- **show_stream:** Show a clickable button para stream status.
+- **show_stream_time:** Display streaming duration next to el stream button.
+- **show_scene_name:** Display el current OBS program scene name. Updates automatically when el scene changes.
+- **show_stream_stats:** Display stream bitrate (kbps) y dropped frames count (e.g. `3500 kbps 5/2400 dropped`) while streaming. Updates every second.
+- **tooltip:** Activa o desactiva las ayudas emergentes al pasar el cursor sobre los botones.
 
-## Click Behavior
+## Comportamiento de los clics
 
-Each button in the widget responds to left click:
+Cada botón del widget responde al clic izquierdo:
 
-| Boton | Left Click Action |
+| Botón | Acción del clic izquierdo |
 |--------|-------------------|
-| Record button | Toggle recording (start/stop) |
-| Virtual camera button | Toggle virtual camera on/off |
-| Studio mode button | Toggle studio mode on/off |
-| Stream button | Toggle stream on/off |
+| Botón de grabación | Iniciar o detener la grabación |
+| Botón de cámara virtual | Activar o desactivar la cámara virtual |
+| Botón de modo estudio | Activar o desactivar el modo estudio |
+| Botón de transmisión | Iniciar o detener la transmisión |
 
 <a id="callbacks-hotkey-only"></a>
 ## Acciones de retorno (Hotkey Only)
 
-Callbacks are available only via keybindings and cannot be assigned to mouse clicks on the widget.
+Callbacks son available only via keybindings y cannot be assigned to mouse clicks en el widget.
 
 | Callback | Descripción |
 |----------|-------------|
@@ -119,7 +120,8 @@ Callbacks are available only via keybindings and cannot be assigned to mouse cli
 | `start_stream` | Start streaming |
 | `stop_stream` | Stop streaming |
 
-### Keybinding Example
+<a id="keybinding-example"></a>
+### Ejemplo de atajos de teclado
 
 ```yaml
 obs:

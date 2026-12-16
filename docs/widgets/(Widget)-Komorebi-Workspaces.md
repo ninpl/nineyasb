@@ -3,21 +3,22 @@ Muestra los espacios de trabajo de Komorebi.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
-| `label_offline`          | string  | `'Komorebi Offline'`     | The label to display when Komorebi is offline.                              |
-| `label_workspace_btn`    | string  | `'{index}'`              | The format string for workspace buttons.                                    |
-| `label_workspace_active_btn` | string | `'{index}'`              | The format string for the active workspace button.                          |
-| `label_workspace_populated_btn` | string | `'{index}'`              | The format string for the populated workspace button.                          |
-| `label_default_name`       | string  | `''`                     | The default name for workspaces.                                            |
-| `label_float_override`     | string  | `'Override Active'`                     | The label to display when Komorebi's float override is active. |
-| `toggle_workspace_layer`  | dict    | [Ver más abajo](#toggle-workspace-layer-options) | Controls toggling between tiling and floating layers.  |
-| `app_icons`    | dict    | [Ver más abajo](#app-icons-options) | Controls the display of opened app icons per workspace. |
-| `hide_if_offline`       | boolean | `false`         | Whether to hide the widget if Komorebi is offline.                          |
-| `label_zero_index`        | boolean | `false`    | Whether to use zero-based indexing for workspace labels.                    |
-| `hide_empty_workspaces`  | boolean | `false`      | Whether to hide empty workspaces.                                           |
-| `enable_scroll_switching` | boolean | `false`      | Enable scroll switching between workspaces.                                 |
-| `reverse_scroll_direction` | boolean | `false`      | Reverse scroll direction.                                                  |
+| `label_offline`          | string  | `'Komorebi Offline'`     | Etiqueta que se muestra cuando Komorebi no está conectado.                              |
+| `label_workspace_btn`    | string  | `'{index}'`              | Plantilla de texto de los botones de los espacios de trabajo.                                    |
+| `label_workspace_active_btn` | string | `'{index}'`              | Plantilla de texto del botón del espacio de trabajo activo.                          |
+| `label_workspace_populated_btn` | string | `'{index}'`              | Plantilla de texto del botón de un espacio de trabajo ocupado.                          |
+| `label_default_name`       | string  | `''`                     | Nombre predeterminado de los espacios de trabajo.                                            |
+| `label_float_override`     | string  | `'Override Active'`                     | Etiqueta que se muestra cuando la anulación del modo flotante de Komorebi está activa. |
+| `toggle_workspace_layer`  | dict    | [Ver más abajo](#toggle-workspace-layer-options) | Controla el cambio entre las capas de mosaico y flotante.  |
+| `app_icons`    | dict    | [Ver más abajo](#app-icons-options) | Controla la visualización de los iconos de las aplicaciones abiertas en cada espacio de trabajo. |
+| `hide_if_offline`       | boolean | `false`         | Indica si se oculta el widget cuando Komorebi no está conectado.                          |
+| `label_zero_index`        | boolean | `false`    | Indica si la numeración de los espacios de trabajo empieza en cero.                    |
+| `hide_empty_workspaces`  | boolean | `false`      | Indica si se ocultan los espacios de trabajo vacíos.                                           |
+| `enable_scroll_switching` | boolean | `false`      | Activa el cambio de espacio de trabajo con la rueda del ratón.                                 |
+| `reverse_scroll_direction` | boolean | `false`      | Invierte la dirección de desplazamiento.                                                  |
 
-## Toggle Workspace Layer Options
+<a id="toggle-workspace-layer-options"></a>
+## Opciones para alternar la capa de espacios de trabajo
 
 La opción `toggle_workspace_layer` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -28,7 +29,8 @@ toggle_workspace_layer:
   floating_label: "Floating"
 ```
 
-## App Icons Options
+<a id="app-icons-options"></a>
+## Opciones de iconos de aplicaciones
 
 La opción `app_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -74,29 +76,29 @@ komorebi_workspaces:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label_offline:** The label to display when Komorebi is offline.
-- **label_workspace_btn:** The format string for workspace buttons, can be icon, {name} or {index}.
-- **label_workspace_active_btn:** The format string for the active workspace button, can be icon, {name} or {index}.
-- **label_workspace_populated_btn:** The format string for the populated workspace button, can be icon, {name} or {index}.
-- **label_default_name:** The default name for workspaces.
-- **label_float_override:** The label to display when Komorebi is Float Override Active.
-- **toggle_workspace_layer:** Controls toggling between tiling and floating layers.
-  - **enabled:** Whether to enable the workspace layer toggle functionality.
-  - **tiling_label:** The label to display for the tiling layer.
-  - **floating_label:** The label to display for the floating layer.
-- **app_icons:** Controls the display of opened app icons per workspace.
-  - **enabled_populated:** Whether to show app icons in populated workspaces.
-  - **enabled_active:** Whether to show app icons in the active workspace.
-  - **size:** The size of the app icons.
-  - **max_icons:** The maximum number of app icons to display (0 for no limit).
-  - **hide_label:** Whether to hide the label of the workspace buttons that app icons are displayed.
+- **label_offline:** Etiqueta que se muestra cuando Komorebi no está conectado.
+- **label_workspace_btn:** Formato de texto para workspace buttons, can be icon, {name} o {index}.
+- **label_workspace_active_btn:** Formato de texto para el active workspace button, can be icon, {name} o {index}.
+- **label_workspace_populated_btn:** Formato de texto para el populated workspace button, can be icon, {name} o {index}.
+- **label_default_name:** Nombre predeterminado de los espacios de trabajo.
+- **label_float_override:** Etiqueta que se muestra when Komorebi es Float Override Active.
+- **toggle_workspace_layer:** Controla el cambio entre las capas de mosaico y flotante.
+  - **enabled:** Si se debe activar el workspace layer toggle functionality.
+  - **tiling_label:** Etiqueta que se muestra para el tiling layer.
+  - **floating_label:** Etiqueta que se muestra para el floating layer.
+- **app_icons:** Controla la visualización de los iconos de las aplicaciones abiertas en cada espacio de trabajo.
+  - **enabled_populated:** Si se debe mostrar app icons in populated workspaces.
+  - **enabled_active:** Si se debe mostrar app icons in el active workspace.
+  - **size:** El tamaño de el app icons.
+  - **max_icons:** La cantidad máxima de app icons to display (0 para no limit).
+  - **hide_label:** Whether to hide el label of el workspace buttons that app icons son displayed.
   - **hide_duplicates:** Whether to hide duplicate app icons.
   - **hide_floating:** Whether to hide floating window app icons.
-- **hide_if_offline:** Whether to hide the widget if Komorebi is offline.
-- **label_zero_index:** Whether to use zero-based indexing for workspace labels.
-- **hide_empty_workspaces:** Whether to hide empty workspaces.
-- **enable_scroll_switching:** Enable scroll switching between workspaces.
-- **reverse_scroll_direction:** Reverse scroll direction.
+- **hide_if_offline:** Indica si se oculta el widget cuando Komorebi no está conectado.
+- **label_zero_index:** Indica si la numeración de los espacios de trabajo empieza en cero.
+- **hide_empty_workspaces:** Indica si se ocultan los espacios de trabajo vacíos.
+- **enable_scroll_switching:** Activa el cambio de espacio de trabajo con la rueda del ratón.
+- **reverse_scroll_direction:** Invierte la dirección de desplazamiento.
 
 ## Estilos
 ```css
@@ -114,7 +116,7 @@ komorebi_workspaces:
 .komorebi-workspaces .workspace-layer.tiling {} /*Style for workspace layer text and icon when in tiling mode.*/
 .komorebi-workspaces .workspace-layer.floating {} /*Style for workspace layer text and icon when in floating mode.*/
 ```
-If `app_icons` is enabled (either `enabled_populated` or `enabled_active`), you can't use `.ws-btn` to style label. Add the following styles:
+If `app_icons` es enabled (either `enabled_populated` o `enabled_active`), you can't use `.ws-btn` to style label. Add el following styles:
 ```css
 .komorebi-workspaces .ws-btn .label {} /*Style for label text in buttons.*/
 .komorebi-workspaces .ws-btn.populated .label {} /*Style for label text in populated buttons.*/
@@ -126,5 +128,5 @@ If `app_icons` is enabled (either `enabled_populated` or `enabled_active`), you 
 ```
 
 > [!NOTE]
-> You can use `button-x` to style each button separately. Where x is the index of the button.
-> If `app_icons` is enabled, you can use `icon-x` to style each icon separately. Where x is the index of the icon.
+> Puedes usar `button-x` para aplicar estilos a cada botón por separado. `x` representa el índice del botón.
+> Si `app_icons` está activado, puedes usar `icon-x` para aplicar estilos a cada icono por separado. `x` representa el índice del icono.

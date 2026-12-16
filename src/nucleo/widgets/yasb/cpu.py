@@ -103,10 +103,10 @@ class CpuWidget(BaseWidget):
 
         stat_rows: list[StatRow] = [
             (
-                "Usage",
+                "Uso",
                 "usage",
                 f"{data.percent:.0f}%" if data else "\u2014",
-                "Frequency",
+                "Frecuencia",
                 "freq",
                 f"{data.freq.current:.0f} MHz" if data else "\u2014",
             ),

@@ -4,18 +4,18 @@ Muestra y administra aplicaciones abiertas.
 
 | Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `icon_size`           | integer  | 16                        | The size of icons |
-| `show_only_visible` | boolean | `false` | Whether to show only visible applications in the taskbar. |
-| `strict_filtering` | boolean | `true` | Whether to enforce strict filtering of applications based on their properties. |
-| `ignore_apps`       | dict    | `processes:[], titles[], classes:[]` | Ignore applications by process name, title, or class. |
-| `tooltip`  | boolean  | `False`       | Whether to show the tooltip on hover. |
-| `title_label`       | dict    | [Ver más abajo](#title-label-options) | Title label configuration for displaying window titles.                     |
-| `monitor_exclusive` | boolean | `False` | Whether the application should be exclusive to the monitor. |
-| `hide_empty`        | boolean | `False` | Whether to hide the taskbar widget when there are no applications to display. |
+| `icon_size`           | integer  | 16                        | Tamaño de los iconos. |
+| `show_only_visible` | boolean | `false` | Indica si la barra muestra solo las aplicaciones visibles. |
+| `strict_filtering` | boolean | `true` | Indica si se aplica un filtrado estricto de las aplicaciones según sus propiedades. |
+| `ignore_apps`       | dict    | `processes:[], titles[], classes:[]` | Omite aplicaciones según el nombre del proceso, el título o la clase. |
+| `tooltip`  | boolean  | `False`       | Si se debe mostrar el tooltip al pasar el cursor. |
+| `title_label`       | dict    | [Ver más abajo](#title-label-options) | Opciones de la etiqueta que muestra los títulos de ventana.                     |
+| `monitor_exclusive` | boolean | `False` | Indica si la aplicación se limita a este monitor. |
+| `hide_empty`        | boolean | `False` | Indica si se oculta la barra de tareas cuando no hay aplicaciones que mostrar. |
 | `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                                   |
-| `preview`           | dict    | [Ver más abajo](#preview-options) | Configuration for window preview thumbnails.                                |
-| `grouping`          | dict    | `{'enabled': False, 'show_count': True}` | Combine all windows of the same app into a single button. |
-| `animation`         | dict    | `{'enabled': True, 'duration': 200}` | Configuration for animations when switching between applications. |
+| `preview`           | dict    | [Ver más abajo](#preview-options) | Opciones de las miniaturas de vista previa de ventanas.                                |
+| `grouping`          | dict    | `{'enabled': False, 'show_count': True}` | Agrupa en un solo botón todas las ventanas de la misma aplicación. |
+| `animation`         | dict    | `{'enabled': True, 'duration': 200}` | Opciones de las animaciones al cambiar de aplicación. |
 | `keybindings`       | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="callbacks"></a>
@@ -32,13 +32,14 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_window` - Bring the window of the button under the cursor to the foreground, restoring it if minimized. For a pinned app, launch it.
-- `close_app` - Close the window of the button under the cursor.
-- `context_menu` - Show the context menu.
+- `toggle_window` - Bring el window of el button under el cursor to el foreground, restoring it if minimized. For a pinned app, launch it.
+- `close_app` - Close el window of el button under el cursor.
+- `context_menu` - Show el context menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Title Label Options
+<a id="title-label-options"></a>
+## Opciones de la etiqueta del título
 
 La opción `title_label` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -105,45 +106,46 @@ taskbar:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **icon_size:** The size of icons which will show in the widget. Set to `0` to disable icons completely and show only title labels.
-- **show_only_visible:** If set to `True`, the taskbar will only show applications that are currently visible on the screen.
-- **strict_filtering:** If set to `True`, the taskbar will enforce strict filtering of applications based on their properties, such as whether they can be minimized or are tool windows, splash screens, etc. This is useful for ensuring that only valid applications are displayed in the taskbar.
-- **tooltip:** Whether to show the tooltip on hover.
-- **title_label:** A dictionary specifying the configuration for window title labels. It includes:
-  - enabled: A boolean flag to enable or disable title labels.
-  - show: A string that determines the display behavior (either `"focused"` or `"always"`).
-  - min_length: The minimum length of the title label.
-  - max_length: The maximum length of the title label.
-- **monitor_exclusive:** A boolean indicating whether the application should be exclusive to the monitor. If set to `True`, the taskbar will only show applications on the monitor where the application is running.
-- **ignore_apps:** A dictionary that allows you to specify which applications should be ignored by the taskbar widget. It includes:
-  - processes: A list of process names to ignore.
-  - titles: A list of window titles to ignore.
-  - classes: A list of window classes to ignore.
-- **hide_empty:** A boolean indicating whether to hide the taskbar widget when there are no applications to display. If set to `True`, the taskbar will automatically hide itself when there are no open applications that meet the filtering criteria.
-- **animation:** A dictionary specifying the animation settings when switching between applications. It includes:
-  - enabled: A boolean flag to enable or disable animations. Default `true`.
-  - duration: The duration of the animation in milliseconds. Default `200`.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **preview:** A dictionary specifying the configuration for window preview thumbnails. It includes:
-  - enabled: A boolean flag to enable or disable window previews.
-  - width: The width of the preview thumbnail in pixels. (minimum 100px)
-  - delay: The delay in milliseconds before showing the preview after hovering over an application icon.
-  - padding: The padding around the preview thumbnail in pixels.
-  - margin: The margin between the preview thumbnail and the taskbar widget in pixels.
-  - blur: A boolean flag to apply the Windows blur backdrop behind the preview.
-  - peek: A boolean flag to fade every other window on the desktop while a thumbnail is hovered, the same as Aero Peek.
-- **grouping:** A dictionary specifying how windows of the same application are combined. It includes:
-  - enabled: A boolean flag to combine every window of an application into a single taskbar button.
-  - show_count: A boolean flag to show the number of windows on a grouped button. The counter is hidden while the button holds only one window.
+- **icon_size:** Tamaño de los iconos que se muestran en el widget. Usa `0` para ocultarlos y mostrar solo las etiquetas de título.
+- **show_only_visible:** Si es `True`, solo se muestran las aplicaciones visibles en pantalla.
+- **strict_filtering:** Si es `True`, filtra estrictamente las aplicaciones según sus propiedades, como si se pueden minimizar o si son ventanas de herramientas o pantallas de presentación. Útil para mostrar solo aplicaciones válidas en la barra de tareas.
+- **tooltip:** Indica si se muestra una ayuda emergente al pasar el cursor.
+- **title_label:** Diccionario con la configuración de las etiquetas de título de ventana:
+  - `enabled`: Activa o desactiva las etiquetas de título.
+  - `show`: Comportamiento de visualización: `focused` o `always`.
+  - `min_length`: Longitud mínima de la etiqueta.
+  - `max_length`: Longitud máxima de la etiqueta.
+- **monitor_exclusive:** Indica si la aplicación solo debe aparecer en un monitor. Si es `True`, solo se muestra en el monitor donde se está ejecutando.
+- **ignore_apps:** Diccionario con las aplicaciones que se excluirán del widget:
+  - `processes`: Lista de nombres de procesos que se ignorarán.
+  - `titles`: Lista de títulos de ventanas que se ignorarán.
+  - `classes`: Lista de clases de ventana que se ignorarán.
+- **hide_empty:** Indica si se oculta el widget cuando no hay aplicaciones que mostrar. Si es `True`, se oculta automáticamente cuando no hay ventanas abiertas que cumplan los filtros.
+- **animation:** Diccionario con la configuración de las animaciones al cambiar entre aplicaciones:
+  - `enabled`: Activa o desactiva las animaciones. Predeterminado: `true`.
+  - `duration`: Duración de la animación en milisegundos. Predeterminado: `200`.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **preview:** Diccionario con la configuración de las miniaturas de vista previa de ventanas:
+  - `enabled`: Activa o desactiva la agrupación de ventanas.
+  - `width`: Ancho de la miniatura en píxeles (mínimo: 100).
+  - `delay`: Retraso en milisegundos antes de mostrar la vista previa al pasar el cursor sobre un icono.
+  - `padding`: Relleno alrededor de la miniatura.
+  - `margin`: Margen entre la miniatura y el widget de la barra de tareas.
+  - `blur`: Aplica el desenfoque de fondo de Windows detrás de la miniatura.
+  - `peek`: Atenúa las demás ventanas del escritorio al pasar el cursor sobre una miniatura, igual que Aero Peek.
+- **grouping:** Diccionario que define cómo se agrupan las ventanas de una misma aplicación:
+  - `enabled`: Activa o desactiva las vistas previas.
+  - `show_count`: Indica si se muestra el número de ventanas en el botón agrupado. El contador se oculta cuando el botón contiene una sola ventana.
 
-> Note:
-> When **preview** is enabled **tooltip** are automatically disabled to avoid overlap.
+> Nota:
+> Al activar **preview**, las ayudas **tooltip** se desactivan automáticamente para evitar que se superpongan.
 
-> Note:
-> Applications are grouped by the same identity used for pinning, so a grouped button also takes over the slot of its pinned app. File Explorer windows are identified by their folder, which is what lets you pin folders separately, so they group per folder. The folder is read when the window opens, navigating an existing window does not move it to another group.
+> Nota:
+> Las aplicaciones se agrupan con el mismo identificador que se usa para fijarlas; por eso, el botón agrupado ocupa también el lugar de la aplicación fijada. Las ventanas del Explorador de archivos se identifican por su carpeta, lo que permite fijar carpetas por separado y agruparlas según corresponda. La carpeta se determina al abrir la ventana; navegar dentro de una ventana existente no la cambia de grupo.
 
-## Clases CSS disponibles```css
+## Clases CSS disponibles
+```css
 .taskbar-widget {} /* Main container for the taskbar widget */
 .taskbar-widget .widget-container {} /* Container for the widget */
 /* Application containers */
@@ -165,7 +167,8 @@ taskbar:
 .taskbar-preview .close-button {} /* Close button on the preview */
 ```
 
-## Estilos Example
+<a id="estilos-example"></a>
+## Ejemplo de estilos
 ```css
 .taskbar-widget .app-container {
     margin: 0 2px;

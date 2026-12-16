@@ -1,19 +1,19 @@
-# Configuración del widget: Disk
+# Configuración del widget: Disco
 
 Muestra el espacio utilizado en los discos.
 
 | Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`           | string  | `'{volume_label} {space[used][percent]}'`                        | The format string for the disk widget. |
-| `label_alt`       | string  | `'{volume_label} {space[used][gb]} / {space[total][gb]}'`        | The alternative format string for the disk widget. |
+| `label`           | string  | `'{volume_label} {space[used][percent]}'`                        | Plantilla de texto del widget de disco. |
+| `label_alt`       | string  | `'{volume_label} {space[used][gb]} / {space[total][gb]}'`        | Plantilla alternativa de texto del widget de disco. |
 | `class_name`      | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `volume_label`       | string  | `'C'`        | Partition which you want to show in the bar |
-| `decimal_display` | integer | `1`                                                                  | The number of decimal places to show, default 1 (min 0 max 3) |
-| `update_interval` | integer | `60`                                                                  | The interval in seconds to update the disk widget. Must be between 0 and 3600. |
-| `group_label` | dict | [Ver más abajo](#group-label-options) | Group labels for multiple disks. This will show the labels of multiple disks in a popup window. |
+| `volume_label`       | string  | `'C'`        | Partición que se muestra en la barra. |
+| `decimal_display` | integer | `1`                                                                  | Cantidad de decimales que se muestran. El valor predeterminado es `1` (mínimo `0`, máximo `3`). |
+| `update_interval` | integer | `60`                                                                  | Intervalo en segundos para actualizar el widget (de `0` a `3600`). |
+| `group_label` | dict | [Ver más abajo](#group-label-options) | Etiquetas para agrupar varios discos. Muestra sus etiquetas en una ventana emergente. |
 | `keybindings`     | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events. |
-| `disk_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Thresholds for Disk usage levels. |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón. |
+| `disk_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Umbrales de uso del disco. |
 | `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 
 <a id="callbacks"></a>
@@ -31,12 +31,13 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_group` - Open or close the group label popup.
+- `toggle_group`: abre o cierra la ventana emergente del grupo.
 - `update_label`: actualiza la etiqueta ahora.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Group Label Options
+<a id="group-label-options"></a>
+## Opciones de etiqueta de grupo
 
 La opción `group_label` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -105,45 +106,45 @@ disk:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the disk widget.
-- **label_alt:** The alternative format string for the disk widget.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **volume_label:** Partition/volume which you want to show in the bar.
-- **decimal_display:** The number of decimal places to show, default 1 (min 0 max 3).
-- **update_interval:** The interval in seconds to update the disk widget. Must be between 0 and 3600.
-- **disk_thresholds:** A dictionary specifying the thresholds for disk usage levels. The keys are `low`, `medium`, and `high`, and the values are the percentage thresholds. Based on the current disk usage, a CSS class is applied to the label: `status-low`, `status-medium`, `status-high`, or `status-critical`.
-- **group_label:** Group labels for multiple disks. This will show the labels of multiple disks in a popup window.
-  - **volume_labels:** List of volume labels to show in the group label.
-  - **show_label_name:** Show the label name in the group label.
-  - **blur:** Enable blur effect for the group label.
-  - **round_corners:** Enable round corners for group label.
-  - **round_corners_type:** Border type for group label can be `normal` and `small`. Default is `normal`.
-  - **border_color:** Border color for group label can be `None`, `System` or `Hex Color` `"#ff0000"`.
-  - **alignment:** Alignment of the group label. Possible values are `left`, `center`, and `right`.
-  - **direction:** Direction of the group label. Possible values are `up` and `down`.
-  - **offset_top:** Offset from the top of the screen.
-  - **offset_left:** Offset from the left of the screen.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
+- **label:** Plantilla de texto del widget de disco.
+- **label_alt:** Plantilla alternativa de texto del widget de disco.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **volume_label:** Partición o volumen que se muestra en la barra.
+- **decimal_display:** Cantidad de decimales que se muestran. El valor predeterminado es `1` (mínimo `0`, máximo `3`)..
+- **update_interval:** Intervalo en segundos para actualizar el widget (de `0` a `3600`).
+- **disk_thresholds:** Diccionario con los umbrales de uso del disco. Las claves son `low`, `medium` y `high`; sus valores indican porcentajes. Según el uso actual, se aplica a la etiqueta una clase CSS: `status-low`, `status-medium`, `status-high` o `status-critical`.
+- **group_label:** Etiquetas para agrupar varios discos. Muestra sus etiquetas en una ventana emergente.
+  - **volume_labels:** Lista de etiquetas de volumen que se muestran en el grupo.
+  - **show_label_name:** Indica si se muestra el nombre de la etiqueta en el grupo.
+  - **blur:** Activa el efecto de desenfoque de la etiqueta del grupo.
+  - **round_corners:** Activa las esquinas redondeadas de la etiqueta del grupo.
+  - **round_corners_type:** Tipo de esquinas de la etiqueta del grupo: `normal` o `small`. Predeterminado: `normal`.
+  - **border_color:** Color del borde de la etiqueta del grupo: `None`, `System` o un color hexadecimal como `#ff0000`.
+  - **alignment:** Alineación de la etiqueta del grupo: `left`, `center` o `right`.
+  - **direction:** Dirección de apertura de la etiqueta del grupo: `up` o `down`.
+  - **offset_top:** Desplazamiento desde la parte superior de la pantalla.
+  - **offset_left:** Desplazamiento desde el lado izquierdo de la pantalla.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **progress_bar**: Diccionario con los ajustes de la barra de progreso. Incluye:
+  - **enabled**: Indica si la barra de progreso está activada.
+  - **progress_type**: Tipo de barra de progreso: `"circular"`, `"linear_horizontal"` o `"linear_vertical"`.
+  - **position**: Posición de la barra: `"left"` o `"right"`.
+  - **size**: Longitud de la barra (o diámetro si es circular). El mínimo es 1 y el máximo, 200.
+  - **thickness**: Grosor de la barra. El mínimo es 1 y el máximo, 100.
+  - **radius**: Radio de las esquinas de la barra lineal. El mínimo es 0 y el máximo, 100.
+  - **color**: Color de la barra. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra.
+  - **animation**: Indica si se activa la transición suave del valor de la barra de progreso.
 
 ## Variables del formato de etiqueta
-The following variables can be used in `label` and `label_alt`:
+Puedes usar las siguientes variables en `label` y `label_alt`:
 
-| Variable | Descripción | Example Output |
+| Variable | Descripción | Ejemplo |
 |----------|-------------|----------------|
-| `{volume_label}` | The drive letter | `C` |
-| `{space[total][mb]}` | Total space in MB | `953674.32MB` |
-| `{space[total][gb]}` | Total space in GB | `931.51GB` |
+| `{volume_label}` | Letra de unidad |
+| `{space[total][mb]}` | Espacio total en MB |
+| `{space[total][gb]}` | Espacio total en GB |
 | `{space[total][tb]}` | Total space in TB | `0.91TB` |
 | `{space[free][mb]}` | Free space in MB | `476837.16MB` |
 | `{space[free][gb]}` | Free space in GB | `465.66GB` |
@@ -154,8 +155,9 @@ The following variables can be used in `label` and `label_alt`:
 | `{space[used][tb]}` | Used space in TB | `0.45TB` |
 | `{space[used][percent]}` | Used space percentage | `50.0%` |
 
-## Disk Threshold Classes
-Based on `disk_thresholds` configuration, the widget applies CSS classes to style the label based on disk usage:
+<a id="disk-threshold-classes"></a>
+## Clases de umbral del disco
+Based en `disk_thresholds` configuration, el widget applies CSS classes to style el label based en disk usage:
 
 | Disk Usage | CSS Class Applied |
 |------------|-------------------|
@@ -189,7 +191,8 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 .disk-widget .progress-container {}
 ```
 
-## Ejemplo de estilos for Threshold Classes
+<a id="ejemplo-de-estilos-for-threshold-classes"></a>
+## Ejemplo de estilos para las clases de umbral
 ```css
 .disk-widget .widget-container .label.status-low {
     color: #a6e3a1; /* Green */
@@ -205,7 +208,7 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 }
 ```
 
-## Ejemplo de estilos for Group Label
+## Ejemplo de estilos para Group Label
 ```css
 .disk-group {
     background-color:rgba(17, 17, 27, 0.75);
@@ -242,7 +245,8 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 }
 ```
 
-## Ejemplo de ajustes para la etiqueta de grupo y el menú```yaml
+## Ejemplo de ajustes para la etiqueta de grupo y el menú
+```yaml
   disk:
     type: "yasb.disk.DiskWidget"
     options:
@@ -262,7 +266,7 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
           on_left: "toggle_group"
 ```
 
-## Estilos for Group Label and show menu
+## Estilos para Group Label y show menu
 ```css
 .disk-widget {
     padding: 0 6px 0 6px;

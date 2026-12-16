@@ -137,7 +137,7 @@ class PomodoroWidget(BaseWidget):
                     self._progress_gauge.setMaximum(max_value)
                     self._progress_gauge.setValue(int(current_value))
                     self._progress_gauge.setBreakMode(self._is_break)
-                    status_text = "Paused" if self._is_paused else ("Break" if self._is_break else "Work")
+                    status_text = "En pausa" if self._is_paused else ("Descanso" if self._is_break else "Trabajo")
                     self._progress_gauge.setStatusText(f"{status_text}\n{self._format_time(self._remaining_time)}")
                     self._session_label.setText(
                         f"Session: {self._session_count + 1}"
@@ -162,7 +162,7 @@ class PomodoroWidget(BaseWidget):
         widget_index = 0
 
         remaining_str = self._format_time(self._remaining_time)
-        status = "Paused" if self._is_paused else "Break" if self._is_break else "Work"
+        status = "En pausa" if self._is_paused else "Descanso" if self._is_break else "Trabajo"
         class_name = "paused" if self._is_paused else "break" if self._is_break else "work"
 
         total_work_elapsed = self._session_count * self.config.work_duration * 60
@@ -257,7 +257,7 @@ class PomodoroWidget(BaseWidget):
                     inst._toggle_button.setText("Iniciar")
                     inst._toggle_button.setProperty("class", "button start")
                     actualizar_estilo_widget(inst._toggle_button)
-                    inst._progress_gauge.setStatusText(f"Paused\n{inst._format_time(inst._remaining_time)}")
+                    inst._progress_gauge.setStatusText(f"En pausa\n{inst._format_time(inst._remaining_time)}")
         except RuntimeError:
             pass
 
@@ -347,7 +347,7 @@ class PomodoroWidget(BaseWidget):
                         inst._progress_gauge.setBreakMode(True)
                         inst._progress_gauge.setMaximum(max_value)
                         inst._progress_gauge.setValue(0, skip_animation=True)
-                        inst._progress_gauge.setStatusText(f"Break\n{inst._format_time(s['remaining_time'])}")
+                        inst._progress_gauge.setStatusText(f"Descanso\n{inst._format_time(s['remaining_time'])}")
             except RuntimeError:
                 pass
 
@@ -372,7 +372,7 @@ class PomodoroWidget(BaseWidget):
         try:
             self._icon_path = os.path.join(SCRIPT_PATH, "assets", "images", "app_transparent.png")
             title = "Temporizador Pomodoro"
-            message = "Break time!" if not self._is_break else "Work time!"
+            message = "¡Hora de descansar!" if not self._is_break else "¡Hora de trabajar!"
             toaster = NotificadorToast()
             toaster.show(self._icon_path, title, message)
         except Exception as e:
@@ -425,7 +425,7 @@ class PomodoroWidget(BaseWidget):
         self._progress_gauge.setBreakMode(self._is_break)  # Set correct mode
 
         # Set the status text directly on the circular widget
-        status_text = "Paused" if self._is_paused else ("Break" if self._is_break else "Work")
+        status_text = "En pausa" if self._is_paused else ("Descanso" if self._is_break else "Trabajo")
 
         self._progress_gauge.setStatusText(f"{status_text}\n{self._format_time(self._remaining_time)}")
         self._status_label = self._progress_gauge.status_label

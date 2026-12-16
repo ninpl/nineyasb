@@ -4,15 +4,16 @@ Consulta y cambia el modo de concentración de Windows.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | :--- | :--- | :--- | :--- |
-| `label` | `str` | `"{icon}"` | The primary text shown on the widget. |
-| `label_alt` | `str` | `"{icon} {status}"` | The alternate text shown after calling the `toggle_label` callback. |
-| `class_name` | `str` | `""` | A custom CSS class added to the widget container. |
-| `tooltip` | `bool` | `true` | Whether to show the status tooltip on hover. |
-| `default_active_mode` | `str` | `"priority"` | The mode that will be activated when toggling from "disabled". Valid options: `"priority"` or `"alarms"`. |
-| `callbacks` | `dict` | [Ver más abajo](#callbacks) | Custom mouse actions mapped to widget functions. |
-| `icons` | `dict` | [Ver más abajo](#icons-options) | A dictionary mapping statuses to font/icon strings. |
+| `label` | `str` | `"{icon}"` | Texto principal que muestra el widget. |
+| `label_alt` | `str` | `"{icon} {status}"` | Texto alternativo que se muestra al ejecutar la acción `toggle_label`. |
+| `class_name` | `str` | `""` | Clase CSS personalizada para el contenedor del widget. |
+| `tooltip` | `bool` | `true` | Indica si se muestra una ayuda emergente con el estado al pasar el cursor. |
+| `default_active_mode` | `str` | `"priority"` | Modo que se activa al cambiar desde «desactivado». Valores válidos: `"priority"` y `"alarms"`. |
+| `callbacks` | `dict` | [Ver más abajo](#callbacks) | Acciones personalizadas del ratón asociadas a funciones del widget. |
+| `icons` | `dict` | [Ver más abajo](#icons-options) | Diccionario que asigna a cada estado una cadena de icono o de fuente. |
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -37,20 +38,20 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_label` - Toggles between `label` and `label_alt`.
-- `toggle_status` - Toggles between "disabled" and the most recent active restricted mode ("priority" or "alarms").
-- `cycle_status` - Cycles the mode sequentially: `disabled` -> `priority` -> `alarms` -> `disabled`.
+- `toggle_label` - Toggles between `label` y `label_alt`.
+- `toggle_status` - Toggles between "disabled" y el most recent active restricted mode ("priority" o "alarms").
+- `cycle_status` - Cycles el mode sequentially: `disabled` -> `priority` -> `alarms` -> `disabled`.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Marcadores de etiquetas
 
-The `label` and `label_alt` options support the following placeholders:
+The `label` y `label_alt` options support el following placeholders:
 
 | Placeholder | Output Example | Descripción |
 | :--- | :--- | :--- |
-| `{icon}` | `\uf0f3` | The icon corresponding to the current state. |
-| `{status}` | `disabled`, `priority`, or `alarms` | The string identifier of the current state. |
+| `{icon}` | `\uf0f3` | Icono correspondiente al estado actual. |
+| `{status}` | `disabled`, `priority` o `alarms` | Identificador textual del estado actual. |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -74,18 +75,18 @@ dnd:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: The primary text shown on the widget. You can use placeholders like `{icon}` and `{status}`.
-- **label_alt**: The alternate text shown after calling the `toggle_label` callback.
-- **class_name**: Additional CSS class name for the widget container. This allows for custom styling.
-- **tooltip**: Whether to show the tooltip on hover.
-- **default_active_mode**: The mode that will be activated when toggling from "disabled" for the first time. Valid options are `"priority"` or `"alarms"`. On Windows 11, priority is the default one.
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **icons**: A dictionary mapping statuses to font/icon strings. It contains:
-  - **disabled**: Icon displayed when Do Not Disturb is disabled.
-  - **priority**: Icon displayed when "Priority Only" is active.
-  - **alarms**: Icon displayed when "Alarms Only" is active.
+- **label**: Texto principal que muestra el widget. Puedes usar marcadores como `{icon}` y `{status}`.
+- **label_alt**: Texto alternativo que se muestra al ejecutar la acción `toggle_label`.
+- **class_name**: Clase CSS adicional del contenedor para aplicar estilos personalizados.
+- **tooltip**: Indica si se muestra una ayuda emergente al pasar el cursor.
+- **default_active_mode**: Modo que se activa la primera vez que se cambia desde `disabled`. Las opciones válidas son `"priority"` y `"alarms"`. En Windows 11, `priority` es el valor predeterminado.
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **icons**: Diccionario que asigna a cada estado una cadena de icono o de fuente. It contains:
+  - **disabled**: Icono que se muestra cuando No molestar está desactivado.
+  - **priority**: Icono que se muestra cuando está activo «Solo prioridad».
+  - **alarms**: Icono que se muestra cuando está activo «Solo alarmas».
 
-> **Nota:** On Windows 11, the native Do Not Disturb toggle button in the taskbar only switches between `disabled` (Off) and `priority` (On). The `alarms` state is typically only activated via Windows Settings or by using the `cycle_status` callback in this widget.
+> **Nota:** En Windows 11, el botón nativo de No molestar de la barra de tareas solo alterna entre `disabled` (desactivado) y `priority` (activado). El estado `alarms` normalmente solo se activa desde Configuración de Windows o mediante la acción `cycle_status` de este widget.
 
 ## Estilos
 

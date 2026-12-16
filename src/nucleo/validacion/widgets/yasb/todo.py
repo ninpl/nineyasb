@@ -14,9 +14,9 @@ class CategoryConfig(CustomBaseModel):
 
 
 class TodoIconsConfig(CustomBaseModel):
-    add: str = "New Task"
-    edit: str = "Edit"
-    delete: str = "Delete"
+    add: str = "Nueva tarea"
+    edit: str = "Editar"
+    delete: str = "Eliminar"
     date: str = "\ue641"
     category: str = "\uf412"
     checked: str = "\udb80\udd34"
@@ -44,17 +44,17 @@ class CallbacksTodoConfig(CallbacksConfig):
 
 class TodoConfig(CustomBaseModel):
     label: str = "\uf4a0 {count}/{completed}"
-    label_alt: str = "\uf4a0 Tasks: {count}"
+    label_alt: str = "\uf4a0 Tareas: {count}"
     data_path: str = ""
     menu: TodoMenuConfig = TodoMenuConfig()
     icons: TodoIconsConfig = TodoIconsConfig()
     categories: dict[str, CategoryConfig] = Field(
         default={
             "default": CategoryConfig(label="General"),
-            "urgent": CategoryConfig(label="Urgent"),
-            "important": CategoryConfig(label="Important"),
-            "soon": CategoryConfig(label="Complete soon"),
-            "today": CategoryConfig(label="End of day"),
+            "urgent": CategoryConfig(label="Urgente"),
+            "important": CategoryConfig(label="Importante"),
+            "soon": CategoryConfig(label="Completar pronto"),
+            "today": CategoryConfig(label="Fin del día"),
         }
     )
     keybindings: list[KeybindingConfig] = []

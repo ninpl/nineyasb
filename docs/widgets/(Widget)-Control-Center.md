@@ -1,18 +1,18 @@
-# Configuración del widget: Control Center
+# Configuración del widget: Centro de control
 
 Agrupa accesos rápidos, controles y ajustes del sistema.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---|---|---|---|
-| `label` | string | `"<span>\ue90a</span>"` | Main widget launcher icon. |
-| `label_alt` | string | `"<span>\ue90a</span>"` | Alternative launcher label. |
+| `label` | string | `"<span>\ue90a</span>"` | Icono principal del iniciador del widget. |
+| `label_alt` | string | `"<span>\ue90a</span>"` | Etiqueta alternativa del iniciador. |
 | `class_name` | string | `""` | Clase CSS adicional del widget. |
-| `tooltip` | boolean | `False` | Enable launcher tooltip. When enabled, buttons inside the popup will also display tooltips. |
-| `sections` | dict | [Ver más abajo](#sections-configuration) | Control visibility and settings of each popup section (`system_controls`, `quick_actions`, `sliders`, `power`, `media`). |
-| `sections_order` | list | [Ver más abajo](#sections-order) | Defines visibility and render order of sections from top to bottom. |
-| `popup` | dict | [Ver más abajo](#popup-settings-popup) | Popup positioning and backdrop effect settings. |
+| `tooltip` | boolean | `False` | Activa la ayuda emergente del iniciador. Si se activa, también se mostrarán ayudas en los botones de la ventana emergente. |
+| `sections` | dict | [Ver más abajo](#sections-configuration) | Controla la visibilidad y las opciones de cada sección (`system_controls`, `quick_actions`, `sliders`, `power`, `media`). |
+| `sections_order` | list | [Ver más abajo](#sections-order) | Define qué secciones se muestran y su orden, de arriba abajo. |
+| `popup` | dict | [Ver más abajo](#popup-settings-popup) | Posición de la ventana emergente y efecto del fondo. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks` | dict | [Ver más abajo](#callbacks) | Mouse callbacks for the launcher widget. |
+| `callbacks` | dict | [Ver más abajo](#callbacks) | Acciones del ratón para el iniciador del widget. |
 
 ---
 
@@ -30,14 +30,14 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_menu` - Open or close the control center popup.
+- `toggle_menu`: abre o cierra el centro de control.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 <a id="sections-order"></a>
 ## Orden de las secciones
 
-The default value of `sections_order` is:
+El valor predeterminado de `sections_order` es:
 
 ```yaml
 sections_order:
@@ -135,34 +135,36 @@ control_center:
 ```
 
 > [!NOTE]
-> All default icon glyphs used in this widget (e.g., `\uE713`, `\uE7E8`, etc.) belong to the **Segoe Fluent Icons** font family.
+> Todos los glifos de iconos predeterminados de este widget (por ejemplo, `\uE713` y `\uE7E8`) pertenecen a la familia tipográfica **Segoe Fluent Icons**.
 
 ---
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-### Launcher Options
-- **label**: The icon or label displayed on the status bar.
-- **label_alt**: The alternative label for the launcher.
+<a id="launcher-options"></a>
+### Opciones del lanzador
+- **label**: Icono o etiqueta que se muestra en la barra de estado.
+- **label_alt**: La etiqueta alternativa para el launcher.
 - **class_name**: Clase CSS adicional del widget.
-- **tooltip**: If `true`, hovering over the bar launcher will show a tooltip. Also enables tooltips for buttons inside the popup.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **tooltip**: Si es `true`, al pasar el cursor sobre el lanzador de la barra se muestra una ayuda emergente. También activa las ayudas de los botones dentro de la ventana emergente.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
-### Popup Settings (`popup`)
-- **blur**: Enable background blur backdrop effect.
-- **round_corners**: Enable rounded window corners.
-- **round_corners_type**: Set corner rounding style (`"normal"`, `"small"`, `"none"`).
-- **border_color**: Set popup border color (maps to design theme tokens or system defaults).
-- **alignment**: Alignment relative to the bar icon (`"left"`, `"right"`, `"center"`).
-- **direction**: Vertical slide/expansion direction (`"up"`, `"down"`).
-- **offset_top**: Vertical position spacing offset in pixels.
-- **offset_left**: Horizontal position spacing offset in pixels.
+<a id="popup-settings-popup"></a>
+### Ajustes de la ventana emergente (`popup`)
+- **blur**: Activa el desenfoque del fondo.
+- **round_corners**: Activa las esquinas redondeadas de la ventana.
+- **round_corners_type**: Estilo de las esquinas (`normal`, `small` o `none`).
+- **border_color**: Color del borde de la ventana emergente (usa los colores del tema o los valores predeterminados del sistema).
+- **alignment**: Alineación respecto al icono de la barra (`left`, `right` o `center`).
+- **direction**: Dirección del desplazamiento y la expansión vertical (`up` o `down`).
+- **offset_top**: Desplazamiento vertical, en píxeles.
+- **offset_left**: Desplazamiento horizontal, en píxeles.
 
-### Section Ordering & Visibility
-- **sections_order**: Defines which sections are visible and their order from top to bottom. Any section omitted from this list will be hidden.
-- **sections**: Nested settings for each of the popup sections.
+### Orden y visibilidad de las secciones
+- **sections_order**: Define qué secciones se muestran y en qué orden, de arriba abajo. Las secciones que no se incluyan en esta lista permanecerán ocultas.
+- **sections**: Nested settings para each of el popup sections.
 
 ---
 
@@ -170,18 +172,18 @@ control_center:
 ## Configuración de secciones
 
 ### System Controls (`system_controls`)
-Top bar showing profile photo and system shortcuts.
+Top bar showing profile photo y system shortcuts.
 - **show**: Toggle section visibility.
-- **profile_image_size**: Profile photo circle size in pixels. Default `28`.
-- **settings_icon**: Opens the Windows Settings app.
-- **lock_icon**: Immediately locks the Windows user session.
-- **power_icon**: Opens a dropdown menu to Sleep, Hibernate, Restart, or Shut Down.
+- **profile_image_size**: Profile photo circle size en píxeles. Default `28`.
+- **settings_icon**: Opens el Windows Settings app.
+- **lock_icon**: Immediately locks el Windows user session.
+- **power_icon**: Opens a dropdown menu to Sleep, Hibernate, Restart, o Shut Down.
 
 ### Quick Actions (`quick_actions`)
 A grid of action buttons.
 - **show**: Toggle section visibility.
-- **columns**: Number of columns in the button grid. Default `3`.
-- **label_position**: `"default"` (icon above text) or `"inline"` (icon next to text).
+- **columns**: Number of columns in el button grid. Default `3`.
+- **label_position**: `"default"` (icon above text) o `"inline"` (icon next to text).
 - **actions**: List of buttons. Built-in `id` triggers include: `toggle_theme`, `toggle_dnd`, `cycle_dnd`, `toggle_mute`, `toggle_mic_mute`, `screenshot`, `touch_keyboard`.
 - **Custom Commands**: To execute arbitrary commands, specify a `command` parameter.
 ```yaml
@@ -190,48 +192,48 @@ A grid of action buttons.
   icon: "\uE765"
   command: "wt"
 ```
-*Supports executables, URLs, files, folders, and explorer shortcuts.*
+*Admite ejecutables, URL, archivos, carpetas y accesos directos del Explorador.*
 
 #### Screenshot Action
-The `screenshot` action opens an interactive fullscreen region selector:
-* **Draw Selection**: Click and drag to define your capture area.
-* **Resize & Move**: Once selection is complete, 8 handles will appear on the borders. Hovering over a handle changes the mouse cursor to a resize pointer, allowing you to drag and resize the box. Hovering inside the box changes the cursor to a move pointer, allowing you to shift the entire selection.
-* **Floating Toolbar**: A floating toolbar will appear directly under the selection containing three options:
-  1. **Copy** - Copies the cropped image to your clipboard (you can also double-click inside the selection or press `Enter`/`Return` to copy).
-  2. **Save as** - Opens a native File Explorer save dialog to choose a custom filename, format, and folder. The dialog opens in `Pictures/Screenshots` by default and remembers your last-saved directory for the rest of your current YASB session.
-  3. **Cancel** - Closes the selector window without capturing (you can also press `Esc` to cancel).
-* **Screen Clamping**: Bounding boxes, resizes, and moves are strictly clamped to your screen boundaries, ensuring crops line up perfectly with your monitor's native dimensions.
+La acción `screenshot` abre un selector interactivo de área a pantalla completa:
+* **Dibujar selección**: haz clic y arrastra para definir el área de captura.
+* **Cambiar tamaño y mover**: al completar la selección, aparecen ocho controles en los bordes. Al pasar el cursor sobre uno, cambia al puntero de redimensionamiento y puedes arrastrarlo para cambiar el tamaño. Al pasar dentro del recuadro, el cursor cambia al de movimiento y permite desplazar toda la selección.
+* **Barra de herramientas flotante**: aparece justo debajo de la selección y contiene tres opciones:
+  1. **Copiar**: copia la imagen recortada al portapapeles. También puedes hacer doble clic en la selección o pulsar `Enter`/`Return`.
+  2. **Guardar como**: abre el cuadro de guardado del Explorador para elegir nombre, formato y carpeta. De forma predeterminada, se abre en `Pictures/Screenshots` y recuerda la última carpeta usada durante la sesión actual de YASB.
+  3. **Cancelar**: cierra el selector sin capturar. También puedes pulsar `Esc`.
+* **Límites de pantalla**: el recuadro, los cambios de tamaño y los movimientos se mantienen dentro de los límites de la pantalla para que los recortes coincidan con las dimensiones nativas del monitor.
 
 ### Sliders (`sliders`)
-Systems sliders for volume, microphone, and display brightness.
+Systems sliders para volume, microphone, y display brightness.
 - **show**: Toggle section visibility.
-- **show_slider**: Toggle visibility of the specific slider. Default `true`.
-- **icon**: Glyph for the slider icon.
-- **show_source_selector**: (default `false`) Toggle visibility of device selection dropdowns (e.g. switch active audio output, input, or target monitor).
+- **show_slider**: Toggle visibility of el specific slider. Default `true`.
+- **icon**: Glyph para el slider icon.
+- **show_source_selector**: (default `false`) Toggle visibility of device selection dropdowns (e.g. switch active audio output, input, o target monitor).
 - **source_selector_icon**: Dropdown arrow icon glyph.
 
 ### Power Plan (`power`)
 Manage system power profiles.
 - **show**: Toggle section visibility.
-- **power_plan_title**: Header text for the power plan selector dropdown. Default `"Power Plan"`.
-- **power_mode_title**: Header text for the power mode selector dropdown. Default `"Power Mode"`.
+- **power_plan_title**: Header text para el power plan selector dropdown. Default `"Power Plan"`.
+- **power_mode_title**: Header text para el power mode selector dropdown. Default `"Power Mode"`.
 - **button_menu_icon**: Dropdown arrow icon glyph.
 
 > [!NOTE]
-> The **Power Mode** selector requires Windows 11 system APIs and is not available on Windows 10.
+> The **Power Mode** selector requires Windows 11 system APIs y es not available en Windows 10.
 
-### Media Player (`media`)
+### Reproductor multimedia (`media`)
 Compact media player controls.
 - **show**: Toggle section visibility.
-- **thumbnail_size**: Media artwork cover image size in pixels. Default `64`.
-- **thumbnail_radius**: Corner radius for the media artwork. Default `8`.
-- **icons**: Glyph definitions for `prev_track` (`\ue892`), `next_track` (`\ue893`), `play` (`\ue768`), and `pause` (`\ue769`).
+- **thumbnail_size**: Media artwork cover image size en píxeles. Default `64`.
+- **thumbnail_radius**: Corner radius para el media artwork. Default `8`.
+- **icons**: Glyph definitions para `prev_track` (`\ue892`), `next_track` (`\ue893`), `play` (`\ue768`), y `pause` (`\ue769`).
 
 ---
 
 ## CSS Styling Hooks
 
-Common class names for styling the control center. Each section is wrapped in `.section.{name}`.
+Common class names para styling el control center. Each section es wrapped in `.section.{name}`.
 
 ```css
 /* Bar widget */
@@ -291,10 +293,11 @@ Common class names for styling the control center. Each section is wrapped in `.
 ```
 
 > [!NOTE]
-> The `.context-menu` class is used by global configurations. For general customization, refer to [Styling.md](../Styling.md#context-menu-styling).
-> If you need a widget-specific context menu style for the Control Center, you can scope the rules using a selector like `.control-center-menu .context-menu`.
+> The `.context-menu` class es used by global configurations. For general customization, refer to [Styling.md](../Styling.md#context-menu-styling).
+> Para aplicar un estilo de menú contextual específico del Centro de control, puedes limitar las reglas con un selector como `.control-center-menu .context-menu`.
 
-### Full CSS Example
+<a id="full-css-example"></a>
+### Ejemplo completo de CSS
 
 ```css
 /* POPUP WINDOW */

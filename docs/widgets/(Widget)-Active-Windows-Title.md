@@ -1,21 +1,21 @@
-# Opciones del widget: Active Window
+# Opciones del widget: Ventana activa
 
 Muestra el título de la ventana activa.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`             | string  | `"{win[title]}"`                                                        | The label format for the active window.                                     |
-| `label_alt`         | string  | `"[class_name='{win[class_name]}' exe='{win[process][name]}' hwnd={win[hwnd]}]"` | The alternative label format for the active window.                        |
+| `label`             | string  | `"{win[title]}"`                                                        | Plantilla de texto de la ventana activa.                                     |
+| `label_alt`         | string  | `"[class_name='{win[class_name]}' exe='{win[process][name]}' hwnd={win[hwnd]}]"` | Plantilla alternativa de texto de la ventana activa.                        |
 | `class_name`        | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `label_no_window`   | string  | `None`                                                                  | The label to display when no window is active.                              |
-| `label_icon`        | boolean | `true`                                                                  | Whether to display an icon with the label.                                  |
-| `label_icon_size`   | integer | `16`                                                                    | The size of the icon displayed with the label.                              |
-| `max_length`        | integer | `None`                                                                  | The maximum length of the label text.                                       |
-| `max_length_ellipsis` | string | `"..."`                                                                | The ellipsis to use when the label text exceeds the maximum length.         |
-| `monitor_exclusive` | boolean | `true`                                                                  | Whether the widget should be exclusive to the monitor.                      |
-| `ignore_window`    | dict    | `{'classes': [], 'processes': [], 'titles': []}`                        | Windows to ignore based on class names, process names, and titles.          |
+| `label_no_window`   | string  | `None`                                                                  | Etiqueta que se muestra cuando no hay ninguna ventana activa.                              |
+| `label_icon`        | boolean | `true`                                                                  | Indica si se muestra un icono junto a la etiqueta.                                  |
+| `label_icon_size`   | integer | `16`                                                                    | Tamaño del icono que acompaña a la etiqueta.                              |
+| `max_length`        | integer | `None`                                                                  | Longitud máxima del texto de la etiqueta.                                       |
+| `max_length_ellipsis` | string | `"..."`                                                                | Texto que se añade cuando la etiqueta supera la longitud máxima.         |
+| `monitor_exclusive` | boolean | `true`                                                                  | Indica si el widget debe mostrarse únicamente en ese monitor.                      |
+| `ignore_window`    | dict    | `{'classes': [], 'processes': [], 'titles': []}`                        | Ventanas que se omiten según el nombre de clase, el proceso o el título.          |
 | `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                        |
-| `rewrite`           | list    | `[]`                                                                    | List of rewrite rules for the widget. [Ver más abajo](#rewrite-options)         |
+| `rewrite`           | list    | `[]`                                                                    | Lista de reglas de reescritura del widget. [Ver más abajo](#rewrite-options)         |
 | `keybindings`       | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
 
 <a id="callbacks"></a>
@@ -56,65 +56,65 @@ active_window:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the active window title. You can use placeholders to dynamically insert window information. See [Label Format Placeholders](#label-format-placeholders) below.
-- **label_alt:** The alternative format string for the active window. Useful for displaying additional window details. Supports the same placeholders as `label`.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **label_no_window:** The text to display when no window is active. If not specified, it defaults to an empty string.
-- **label_icon:** A boolean indicating whether to display the window icon.
-- **label_icon_size:** The size of the window icon in pixels.
-- **max_length:** The maximum number of characters to display for the window title. Must be greater than 0. If the title exceeds this length, it will be truncated.
-- **max_length_ellipsis:** The string to append to truncated window titles.
-- **monitor_exclusive:** A boolean indicating whether the widget should be exclusive to a single monitor.
-- **ignore_window:** A dictionary specifying which windows to ignore. It contains three lists: classes, processes, and titles.
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **rewrite:** A list of rewrite rules for the widget. Rewrite rules are applied to `title`, `process.name`, and `app_name`. See [Rewrite Options](#rewrite-options) below.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
+- **label:** Plantilla de texto para el título de la ventana activa. Puedes usar marcadores para insertar información de la ventana. Consulta [Marcadores de etiqueta](#label-format-placeholders).
+- **label_alt:** Plantilla alternativa de la ventana activa, útil para mostrar más información. Admite los mismos marcadores que `label`.
+- **class_name:** Clase CSS adicional para aplicar estilos al widget.
+- **label_no_window:** Texto que se muestra cuando no hay ninguna ventana activa. Si no se indica, se deja vacío.
+- **label_icon:** Indica si se muestra el icono de la ventana.
+- **label_icon_size:** Tamaño del icono de la ventana, en píxeles.
+- **max_length:** Cantidad máxima de caracteres del título de la ventana. Debe ser mayor que cero. Si se supera, el texto se recorta.
+- **max_length_ellipsis:** Texto que se añade al final de los títulos recortados.
+- **monitor_exclusive:** Indica si el widget se limita a un único monitor.
+- **ignore_window:** Diccionario de ventanas que se omiten. Incluye tres listas: clases, procesos y títulos.
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones](#callbacks).
+- **rewrite:** Lista de reglas de reescritura del widget. Se aplican a `title`, `process.name` y `app_name`. Consulta [Opciones de reescritura](#rewrite-options).
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
 
 <a id="label-format-placeholders"></a>
 ## Marcadores de formato de etiqueta
 
-You can use the following placeholders in `label` and `label_alt`:
+Puedes usar los siguientes marcadores en `label` y `label_alt`:
 
-| Placeholder | Descripción | Example |
+| Marcador | Descripción | Ejemplo |
 |---|---|---|
-| `{win[title]}` | Window title | `"Document1 - Microsoft Word"` |
-| `{win[app_name]}` | Friendly application name (resolved from process). | `"Photos"` |
-| `{win[class_name]}` | Window class name | `"Chrome_WidgetWin_1"` |
-| `{win[hwnd]}` | Window handle (HWND) | `1234567` |
-| `{win[process][name]}` | Process executable name | `"explorer.exe"` |
-| `{win[process][pid]}` | Process ID | `12345` |
-| `{win[process][path]}` | Full path to the executable | `"C:\Windows\explorer.exe"` |
-| `{win[monitor_hwnd]}` | Monitor handle | `65537` |
+| `{win[title]}` | Título de la ventana | `"Document1 - Microsoft Word"` |
+| `{win[app_name]}` | Nombre descriptivo de la aplicación (obtenido del proceso). | `"Photos"` |
+| `{win[class_name]}` | Nombre de la clase de ventana | `"Chrome_WidgetWin_1"` |
+| `{win[hwnd]}` | Identificador de la ventana (HWND) | `1234567` |
+| `{win[process][name]}` | Nombre del ejecutable del proceso | `"explorer.exe"` |
+| `{win[process][pid]}` | Identificador del proceso (PID) | `12345` |
+| `{win[process][path]}` | Ruta completa del ejecutable | `"C:\Windows\explorer.exe"` |
+| `{win[monitor_hwnd]}` | Identificador del monitor | `65537` |
 
 
 ### Ejemplos de etiquetas
 ```yaml
-# Show just the window title
+# Mostrar solo el título de la ventana
 label: "{win[title]}"
 
-# Show friendly app name
+# Mostrar el nombre descriptivo de la aplicación
 label: "{win[app_name]}"
 
-# Show app name followed by window title
+# Mostrar el nombre de la aplicación seguido del título de la ventana
 label: "{win[app_name]} - {win[title]}"
 
-# Show process name and title
+# Mostrar el nombre del proceso y el título
 label: "{win[process][name]}: {win[title]}"
 
-# Show detailed info on alt label
+# Mostrar información detallada en la etiqueta alternativa
 label_alt: "[{win[app_name]}] class='{win[class_name]}' exe='{win[process][name]}' pid={win[process][pid]}"
 ```
 
 <a id="rewrite-options"></a>
 ## Opciones de sustitución
 
-The `rewrite` option allows you to supply a list of search-and-replace rules to be applied, in order, to the window title. Each rule is a dict with the following schema:
+La opción `rewrite` permite definir una lista ordenada de reglas de búsqueda y sustitución que se aplican al título de la ventana. Cada regla es un diccionario con esta estructura:
 
-| Field       | Tipo | Required | Predeterminado | Descripción |
+| Campo       | Tipo | Obligatorio | Predeterminado | Descripción |
 |-------------|---------|----------|---------|--------------------------------------------------------------------------------------------------|
-| `pattern`   | string  | yes      | None   | A Python regular expression to match against the raw window title. [More Info](https://docs.python.org/3/library/re.html)    |
-| `replacement`| string | yes      | None   | The replacement text; can use backrefs like `\1`, `\2`, etc.                                     |
-| `case`      | string  | no       | None   | If specified, the replacement will be converted to the specified case. Allowed values: `lower`, `upper`, `title`, `capitalize` |
+| `pattern`   | string  | sí      | None   | Expresión regular de Python que se compara con el título original de la ventana. [Más información](https://docs.python.org/3/library/re.html)    |
+| `replacement`| string | sí      | None   | Texto de sustitución; admite referencias inversas como `\1`, `\2`, etc.                                     |
+| `case`      | string  | no       | None   | Si se especifica, convierte el texto sustituido al formato indicado. Valores admitidos: `lower`, `upper`, `title`, `capitalize` |
 
 ### Ejemplo
 ```yaml

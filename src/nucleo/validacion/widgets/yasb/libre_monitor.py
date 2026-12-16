@@ -57,9 +57,9 @@ class LibreMonitorConfig(CustomBaseModel):
     history_size: int = Field(default=60, ge=0, le=50000)
     histogram_fixed_min: float | None = Field(default=None, ge=-10000.0, le=10000.0)
     histogram_fixed_max: float | None = Field(default=None, ge=-10000.0, le=10000.0)
-    sensor_id_error_label: str = "N/A"
-    connection_error_label: str = "Connection error..."
-    auth_error_label: str = "Auth Failed..."
+    sensor_id_error_label: str = "N/D"
+    connection_error_label: str = "Error de conexión..."
+    auth_error_label: str = "Error de autenticación..."
     server_host: str = "localhost"
     server_port: int = Field(default=8085, ge=0, le=65535)
     server_username: str = ""

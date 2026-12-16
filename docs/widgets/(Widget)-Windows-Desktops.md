@@ -3,13 +3,13 @@ Administra los escritorios virtuales de Windows.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
-| `label_workspace_btn`    | string  | `'{index}'`              | The format string for workspace buttons.                                    |
-| `label_workspace_active_btn` | string | `'{index}'`              | The format string for the active workspace button.                          |
-| `label_workspace_populated_btn` | string | `None`               | The format string for buttons of desktops that have windows open. |
-| `enable_scroll_switching` | boolean | `false`                 | Switch desktops with the mouse wheel over the widget.                       |
-| `reverse_scroll_direction` | boolean | `false`                | Reverse the mouse wheel direction for switching desktops.                   |
+| `label_workspace_btn`    | string  | `'{index}'`              | Plantilla de texto de los botones de los escritorios.                                    |
+| `label_workspace_active_btn` | string | `'{index}'`              | Plantilla de texto del botón del escritorio activo.                          |
+| `label_workspace_populated_btn` | string | `None`               | Plantilla de texto de los botones de los escritorios que tienen ventanas abiertas. |
+| `enable_scroll_switching` | boolean | `false`                 | Cambia de escritorio al girar la rueda del ratón sobre el widget.                       |
+| `reverse_scroll_direction` | boolean | `false`                | Invierte el sentido de giro para cambiar de escritorio.                   |
 | `keybindings`            | list    | `[]`                     | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
-| `callbacks`             | dict    | [Ver más abajo](#available-callbacks) | Callbacks for mouse events on workspace buttons. |
+| `callbacks`             | dict    | [Ver más abajo](#available-callbacks) | Acciones asociadas a los eventos del ratón en los botones de escritorio. |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -28,13 +28,13 @@ windows_workspaces:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label_workspace_btn:** The format string for workspace buttons, can be icon, {index} or {name}.
-- **label_workspace_active_btn:** The format string for the active workspace button, can be icon, {index} or {name}.
-- **label_workspace_populated_btn:** The format string for buttons of desktops that are not active but have at least one window open, can be icon, {index} or {name}. If not set, `label_workspace_btn` is used. A window counts when it appears in Alt+Tab, windows pinned to all desktops are ignored.
-- **enable_scroll_switching:** Scroll down over the widget for the next desktop and up for the previous one. Going past the last desktop wraps around to the first.
-- **reverse_scroll_direction:** Swap the scroll directions, so scrolling up goes to the next desktop.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md) and the [example below](#keybindings-example).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
+- **label_workspace_btn:** Plantilla de los botones de escritorio. Puede incluir un icono, `{index}` o `{name}`.
+- **label_workspace_active_btn:** Plantilla del botón del escritorio activo. Puede incluir un icono, `{index}` o `{name}`.
+- **label_workspace_populated_btn:** Formato del botón de los escritorios inactivos que contienen al menos una ventana. Admite un icono, `{index}` o `{name}`. Si no se define, se usa `label_workspace_btn`. Una ventana cuenta si aparece en Alt+Tab; se ignoran las ventanas ancladas a todos los escritorios.
+- **enable_scroll_switching:** Desplázate hacia abajo sobre el widget para ir al escritorio siguiente y hacia arriba para volver al anterior. Al pasar del último escritorio, se vuelve al primero.
+- **reverse_scroll_direction:** Invierte la dirección del desplazamiento para cambiar de escritorio.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md) y el [ejemplo siguiente](#keybindings-example).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones disponibles](#available-callbacks).
 
 <a id="available-callbacks"></a>
 ### Acciones disponibles
@@ -51,24 +51,25 @@ Acciones disponibles:
 
 | Callback               | Descripción |
 |------------------------|--------------------------------------------------------------------------|
-| `activate_workspace`   | Switch to the desktop associated with the clicked button.                |
-| `toggle_context_menu`  | Show the right-click context menu options.                               |
-| `move_window_here`     | Move the currently focused window to the desktop of the clicked button.  |
-| `delete_workspace`     | Delete the desktop associated with the clicked button.                   |
-| `create_desktop`       | Create a new virtual desktop and stay on the current one.                |
-| `rename_desktop`       | Open a dialog to rename the desktop of the clicked button.               |
-| `switch_desktop N`     | Switch to desktop N, where 1 is the first desktop.                       |
-| `move_window_to N`     | Move the currently focused window to desktop N.                          |
-| `delete_desktop`       | Delete the current desktop. Its windows move to the first desktop, or to the second if you delete the first. Add a number, like `delete_desktop 3`, to delete that desktop instead. |
-| `next_desktop`         | Switch to the next desktop, wrapping around to the first.                |
-| `prev_desktop`         | Switch to the previous desktop, wrapping around to the last.             |
+| `activate_workspace`   | Switch to el desktop associated con el clicked button.                |
+| `toggle_context_menu`  | Show el right-click context menu options.                               |
+| `move_window_here`     | Move el currently focused window to el desktop of el clicked button.  |
+| `delete_workspace`     | Delete el desktop associated con el clicked button.                   |
+| `create_desktop`       | Create a new virtual desktop y stay en el current one.                |
+| `rename_desktop`       | Open a dialog to rename el desktop of el clicked button.               |
+| `switch_desktop N`     | Switch to desktop N, where 1 es el first desktop.                       |
+| `move_window_to N`     | Move el currently focused window to desktop N.                          |
+| `delete_desktop`       | Delete el current desktop. Its windows move to el first desktop, o to el second if you delete el first. Add a number, like `delete_desktop 3`, to delete that desktop instead. |
+| `next_desktop`         | Switch to el next desktop, wrapping around to el first.                |
+| `prev_desktop`         | Switch to el previous desktop, wrapping around to el last.             |
 | `do_nothing`           | No action.                                                               |
 
-`activate_workspace`, `toggle_context_menu`, `move_window_here`, `delete_workspace` and `rename_desktop` act on the clicked button, so use them for mouse callbacks only. Every other action also works as a keybinding.
+`activate_workspace`, `toggle_context_menu`, `move_window_here`, `delete_workspace` y `rename_desktop` act en el clicked button, so use them para mouse callbacks only. Every other action also works as a keybinding.
 
-### Keybindings Example
+<a id="keybindings-example"></a>
+### Ejemplo de atajos de teclado
 
-Windows has shortcuts for the next and previous desktop, but none to jump to a specific desktop or to send a window there, and `Win+Ctrl+D` always switches to the desktop it creates. Keybindings can add all of these:
+Windows has shortcuts para el next y previous desktop, but none to jump to a specific desktop o to send a window there, y `Win+Ctrl+D` always switches to el desktop it creates. Keybindings can add all of these:
 
 ```yaml
 windows_workspaces:
@@ -89,7 +90,7 @@ windows_workspaces:
         action: "delete_desktop"
 ```
 
-Avoid combinations of `win` with a number key: Windows already uses them for taskbar apps, so those hotkeys fail to register.
+Avoid combinations of `win` con a number key: Windows already uses them para taskbar apps, so those hotkeys fail to register.
 
 ## Estilos
 ```css
@@ -226,4 +227,4 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
 ```
 
 > [!NOTE]
-> You can use `button-x` to style each button separately. Where x is the index of the button. Index starts from 1.
+> Puedes usar `button-x` para aplicar estilos a cada botón por separado. `x` representa el índice del botón, que comienza en 1.

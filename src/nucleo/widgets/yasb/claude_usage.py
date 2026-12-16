@@ -18,12 +18,14 @@ from nucleo.widgets.servicios.claude_usage.status import STATUS_LEVELS, ClaudeSt
 from nucleo.widgets.servicios.claude_usage.token_history import TokenHistoryService, summarize
 
 _TOKEN_PERIODS: list[tuple[str, str]] = [
-    ("session", "Session"),
+    ("session", "Sesión"),
     ("today", "Hoy"),
-    ("week", "Week"),
-    ("month", "Month"),
-    ("year", "Year"),
+    ("week", "Semana"),
+    ("month", "Mes"),
+    ("year", "Año"),
 ]
+_DIAS_ES = ("lun", "mar", "mié", "jue", "vie", "sáb", "dom")
+_MESES_ES = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
 _EMPTY_TOKEN_SUMMARY: dict[str, Any] = {
     "totals": {},
     "series_by_period": {},
@@ -278,14 +280,12 @@ class ClaudeUsageWidget(BaseWidget):
             target = datetime.fromisoformat(iso.replace("Z", "+00:00"))
             seconds = int((target - datetime.now(UTC)).total_seconds())
             if seconds <= 0:
-                return "0m"
+                return "0 min"
             if seconds < 24 * 3600:
                 hours, minutes = divmod(seconds // 60, 60)
-                return f"{hours}h {minutes}m" if hours else f"{minutes}m"
+                return f"{hours} h {minutes} min" if hours else f"{minutes} min"
             local = target.astimezone()
-            hour12 = local.hour % 12 or 12
-            ampm = "AM" if local.hour < 12 else "PM"
-            return f"{local:%a} {hour12}:{local.minute:02d} {ampm}"
+            return f"{_DIAS_ES[local.weekday()]} {local:%H:%M}"
         except Exception:
             return "--"
 
@@ -298,15 +298,15 @@ class ClaudeUsageWidget(BaseWidget):
             target = datetime.fromisoformat(iso.replace("Z", "+00:00"))
             seconds = int((target - datetime.now(UTC)).total_seconds())
             if seconds <= 0:
-                return "0m"
+                return "0 min"
             minutes = seconds // 60
             days, rem = divmod(minutes, 1440)
             hours, mins = divmod(rem, 60)
             if days:
-                return f"{days}d {hours}h"
+                return f"{days} d {hours} h"
             if hours:
-                return f"{hours}h {mins}m"
-            return f"{mins}m"
+                return f"{hours} h {mins} min"
+            return f"{mins} min"
         except Exception:
             return "--"
 
@@ -321,10 +321,12 @@ class ClaudeUsageWidget(BaseWidget):
             return "--"
         try:
             local = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone()
-            hour12 = local.hour % 12 or 12
-            ampm = "AM" if local.hour < 12 else "PM"
-            day = f"{local:%a, %b} {local.day}" if with_date else f"{local:%a}"
-            return f"{day} @ {hour12}:{local.minute:02d} {ampm}"
+            day = (
+                f"{_DIAS_ES[local.weekday()]}, {_MESES_ES[local.month - 1]} {local.day}"
+                if with_date
+                else _DIAS_ES[local.weekday()]
+            )
+            return f"{day}, {local:%H:%M}"
         except Exception:
             return "--"
 
@@ -343,9 +345,7 @@ class ClaudeUsageWidget(BaseWidget):
             return "--"
         try:
             local = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone()
-            hour12 = local.hour % 12 or 12
-            ampm = "AM" if local.hour < 12 else "PM"
-            return f"{local.month}/{local.day}/{local.year}, {hour12}:{local.minute:02d}:{local.second:02d} {ampm}"
+            return f"{local.day:02d}/{local.month:02d}/{local.year}, {local:%H:%M:%S}"
         except Exception:
             return "--"
 
@@ -396,9 +396,9 @@ class ClaudeUsageWidget(BaseWidget):
                 base = " ".join(t for t in base.split() if t not in STATUS_LEVELS)
                 current_widget.setProperty("class", f"{base} {self._status_level()}")
             if self.config.tooltip:
-                tip = f"Claude usage - 5h: {values['five_hour']}% · 7d: {values['seven_day']}%"
+                tip = f"Uso de Claude - 5 h: {values['five_hour']}% · 7 días: {values['seven_day']}%"
                 if self._data.get("token_expired"):
-                    tip += "\nToken expired - run `claude -p` to refresh"
+                    tip += "\nEl token ha caducado; ejecuta `claude -p` para renovarlo."
                 set_tooltip(current_widget, tip)
         actualizar_estilo_widget(*active_widgets)
 
@@ -447,7 +447,7 @@ class ClaudeUsageWidget(BaseWidget):
         return [
             self._build_bar_frame(
                 f"scoped:{s['name']}",
-                f"{s['name']} Weekly",
+                f"{s['name']} semanal",
                 s["value"],
                 s["raw"],
                 s["reset_iso"],
@@ -645,8 +645,8 @@ class ClaudeUsageWidget(BaseWidget):
     def _add_menu_sections(self, layout: QVBoxLayout) -> None:
         self._section_widgets = {}
         self._usage_frames = [
-            self._build_section("five", "5-Hour", self.config.five_hour_reset_format),
-            self._build_section("seven", "7-Day", self.config.seven_day_reset_format),
+            self._build_section("five", "5 horas", self.config.five_hour_reset_format),
+            self._build_section("seven", "7 días", self.config.seven_day_reset_format),
             *self._build_scoped_sections(),
         ]
         for frame in self._usage_frames:

@@ -3,14 +3,14 @@ Indica el modo de teclas de GlazeWM.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|
-| `label`             | string  | `'<span>{icon}</span> {binding_mode}'` | The format string for the binding mode. You can use a placeholder `{binding_mode}` to dynamically insert active binding_mode. |
-| `label_alt`         | string  | `'<span>{icon}</span> Current mode: {binding_mode}'` | The alternative format string for the binding mode. |
-| `glazewm_server_uri` | string | `'ws://localhost:6123'` | Optional GlazeWM server uri. |
-| `hide_if_no_active` | boolean  | `true` | Hide the widget when no binding mode is active. |
-| `label_if_no_active` | string | `"No binding mode active"` | Label to display when no binding mode is active. |
-| `default_icon` | string | `'\uf071'` | Default icon for the binding modes where no other icon is specified. |
-| `icons` | dict | `{'none': '', 'resize': '\uf071', 'pause': '\uf28c'}` | Specified icons for each Binding Mode; if a binding mode is not specified then the `default_icon` will be used. |
-| `binding_modes_to_cycle_through` | list | `['none', 'resize', 'pause']` | Binding Mode names to cycle through with callbacks `next_binding_mode` and `prev_binding_mode` |
+| `label`             | string  | `'<span>{icon}</span> {binding_mode}'` | Plantilla de texto para el modo de teclas. Puedes usar `{binding_mode}` para insertar el modo activo. |
+| `label_alt`         | string  | `'<span>{icon}</span> Current mode: {binding_mode}'` | Plantilla alternativa para el modo de teclas. |
+| `glazewm_server_uri` | string | `'ws://localhost:6123'` | URI opcional del servidor GlazeWM. |
+| `hide_if_no_active` | boolean  | `true` | Oculta el widget cuando no hay ningún modo de teclas activo. |
+| `label_if_no_active` | string | `"No binding mode active"` | Etiqueta que se muestra cuando no hay ningún modo de teclas activo. |
+| `default_icon` | string | `'\uf071'` | Icono predeterminado para los modos de teclas que no tengan otro icono definido. |
+| `icons` | dict | `{'none': '', 'resize': '\uf071', 'pause': '\uf28c'}` | Iconos para cada modo de teclas. Si no se define un icono para un modo, se usa `default_icon`. |
+| `binding_modes_to_cycle_through` | list | `['none', 'resize', 'pause']` | Nombres de los modos de teclas que recorren las acciones `next_binding_mode` y `prev_binding_mode`. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 | `callbacks` | dict | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget. |
 
@@ -28,10 +28,10 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_label` - Toggles the label of the widget.
-- `disable_binding_mode` - Disables the binding mode.
-- `next_binding_mode` - Switches to the next binding mode.
-- `prev_binding_mode` - Switches to the previous binding mode.
+- `toggle_label` - Toggles el label of el widget.
+- `disable_binding_mode` - Disables el binding mode.
+- `next_binding_mode` - Switches to el next binding mode.
+- `prev_binding_mode` - Switches to el previous binding mode.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -64,21 +64,21 @@ glazewm_binding_mode:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the binding mode. You can use a placeholder `{binding_mode}` to dynamically insert active binding_mode.
-- **label_alt:** The alternative format string for the binding mode.
-- **glazewm_server_uri:** Optional GlazeWM server uri if it ever changes on GlazeWM side.
-- **hide_if_no_active:** Hide the widget when no binding mode is active.
-- **label_if_no_active:** Label to display when no binding mode is active.
-- **default_icon:** Default icon for the binding modes where no other icon is defined.
-- **icons:** A dictionary mapping binding mode names to their respective icons. The keys are the binding mode names, and the values are the icon strings. If no icon is defined for a binding mode, the `default_icon` will be used. `'none'` represents no binding mode active.
-- **binding_modes_to_cycle_through:** Binding Mode names to cycle through with callbacks `next_binding_mode` and `prev_binding_mode`. Use `'none'` to handle no binding mode active.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Plantilla de texto para el modo de teclas. Puedes usar `{binding_mode}` para insertar el modo activo.
+- **label_alt:** Plantilla alternativa para el modo de teclas.
+- **glazewm_server_uri:** URI opcional del servidor de GlazeWM, por si cambia en la configuración de GlazeWM.
+- **hide_if_no_active:** Oculta el widget cuando no hay ningún modo de teclas activo.
+- **label_if_no_active:** Etiqueta que se muestra cuando no hay ningún modo de teclas activo.
+- **default_icon:** Icono predeterminado para los modos de teclas que no tengan otro icono definido.
+- **icons:** Diccionario que asigna iconos a los modos de teclas. Las claves son los nombres de los modos y los valores son las cadenas de icono. Si un modo no tiene icono propio, se usa `default_icon`. `none` indica que no hay ningún modo activo.
+- **binding_modes_to_cycle_through:** Nombres de los modos de teclas que recorren las acciones `next_binding_mode` y `prev_binding_mode`.. Use `'none'` to handle no binding mode active.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
-## Note on Binding Mode Names
-If you need a custom name for each binding mode - use "display_name".
+## Nota sobre los nombres de los modos de teclas
+Para asignar un nombre personalizado a cada modo de teclas, usa `display_name`.
 
-**Example:**
+**Ejemplo:**
 
 ```yaml
 binding_modes:
@@ -114,7 +114,8 @@ binding_modes:
 }
 ```
 
-## Ejemplo de estilos for the Binding Mode Widget
+<a id="ejemplo-de-estilos-for-the-binding-mode-widget"></a>
+## Ejemplo de estilos para el widget de modo de teclas
 
 ```css
 .glazewm-binding-mode {

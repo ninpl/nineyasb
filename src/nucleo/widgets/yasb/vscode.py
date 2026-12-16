@@ -301,7 +301,7 @@ class VSCodeWidget(BaseWidget):
                 mod_date = datetime.datetime.fromtimestamp(mod_time)
                 date_str = mod_date.strftime(self.config.modified_date_format)
             except OSError:
-                date_str = "Unknown"
+                date_str = "Desconocido"
 
         date_label = EtiquetaElidida(date_str)
         date_label.setProperty("class", "modified-date")

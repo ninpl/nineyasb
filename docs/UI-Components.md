@@ -187,10 +187,10 @@ Deslizador(minimum=0, maximum=100, value=50, suffix="%", step=1, parent=None)
 ListaDesplegable(items=None, parent=None, *, align_selected=True)
 ```
 
-- `items`: a list of `(key, label)` tuples.
-- `align_selected`: align the popup so the selected item sits over the button.
-- Signal: `currentChanged(str)` with the `key` of the new selection.
-- Methods: `set_current(key)` and `current()`.
+- `items`: lista de tuplas `(key, label)`.
+- `align_selected`: alinea el menú emergente para que el elemento seleccionado quede sobre el botón.
+- Señal: `currentChanged(str)`, que devuelve la `key` de la nueva selección.
+- Métodos: `set_current(key)` y `current()`.
 
 ```python
 dd = ListaDesplegable(items=[("en", "English"), ("de", "German")], parent=self)
@@ -239,8 +239,8 @@ DialogoContenido(
 
 - A button with empty text is hidden.
 - `default_button`: `BotonDialogoContenido.NONE`, `PRIMARY`, `SECONDARY` or `CLOSE`.
-- Signals: `primary_button_click`, `secondary_button_click`, `close_button_click`, `opened` and `closed(ContentDialogResult)`. The result is `ContentDialogResult.NONE`, `PRIMARY` or `SECONDARY`.
-- Methods: `show_dialog()`, `hide_dialog()`, `set_title(text)`, `set_content(text)`, `set_content_widget(widget)`, `result()`, and `primary_button()`, `secondary_button()`, `close_button()` to reach the buttons.
+- Señales: `primary_button_click`, `secondary_button_click`, `close_button_click`, `opened` y `closed(ContentDialogResult)`. El resultado es `ContentDialogResult.NONE`, `PRIMARY` o `SECONDARY`.
+- Métodos: `show_dialog()`, `hide_dialog()`, `set_title(text)`, `set_content(text)`, `set_content_widget(widget)`, `result()` y `primary_button()`, `secondary_button()`, `close_button()` para acceder a los botones.
 
 ```python
 dlg = DialogoContenido(

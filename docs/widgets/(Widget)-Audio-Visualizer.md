@@ -1,58 +1,58 @@
-# Configuración del widget: Audio Visualizer
+# Configuración del widget: Visualizador de audio
 
 Visualiza el audio de salida del sistema.
 
 ## Cómo captura el audio
 
-Audio comes from a WASAPI loopback capture on an output device. With the default `source: "auto"` that is whatever Windows currently has set as the default playback device - the same device shown selected in the Windows volume mixer. This is automatic and dynamic: switching outputs (plugging in headphones, disabling a device, changing the default in Windows sound settings) is picked up on its own, with capture rebuilding against the new endpoint.
+El audio se captura mediante WASAPI loopback desde un dispositivo de salida. Con `source: "auto"`, se usa el dispositivo de reproducción predeterminado de Windows, el que aparece seleccionado en el mezclado de volumen. La captura cambia automáticamente al conectar auriculares, desactivar un dispositivo o elegir otra salida en la configuración de sonido.
 
 <a id="picking-an-output-device"></a>
 ### Seleccionar un dispositivo de salida
 
-Set `source` to the full name of an output device to always capture that one instead. This is useful when an audio mixer such as SteelSeries Sonar, VoiceMeeter or VB-Cable plays music on a device that is not the Windows default:
+Asigna a `source` el nombre completo de un dispositivo de salida para capturar siempre ese dispositivo. Esto resulta útil si un mezclado de audio, como SteelSeries Sonar, VoiceMeeter o VB-Cable, reproduce el sonido en un dispositivo que no es el predeterminado de Windows:
 
 ```yaml
 source: "SteelSeries Sonar - Media (SteelSeries Sonar Virtual Audio Device)"
 ```
-or
+o
 ```yaml
 source: "Speakers (Realtek(R) Audio)"
 ```
 
-The name must match exactly, including the part in brackets. The volume widget's menu lists output devices by this same full name.
+El nombre debe coincidir exactamente, incluida la parte entre paréntesis. El menú del widget de volumen muestra los dispositivos de salida con ese mismo nombre completo.
 
-If no active output device has that name (a typo, or the device is disabled or unplugged), the widget captures the default device instead and logs a warning. When the named device becomes active again, capture switches back to it on its own.
+Si no hay ningún dispositivo de salida activo con ese nombre (po un erro tipográfico o poque el dispositivo está desactivado o desconectado), el widget captura el dispositivo predeterminado y registra una advertencia. Cuando el dispositivo indicado vuelve a estar activo, la captura cambia automáticamente a él.
 
-Because of that, only audio going through the normal Windows shared-mixer path is visible. Anything routed through **ASIO**, or another driver model that bypasses the shared mixer for direct hardware access, never reaches this capture, since that audio doesn't pass through the default device's loopback path at all - a limitation of WASAPI loopback itself, not something specific to this widget. If an app is set to output via ASIO, the visualizer will sit silent for that app's audio while continuing to show anything else still playing through the normal output.
+Po este motivo, solo se detecta el audio que pasa po el mezclado compartido de Windows. El audio enrutado mediante **ASIO** u otro controlado que omita ese mezclado para acceder directamente al hardware no llega a la captura: es una limitación de WASAPI loopback. Si una aplicación usa ASIO como salida, el visualizado no mostrará su audio, aunque seguirá mostrando el sonido que se reproduzca po la salida nomal.
 
 ## Opciones compartidas
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `class_name` | string | `""` | Additional CSS class names for the widget container |
-| `source` | string | `"auto"` | Output device to capture. `"auto"` follows the Windows default device, anything else is the device's exact full name. See [Picking an output device](#picking-an-output-device) |
-| `style` | string | `"bars"` | Visual style: `"bars"`, `"waves"`, or `"dots"` |
-| `height` | integer | `14` | Paint surface height in pixels (4–64) |
-| `smoothness` | integer | `55` | Motion smoothing 0–100 (higher = smoother, slower). Expressed in real time, so the motion looks identical at any `framerate` |
-| `sensitivity` | integer | `50` | Amplitude trim 0–100. With `auto_gain` on it sets how hard the peaks push: `50` = loudest bars ride near the top, lower = calmer, higher = into the ceiling. With `auto_gain` off it is a plain multiplier (`50` = 1×, `100` = 2×) |
-| `auto_gain` | boolean | `true` | Auto-sensitivity: continuously tracks the level so quiet tracks and loud tracks look the same and bars never pin flat at the top. Turn off to set the level yourself with `sensitivity` |
-| `framerate` | integer | `60` | Upper limit on repaints per second (1–120). Frames are pushed by the audio stream, so the real rate is also capped by the device period |
-| `freq_min` | integer | `50` | Lowest frequency bucket in Hz (20–24000, must be less than `freq_max`) |
-| `freq_max` | integer | `12000` | Highest frequency bucket in Hz (20–24000, must be greater than `freq_min`) |
-| `hide_idle` | boolean | `false` | Collapse the widget once audio stops, freeing its space in the bar. It reappears the moment audio returns |
-| `hide_idle_after` | integer | `2000` | How long audio must be absent before collapsing, in ms (100–60000) |
-| `channels` | string | `"mono"` | Visual channels: `"stereo"` or `"mono"` |
-| `mono_option` | string | `"average"` | Mono input source: `"average"`, `"left"`, or `"right"` (ignored when `channels` is `"stereo"`) |
-| `reverse` | boolean | `false` | Flip frequency direction |
-| `mirror` | boolean | `false` | Grow from the vertical center instead of the bottom edge, symmetric up and down. Applies to all three styles |
-| `edge_fade` | integer or array | `0` | Edge fade in pixels. Single value, or a `[left, right]` list of exactly two values. Negative values are treated as `0` |
+| `class_name` | string | `""` | Clases CSS adicionales del contenedor del widget. |
+| `source` | string | `"auto"` | Dispositivo de salida que se captura. `"auto"` usa el dispositivo predeterminado de Windows; cualquier otro valo debe ser el nombre completo del dispositivo. Consulta [Elegir un dispositivo de salida](#picking-an-output-device). |
+| `style` | string | `"bars"` | Estilo visual: `"bars"`, `"waves"` o `"dots"`. |
+| `height` | integer | `14` | Altura de la superficie de dibujo, en píxeles (de 4 a 64). |
+| `smoothness` | integer | `55` | Suavizado del movimiento (de 0 a 100). Un valor alto produce un movimiento más fluido pero lento. Se calcula en tiempo real para mantener el mismo aspecto con cualquier `framerate`. |
+| `sensitivity` | integer | `50` | Ajuste de amplitud (de 0 a 100). Con `auto_gain` activado, `50` mantiene las barras más altas cerca del máximo; un valor menor las suaviza y uno mayor puede recortar los picos. Con `auto_gain` desactivado, actúa como multiplicador fijo (`50` = 1×; `100` = 2×). |
+| `auto_gain` | boolean | `true` | Sensibilidad automática: sigue el nivel de audio para que las pistas suaves y fuertes se vean de forma similar y las barras no queden pegadas al máximo. Desactívala para ajustar el nivel con `sensitivity`. |
+| `framerate` | integer | `60` | Límite máximo de repintados por segundo (de 1 a 120). El flujo de audio genera los fotogramas, por lo que la frecuencia real también depende del dispositivo. |
+| `freq_min` | integer | `50` | Frecuencia más baja, en Hz (de 20 a 24 000; debe ser menor que `freq_max`). |
+| `freq_max` | integer | `12000` | Frecuencia más alta, en Hz (de 20 a 24 000; debe ser mayor que `freq_min`). |
+| `hide_idle` | boolean | `false` | Oculta el widget al detenerse el audio para liberar espacio en la barra. Vuelve a aparecer cuando se reanuda el audio. |
+| `hide_idle_after` | integer | `2000` | Tiempo que debe estar ausente el audio antes de contraer el widget, en milisegundos (100–60 000). |
+| `channels` | string | `"mono"` | Canales visualizados: `"stereo"` o `"mono"`. |
+| `mono_option` | string | `"average"` | Entrada para el modo mono: `"average"`, `"left"` o `"right"` (se se ignora cuando `channels` es `"stereo"`). |
+| `reverse` | boolean | `false` | Invierte la dirección de las frecuencias. |
+| `mirro` | boolean | `false` | Crece desde el centro vertical en ambas direcciones, en lugar de hacerlo desde el borde inferior. Se aplica a los tres estilos. |
+| `edge_fade` | integer o array | `0` | Fundido de los bordes, en píxeles. Indica un único valor o una lista de dos valores `[left, right]`. Los valores negativos se interpretan como `0`. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) |
 | `callbacks` | dict | [Ver más abajo](#callbacks) | Acciones del ratón: `on_left`, `on_middle`, `on_right` |
 
 <a id="callbacks"></a>
-## Acciones de retorno
+## Acciones de retono
 
-La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valoes mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -64,32 +64,32 @@ callbacks:
 Acciones disponibles:
 
 - `do_nothing`: no hace nada.
-- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
+- `exec <command>`: ejecuta un comando, po ejemplo `exec cmd.exe /c start ms-settings:netwok`.
 
 ## Bloques de estilos
 
-Only the block matching `style` is used; the others are ignored.
+Only el block matching `style` es used; el others son ignoed.
 
 ### `bars`
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `count` | integer | `24` | Number of bar columns (4–128). With `channels: stereo` the count is split between the two channels. Past roughly 40 the extra bars mostly subdivide the low end rather than add detail (see [Levels](#levels)) |
-| `width` | integer | `2` | Bar thickness in pixels (1–32) |
-| `gap` | integer | `4` | Gap between bars in pixels (0–32) |
+| `count` | integer | `24` | Cantidad de columnas de barras (de 4 a 128). Con `channels: stereo`, se reparten entre los dos canales. Po encima de unas 40 barras, las adicionales suelen dividir las frecuencias bajas sin apotar más detalle (consulta [Niveles](#levels)). |
+| `width` | integer | `2` | Bar thickness en píxeles (1–32) |
+| `gap` | integer | `4` | Gap between bars en píxeles (0–32) |
 
 ### `waves`
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `width` | integer | `80` | Total widget width in pixels (16–512). Spectrum point count is derived automatically |
+| `width` | integer | `80` | Total widget width en píxeles (16–512). Spectrum point count es derived automatically |
 
 ### `dots`
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `count` | integer | `24` | Number of LED columns (4–128) |
-| `size` | integer | `2` | Block size in pixels (1–32) |
+| `size` | integer | `2` | Block size en píxeles (1–32) |
 | `gap` | integer | `4` | Gap between stacked blocks, also used between columns (0–32) |
 
 <a id="example-configuration"></a>
@@ -113,7 +113,7 @@ Only the block matching `style` is used; the others are ignored.
       channels: mono
       mono_option: average
       reverse: false
-      mirror: false
+      mirro: false
       bars:
         count: 24
         width: 2
@@ -129,25 +129,25 @@ Only the block matching `style` is used; the others are ignored.
 ## Estiloss
 
 - **bars**: sharp rectangular frequency bars.
-- **waves**: same spectrum as bars, connected into a filled outline. With stereo, left and right halves are drawn separately.
+- **waves**: same spectrum as bars, connected into a filled outline. With stereo, left y right halves son drawn separately.
 - **dots**: LED-style stacked square blocks per column.
 
 <a id="levels"></a>
 ## Niveles
 
-`auto_gain` (on by default) is an auto-sensitivity loop: it backs off quickly when a band saturates and creeps back up when there is headroom, with a hard ramp on startup so the level settles in under a second. The result is that a quiet track and a loud track look the same, and bars never sit pinned flat at the top.
+`auto_gain` (activado de foma predeterminada) ajusta la sensibilidad automáticamente: la reduce cuando una banda se satura y la aumenta cuando hay margen. Durante el inicio aplica un ajuste rápido para estabilizar el nivel en menos de un segundo. Así, las canciones suaves y las fuertes se visualizan de foma similar y las barras no quedan pegadas al máximo.
 
-`sensitivity` rides on top. With `auto_gain` on it sets the target the auto-level aims for: `50` keeps the loudest bars near the top, lower leaves headroom for a calmer look, higher pushes them into the ceiling for a hotter, more clipped look. It does not fight the auto-level, so a quiet track and a loud track still match at the same `sensitivity`. With `auto_gain: false` it becomes the only level control, a plain fixed multiplier (`50` = ×1, `100` = ×2).
+`sensitivity` ajusta el nivel. Con `auto_gain` activado, define el objetivo del ajuste automático: `50` mantiene las barras más altas cerca del máximo; un valo meno deja más margen y uno mayo puede recotar los picos. El ajuste automático conserva una respuesta similar entre pistas suaves y fuertes. Con `auto_gain: false`, `sensitivity` es el único control de nivel y actúa como multiplicado fijo (`50` = ×1; `100` = ×2).
 
-The bar heights stay roughly consistent as you change the `count`. More bars means finer frequency resolution, so the tallest bars reach about the same height either way but there are more short bars filling the gaps between peaks.
+La altura de las barras se mantiene aproximadamente constante al cambiar `count`. Cuantas más barras haya, mayor será la resolución de frecuencia: las barras más altas alcanzarán una altura similar, pero habrá más barras estrechas entre los picos.
 
 ## Canales
 
-- **`channels: mono`**: one spectrum across the strip, lowest to highest left to right. Use `mono_option` to pick `"average"`, `"left"`, or `"right"` as the input.
-- **`channels: stereo`**: mirrors both channels with low frequencies in the center (left half = L, right half = R).
+- **`channels: mono`**: muestra un espectro en toda la franja, de las frecuencias más bajas a las más altas, de izquierda a derecha. Usa `mono_option` para elegir `"average"`, `"left"` o `"right"` como entrada.
+- **`channels: stereo`**: refleja ambos canales, con las frecuencias bajas en el centro (mitad izquierda = L; mitad derecha = R).
 - **`reverse: true`**: flips frequency direction.
   - mono: highest to lowest left to right
-  - stereo: bass moves to the outer edges, highs meet in the center
+  - Estéreo: los graves se desplazan a los extremos y los agudos se encuentran en el centro.
 
 ## Estilos
 
@@ -165,27 +165,27 @@ The bar heights stay roughly consistent as you change the `count`. More bars mea
 }
 ```
 
-### Colores
+### Coloes
 
-Colours come from `-qproperty-fillbrush` on `.audio-visualizer-canvas`. The value is
-a solid colour (`#89b4fa`) or a CSS gradient example (`linear-gradient(to top, #74c7ec, #89b4fa 50%, #cba6f7)`).
+Los colores proceden de `-qproperty-fillbrush` en `.audio-visualizer-canvas`. El valor es
+a solid colour (`#89b4fa`) o a CSS gradient example (`linear-gradient(to top, #74c7ec, #89b4fa 50%, #cba6f7)`).
 
-The gradient is drawn once across the whole strip. The bars, wave or dots show the part of it they
-cover, so the direction works the same for every style:
+El degradado se dibuja una vez a lo largo de toda la franja. Las barras, la onda o los puntos muestran la parte correspondiente del degradado que
+cover, so el direction woks el same para every style:
 
 | Direction | Result |
 |-----------|--------|
 | `to top`, `to bottom` | colour by height |
-| `to left`, `to right` | sweep across the strip |
+| `to left`, `to right` | sweep across el strip |
 | an angle like `135deg` | diagonal |
-| a solid colour | every shape the same |
+| a solid colour | every shape el same |
 
-`mirror` only moves the shapes to the vertical centre. It does not change the colours for
-`to left` / `to right`. For `to top` / `to bottom` a short shape then sits over the middle of the
-ramp instead of the bottom.
+`mirro` solo desplaza las fomas hasta el centro vertical. No cambia los coloes de
+`to left` / `to right`. Para `to top` / `to bottom`, una forma corta se sitúa en el centro de la
+ramp instead of el bottom.
 
-The `-qproperty-` dash follows the same convention as the [adaptive bar style](../Styling.md#adaptive-bar-style):
-CSS editors read it as a vendor prefix, and YASB strips it before Qt sees it.
+El guion de `-qproperty-` sigue la misma convención que el [estilo adaptable de barras](../Styling.md#adaptive-bar-style):
+CSS editos read it as a vendo prefix, y YASB strips it befoe Qt sees it.
 
-Qt reads a `qproperty` once, at polish. Changing the value and saving works with `watch_stylesheet`,
-but removing the line keeps the old colour until restart, so set it back to a default instead of deleting it.
+Qt reads a `qproperty` once, at polish. Changing el value y saving woks con `watch_stylesheet`,
+pero, si eliminas la línea, se conserva el colo anterio hasta reiniciar. Restablece el valo predeterminado en lugar de borar la opción.

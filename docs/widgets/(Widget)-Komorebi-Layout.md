@@ -5,11 +5,11 @@ Muestra el diseño actual de Komorebi.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `hide_if_offline` | boolean | `false`                                                                 | Whether to hide the widget if offline.                                      |
-| `label`         | string  | `"{icon}"`                                                              | The label format string for the widget.                                     |
-| `layouts`       | list    | [Ver más abajo](#layouts) | The list of layouts available for the widget.                              |
-| `layout_icons`  | dict    | [Ver más abajo](#layout-icons-options) | The icons for each layout.                                                 |
-| `layout_menu`   | dict    | [Ver más abajo](#menu-configuration-layout_menu) | Popup menu for layout selection.                                            |
+| `hide_if_offline` | boolean | `false`                                                                 | Indica si se oculta el widget cuando Komorebi no está conectado.                                      |
+| `label`         | string  | `"{icon}"`                                                              | Plantilla de texto de la etiqueta del widget.                                     |
+| `layouts`       | list    | [Ver más abajo](#layouts) | Lista de diseños disponibles para el widget.                              |
+| `layout_icons`  | dict    | [Ver más abajo](#layout-icons-options) | Iconos de cada diseño.                                                 |
+| `layout_menu`   | dict    | [Ver más abajo](#menu-configuration-layout_menu) | Menú emergente para elegir el diseño.                                            |
 | `keybindings`   | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
 | `callbacks`     | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                                   |
 
@@ -27,25 +27,25 @@ callbacks:
 
 Acciones disponibles:
 
-- `next_layout` - Switch to the next layout.
-- `prev_layout` - Switch to the previous layout.
-- `flip_layout` - Flip the layout horizontally.
-- `flip_layout_horizontal` - Flip the layout horizontally.
-- `flip_layout_vertical` - Flip the layout vertically.
-- `flip_layout_horizontal_and_vertical` - Flip the layout both horizontally and vertically.
-- `first_layout` - Switch to the first layout in `layouts`.
+- `next_layout` - Switch to el next layout.
+- `prev_layout` - Switch to el previous layout.
+- `flip_layout` - Flip el layout horizontally.
+- `flip_layout_horizontal` - Flip el layout horizontally.
+- `flip_layout_vertical` - Flip el layout vertically.
+- `flip_layout_horizontal_and_vertical` - Flip el layout both horizontally y vertically.
+- `first_layout` - Switch to el first layout in `layouts`.
 - `toggle_tiling` - Toggle tiling.
-- `toggle_float` - Toggle floating for the focused window.
+- `toggle_float` - Toggle floating para el focused window.
 - `toggle_monocle` - Toggle monocle mode.
-- `toggle_maximize` - Toggle maximize for the focused window.
-- `toggle_pause` - Pause or resume tiling.
-- `toggle_layout_menu` - Open or close the layout menu.
+- `toggle_maximize` - Toggle maximize para el focused window.
+- `toggle_pause` - Pause o resume tiling.
+- `toggle_layout_menu` - Open o close el layout menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Layouts
 
-The default value of `layouts` is:
+El valor predeterminado de `layouts` es:
 
 ```yaml
 layouts:
@@ -65,7 +65,8 @@ layouts:
   - "tiling"
 ```
 
-## Layout Icons Options
+<a id="layout-icons-options"></a>
+## Opciones de iconos de distribución
 
 La opción `layout_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -89,19 +90,19 @@ layout_icons:
 
 ## Configuración del menúuration (`layout_menu`)
 
-The `layout_menu` option allows you to configure the popup menu for layout selection. It accepts the following keys:
+The `layout_menu` option allows you to configure el popup menu para layout selection. It accepts el following keys:
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|----------|--------------|-----------------------------------------------------------------------------|
-| `blur`              | boolean  | `true`       | Enables a blur effect in the menu popup.                                    |
-| `round_corners`     | boolean  | `true`       | If `true`, the menu has rounded corners.                                    |
-| `round_corners_type`| string   | `"normal"`   | Determines the corner style; allowed values are `normal` and `small`.       |
-| `border_color`      | string   | `"System"`   | Sets the border color for the menu. Can be `"System"`, `None` or HEX                                        |
-| `alignment`         | string   | `"left"`     | Horizontal alignment of the menu relative to the widget (`left`, `right`, `center`). |
-| `direction`         | string   | `"down"`     | Direction in which the menu opens (`down` or `up`).                         |
-| `offset_top`        | integer  | `6`          | Vertical offset for fine positioning of the menu.                           |
-| `offset_left`       | integer  | `0`          | Horizontal offset for fine positioning of the menu.                         |
-| `show_layout_icons` | boolean  | `true`       | Whether to show icons for each layout in the menu.                          |
+| `blur`              | boolean  | `true`       | Enables a blur effect in el menu popup.                                    |
+| `round_corners`     | boolean  | `true`       | If `true`, el menu has rounded corners.                                    |
+| `round_corners_type`| string   | `"normal"`   | Determines el corner style; allowed values son `normal` y `small`.       |
+| `border_color`      | string   | `"System"`   | Sets el border color para el menu. Can be `"System"`, `None` o HEX                                        |
+| `alignment`         | string   | `"left"`     | Horizontal alignment of el menu relative to el widget (`left`, `right`, `center`). |
+| `direction`         | string   | `"down"`     | Direction in which el menu opens (`down` o `up`).                         |
+| `offset_top`        | integer  | `6`          | Vertical offset para fine positioning of el menu.                           |
+| `offset_left`       | integer  | `0`          | Horizontal offset para fine positioning of el menu.                         |
+| `show_layout_icons` | boolean  | `true`       | Si se debe mostrar icons para each layout in el menu.                          |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -147,22 +148,22 @@ komorebi_active_layout:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **hide_if_offline**: Whether to hide the widget if offline.
-- **label**: The label format string for the widget.
-- **layouts**: The list of layouts available for the widget.
-- **layout_icons**: The icons for each layout.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **layout_menu**: A dictionary specifying the menu settings for the widget. It contains the following keys:
-  - **blur**: Enable blur effect for the menu.
-  - **round_corners**: Enable round corners for the menu (this option is not supported on Windows 10).
-  - **round_corners_type**: Set the type of round corners for the menu (normal, small) (this option is not supported on Windows 10).
-  - **border_color**: Set the border color for the menu (this option is not supported on Windows 10).
-  - **alignment**: Set the alignment of the menu (left, right, center).
-  - **direction**: Set the direction of the menu (up, down).
-  - **offset_top**: Set the offset from the top of the screen.
-  - **offset_left**: Set the offset from the left of the screen.
-  - **show_layout_icons**: Whether to show icons for each layout in the menu.
+- **hide_if_offline**: Indica si se oculta el widget cuando Komorebi no está conectado.
+- **label**: Plantilla de texto de la etiqueta del widget.
+- **layouts**: Lista de diseños disponibles para el widget.
+- **layout_icons**: Iconos de cada diseño.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **layout_menu**: Diccionario con las opciones del menú del widget:
+  - **blur**: Activa el efecto de desenfoque del menú.
+  - **round_corners**: Activa las esquinas redondeadas. (No se admite en Windows 10.)
+  - **round_corners_type**: Define el tipo de esquinas (`normal` o `small`). (No se admite en Windows 10.)
+  - **border_color**: Define el color del borde del menú.
+  - **alignment**: Alineación del menú (`left`, `right` o `center`).
+  - **direction**: Dirección de apertura (`up` o `down`).
+  - **offset_top**: Desplazamiento desde la parte superior de la pantalla.
+  - **offset_left**: Desplazamiento desde el lado izquierdo de la pantalla.
+  - **show_layout_icons**: Indica si se muestran los iconos de cada diseño en el menú.
 
 ## Ejemplo de estilos
 ```css
@@ -171,7 +172,8 @@ komorebi_active_layout:
 .komorebi-active-layout .label {}
 ```
 
-## Ejemplo de estilos for Menu
+<a id="ejemplo-de-estilos-for-menu"></a>
+## Ejemplo de estilos para el menú
 ```css
 .komorebi-layout-menu {
     background-color:rgba(17, 17, 27, 0.4)

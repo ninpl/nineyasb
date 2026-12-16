@@ -4,21 +4,21 @@ Menú personalizable de accesos directos.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`         | string  | `"\ue71a"`                                | Icon or text for button. |
-| `menu_list`     | list    | `None` | List of menu items. Supports `path`, `uri`, or `command`. |
-| `system_menu`   | boolean | `true`                                                                 | Show system menu. |
-| `power_menu`    | boolean | `true`                                                                 | Show power menu. |
-| `blur`          | boolean | `false`                                                                | Blur background. |
-| `round_corners` | boolean | `true`                                                                 | Round corners. |
-| `round_corners_type`        | string | `'normal'`                                                  | Round corners type. Possible values: `'normal'`, `'small'`. |
-| `border_color`  | string  | `'System'`                                                          |  Border color. |
-| `alignment`     | string  | `"left"`                                                               | Alignment of the menu. Possible values: `"left"`, `"center"`, `"right"`. |
-| `direction`     | string  | `"down"`                                                           | Direction of the menu. Possible values: `"up"`, `"down"`. |
-| `offset_top`      | int     | `6`                                                                     | Distance from the top or bottom edge of the bar. |
-| `offset_left`     | int     | `0`                                                                     | Distance from the left or right edge of the bar. |
-| `menu_labels`   | dict | [Ver más abajo](#menu-labels-options) | Custom label names for system and power items. |
+| `label`         | string  | `"\ue71a"`                                | Icono o texto del botón. |
+| `menu_list`     | list    | `None` | Lista de elementos del menú. Admite `path`, `uri` o `command`. |
+| `system_menu`   | boolean | `true`                                                                 | Muestra el menú del sistema. |
+| `power_menu`    | boolean | `true`                                                                 | Muestra el menú de energía. |
+| `blur`          | boolean | `false`                                                                | Aplica desenfoque al fondo. |
+| `round_corners` | boolean | `true`                                                                 | Redondea las esquinas. |
+| `round_corners_type`        | string | `'normal'`                                                  | Tipo de esquinas redondeadas. Valores posibles: `'normal'` y `'small'`. |
+| `border_color`  | string  | `'System'`                                                          |  Color del borde. |
+| `alignment`     | string  | `"left"`                                                               | Alineación del menú: `"left"`, `"center"` o `"right"`. |
+| `direction`     | string  | `"down"`                                                           | Dirección del menú: `"up"` o `"down"`. |
+| `offset_top`      | int     | `6`                                                                     | Distancia desde el borde superior o inferior de la barra. |
+| `offset_left`     | int     | `0`                                                                     | Distancia desde el borde izquierdo o derecho de la barra. |
+| `menu_labels`   | dict | [Ver más abajo](#menu-labels-options) | Etiquetas personalizadas para los elementos del sistema y de energía. |
 | `keybindings`   | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks`     | dict | [Ver más abajo](#callbacks) | Mouse event callbacks. |
+| `callbacks`     | dict | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón. |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -34,7 +34,7 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu` - Open o close el popup menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -99,25 +99,25 @@ home:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: Icon or text for button.
-- **menu_list**: List of menu items. Each item needs a `title` and one of:
-        - `path`: Open a file or folder.
-        - `uri`: Open a URI like `ms-settings:sound` or `https://www.example.com`.
-    - `command`: Run a command. Optional `args` (list of strings), `shell` (boolean), and `show_window` (boolean).
-    You can also add a separator with `{ separator: true }`.
-- **system_menu**: Show system menu. Enabling this option will show system menu items like settings, task manager and About this PC.
-- **power_menu**: Show power menu. Enabling this option will show power menu items like shutdown, restart, sleep, lock and sign out.
-- **blur**: Blur background. Enabling this option will blur the background and add default OS radius and border to the widget.
-- **round_corners**: Round corners. Enabling this option will add round corners to the widget.
-- **round_corners_type**: Round corners type. Possible values: `'normal'`, `'small'`.
-- **border_color**: Border color. Border color for bar can be `None`, `System` or `Hex Color` `"#ff0000"`. (This applies to system round_corners and if round_corners is True.)
-- **alignment**: Alignment of the menu. Possible values: `"left"`, `"center"`, `"right"`.
-- **direction**: Direction of the menu. Possible values: `"up"`, `"down"`.
-- **offset_top**: Distance from the top or bottom edge of the bar.
-- **offset_left**: Distance from the left or right edge of the bar.
-- **menu_labels**: Custom label names for system and power items. Use this option to change the default labels for system and power menu items.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label**: Icono o texto del botón.
+- **menu_list**: Lista de elementos del menú. Cada elemento debe incluir un `title` y una de estas opciones:
+        - `path`: Abre un archivo o una carpeta.
+        - `uri`: Abre una URI, como `ms-settings:sound` o `https://www.example.com`.
+    - `command`: Ejecuta un comando. `args` (lista de cadenas), `shell` (booleano) y `show_window` (booleano) son opcionales.
+    También puedes añadir un separador con `{ separator: true }`.
+- **system_menu**: Muestra el menú del sistema. Si se activa, incluye opciones como Configuración, Administrador de tareas y Acerca de este equipo.
+- **power_menu**: Muestra el menú de energía. Si se activa, incluye opciones como apagar, reiniciar, suspender, bloquear y cerrar sesión.
+- **blur**: Aplica desenfoque al fondo. Si se activa, difumina el fondo y añade el radio y el borde predeterminados del sistema al widget.
+- **round_corners**: Si se activa, añade esquinas redondeadas al widget.
+- **round_corners_type**: Tipo de esquinas redondeadas. Valores posibles: `'normal'` y `'small'`.
+- **border_color**: Color del borde de la barra: `None`, `System` o un color hexadecimal como `#ff0000`. (Solo se aplica a las esquinas redondeadas del sistema cuando `round_corners` es `true`.)
+- **alignment**: Alineación del menú: `"left"`, `"center"` o `"right"`.
+- **direction**: Dirección del menú: `"up"` o `"down"`.
+- **offset_top**: Distancia desde el borde superior o inferior de la barra.
+- **offset_left**: Distancia desde el borde izquierdo o derecho de la barra.
+- **menu_labels**: Etiquetas personalizadas para los elementos de los menús del sistema y de energía. Usa esta opción para cambiar las etiquetas predeterminadas.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 ## Ejemplo de estilos
 ```css

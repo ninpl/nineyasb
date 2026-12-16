@@ -1,24 +1,24 @@
-# Configuración del widget: Brightness Screen
+# Configuración del widget: Brillo de pantalla
 
 Consulta y ajusta el brillo de las pantallas.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`         | string  | `"{icon}"`                                                   | The format string for the brightness widget. |
-| `label_alt`     | string  | `"Brightness {percent}%"`                                          | The alternative format string for the brightness widget. |
-| `tooltip`  | boolean  | `True`        | Whether to show the tooltip on hover. |
-| `scroll_step`   | integer | `1`                                                                       | The step size for scrolling the brightness level. This value must be between 1 and 100. |
-| `invert_wheel`     | boolean     | `false`                  | Whether to invert wheel scroll direction (useful on laptop trackpads) |
-| `brightness_icons` | list  | [Ver más abajo](#brightness-icons) | A list of icons representing different brightness levels. The icons are used based on the current brightness percentage. |
-| `brightness_toggle_level` | list | `[]` | The brightness levels to cycle through when the widget is clicked. |
-| `ddc_poll_interval` | integer | `60` | Seconds between background DDC/CI brightness polls for external monitors (`0`–`600`). `0` disables polling (popup still refreshes on open). Laptop panels use power events and do not use this. |
-| `auto_light` | boolean | `False` | Whether to automatically adjust the brightness icon based on the current brightness level. |
-| `auto_light_icon` | string | `"\udb80\udce1"` | The icon to use when the auto_light option is enabled. |
-| `auto_light_night_level` | int | `50` | The brightness level at which the widget switches to the night. |
-| `auto_light_day_level` | int | `100` | The brightness level at which the widget switches to the day. |
-| `auto_light_night_start_time` | string | `"20:00"` | The time at which the night starts. |
-| `auto_light_night_end_time` | string | `"06:30"` | The time at which the night ends. |
-| `brightness_menu` | dict | [Ver más abajo](#brightness-menu-options) | Menu settings for the widget. |
+| `label`         | string  | `"{icon}"`                                                   | Plantilla de texto del widget de brillo. |
+| `label_alt`     | string  | `"Brillo {percent}%"`                                          | Plantilla de texto alternativa del widget de brillo. |
+| `tooltip`  | boolean  | `True`        | Si se debe mostrar el tooltip al pasar el cursor. |
+| `scroll_step`   | integer | `1`                                                                       | Incremento del brillo al desplazar la rueda. Debe estar entre 1 y 100. |
+| `invert_wheel`     | boolean     | `false`                  | Indica si se invierte el sentido de desplazamiento de la rueda; puede ser útil en paneles táctiles de portátiles. |
+| `brightness_icons` | list  | [Ver más abajo](#brightness-icons) | Lista de iconos para los distintos niveles de brillo. Se elige el icono según el porcentaje actual. |
+| `brightness_toggle_level` | list | `[]` | Niveles de brillo que se recorren al hacer clic en el widget. |
+| `ddc_poll_interval` | integer | `60` | Segundos entre consultas DDC/CI en segundo plano para monitores externos (de `0` a `600`). Con `0` se desactivan; la ventana emergente se actualiza al abrirse. Las pantallas de portátiles usan eventos de energía. |
+| `auto_light` | boolean | `False` | Indica si el icono cambia automáticamente según el nivel de brillo actual. |
+| `auto_light_icon` | string | `"\udb80\udce1"` | Icono que se muestra cuando `auto_light` está activado. |
+| `auto_light_night_level` | int | `50` | Nivel de brillo a partir del cual el widget cambia al modo nocturno. |
+| `auto_light_day_level` | int | `100` | Nivel de brillo a partir del cual el widget cambia al modo diurno. |
+| `auto_light_night_start_time` | string | `"20:00"` | Hora de inicio del periodo nocturno. |
+| `auto_light_night_end_time` | string | `"06:30"` | Hora de fin del periodo nocturno. |
+| `brightness_menu` | dict | [Ver más abajo](#brightness-menu-options) | Ajustes del menú del widget. |
 | `callbacks`     | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el brillo. |
 | `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
@@ -38,15 +38,15 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_level_next` - Set the next brightness level from `brightness_toggle_level`.
-- `toggle_level_prev` - Set the previous brightness level from `brightness_toggle_level`.
-- `toggle_brightness_menu` - Open or close the brightness menu.
+- `toggle_level_next` - Set el next brightness level de `brightness_toggle_level`.
+- `toggle_level_prev` - Set el previous brightness level de `brightness_toggle_level`.
+- `toggle_brightness_menu` - Open o close el brightness menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Brightness Icons
+## Iconos de brillo
 
-The default value of `brightness_icons` is:
+El valor predeterminado de `brightness_icons` es:
 
 ```yaml
 brightness_icons:
@@ -56,7 +56,8 @@ brightness_icons:
   - "\udb80\udce0"  # Icon for 76-100% brightness
 ```
 
-## Brightness Menu Options
+<a id="brightness-menu-options"></a>
+## Opciones del menú de brillo
 
 La opción `brightness_menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -100,7 +101,7 @@ progress_bar:
     type: "yasb.brightness.BrightnessWidget"
     options:
       label: "<span>{icon}</span>"
-      label_alt: "Brightness {percent}%"
+      label_alt: "Brillo {percent}%"
       tooltip: true
       brightness_toggle_level: [0, 50, 100]
       auto_light: false
@@ -131,42 +132,42 @@ progress_bar:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The format string for the label. You can use placeholders like `{icon}` or `{percent}` to dynamically insert information.
-- **label_alt:** The alternative format string for the brightness widget. Useful for displaying additional information like percentage.
-- **tooltip:** Whether to show the tooltip on hover.
-- **scroll_step:** The step size for scrolling the brightness level. This value must be between 1 and 100.
-- **brightness_icons:** A list of icons representing different brightness levels. The icons are used based on the current brightness percentage.
-- **brightness_toggle_level:** A list of brightness levels (percent) to cycle through with the `toggle_level_next` and `toggle_level_prev` callbacks. Empty by default, which disables cycling.
-- **ddc_poll_interval:** How often (seconds) to poll external DDC/CI monitors in the background. Range `0`–`600`, default `60`. Set `0` to disable background polling, opening the brightness menu still refreshes. Internal laptop brightness does not use this poll.
-- **brightness_menu**: A dictionary specifying the menu settings for the widget. It contains the following keys:
-  - **blur**: Enable blur effect for the menu.
-  - **round_corners**: Enable round corners for the menu (this option is not supported on Windows 10).
-  - **round_corners_type**: Set the type of round corners for the menu (normal, small) (this option is not supported on Windows 10).
-  - **border_color**: Set the border color for the menu (this option is not supported on Windows 10).
-  - **alignment**: Set the alignment of the menu (left, right).
-  - **direction**: Set the direction of the menu (up, down).
-  - **offset_top**: Set the top offset of the menu.
-  - **offset_left**: Set the left offset of the menu.
-  - **brightness_icon**: The icon to use for the brightness slider in the menu.
-  - **contrast_icon**: The icon to use for the contrast slider in the menu.
-- **auto_light:** Whether to automatically adjust the brightness icon based on the current brightness level.
-- **auto_light_icon:** The icon to use when the auto_light option is enabled.
-- **auto_light_night_level:** The brightness level at which the widget switches to the night.
-- **auto_light_day_level:** The brightness level at which the widget switches to the day.
-- **auto_light_night_start_time:** The time at which the night starts.
-- **auto_light_night_end_time:** The time at which the night ends.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
+- **label:** Formato de texto de la etiqueta. Puedes usar marcadores como `{icon}` o `{percent}` para insertar información dinámicamente.
+- **label_alt:** Formato alternativo de la etiqueta de brillo, útil para mostrar información adicional, como el porcentaje.
+- **tooltip:** Indica si se muestra una ayuda emergente al pasar el cursor.
+- **scroll_step:** Incremento del brillo al desplazar la rueda. Debe estar entre 1 y 100.
+- **brightness_icons:** Lista de iconos para los distintos niveles de brillo. Se elige el icono según el porcentaje actual.
+- **brightness_toggle_level:** Lista de niveles de brillo (porcentaje) que se recorren con las acciones `toggle_level_next` y `toggle_level_prev`. Está vacía de forma predeterminada, lo que desactiva esta función.
+- **ddc_poll_interval:** Frecuencia, en segundos, con la que se consultan en segundo plano los monitores DDC/CI externos. Rango: `0`–`600`; predeterminado: `60`. Usa `0` para desactivar las consultas en segundo plano. Al abrir el menú de brillo se actualizan igualmente. El brillo de las pantallas de portátiles no usa esta consulta.
+- **brightness_menu**: Diccionario con las opciones del menú. Incluye:
+  - **blur**: Activa el efecto de desenfoque del menú.
+  - **round_corners**: Activa las esquinas redondeadas del menú. (No se admite en Windows 10.)
+  - **round_corners_type**: Define el tipo de esquinas redondeadas (`normal` o `small`). (No se admite en Windows 10.)
+  - **border_color**: Define el color del borde del menú. (No se admite en Windows 10.)
+  - **alignment**: Alineación del menú: `left` o `right`.
+  - **direction**: Dirección de apertura del menú: `up` o `down`.
+  - **offset_top**: Desplazamiento superior del menú.
+  - **offset_left**: Desplazamiento izquierdo del menú.
+  - **brightness_icon**: Icono del control deslizante de brillo.
+  - **contrast_icon**: Icono del control deslizante de contraste.
+- **auto_light:** Indica si el icono cambia automáticamente según el nivel de brillo actual.
+- **auto_light_icon:** Icono que se muestra cuando `auto_light` está activado.
+- **auto_light_night_level:** Nivel de brillo a partir del cual el widget cambia al modo nocturno.
+- **auto_light_day_level:** Nivel de brillo a partir del cual el widget cambia al modo diurno.
+- **auto_light_night_start_time:** Hora de inicio del periodo nocturno.
+- **auto_light_night_end_time:** Hora de fin del periodo nocturno.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **progress_bar**: Diccionario con los ajustes de la barra de progreso. Incluye:
+  - **enabled**: Indica si la barra de progreso está activada.
+  - **progress_type**: Tipo de barra de progreso: `"circular"`, `"linear_horizontal"` o `"linear_vertical"`.
+  - **position**: Posición de la barra: `"left"` o `"right"`.
+  - **size**: Longitud de la barra (o diámetro si es circular). El mínimo es 1 y el máximo, 200.
+  - **thickness**: Grosor de la barra. El mínimo es 1 y el máximo, 100.
+  - **radius**: Radio de las esquinas de la barra lineal. El mínimo es 0 y el máximo, 100.
+  - **color**: Color de la barra. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra de progreso.
+  - **animation**: Indica si se activa la transición suave del valor de la barra de progreso.
 
 ## Ejemplo de estilos
 ```css
@@ -176,7 +177,7 @@ progress_bar:
 .brightness-widget .widget-container .icon {}
 ```
 
-## Estilos for the brightness popup menu
+## Estilos para el brightness popup menu
 ```css
 .brightness-menu {
     background-color: rgba(36, 36, 36, 0.75);

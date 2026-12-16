@@ -1,20 +1,20 @@
-# Opciones del widget: Media Lite
+# Opciones del widget: Multimedia Lite
 
 Reproductor multimedia compacto.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
-| `class_name` | string | `""` | Extra CSS class on the widget. |
-| `show_thumbnail` | boolean | `true` | Show album art on the bar. |
-| `show_title` | boolean | `true` | Show the track title on the bar. Missing values use `Unknown Title`. |
-| `show_artist` | boolean | `true` | Show the artist under the title when SMTC provides one; hidden otherwise (title stays vertically centered). When `scrolling_label` is on, artist joins the title on one scrolling line. |
-| `scrolling_label` | boolean | `false` | Scroll the bar text on one line (CSS class `label`). With title and artist both enabled: `Title - Artist`. Scroll style is fixed in the widget. |
-| `image_size` | integer | `28` | Bar thumbnail size in pixels. |
-| `thumbnail_corner_radius` | integer | `6` | Corner radius for the bar thumbnail. |
-| `max_label_size` | integer | `20` | Max characters for **both** title and artist on the bar. |
-| `tooltip` | boolean | `true` | Show tooltips on the bar (title + artist) and popup controls. |
-| `media_menu` | dict | [Ver más abajo](#media-menu-options) | Popup menu options. |
-| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Mouse callbacks. |
+| `class_name` | string | `""` | Clase CSS adicional del widget. |
+| `show_thumbnail` | boolean | `true` | Muestra la portada del álbum en la barra. |
+| `show_title` | boolean | `true` | Muestra el título de la pista en la barra. Si no está disponible, se usa `Unknown Title`. |
+| `show_artist` | boolean | `true` | Muestra el artista debajo del título cuando SMTC lo proporciona; si no, lo oculta y centra verticalmente el título. Si `scrolling_label` está activado, el artista aparece junto al título en una línea desplazable. |
+| `scrolling_label` | boolean | `false` | Desplaza el texto de la barra en una línea (clase CSS `label`). Si se muestran el título y el artista, usa el formato `Título - Artista`. El estilo de desplazamiento del widget es fijo. |
+| `image_size` | integer | `28` | Tamaño en píxeles de la miniatura en la barra. |
+| `thumbnail_corner_radius` | integer | `6` | Radio de las esquinas de la miniatura de la barra. |
+| `max_label_size` | integer | `20` | Cantidad máxima de caracteres del título y el artista en la barra. |
+| `tooltip` | boolean | `true` | Muestra ayudas emergentes en la barra (título y artista) y en los controles de la ventana emergente. |
+| `media_menu` | dict | [Ver más abajo](#media-menu-options) | Opciones del menú emergente. |
+| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Acciones asociadas a los eventos del ratón. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="example-configuration"></a>
@@ -62,7 +62,8 @@ media_lite:
         mute: "\ue994"
 ```
 
-## Media Menu Options
+<a id="media-menu-options"></a>
+## Opciones del menú multimedia
 
 ```yaml
 media_menu:
@@ -91,12 +92,12 @@ media_menu:
     mute: "\ue994"              # Muted; click = unmute
 ```
 
-On the **bar**, a missing artist is hidden and the title is vertically centered beside the thumb; a missing title still shows as `Unknown Title`. On the **popup**, missing values use `Unknown Title` / `Unknown Artist` so the layout stays stable. Popup labels are single-line, centered, and auto-elided (no max length options).
+En la **barra**, si falta el artista se oculta y el título queda centrado verticalmente junto a la miniatura; si falta el título, se muestra `Unknown Title`. En la **ventana emergente**, los valores ausentes se sustituyen por `Unknown Title` o `Unknown Artist` para mantener estable la disposición. Las etiquetas ocupan una sola línea, están centradas y se recortan automáticamente (no hay opciones para limitar su longitud).
 
 > [!NOTE]
-> Timeline and seeking only work if the player reports position and duration through the Windows media API. A lot of browsers and some apps don't, or they send junk values, so the seek slider can sit disabled, jump around, or not move at all. YASB just shows what the system gives us - if the source app doesn't expose a usable timeline, there isn't much we can do about it.
+> La línea de tiempo y la búsqueda solo funcionan si el reproductor proporciona la posición y la duración mediante la API multimedia de Windows. Muchos navegadores y algunas aplicaciones no lo hacen o envían valores incorrectos; por eso, el control de búsqueda puede permanecer desactivado, saltar o no moverse. YASB muestra los datos que proporciona el sistema. Si la aplicación de origen no ofrece una línea de tiempo utilizable, el widget no puede mostrarla.
 
-Source is a **16px app icon** (tooltip shows the app name). The volume icon **always stays in the layout**. When no app audio session is bound it gets class `unavailable` (dim via CSS). When bound: **hover** = vertical slider, **click** = mute/unmute, **wheel** = adjust level.
+La fuente muestra el **icono de la aplicación a 16 px** (la ayuda emergente indica su nombre). El icono de volumen **siempre permanece en la disposición**. Si no hay una sesión de audio vinculada a una aplicación, recibe la clase `unavailable` (puedes atenuarla con CSS). Si hay una sesión: **pasar el cursor** muestra el control vertical, **hacer clic** silencia o activa el sonido y **usar la rueda** ajusta el volumen.
 
 <a id="available-callbacks"></a>
 ## Acciones disponibles
@@ -113,12 +114,13 @@ Acciones disponibles:
 
 | Callback | Descripción |
 | --- | --- |
-| `toggle_media_menu` | Open / close the media popup. |
-| `toggle_play_pause` | Play or pause the current session. |
-| `open_media_source` | Activate the source app. |
+| `toggle_media_menu` | Open / close el media popup. |
+| `toggle_play_pause` | Play o pause el current session. |
+| `open_media_source` | Activate el source app. |
 | `do_nothing` | No-op. |
 
-## CSS Classes
+<a id="css-classes"></a>
+## Clases CSS
 
 ```css
 .media-lite-widget {}

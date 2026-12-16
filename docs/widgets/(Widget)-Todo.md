@@ -3,12 +3,12 @@ Organiza tareas y listas pendientes.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------|---------|----------------------------------------------|-----------------------------------------------------------------------------|
-| `label`        | string  | `\uf4a0 {count}/{completed}`      | Main label format.  Use `{count}` for active (not completed) tasks, `{completed}` for completed tasks, `{total}` for all tasks. |
-| `label_alt`    | string  | `\uf4a0 Tasks: {count}`                      | Alternative label format.                                                    |
-| `data_path`    | string  | `""`                                        | Custom path to JSON file for storing tasks. Leave empty to use default location (`~/.config/yasb/todo.json`). Supports `~` for home directory. |
-| `menu`         | dict    | [Ver más abajo](#menu-options) | Popup menu settings.                                                         |
-| `icons`        | dict    | [Ver más abajo](#icons-options) | Icons for add, delete, check, etc.                                           |
-| `categories`   | dict    | `default`, `urgent`, `important`, `soon`, `today` | Task categories and their labels.                                            |
+| `label`        | string  | `\uf4a0 {count}/{completed}`      | Formato principal. `{count}` indica las tareas pendientes, `{completed}` las completadas y `{total}` el total. |
+| `label_alt`    | string  | `\uf4a0 Tareas: {count}`                      | Formato alternativo de la etiqueta.                                                    |
+| `data_path`    | string  | `""`                                        | Ruta del archivo JSON de tareas. Si se deja vacía, se usa `~/.config/yasb/todo.json`. Admite `~` para la carpeta personal. |
+| `menu`         | dict    | [Ver más abajo](#menu-options) | Ajustes del menú emergente.                                                         |
+| `icons`        | dict    | [Ver más abajo](#icons-options) | Iconos para añadir, eliminar y marcar tareas.                                           |
+| `categories`   | dict    | `default`, `urgent`, `important`, `soon`, `today` | Categorías y etiquetas de tareas.                                            |
 | `keybindings`  | list    | `[]`                                         | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                          |
 | `callbacks`    | dict    | [Ver más abajo](#callbacks) | Mouse event callbacks.                  |
 
@@ -29,7 +29,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu` - Open o close el popup menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -50,7 +50,8 @@ menu:
   offset_left: 0
 ```
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -116,36 +117,36 @@ todo:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**:  Main label format, supports `{count}` for active (not completed) tasks, `{completed}` for completed tasks, and `{total}` for all tasks.
-- **label_alt**: Alternative label format.
-- **data_path**: Optional custom path to the JSON file where tasks are stored. If empty or not specified, uses the default location (`~/.config/yasb/todo.json`). Supports `~` for home directory expansion (e.g., `~/Documents/my-todos.json` or `C:/Users/YourName/my-todos.json`).
-- **menu**: Popup menu appearance and behavior:
-  - **blur**: Enable blur effect.
-  - **round_corners**: Enable rounded corners.
-  - **round_corners_type**: "normal" or "small".
-  - **border_color**: Border color (`"system"`, HEX or None).
-  - **alignment**: Menu alignment ("left", "center", "right").
-  - **direction**: Menu opens "up" or "down".
-  - **offset_top**: Vertical offset for the menu.
-  - **offset_left**: Horizontal offset for the menu.
-- **icons**: Customize icons for actions:
-  - **add**: Icon or text for adding tasks button
-  - **edit**: Icon or text for editing tasks button
-  - **delete** Icon or text for deleting tasks button
-  - **date** Icon for date label
-  - **category** Icon for category label
-  - **checked**: Icon for checked tasks.
-  - **unchecked** Icon for unchecked tasks.
-  - **sort**: Icon for sorting tasks.
-  - **no_tasks** Icon displayed when no tasks are available.
-- **categories**: Define task categories and their labels. By default `default` (General), `urgent` (Urgent), `important` (Important), `soon` (Complete soon) and `today` (End of day) are available.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label**: Formato de la etiqueta principal. Admite `{count}` para las tareas pendientes, `{completed}` para las completadas y `{total}` para todas las tareas.
+- **label_alt**: Formato alternativo de la etiqueta.
+- **data_path**: Ruta personalizada opcional del archivo JSON donde se guardan las tareas. Si está vacía o no se especifica, se usa la ruta predeterminada (`~/.config/yasb/todo.json`). Admite `~` para indicar la carpeta personal, por ejemplo `~/Documents/my-todos.json` o `C:/Users/YourName/my-todos.json`.
+- **menu**: Apariencia y comportamiento del menú emergente:
+  - **blur**: Activa el efecto de desenfoque.
+  - **round_corners**: Activa las esquinas redondeadas.
+  - **round_corners_type**: "normal" o "small".
+  - **border_color**: Color del borde (`"system"`, un valor hexadecimal o `None`).
+  - **alignment**: Alineación del menú (`"left"`, `"center"` o `"right"`).
+  - **direction**: Dirección de apertura del menú: `"up"` o `"down"`.
+  - **offset_top**: Desplazamiento vertical del menú.
+  - **offset_left**: Desplazamiento horizontal del menú.
+- **icons**: Personaliza los iconos de las acciones:
+  - **add**: Icono o texto del botón para añadir tareas.
+  - **edit**: Icono o texto del botón para editar tareas.
+  - **delete**: Icono o texto del botón para eliminar tareas.
+  - **date**: Icono de la etiqueta de fecha.
+  - **category**: Icono de la etiqueta de categoría.
+  - **checked**: Icono de las tareas completadas.
+  - **unchecked**: Icono de las tareas pendientes.
+  - **sort**: Icono para ordenar las tareas.
+  - **no_tasks**: Icono que se muestra cuando no hay tareas disponibles.
+- **categories**: Define las categorías y sus etiquetas. De forma predeterminada están disponibles `default` (General), `urgent` (Urgente), `important` (Importante), `soon` (Completar pronto) y `today` (Al final del día).
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 
 > [!IMPORTANT]
-> Todo widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](../Styling.md#context-menu-styling).
-> If you want to use different styles for the context menu, you can target the `.todo-menu .context-menu` class to customize the appearance of the Todo widget menu.
+> El widget Todo usa `QMenu` para el menú contextual, que admite varios estilos. Puedes personalizar su apariencia con CSS. Consulta [Estilos del menú contextual](../Styling.md#context-menu-styling) para obtener más información.
+> Para aplicar estilos distintos al menú contextual, usa el selector `.todo-menu .context-menu`.
 
 ## Estilos disponibles
 ```css

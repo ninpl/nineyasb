@@ -4,17 +4,17 @@ Ofrece opciones de energía y sesión.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------|-----------------------------------------------------------------------------|
-| `label`             | string  | `"power"`   | The label for the power menu widget.                                        |
-| `uptime`            | boolean | `true`      | Whether to display the system uptime.                                       |
-| `show_user`         | boolean | `false`     | Whether to display the user profile info.                                   |
-| `blur`              | boolean | `false`     | Whether to blur the button background. (fullscreen mode only)               |
-| `blur_background`   | boolean | `true`      | Whether to blur the overlay background. (fullscreen mode only)              |
-| `animation_duration`| integer | `200`       | The duration of the animation in milliseconds. Must be between 0 and 2000. (fullscreen mode only) |
-| `button_row`        | integer | `3`         | The number of buttons in a row. Must be between 1 and 6. (fullscreen mode only) |
-| `menu_style`        | string  | `"fullscreen"` | The menu display style: `"fullscreen"` for full-screen overlay or `"popup"` for compact popup anchored to the bar button. |
-| `popup`             | dict    | [Ver más abajo](#popup-options-when-menu_style-popup) | Popup appearance/position options. Only used when `menu_style` is `"popup"`. |
-| `profile_image_size`| integer | `64`        | Profile avatar size in pixels. Must be between 16 and 256.                    |
-| `buttons`           | dict    | Required    | A dictionary defining the buttons and their properties. `restart`, `shutdown` and `cancel` are required. |
+| `label`             | string  | `"energía"`   | Etiqueta del widget del menú de energía.                                        |
+| `uptime`            | boolean | `true`      | Muestra el tiempo que lleva activo el sistema.                                       |
+| `show_user`         | boolean | `false`     | Muestra la información del perfil de usuario.                                   |
+| `blur`              | boolean | `false`     | Desenfoca el fondo del botón (solo en modo de pantalla completa).               |
+| `blur_background`   | boolean | `true`      | Desenfoca el fondo superpuesto (solo en modo de pantalla completa).              |
+| `animation_duration`| integer | `200`       | Duración de la animación en milisegundos, entre 0 y 2000 (solo en pantalla completa). |
+| `button_row`        | integer | `3`         | Número de botones por fila, entre 1 y 6 (solo en pantalla completa). |
+| `menu_style`        | string  | `"fullscreen"` | Estilo: `"fullscreen"` para una superposición a pantalla completa o `"popup"` para un menú compacto anclado al botón. |
+| `popup`             | dict    | [Ver más abajo](#popup-options-when-menu_style-popup) | Aspecto y posición del menú. Solo se usa con `menu_style: "popup"`. |
+| `profile_image_size`| integer | `64`        | Tamaño del avatar en píxeles, entre 16 y 256.                    |
+| `buttons`           | dict    | Obligatorio    | Diccionario de botones y sus propiedades. `restart`, `shutdown` y `cancel` son obligatorios. |
 | `keybindings`       | list    | `[]`        | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
 | `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget. |
 
@@ -32,35 +32,35 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_power_menu` - Toggle the power menu overlay or popup window.
+- `toggle_power_menu` - Toggle el power menu overlay o popup window.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Popup Options (when `menu_style: "popup"`)
+## Opciones emergentes (cuando `menu_style: "popup"`)
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------|-----------------------------------------------------------------------------|
-| `blur`              | boolean | `true`      | Whether to apply blur effect to the popup.                                  |
-| `round_corners`     | boolean | `true`      | Whether to round the popup corners.                                         |
-| `round_corners_type`| string  | `"normal"`  | Type of round corners (`"normal"` or `"small"`).                            |
-| `border_color`      | string  | `"System"`  | Border color of the popup.                                                  |
-| `alignment`         | string  | `"right"`   | Popup alignment relative to the widget: `"left"`, `"right"`, or `"center"`. |
-| `direction`         | string  | `"down"`    | Popup direction: `"up"` or `"down"`.                                        |
-| `offset_top`        | integer | `6`         | Vertical offset in pixels.                                                  |
-| `offset_left`       | integer | `0`         | Horizontal offset in pixels.                                                |
+| `blur`              | boolean | `true`      | Whether to apply blur effect to el popup.                                  |
+| `round_corners`     | boolean | `true`      | Whether to round el popup corners.                                         |
+| `round_corners_type`| string  | `"normal"`  | Type of round corners (`"normal"` o `"small"`).                            |
+| `border_color`      | string  | `"System"`  | Border color of el popup.                                                  |
+| `alignment`         | string  | `"right"`   | Popup alignment relative to el widget: `"left"`, `"right"`, o `"center"`. |
+| `direction`         | string  | `"down"`    | Popup direction: `"up"` o `"down"`.                                        |
+| `offset_top`        | integer | `6`         | Vertical offset en píxeles.                                                  |
+| `offset_left`       | integer | `0`         | Horizontal offset en píxeles.                                                |
 
 ## Botones disponibles
-Each button is defined as a key-value pair where the key is the action name and the value is a list of `[icon, label]`.
+Each button es defined as a key-value pair where el key es el action name y el value es a list of `[icon, label]`.
 
 | Boton Key        | Required | Descripción |
 |-------------------|----------|---------------------------------------------------------------------|
 | `shutdown`        | Yes      | Performs a hybrid shutdown (`shutdown /s /hybrid /t 0`).            |
-| `restart`         | Yes      | Restarts the system (`shutdown /r /t 0`).                           |
-| `cancel`          | Yes      | Closes the power menu popup.                                        |
-| `lock`            | No       | Locks the workstation.                                              |
-| `signout`         | No       | Signs out the current user (`shutdown /l`).                         |
-| `sleep`           | No       | Puts the system to sleep.                                           |
-| `hibernate`       | No       | Hibernates the system (`shutdown /h`).                              |
+| `restart`         | Yes      | Restarts el system (`shutdown /r /t 0`).                           |
+| `cancel`          | Yes      | Closes el power menu popup.                                        |
+| `lock`            | No       | Locks el workstation.                                              |
+| `signout`         | No       | Signs out el current user (`shutdown /l`).                         |
+| `sleep`           | No       | Puts el system to sleep.                                           |
+| `hibernate`       | No       | Hibernates el system (`shutdown /h`).                              |
 | `force_shutdown`  | No       | Forces shutdown, closing all apps without saving (`shutdown /s /f /t 0`). |
 | `force_restart`   | No       | Forces restart, closing all apps without saving (`shutdown /r /f /t 0`).  |
 
@@ -120,22 +120,22 @@ power_menu:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label:** The label for the power menu widget.
-- **uptime:** Whether to display the system uptime. (fullscreen mode only)
-- **show_user:** Whether to display the user profile info above the buttons.
-- **blur:** Whether to blur the button background. (fullscreen mode only)
-- **blur_background:** Whether to blur the overlay background. (fullscreen mode only)
-- **animation_duration:** The duration of the animation in milliseconds. Must be between 0 and 2000. (fullscreen mode only)
-- **button_row:** The number of buttons in a row. Must be between 1 and 6. (fullscreen mode only)
-- **menu_style:** The menu display style. `"fullscreen"` shows a centered dialog with full-screen overlay (default behavior). `"popup"` shows a compact dropdown popup anchored to the bar button.
-- **popup:** Popup configuration (blur, round_corners, alignment, direction, offsets). Only used when `menu_style` is `"popup"`.
-- **profile_image_size:** Profile avatar size in pixels. Must be between 16 and 256.
-- **buttons:** A dictionary defining the buttons and their properties. Possible properties are: `lock`, `signout`, `sleep`, `shutdown`, `restart`, `hibernate`, `cancel`, `force_shutdown`, `force_restart`. Note: `cancel` button is not shown in popup mode since the popup auto-closes on outside click.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
+- **label:** Etiqueta del widget de menú de energía.
+- **uptime:** Indica si se muestra el tiempo de actividad del sistema. (Solo en modo de pantalla completa.)
+- **show_user:** Indica si se muestra la información del perfil de usuario encima de los botones.
+- **blur:** Indica si se desenfoca el fondo de los botones. (Solo en modo de pantalla completa.)
+- **blur_background:** Indica si se desenfoca el fondo superpuesto. (Solo en modo de pantalla completa.)
+- **animation_duration:** Duración de la animación en milisegundos. Debe estar entre 0 y 2000. (Solo en modo de pantalla completa.)
+- **button_row:** Número de botones por fila. Debe estar entre 1 y 6. (Solo en modo de pantalla completa.)
+- **menu_style:** Estilo de visualización del menú. `"fullscreen"` muestra un diálogo centrado con una superposición a pantalla completa (comportamiento predeterminado). `"popup"` muestra un menú desplegable compacto anclado al botón de la barra.
+- **popup:** Configuración del menú emergente (desenfoque, esquinas redondeadas, alineación, dirección y desplazamientos). Solo se usa cuando `menu_style` es `"popup"`.
+- **profile_image_size:** Tamaño del avatar del perfil en píxeles. Debe estar entre 16 y 256.
+- **buttons:** Diccionario que define los botones y sus propiedades. Opciones disponibles: `lock`, `signout`, `sleep`, `shutdown`, `restart`, `hibernate`, `cancel`, `force_shutdown` y `force_restart`. Nota: el botón `cancel` no se muestra en el modo emergente porque el menú se cierra al hacer clic fuera.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
 ## Estilos disponibles
-### Fullscreen Mode
+### Modo de pantalla completa
 ```css
 .power-menu-overlay {}
 .power-menu-overlay .uptime {}
@@ -189,7 +189,7 @@ power_menu:
 
 ## Ejemplo de estiloss
 
-### Fullscreen Mode
+### Modo de pantalla completa
 ```css
 .power-menu-widget .label {
     color: #f38ba8;

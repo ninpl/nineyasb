@@ -4,16 +4,16 @@ Whkd es un servicio de atajos de teclado para Windows que ejecuta comandos al de
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|
-| `label`          | string   | `"\uf11c"`                       | The string for the label button.  |
-| `special_keys`   | list     | `[]`                             | A list of special keys to be used as hotkeys.  |
+| `label`          | string   | `"\uf11c"`                       | Texto de la etiqueta del botón.  |
+| `special_keys`   | list     | `[]`                             | Lista de teclas especiales que se pueden usar en los atajos.  |
 | `keybindings`    | list     | `[]`                             | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
 
-| Callback | Descripción |
+| Acción | Descripción |
 |----------|-------------|
-| `open_popup` | Opens the whkd shortcuts list window |
+| `open_popup` | Abre la ventana con la lista de atajos de WHKD. |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -44,17 +44,17 @@ Whkd es un servicio de atajos de teclado para Windows que ejecuta comandos al de
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The string for the label button.
-- **special_keys:** A list of special keys to be used as hotkeys. The list contains dictionaries with two keys: `key` and `key_replace`. The `key` is the special key to be used as a hotkey and the `key_replace` is the string to replace the special key with.
-  - **key:** The special key to be used as a hotkey.
-  - **key_replace:** The string to replace the special key with.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md). The available action is `open_popup`.
+- **label:** Texto de la etiqueta del botón.
+- **special_keys:** Lista de teclas especiales que se pueden usar en los atajos. Cada elemento es un diccionario con dos claves: `key`, que indica la tecla especial del atajo, y `key_replace`, que define el texto o icono que la sustituye.
+  - **key:** Tecla especial que se usará en el atajo.
+  - **key_replace:** Texto o icono que sustituye a la tecla especial.
+- **keybindings:** Lista de atajos globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md). La acción disponible es `open_popup`.
 
 > [!NOTE]
-> The special keys are keys which you can style and replace with custom icons. Special keys settings are optional. If you don't want to use special keys, you can leave the `special_keys` option empty.
+> Puedes aplicar estilos a las teclas especiales y sustituirlas por iconos personalizados. Esta configuración es opcional; si no necesitas teclas especiales, deja vacía la opción `special_keys`.
 
 > [!NOTE]
-> To use header like on screenshot below, you need to edit whkdrc and comment string with double hash `##`. Example `## Open Applications`
+> Para mostrar un encabezado como el de la captura, edita `whkdrc` y comenta una línea con dos almohadillas `##`. Por ejemplo: `## Abrir aplicaciones`.
 ## Estilos
 ```css
 .whkd-widget {}
@@ -73,7 +73,8 @@ Whkd es un servicio de atajos de teclado para Windows que ejecuta comandos al de
 .whkd-popup .keybind-header {}
 ```
 
-## Ejemplo de estilos```css
+## Ejemplo de estilos
+```css
 .whkd-widget {
     padding: 0 6px 0 6px;
 }

@@ -5,27 +5,27 @@ Muestra y cambia el plan de energía.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|--------|--------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| `label`             | string | `"\uf0e7 {active_plan}"`                       | Main label template. Use `{active_plan}` to insert the active plan name.               |
-| `label_alt`         | string | `"\uf0e7 Power Plan"`                              | Alternate label (e.g. an icon) shown when toggled via `toggle_label`.                 |
+| `label`             | string | `"\uf0e7 {active_plan}"`                       | Plantilla principal. Usa `{active_plan}` para insertar el nombre del plan activo.               |
+| `label_alt`         | string | `"\uf0e7 Plan de energía"`                              | Etiqueta alternativa que se muestra al ejecutar `toggle_label`.                 |
 | `class_name`       | string | `""`                                                         | Clase CSS adicional del widget.                                              |
-| `class_map`         | dict   | `{}`                                                         | Optional dictionary mapping localized/custom plan names or GUIDs to pure-ASCII CSS class names. |
-| `menu`              | dict   | [Ver más abajo](#menu-options) | Popup menu options.                                                                    |
+| `class_map`         | dict   | `{}`                                                         | Diccionario opcional que asigna nombres localizados o GUID de planes a clases CSS ASCII. |
+| `menu`              | dict   | [Ver más abajo](#menu-options) | Opciones del menú emergente.                                                                    |
 | `keybindings`       | list   | `[]`                                                         | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                    |
-| `callbacks`         | dict   | [Ver más abajo](#available-callbacks) | Click handlers: `on_left`, `on_middle`, `on_right`.                                    |
+| `callbacks`         | dict   | [Ver más abajo](#available-callbacks) | Acciones para los botones del ratón: `on_left`, `on_middle` y `on_right`.                                    |
 
 <a id="menu-options"></a>
 ## Opciones del menú
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------|---------|------------|--------------------------------------------------------------|
-| `blur`               | bool    | `true`     | Blur background behind the popup.                            |
-| `round_corners`      | bool    | `true`     | Enable rounded corners on the popup.                         |
-| `round_corners_type` | string  | `"normal"` | Rounding style: `"small"`, `"normal"`.         |
-| `border_color`       | string  | `"system"` | Border color can be `None`, `system` or `Hex Color` `"#ff0000"`       |
-| `alignment`          | string  | `"right"`  | Horizontal alignment of the menu relative to the widget (e.g., left, right, center)                 |
-| `direction`          | string  | `"down"`   | Vertical opening direction: `"up"` or `"down"`.              |
-| `offset_top`         | int     | `6`        | Vertical offset in pixels.                                   |
-| `offset_left`        | int     | `0`        | Horizontal offset in pixels.                                 |
+| `blur`               | bool    | `true`     | Desenfoca el fondo detrás del menú emergente.                            |
+| `round_corners`      | bool    | `true`     | Redondea las esquinas del menú emergente.                         |
+| `round_corners_type` | string  | `"normal"` | Tipo de redondeado: `"small"` o `"normal"`.         |
+| `border_color`       | string  | `"system"` | Color del borde: `None`, `system` o un color hexadecimal como `"#ff0000"`.       |
+| `alignment`          | string  | `"right"`  | Alineación horizontal respecto al widget: izquierda, derecha o centro.                 |
+| `direction`          | string  | `"down"`   | Dirección de apertura: `"up"` o `"down"`.              |
+| `offset_top`         | int     | `6`        | Desplazamiento vertical en píxeles.                                   |
+| `offset_left`        | int     | `0`        | Desplazamiento horizontal en píxeles.                                 |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -35,7 +35,7 @@ power_plan:
   type: "yasb.power_plan.PowerPlanWidget"
   options:
     label: "<span>\uf0e7</span> {active_plan}"
-    label_alt: "<span>\uf0e7</span> Power Plan {active_plan}"
+    label_alt: "<span>\uf0e7</span> Plan de energía {active_plan}"
     menu:
       blur: true
       round_corners: true
@@ -53,13 +53,13 @@ power_plan:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label**: Main label template. Use `{active_plan}` to insert the active plan name.
-- **label_alt**: Alternate label (e.g. an icon) shown when toggled via `toggle_label`.
-- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
-- **class_map**: Optional dictionary mapping localized or custom power plan names (or GUIDs) to custom pure-ASCII CSS class names. This is extremely useful on localized Windows versions or when styling custom plans.
-- **menu**: Popup menu options.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
+- **label**: plantilla principal; `{active_plan}` inserta el nombre del plan activo.
+- **label_alt**: etiqueta alternativa que se muestra al ejecutar `toggle_label`.
+- **class_name**: clase CSS adicional para personalizar el widget.
+- **class_map**: diccionario opcional que asigna nombres de planes o GUID a clases CSS ASCII. Resulta útil en Windows localizado y con planes personalizados.
+- **menu**: opciones del menú emergente.
+- **keybindings**: lista de atajos de teclado globales. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks**: acciones asociadas a los botones del ratón. Consulta [Acciones disponibles](#available-callbacks).
 
 
 <a id="available-callbacks"></a>
@@ -75,12 +75,13 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_label`: Toggles the visibility of the label.
-- `toggle_menu`: Toggles the visibility of the power plan menu popup.
+- `toggle_label`: alterna la visibilidad de la etiqueta.
+- `toggle_menu`: abre o cierra el menú emergente de planes de energía.
 
-## Estilos disponibles```css
+## Estilos disponibles
+```css
 .power-plan-widget {}
-.power-plan-widget.your_class {} /* If you are using class_name option */
+.power-plan-widget.your_class {} /* Si usas la opción class_name */
 .power-plan-widget .widget-container {}
 .power-plan-widget .label {}
 .power-plan-widget .icon {}
@@ -90,17 +91,17 @@ Acciones disponibles:
 ```
 
 > [!NOTE]
-> To style the label and icon with different colors for each power plan, the widget resolves the active plan's CSS class using the plan's name (with spaces replaced by hyphens and lowercased).
+> Para aplicar colores distintos a la etiqueta y al icono de cada plan, el widget obtiene la clase CSS a partir del nombre del plan, sustituyendo los espacios por guiones y pasando el texto a minúsculas.
 >
-> On standard English Windows installations, the default power plans naturally resolve to these predefined classes:
+> En instalaciones estándar de Windows en inglés, los planes predeterminados corresponden a estas clases:
 > - `.balanced` (for Balanced)
 > - `.high-performance` (for High Performance)
 > - `.power-saver` (for Power Saver)
 > - `.ultimate-performance` (for Ultimate Performance, a premium/hidden plan)
 >
-> If you are using a localized version of Windows (e.g., Polish, where the balanced plan is named *Zrównoważony*) or want to customize your CSS classes, you can use the `class_map` option to map them back to these standard predefined classes.
+> Si usas Windows en otro idioma o quieres personalizar las clases CSS, puedes usar `class_map` para asociar los nombres de tus planes con estas clases predeterminadas.
 >
-> **Ejemplo de configuración for Localized Windows:**
+> **Ejemplo de configuración para Windows en otro idioma:**
 > ```yaml
 > power_plan:
 >   type: "yasb.power_plan.PowerPlanWidget"

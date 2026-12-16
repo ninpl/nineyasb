@@ -1,28 +1,25 @@
 # Widget: Monitor de glucosa
 Consulta datos de glucosa de Nightscout.
 
-There are several parts to this system. You need somewhere online to store, process and visualize this data (a
-Nightscout Site), something to upload CGM data to your Nightscout (an Uploader), and then optionally you can use other
-devices to access or view this data (one - or more - Follower).
+Este sistema consta de varios elementos: un sitio de Nightscout donde almacenar, procesar y visualizar los datos; un cargador que envíe los datos del monitor continuo de glucosa (CGM) a Nightscout; y, de forma opcional, dispositivos adicionales para consultar esos datos.
 
-Go to [Nightscout documentation](https://nightscout.github.io/nightscout/new_user/) for the details.
+Consulta la [documentación de Nightscout](https://nightscout.github.io/nightscout/new_user/) para obtener más información.
 
-This widget allows you to monitor someone's blood sugar level
-through [Nightscout CGM remote monitor](https://github.com/nightscout/cgm-remote-monitor) API.
+Este widget permite supervisar la glucosa en sangre mediante la API de [Nightscout CGM Remote Monitor](https://github.com/nightscout/cgm-remote-monitor).
 
 | Opción                  | Tipo    | Predeterminado                                                                                                                                                                                                                                        | Descripción |
 |-------------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `label`                 | string  | `<span>\ud83e\ude78</span><span class='sgv'>{sgv}</span><span>{direction}</span>`                                                                                                                                                              | The format string for the widget.                                                                                                                    |
-| `error_label`           | string  | `<span>\ud83e\ude78</span>{error_message}`                                                                                                                                                                                                     | The format string for the error widget.                                                                                                              |
-| `tooltip`               | string  | `({sgv_delta}) {delta_time_in_minutes} min`                                                                                                                                                                                                    | The format string for the tooltip.                                                                                                                   |
-| `host`                  | string  | `""`                                                                                                                                                                                                                                          | The URL for your [Nightscout CGM remote monitor](https://github.com/nightscout/cgm-remote-monitor).                                                  |
-| `secret`                | string  | `""`                                                                                                                                                                                                                                          | The secret key for the CGM API.                                                                                                                      |
-| `secret_env_name`       | string  | `""`                                                                                                                                                                                                                                          | If the secret variable is equals to `env` then widget will try to get secret from the environment variable with a name of the `secret_env_name` value. |
-| `direction_icons`       | dict    | [Ver más abajo](#direction-icons-options) | Direction icon settings.                                                                                                                             |
-| `sgv_measurement_units` | string  | `mmol/l`                                                                                                                                                                                                                                       | SGV measurement units can be `mg/dl` or `mmol/l`.                                                                                                    |
-| `callbacks`             | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the glucose monitor widget.                                                                                            |
-| `notify_on_error`       | boolean | `True`                                                                                                                                                                                                                                         | Send a notification on error.                                                                                                                        |
-| `sgv_range`             | dict    | `{"min": 4, "max": 9}`                                                                                                                                                                                                                         | Normal SGV range to append `in-range` or `out-range` CSS class for span with `.sgv` CSS class.                                                      |
+| `label`                 | string  | `<span>\ud83e\ude78</span><span class='sgv'>{sgv}</span><span>{direction}</span>`                                                                                                                                                              | Formato de texto del widget.                                                                                                                    |
+| `error_label`           | string  | `<span>\ud83e\ude78</span>{error_message}`                                                                                                                                                                                                     | Plantilla de texto para los errores del widget.                                                                                                              |
+| `tooltip`               | string  | `({sgv_delta}) {delta_time_in_minutes} min`                                                                                                                                                                                                    | Plantilla de texto para la ayuda emergente.                                                                                                                   |
+| `host`                  | string  | `""`                                                                                                                                                                                                                                          | URL de tu [Nightscout CGM Remote Monitor](https://github.com/nightscout/cgm-remote-monitor).                                                  |
+| `secret`                | string  | `""`                                                                                                                                                                                                                                          | Clave secreta de la API de CGM.                                                                                                                      |
+| `secret_env_name`       | string  | `""`                                                                                                                                                                                                                                          | Si el valor de `secret` es `env`, el widget obtiene el secreto de la variable de entorno cuyo nombre se indica en `secret_env_name`. |
+| `direction_icons`       | dict    | [Ver más abajo](#direction-icons-options) | Opciones de los iconos de dirección.                                                                                                                             |
+| `sgv_measurement_units` | string  | `mmol/l`                                                                                                                                                                                                                                       | Unidades de medida SGV: `mg/dl` o `mmol/l`.                                                                                                    |
+| `callbacks`             | dict    | [Ver más abajo](#callbacks) | Acciones del ratón para el monitor de glucosa.                                                                                            |
+| `notify_on_error`       | boolean | `True`                                                                                                                                                                                                                                         | Envía una notificación si se produce un error.                                                                                                                        |
+| `sgv_range`             | dict    | `{"min": 4, "max": 9}`                                                                                                                                                                                                                         | Intervalo normal de SGV. Añade la clase CSS `in-range` o `out-range` al elemento con la clase `.sgv`.                                                      |
 | `keybindings`            | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="callbacks"></a>
@@ -39,11 +36,12 @@ callbacks:
 
 Acciones disponibles:
 
-- `open_cgm` - Open the Nightscout site (`host`) in your browser.
+- `open_cgm`: abre el sitio de Nightscout indicado en `host` en el navegador.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Direction Icons Options
+<a id="direction-icons-options"></a>
+## Opciones de iconos de dirección
 
 La opción `direction_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -80,18 +78,18 @@ direction_icons:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the widget.
-- **error_label:** The format string for the error widget.
-- **tooltip:** The format string for the tooltip.
-- **host:** The URL for your [Nightscout CGM remote monitor](https://github.com/nightscout/cgm-remote-monitor).
-- **secret:** The secret key for the CGM API.
-- **secret_env_name:** If the secret variable is equals to `env` then widget will try to get secret from the environment variable with a name of the `secret_env_name` value.
-- **direction_icons:** Direction icon settings.
-- **sgv_measurement_units:** SGV measurement units can be `mg/dl` or `mmol/l`.
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **notify_on_error:** Send a notification on error.
-- **sgv_range:** Normal SGV range to append `in-range` or `out-range` CSS class for span with `.sgv` CSS class.
+- **label:** Formato de texto del widget.
+- **error_label:** Plantilla de texto para los errores del widget.
+- **tooltip:** Plantilla de texto para la ayuda emergente.
+- **host:** URL de tu [Nightscout CGM Remote Monitor](https://github.com/nightscout/cgm-remote-monitor).
+- **secret:** Clave secreta de la API de CGM.
+- **secret_env_name:** Si el valor de `secret` es `env`, el widget obtiene el secreto de la variable de entorno cuyo nombre se indica en `secret_env_name`.
+- **direction_icons:** Opciones de los iconos de dirección.
+- **sgv_measurement_units:** Unidades de medida SGV: `mg/dl` o `mmol/l`.
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **notify_on_error:** Envía una notificación si se produce un error.
+- **sgv_range:** Intervalo normal de SGV. Añade la clase CSS `in-range` o `out-range` al elemento con la clase `.sgv`.
 
 ## Ejemplo de estilos
 

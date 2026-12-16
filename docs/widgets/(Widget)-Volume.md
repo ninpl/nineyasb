@@ -1,20 +1,20 @@
-# Opciones del widget: Volume
+# Opciones del widget: Volumen
 
 Consulta y controla el volumen del sistema.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------------|--------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`      | string | `'{icon} {level}'`                                                         | The format string for the volume label. You can use `{icon}` for the volume icon and `{level}` for the volume percentage. |
-| `label_alt`  | string | `'{icon} {level}'`                                                         | The alternative format string for the volume label. Useful for displaying additional volume details. |
+| `label`      | string | `'{icon} {level}'`                                                         | Formato de la etiqueta. `{icon}` inserta el icono y `{level}` el nivel de volumen. |
+| `label_alt`  | string | `'{icon} {level}'`                                                         | Formato alternativo de la etiqueta para mostrar más información sobre el volumen. |
 | `class_name`      | string | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `scroll_step`     | int     | `2`                  | The step size for volume adjustment when scrolling. The value is in percentage points (1-100). |
-| `invert_wheel`     | boolean     | `false`                  | Whether to invert wheel scroll direction (useful on laptop trackpads) |
-| `slider_beep`   | boolean | `true`              | Whether to play a sound when the volume slider is released. |
-| `mute_text` | string  | `'mute'` | Text used by `{level}` to indicate muted volume |
-| `tooltip`  | boolean  | `true`        | Whether to show the tooltip on hover. |
-| `icons` | dict  | [Ver más abajo](#icons-options) | A dictionary of icons representing different volume levels. The icons are used based on the current volume percentage. |
-| `callbacks`  | dict   | [Ver más abajo](#callbacks) | Callbacks for mouse events on the volume widget. |
-| `audio_menu` | dict | [Ver más abajo](#audio-menu-options)  | Menu settings for the widget. |
+| `scroll_step`     | int     | `2`                  | Incremento del volumen al desplazar la rueda, en puntos porcentuales (1-100). |
+| `invert_wheel`     | boolean     | `false`                  | Invierte la dirección de la rueda, útil en los paneles táctiles de portátiles. |
+| `slider_beep`   | boolean | `true`              | Reproduce un sonido al soltar el control deslizante del volumen. |
+| `mute_text` | string  | `'silenciado'` | Texto que muestra `{level}` cuando el volumen está silenciado. |
+| `tooltip`  | boolean  | `true`        | Muestra información emergente al pasar el cursor. |
+| `icons` | dict  | [Ver más abajo](#icons-options) | Diccionario de iconos para los distintos niveles de volumen. |
+| `callbacks`  | dict   | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón en el widget. |
+| `audio_menu` | dict | [Ver más abajo](#audio-menu-options)  | Ajustes del menú de audio. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 | `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 
@@ -35,12 +35,13 @@ Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
 - `update_label`: actualiza la etiqueta ahora.
-- `toggle_mute` - Mute or unmute the speakers.
-- `toggle_volume_menu` - Open or close the audio menu.
+- `toggle_mute`: silencia o activa el sonido de los altavoces.
+- `toggle_volume_menu`: abre o cierra el menú de audio.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -81,11 +82,11 @@ volume:
     label: "<span>{icon}</span> {level}"
     label_alt: "{level}"
     icons:
-      "muted": "\ueee8" # Icon for muted
-      "10": "\uf026"  # Icon for 0-10% volume
-      "30": "\uf027"  # Icon for 11-30% volume
-      "60": "\uf027"  # Icon for 31-60% volume
-      "100": "\uf028" # Icon for 61-100% volume
+      "muted": "\ueee8" # Icono de volumen silenciado
+      "10": "\uf026"  # Icono para 0-10 % de volumen
+      "30": "\uf027"  # Icono para 11-30 % de volumen
+      "60": "\uf027"  # Icono para 31-60 % de volumen
+      "100": "\uf028" # Icono para 61-100 % de volumen
     audio_menu:
       blur: true
       round_corners: true
@@ -97,7 +98,8 @@ volume:
       on_left: "toggle_volume_menu"
       on_right: "toggle_mute"
 ```
-## Audio Menu Options
+<a id="audio-menu-options"></a>
+## Opciones del menú de audio
 ```yaml
     audio_menu:
       blur: true # Enable blur effect for the menu
@@ -119,45 +121,46 @@ volume:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: The format string for the volume label. Available placeholders are `{icon}` for the volume icon and `{level}` for the volume percentage or muted text.
-- **label_alt**: The alternative format string for the volume label. Useful for displaying additional volume details.
-- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
-- **mute_text**: The text for `{level}` to display when the volume is muted. Default: "mute".
-- **tooltip**: Whether to show the tooltip on hover.
-- **scroll_step**: The step size for volume adjustment when scrolling. The value is in percentage points (1-100).
-- **invert_wheel**: Whether to invert wheel scroll direction (useful on laptop trackpads).
-- **slider_beep**: Whether to play a sound when the volume slider is released.
-- **icons**: A dictionary of icons representing different volume levels. The dictionary keys must be strings representing the upper bound volume limit (e.g. `"10"`, `"30"`). You can map `"muted"` to a specific icon. Example: `{"muted": "...", "10": "...", "100": "..."}`. The icons are used based on the current volume percentage. For example, if the volume is at 25%, the widget will use the icon mapped to `"30"` since 25% is less than or equal to 30.
-- **audio_menu**: A dictionary specifying the menu settings for the widget. It contains the following keys:
-  - **blur**: Enable blur effect for the menu.
-  - **round_corners**: Enable round corners for the menu (this option is not supported on Windows 10).
-  - **round_corners_type**: Set the type of round corners for the menu (normal, small) (this option is not supported on Windows 10).
-  - **border_color**: Set the border color for the menu (this option is not supported on Windows 10).
-  - **alignment**: Set the alignment of the menu (left, right).
-  - **direction**: Set the direction of the menu (up, down).
-  - **offset_top**: Set the top offset of the menu.
-  - **offset_left**: Set the left offset of the menu.
-  - **show_apps**: Whether to show the list of applications with audio sessions.
-  - **show_app_labels**: Whether to show application labels in the audio menu.
-  - **show_app_icons**: Whether to show application icons in the audio menu.
-  - **show_apps_expanded**: Whether application volumes are expanded by default when opening the menu. When set to `true`, the application volume sliders will be visible immediately when the menu opens. When set to `false` (default), they remain collapsed until the toggle button is clicked.
-  - **app_icons**: A dictionary specifying icons for the toggle button to expand/collapse application volumes. It contains the following keys:
-    - **toggle_down**: Icon for the button in the collapsed state.
-    - **toggle_up**: Icon for the button in the expanded state.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
+- **label**: formato de la etiqueta. `{icon}` inserta el icono y `{level}` el porcentaje o el texto de silencio.
+- **label_alt**: formato alternativo de la etiqueta.
+- **class_name**: clase CSS adicional para personalizar el widget.
+- **mute_text**: texto de `{level}` cuando el volumen está silenciado. Predeterminado: `"silenciado"`.
+- **tooltip**: muestra información emergente al pasar el cursor.
+- **scroll_step**: incremento del volumen al desplazar la rueda, en puntos porcentuales (1-100).
+- **invert_wheel**: invierte la dirección de la rueda, útil en paneles táctiles.
+- **slider_beep**: reproduce un sonido al soltar el control de volumen.
+- **icons**: diccionario de iconos para los niveles de volumen. Las claves indican el límite superior (por ejemplo, `"10"`, `"30"`). `"muted"` define el icono de silencio. Con un volumen del 25 %, se usa el icono de `"30"`.
+- **audio_menu**: diccionario con los ajustes del menú:
+  - **blur**: activa el desenfoque del menú.
+  - **round_corners**: redondea las esquinas (no compatible con Windows 10).
+  - **round_corners_type**: tipo de esquina: `normal` o `small`.
+  - **border_color**: color del borde; admite `system`, un valor hexadecimal o `None`.
+  - **alignment**: alineación horizontal: `left`, `right` o `center`.
+  - **direction**: dirección de apertura: `up` o `down`.
+  - **offset_top**: desplazamiento vertical superior.
+  - **offset_left**: desplazamiento horizontal.
+  - **show_apps**: muestra las aplicaciones con sesiones de audio.
+  - **show_app_labels**: muestra los nombres de las aplicaciones.
+  - **show_app_icons**: muestra los iconos de las aplicaciones.
+  - **show_apps_expanded**: expande los controles de volumen al abrir el menú. Si es `false` (predeterminado), quedan contraídos hasta pulsar el botón.
+  - **app_icons**: iconos del botón que expande o contrae los controles:
+    - **toggle_down**: icono cuando los controles están contraídos.
+    - **toggle_up**: icono cuando están expandidos.
+- **keybindings**: lista de atajos de teclado globales. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks**: acciones asociadas a los botones del ratón. Consulta [Acciones de retorno](#callbacks).
+- **progress_bar**: ajustes de la barra de progreso:
+  - **enabled**: activa o desactiva la barra.
+  - **progress_type**: tipo: `circular`, `linear_horizontal` o `linear_vertical`.
+  - **position**: posición: `left` o `right`.
+  - **size**: longitud (o diámetro si es circular), entre 1 y 200.
+  - **thickness**: grosor, entre 1 y 100.
+  - **radius**: radio de las esquinas de las barras lineales, entre 0 y 100.
+  - **color**: Color de la barra de progreso. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra de progreso.
+  - **animation**: Indica si se debe activar la transición suave del valor de la barra de progreso.
 
-## Estilos disponibles```css
+## Estilos disponibles
+```css
 .volume-widget {}
 .volume-widget.your_class {} /* If you are using class_name option */
 .volume-widget .widget-container {}

@@ -1,18 +1,18 @@
-# Configuración del widget: Notifications
+# Configuración del widget: Notificaciones
 
 Muestra las notificaciones de Windows.
 
 | Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`           | string  | `"{count} new notifications"`                        | The format string for the notifications widget.     |
-| `label_alt`       | string  | `"{count} new notifications"`        | The alternative format string for the notifications widget. |
+| `label`           | string  | `"{count} notificaciones nuevas"`                        | Plantilla de texto del widget de notificaciones.     |
+| `label_alt`       | string  | `"{count} notificaciones nuevas"`        | Plantilla alternativa del widget de notificaciones. |
 | `class_name`      | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `tooltip`  | boolean  | `true`        | Whether to show tooltips. |
-| `icons`           | dict    | [Ver más abajo](#icons-options) | Icons for different notification states. |
-| `hide_empty`       | boolean  | `false`  | Whether to hide the widget when there are no notifications. |
-| `menu`            | dict    | [Ver más abajo](#menu-options) | Settings for the notification menu. |
+| `tooltip`  | boolean  | `true`        | Indica si se muestran ayudas emergentes. |
+| `icons`           | dict    | [Ver más abajo](#icons-options) | Iconos para los distintos estados de las notificaciones. |
+| `hide_empty`       | boolean  | `false`  | Indica si se oculta el widget cuando no hay notificaciones. |
+| `menu`            | dict    | [Ver más abajo](#menu-options) | Ajustes del menú de notificaciones. |
 | `keybindings`     | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `callbacks`       | dict    | [Ver más abajo](#available-callbacks) | Callbacks for mouse events on the notifications widget. |
+| `callbacks`       | dict    | [Ver más abajo](#available-callbacks) | Acciones del ratón para el widget de notificaciones. |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -59,7 +59,8 @@ menu:
   app_icon_size: 16
 ```
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -75,36 +76,36 @@ icons:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the notifications widget. The string can contain the `{count}` placeholder which will be replaced with the number of notifications (`9+` above nine) and the `{icon}` placeholder which will be replaced with the icon representing the notification state.
-- **label_alt:** The alternative format string for the notifications widget. The string can contain the `{count}` placeholder which will be replaced with the number of notifications (`9+` above nine) and the `{icon}` placeholder which will be replaced with the icon representing the notification state.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **tooltip:** Whether to show tooltips.
-- **icons:** A dictionary specifying the icons used by the widget:
-  - `new`: shown when there is at least one notification.
-  - `default`: shown when there are no notifications, and in the empty menu.
-  - `dnd_on` / `dnd_off`: the Do Not Disturb button in the menu header, while it is on or off.
-  - `dismiss`: the button that removes a single notification.
-- **hide_empty:** Whether to hide the widget when there are no notifications.
-- **menu:** Settings for the notification menu. Its size is set in CSS, see [Menu Style](#menu-style).
-  - **blur:** Whether to apply a blur effect to the menu.
-  - **round_corners:** Whether the menu has rounded corners.
-  - **round_corners_type:** The type of rounded corners, `normal` or `small`.
-  - **border_color:** The border color of the menu, `None`, `System` or a hex color.
-  - **alignment:** The alignment of the menu, `left`, `center` or `right`.
-  - **direction:** Whether the menu opens `down` or `up`.
-  - **offset_top:** Vertical offset of the menu in pixels.
-  - **offset_left:** Horizontal offset of the menu in pixels.
-  - **app_icon_size:** Size of the app icon next to each app name in the menu, in pixels.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
+- **label:** Plantilla de texto del widget de notificaciones. Admite `{count}`, que se sustituye por el número de notificaciones (con `9+` para más de nueve), y `{icon}`, que se sustituye por el icono del estado.
+- **label_alt:** Plantilla alternativa del widget de notificaciones. Admite `{count}`, que se sustituye por el número de notificaciones (con `9+` para más de nueve), y `{icon}`, que se sustituye por el icono del estado.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **tooltip:** Indica si se muestran ayudas emergentes.
+- **icons:** Diccionario con los iconos del widget:
+  - `new`: Se muestra cuando hay al menos una notificación.
+  - `default`: Se muestra cuando no hay notificaciones y en el menú vacío.
+  - `dnd_on` / `dnd_off`: Botones de No molestar del encabezado del menú, para activar o desactivar el modo.
+  - `dismiss`: Botón que elimina una notificación.
+- **hide_empty:** Indica si se oculta el widget cuando no hay notificaciones.
+- **menu:** Opciones del menú de notificaciones. Su tamaño se define en CSS; consulta [Estilo del menú](#menu-style).
+  - **blur:** Indica si se aplica un efecto de desenfoque al menú.
+  - **round_corners:** Indica si el menú tiene esquinas redondeadas.
+  - **round_corners_type:** Tipo de esquinas: `normal` o `small`.
+  - **border_color:** Color del borde: `None`, `System` o un color hexadecimal.
+  - **alignment:** Alineación del menú: `left`, `center` o `right`.
+  - **direction:** Dirección de apertura: `down` o `up`.
+  - **offset_top:** Desplazamiento vertical del menú, en píxeles.
+  - **offset_left:** Desplazamiento horizontal del menú, en píxeles.
+  - **app_icon_size:** Tamaño, en píxeles, del icono de cada aplicación junto a su nombre en el menú.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
 
-Clicking a notification hands it to its app: a link opens, and an app that registered for its notifications (Chrome and most desktop apps) opens what the notification is about. An app that registered nothing is brought to the front or started. Either way the notification is removed, as it is in the Notification Center.
+Al hacer clic en una notificación, se abre su contenido en la aplicación correspondiente. Los enlaces se abren directamente y las aplicaciones que registran sus notificaciones (como Chrome y la mayoría de las aplicaciones de escritorio) muestran el elemento relacionado. Si la aplicación no registró un controlador, se trae al frente o se inicia. En ambos casos, la notificación se elimina, igual que en el Centro de notificaciones.
 
 > [!WARNING]
-> Some apps only react to a click that Windows itself delivers. Firefox, for example, ignores a click from this menu on a notification it showed while it is still running: nothing opens, and the notification is removed. The Notification Center can reach these apps through a part of Windows that other programs can't use, so open such notifications from there. If Firefox was closed after the notification arrived, clicking it in this menu works.
+> Algunas aplicaciones solo responden a los clics que entrega Windows. Por ejemplo, Firefox ignora los clics del menú en una notificación que mostró mientras sigue abierto: no se abre nada y la notificación se elimina. El Centro de notificaciones puede acceder a estas aplicaciones mediante una función de Windows que otros programas no pueden usar; abre allí esas notificaciones. Si Firefox se cerró después de recibir la notificación, el clic en este menú sí funciona.
 
 > [!NOTE]
-> The menu needs the **Let apps access your notifications** switch under Settings > Privacy & security > Notifications. When it is off the menu says so and links to that page, while the count on the bar keeps working.
+> El menú requiere que esté activada la opción **Permitir que las aplicaciones accedan a las notificaciones** en Configuración > Privacidad y seguridad > Notificaciones. Si está desactivada, el menú lo indica y ofrece un enlace a esa página; el contador de la barra sigue funcionando.
 
 <a id="available-callbacks"></a>
 ## Acciones disponibles
@@ -119,9 +120,9 @@ callbacks:
 
 Acciones disponibles:
 
-- **toggle_menu:** Toggles the notification menu.
-- **toggle_notification:** Toggles the Windows Notification Center.
-- **toggle_label:** Toggles the label between the default and alternative format.
+- **toggle_menu:** Toggles el notification menu.
+- **toggle_notification:** Toggles el Windows Notification Center.
+- **toggle_label:** Toggles el label between el default y alternative format.
 - **do_nothing:** A placeholder callback that does nothing.
 - **clear_notifications:** Clears all notifications.
 
@@ -180,7 +181,8 @@ Acciones disponibles:
 .notification-menu .footer .label {}
 ```
 
-## Ejemplo de estilos del menú```css
+## Ejemplo de estilos del menú
+```css
 .notification-menu {
     background-color: rgb(44, 44, 44);
     min-width: 400px;

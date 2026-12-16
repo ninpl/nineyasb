@@ -1,15 +1,15 @@
-# Configuración del widget: Battery
+# Configuración del widget: Batería
 
 Muestra el estado y la carga de la batería.
 
 | Opción                  | Tipo    | Predeterminado                                      | Descripción |
 |-------------------------|---------|----------------------------------------------|-----------------------------------------------------------------------------|
 | `label`                 | string  | `{icon}`                                     | Formato de la etiqueta principal.                                                   |
-| `label_alt`             | string  | `{percent}% \| remaining: {time_remaining}` | Formato de la etiqueta alternativa.                                               |
+| `label_alt`             | string  | `{percent}% \| restante: {time_remaining}` | Formato de la etiqueta alternativa.                                               |
 | `class_name`            | string  | `""`                                         | Clase CSS adicional del widget.                                    |
 | `update_interval`       | integer | `5000`                                       | Intervalo en milisegundos para actualizar el widget (0–60000).                |
 | `time_remaining_natural`| boolean | `False`                                      | Indica si el tiempo restante se muestra en formato natural.                  |
-| `time_remaining_unlimited_icon`| string | `unlimited`                                      | Texto para indicar que el tiempo restante es ilimitado.                  |
+| `time_remaining_unlimited_icon`| string | `ilimitado`                                      | Texto para indicar que el tiempo restante es ilimitado.                  |
 | `hide_unsupported`| boolean | `True`                                      | Indica si se oculta el widget cuando el sistema no proporciona información de batería.                  |
 | `charging_options`      | dict    | [Ver más abajo](#charging-options) | Opciones para mostrar el estado de carga.                                         |
 | `status_thresholds`     | dict    | [Ver más abajo](#status-thresholds-options) | Umbrales para los distintos estados de la batería.                                  |
@@ -100,10 +100,10 @@ progress_bar:
 
 | Placeholder           | Descripción | Example Output |
 |-----------------------|--------------------------------------------------|----------------|
-| `{icon}`              | Battery icon based on current status             | `{icon}`       |
+| `{icon}`              | Battery icon based en current status             | `{icon}`       |
 | `{percent}`           | Current battery percentage                       | `75`           |
 | `{time_remaining}`    | Time remaining (or "unlimited"/"unknown")        | `2:30:00`      |
-| `{is_charging}`       | Whether battery is charging                      | `yes` or `no`  |
+| `{is_charging}`       | Whether battery es charging                      | `yes` o `no`  |
 | `{power}`             | Power drain/charge rate in watts                 | `15.5`         |
 | `{voltage}`           | Current voltage in volts                         | `12.45`        |
 | `{capacity}`          | Current capacity in mWh                          | `45000`        |
@@ -114,7 +114,7 @@ progress_bar:
 | `{health}`            | Battery health percentage                        | `96.8`         |
 | `{chemistry}`         | Battery chemistry type                           | `LiP`          |
 
-> **Nota:** Extended battery info (`{power}`, `{voltage}`, `{temperature}`, etc.) requires hardware support. If not available, displays `N/A`.
+> **Nota:** La información ampliada de la batería (`{power}`, `{voltage}`, `{temperature}`, etc.) requiere compatibilidad del hardware. Si no está disponible, se muestra `N/A`.
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -150,42 +150,42 @@ battery:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: The primary label format for the battery widget. You can use placeholders like `{icon}` to dynamically insert the battery icon.
-- **label_alt**: The alternative label format for the battery widget. Useful for displaying additional battery details such as `{percent}%` and `remaining: {time_remaining}`.
-- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
+- **label**: Plantilla de la etiqueta principal del widget. Puedes usar marcadores como `{icon}` para insertar el icono de batería.
+- **label_alt**: Plantilla alternativa de la etiqueta, útil para mostrar más información de la batería, como `{percent}%` y `tiempo restante: {time_remaining}`.
+- **class_name**: Clase CSS adicional para aplicar estilos personalizados al widget.
 - **update_interval**: Intervalo en milisegundos para actualizar el widget.
-- **time_remaining_natural**: A boolean indicating whether to display the remaining time in a natural format.
-- **time_remaining_unlimited_icon**: A string to display unlimited time remaining.
-- **hide_unsupported**: A boolean indicating whether to hide the widget if the current system does not have battery information.
-- **charging_options**: A dictionary specifying options for displaying the charging state. It contains:
-  - **icon_format**: The format string for the charging icon. You can use placeholders like `{charging_icon}` and `{icon}`.
-  - **blink_charging_icon**: A boolean indicating whether to blink the charging icon when the battery is charging. (to create a blinking effect use class `blink` in CSS)
-  - **blink_interval**: The interval in milliseconds for the blinking effect (100–5000).
-- **status_thresholds**: A dictionary specifying the thresholds for different battery statuses. It contains:
-  - **critical**: The battery percentage threshold for critical status.
-  - **low**: The battery percentage threshold for low status.
-  - **medium**: The battery percentage threshold for medium status.
-  - **high**: The battery percentage threshold for high status.
-  - **full**: The battery percentage threshold for full status.
-- **status_icons**: A dictionary specifying the icons for different battery statuses. It contains:
-  - **icon_charging**: The icon for charging status.
-  - **icon_critical**: The icon for critical status.
-  - **icon_low**: The icon for low status.
-  - **icon_medium**: The icon for medium status.
-  - **icon_high**: The icon for high status.
-  - **icon_full**: The icon for full status.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
+- **time_remaining_natural**: Indica si el tiempo restante se muestra en formato natural.
+- **time_remaining_unlimited_icon**: Texto que se muestra cuando el tiempo restante es ilimitado.
+- **hide_unsupported**: Indica si se oculta el widget cuando el sistema no proporciona información de batería.
+- **charging_options**: Diccionario de opciones para mostrar el estado de carga. Incluye:
+  - **icon_format**: Plantilla de texto del icono de carga. Puedes usar los marcadores `{charging_icon}` e `{icon}`.
+  - **blink_charging_icon**: Indica si el icono de carga parpadea mientras se carga la batería. Para crear el efecto, aplica la clase CSS `blink`.
+  - **blink_interval**: Intervalo del parpadeo en milisegundos (de 100 a 5000).
+- **status_thresholds**: Diccionario con los umbrales de los distintos estados de la batería. Incluye:
+  - **critical**: Umbral del porcentaje de batería para el estado crítico.
+  - **low**: Umbral del porcentaje de batería para el estado bajo.
+  - **medium**: Umbral del porcentaje de batería para el estado medio.
+  - **high**: Umbral del porcentaje de batería para el estado alto.
+  - **full**: Umbral del porcentaje de batería para el estado de carga completa.
+- **status_icons**: Diccionario con los iconos de los distintos estados de la batería. Incluye:
+  - **icon_charging**: Icono del estado de carga.
+  - **icon_critical**: Icono del estado crítico.
+  - **icon_low**: Icono del estado de batería baja.
+  - **icon_medium**: Icono del estado de batería media.
+  - **icon_high**: Icono del estado de batería alta.
+  - **icon_full**: Icono del estado de carga completa.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **progress_bar**: Diccionario con los ajustes de la barra de progreso. Incluye:
+  - **enabled**: Indica si se activa la barra de progreso.
+  - **progress_type**: Tipo de barra de progreso: `"circular"`, `"linear_horizontal"` o `"linear_vertical"`.
+  - **position**: Posición de la barra de progreso: `"left"` o `"right"`.
+  - **size**: Longitud de la barra de progreso (o diámetro si es circular). El valor mínimo es `1` y el máximo, `200`.
+  - **thickness**: Grosor de la barra de progreso. El valor mínimo es `1` y el máximo, `100`.
+  - **radius**: Radio de las esquinas de la barra lineal. El valor mínimo es `0` y el máximo, `100`.
+  - **color**: Color de la barra de progreso. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra de progreso.
+  - **animation**: Indica si se debe activar la transición suave del valor de la barra de progreso.
 
 ## Estilos
 ```css
@@ -212,7 +212,8 @@ battery:
 .battery-widget .progress-container {}
 ```
 
-## Estilos Example
+<a id="estilos-example"></a>
+## Ejemplo de estilos
 ```css
 .battery-widget {
     padding: 0 8px;

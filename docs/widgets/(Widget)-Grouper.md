@@ -3,26 +3,28 @@ Agrupa varios widgets en un contenedor.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-----------------------------------------------------------|-----------------------------------------------------------------------|
-| `class_name`        | string  | `'grouper'`                                               | The name identifier for the grouper widget instance.                 |
-| `widgets`           | list    | `[]`                                                      | List of widget names to group together inside this container.        |
-| `hide_empty`        | boolean | `False`                                                   | If true, the grouper widget will be hidden if all its child widgets are hidden. |
-| `collapse_options`  | dict    | [Ver más abajo](#collapse-options) | Options for collapsible grouper functionality.                        |
-| `keybindings`       | list    | `[]`                                                      | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) and the actions below. |
+| `class_name`        | string  | `'grouper'`                                               | Identificador de clase de esta instancia del agrupador.                 |
+| `widgets`           | list    | `[]`                                                      | Lista de nombres de widgets que se agrupan en este contenedor.        |
+| `hide_empty`        | boolean | `False`                                                   | Si es `true`, el agrupador se oculta cuando todos sus widgets secundarios están ocultos. |
+| `collapse_options`  | dict    | [Ver más abajo](#collapse-options) | Opciones para contraer y expandir el agrupador.                        |
+| `keybindings`       | list    | `[]`                                                      | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) y el actions below. |
 
-## Collapse Options
+<a id="collapse-options"></a>
+## Opciones para contraer
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-----------|-----------------------------------------------------------------------|
-| `enabled`           | boolean | `False`   | Enable/disable collapse functionality.                                |
-| `exclude_widgets`   | list    | `[]`      | List of widget names (from `widgets`) to exclude from collapsing. These widgets remain visible when collapsed. |
-| `expanded_label`    | string  | `"\uf054"`| Icon/label shown when grouper is expanded. |
-| `collapsed_label`   | string  | `"\uf053"`| Icon/label shown when grouper is collapsed. |
-| `label_position`    | string  | `"right"` | Position of collapse button: `"left"` or `"right"`.                   |
+| `enabled`           | boolean | `False`   | Activa o desactiva la función para contraer el agrupador.                                |
+| `exclude_widgets`   | list    | `[]`      | Lista de widgets (de `widgets`) que no se contraen. Permanecen visibles aunque el agrupador esté contraído. |
+| `expanded_label`    | string  | `"\uf054"`| Icono o etiqueta que se muestra cuando el agrupador está expandido. |
+| `collapsed_label`   | string  | `"\uf053"`| Icono o etiqueta que se muestra cuando el agrupador está contraído. |
+| `label_position`    | string  | `"right"` | Posición del botón para contraer: `"left"` o `"right"`.                   |
 
-## Keybinding Actions
-| Action            | Descripción |
+<a id="keybinding-actions"></a>
+## Acciones de atajos de teclado
+| Acción            | Descripción |
 |-------------------|--------------------------------------------------|
-| `toggle_collapse` | Toggle the collapsed/expanded state of the grouper. |
+| `toggle_collapse` | Alterna entre los estados contraído y expandido del agrupador. |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -86,9 +88,9 @@ systeminfo-grouper-with-keybindings:
         action: "toggle_collapse"
 ```
 
-## Note on usage
+## Nota de uso
 
-In the widgets config, only add the grouper widget, not the widgets that are defined in the grouper widget. The widgets defined in the grouper widget will be displayed inside the grouper widget container. If you add them separately as well, they will be displayed twice.
+En la configuración de widgets, añade solo el widget Grouper, no los widgets que se hayan definido dentro de él. Estos aparecerán dentro del contenedor de Grouper. Si también los añades por separado, se mostrarán dos veces.
 
 ```yaml
 widgets:
@@ -99,7 +101,7 @@ widgets:
       "clock",
     ]
   right: [
-      "systeminfo-grouper", # don't add the widgets here that are defined in the grouper widget, example: "memory", "disk", "battery" don't need to be added here
+      "systeminfo-grouper", # no añadas aquí los widgets que estén dentro de Grouper; por ejemplo, "memory", "disk" y "battery" no deben repetirse
       "github",
       "weather",
       "power_menu",
@@ -109,15 +111,15 @@ widgets:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **class_name:** A unique identifier for the grouper widget instance. This is used for CSS styling.
-- **widgets:** A list of widget names that should be grouped together inside this container. The widgets are referenced by their configuration names defined elsewhere in the config file. The widgets will be displayed horizontally in the order specified.
-- **hide_empty:** If set to true, the grouper widget will automatically hide itself if all its child widgets are hidden.
-- **collapse_options:** Configuration for collapsible grouper behavior:
-  - **enabled:** When true, adds a collapse button to show/hide grouped widgets.
-  - **exclude_widgets:** List of widget names (matching names in `widgets` list) that should remain visible even when collapsed. Useful for keeping important widgets always visible.
-  - **expanded_label:** Icon or text displayed on the collapse button when the grouper is expanded.
-  - **collapsed_label:** Icon or text displayed on the collapse button when the grouper is collapsed.
-  - **label_position:** Where to place the collapse button relative to the grouped widgets (`"left"` or `"right"`).
+- **class_name:** Identificador único de esta instancia de Grouper. Se usa para aplicar estilos CSS.
+- **widgets:** Lista de nombres de widgets que se agrupan en este contenedor. Deben coincidir con los nombres definidos en el archivo de configuración. Se muestran horizontalmente y en el orden indicado.
+- **hide_empty:** Si es `true`, Grouper se oculta automáticamente cuando todos sus widgets secundarios están ocultos.
+- **collapse_options:** Opciones del comportamiento plegable de Grouper:
+  - **enabled:** Si es `true`, añade un botón para mostrar u ocultar los widgets agrupados.
+  - **exclude_widgets:** Nombres de los widgets de la lista `widgets` que permanecerán visibles al plegar el grupo. Útil para mantener siempre visibles los widgets importantes.
+  - **expanded_label:** Icono o texto del botón cuando el grupo está desplegado.
+  - **collapsed_label:** Icono o texto del botón cuando el grupo está plegado.
+  - **label_position:** Posición del botón respecto a los widgets agrupados (`left` o `right`).
 
 ## Estilos
 

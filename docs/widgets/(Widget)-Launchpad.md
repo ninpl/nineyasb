@@ -1,4 +1,5 @@
-# Widget: Launchpad
+<a id="widget-launchpad"></a>
+# Widget: Lanzador
 
 Organiza accesos rápidos a aplicaciones.
 
@@ -6,16 +7,16 @@ Organiza accesos rápidos a aplicaciones.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------------|----------|------------------------|-----------------------------------------------------------------------------|
-| `label`               | string   | `'\udb85\udcde'`| The label/icon for the widget on the bar.                                   |
-| `search_placeholder`  | string   | `"Search applications..."`     | Placeholder text for the search field.                                      |
-| `app_icon_size`       | int      | `64`                   | Size of application icons in pixels.                                        |
-| `window`              | dict     | [Ver más abajo](#window-options) | Popup window size and fullscreen options.                                   |
-| `window_style`        | dict     | [Ver más abajo](#window-style-options) | Popup window styling (blur, corners, border, etc).                          |
-| `window_animation`    | dict     | `{fade_in_duration: 400, fade_out_duration: 400}`                | Animation settings for showing/hiding the popup.                            |
-| `group_apps`          | bool     | `false`                | Enable grouping to organize apps by category.                               |
-| `callbacks`           | dict     | [Ver más abajo](#callbacks) | Mouse event callbacks.      |
+| `label`               | string   | `'\udb85\udcde'`| Etiqueta o icono que aparece en la barra.                                   |
+| `search_placeholder`  | string   | `"Buscar aplicaciones..."`     | Texto de ejemplo del campo de búsqueda.                                      |
+| `app_icon_size`       | int      | `64`                   | Tamaño de los iconos de las aplicaciones en píxeles.                                        |
+| `window`              | dict     | [Ver más abajo](#window-options) | Tamaño de la ventana emergente y opciones de pantalla completa.                                   |
+| `window_style`        | dict     | [Ver más abajo](#window-style-options) | Estilo de la ventana emergente: desenfoque, esquinas, borde, etc.                          |
+| `window_animation`    | dict     | `{fade_in_duration: 400, fade_out_duration: 400}`                | Ajustes de animación al mostrar u ocultar la ventana emergente.                            |
+| `group_apps`          | bool     | `false`                | Agrupa las aplicaciones por categoría.                               |
+| `callbacks`           | dict     | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón.      |
 | `keybindings`         | list     | `[]`                   | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `shortcuts`           | dict     | [Ver más abajo](#shortcuts) | Keyboard shortcuts for popup actions. |
+| `shortcuts`           | dict     | [Ver más abajo](#shortcuts) | Keyboard shortcuts para popup actions. |
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -31,11 +32,12 @@ callbacks:
 
 Acciones disponibles:
 
-- `toggle_launchpad` - Open or close the launchpad popup.
+- `toggle_launchpad`: abre o cierra el lanzador.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Window Options
+<a id="window-options"></a>
+## Opciones de ventana
 
 La opción `window` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -47,7 +49,8 @@ window:
   overlay_block: true
 ```
 
-## Window Style Options
+<a id="window-style-options"></a>
+## Opciones de estilo de ventana
 
 La opción `window_style` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -87,19 +90,18 @@ launchpad:
       on_left: "toggle_launchpad"
 ```
 
-## Shortcuts
+## Atajos
 
-You can customize keyboard shortcuts for common actions in the Launchpad popup using the `shortcuts` option.
-The following shortcuts are available by default:
+Puedes personalizar los atajos de teclado de las acciones habituales de la ventana emergente de Launchpad mediante la opción `shortcuts`. De forma predeterminada están disponibles estos atajos:
 
-| Shortcut Name         | Default Key      | Action                                      |
+| Nombre del atajo      | Tecla predeterminada | Acción                                  |
 |-----------------------|------------------|---------------------------------------------|
-| `add_app`             | `Ctrl+N`         | Add a new application                       |
-| `edit_app`            | `F2`             | Edit the currently selected application     |
-| `show_context_menu`   | `Shift+F10`      | Show the context menu for the popup         |
-| `delete_app`          | `Delete`         | Delete the currently selected application   |
+| `add_app`             | `Ctrl+N`         | Añade una aplicación nueva                    |
+| `edit_app`            | `F2`             | Edita la aplicación seleccionada              |
+| `show_context_menu`   | `Shift+F10`      | Muestra el menú contextual                    |
+| `delete_app`          | `Delete`         | Elimina la aplicación seleccionada            |
 
-You can override these in your configuration, for example:
+Puedes cambiar estos valores en la configuración. Por ejemplo:
 
 ```yaml
 launchpad:
@@ -115,52 +117,53 @@ launchpad:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The label/icon for the widget on the bar.
-- **search_placeholder:** Placeholder text for the search field in the popup.
-- **app_icon_size:** Size of application icons in pixels.
-- **window:** Popup window size and fullscreen options.
-  - ***fullscreen:*** Whether the popup should be fullscreen.
-  - ***width:*** Width of the popup window.
-  - ***height:*** Height of the popup window.
-  - ***overlay_block:*** Whether the popup should block interaction with the main window.
-- **window_style:** Popup window styling (blur, round corners, border, etc).
-  - ***enable_blur:*** Whether to enable background blur for the popup.
-  - ***round_corners:*** Whether to round the corners of the popup window.
-  - ***round_corners_type:*** Type of corner rounding ("normal" or "sharp").
-  - ***border_color:*** Color of the popup window border (can be "system" HEX or None).
-- **window_animation:** Animation settings for showing/hiding the popup.
-  - ***fade_in_duration:*** Duration of the fade-in animation in milliseconds.
-  - ***fade_out_duration:*** Duration of the fade-out animation in milliseconds.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **shortcuts**: Keyboard shortcuts for common actions in the Launchpad popup.
-  - **Ctrl+N**: Open the "Add New App" dialog.
-  - **F2**: Edit the currently focused/selected app.
-  - **Delete**: Delete the currently focused/selected app (with confirmation).
-  - **Shift+F10**: Open the context menu for additional actions.
+- **label:** Texto o icono de la etiqueta del widget en la barra.
+- **search_placeholder:** Texto provisional del campo de búsqueda de la ventana emergente.
+- **app_icon_size:** Tamaño de los iconos de las aplicaciones, en píxeles.
+- **window:** Tamaño de la ventana emergente y opciones de pantalla completa.
+  - ***fullscreen:*** Indica si la ventana emergente ocupa toda la pantalla.
+  - ***width:*** Ancho de la ventana emergente.
+  - ***height:*** Alto de la ventana emergente.
+  - ***overlay_block:*** Indica si la superposición bloquea la interacción con la ventana principal.
+- **window_style:** Estilo de la ventana emergente (desenfoque, esquinas redondeadas, borde, etc.).
+  - ***enable_blur:*** Indica si se desenfoca el fondo de la ventana emergente.
+  - ***round_corners:*** Indica si se redondean las esquinas de la ventana.
+  - ***round_corners_type:*** Tipo de esquinas (`normal` o `sharp`).
+  - ***border_color:*** Color del borde (`system`, un valor hexadecimal o `None`).
+- **window_animation:** Opciones de animación al mostrar u ocultar la ventana emergente.
+  - ***fade_in_duration:*** Duración de la animación de aparición, en milisegundos.
+  - ***fade_out_duration:*** Duración de la animación de desaparición, en milisegundos.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **shortcuts**: Atajos de teclado para las acciones habituales de la ventana emergente de Launchpad.
+  - **Ctrl+N**: Abre el diálogo para añadir una aplicación.
+  - **F2**: Edita la aplicación enfocada o seleccionada.
+  - **Delete**: Elimina la aplicación enfocada o seleccionada (con confirmación).
+  - **Shift+F10**: Abre el menú contextual para ver más acciones.
 
-## Widget Description
+<a id="widget-description"></a>
+## Descripción del widget
 
-The Launchpad widget is a powerful application launcher designed for quick access to your favorite programs, scripts, files, or web links. It presents your apps in a visually organized grid popup, complete with search, drag-and-drop reordering, app grouping, and context menu actions. All your launchpad app entries and their icons are safely stored in your configuration directory, making it easy to back up, migrate, or edit your app list manually if needed.
+Launchpad es un lanzador de aplicaciones que permite acceder rápidamente a tus programas, scripts, archivos y enlaces web favoritos. Muestra las aplicaciones en una cuadrícula organizada e incluye búsqueda, reordenación mediante arrastrar y soltar, agrupación y acciones de menú contextual. Las entradas y sus iconos se guardan en la carpeta de configuración, por lo que es fácil hacer copias de seguridad, migrar o editar la lista manualmente.
 
-**Key Features:**
-- **App Grid:** Displays your applications as icons with titles in a grid layout.
-- **Quick Launch:** Click any icon to instantly launch the associated executable, script, or open a URL in your default browser.
-- **Search:** Filter your apps in real-time using the search bar. Use `group:name` to filter by group.
-- **App Grouping:** Organize apps into groups that appear as group icons. Click groups to browse their contents.
-- **Drag & Drop:** Drag and drop shortcut icons or executables into the grid to add them to your launchpad. Reorder apps by dragging them around. Dropping apps into a group automatically assigns it to that group.
-- **Context Menu:** Right-click any app for options to edit, delete, assign to group, or change the order of your apps (A-Z, Z-A, recent, oldest). Right-click groups to rename them.
-- **Add/Edit Apps:** Easily add new apps or edit existing ones, including setting a custom icon, title, and group.
-- **Customizable Appearance:** Supports custom icon sizes, window blur, rounded corners, shadows, and more via configuration.
-- **Keyboard Navigation:** Navigate the grid and launch apps using arrow keys and Enter. Press Backspace to exit groups.
-- **Animations:** Smooth fade-in and fade-out animations for the popup window.
+**Funciones principales:**
+- **Cuadrícula de aplicaciones:** Muestra las aplicaciones como iconos con sus títulos.
+- **Inicio rápido:** Haz clic en un icono para iniciar el ejecutable o script asociado, o abrir una URL en el navegador predeterminado.
+- **Búsqueda:** Filtra las aplicaciones en tiempo real con la barra de búsqueda. Usa `group:nombre` para filtrar por grupo.
+- **Agrupación:** Organiza las aplicaciones en grupos. Haz clic en un grupo para ver su contenido.
+- **Arrastrar y soltar:** Añade accesos directos o ejecutables arrastrándolos a la cuadrícula. Reordena aplicaciones de la misma forma; al soltarlas en un grupo, se añaden automáticamente a él.
+- **Menú contextual:** Haz clic derecho en una aplicación para editarla, eliminarla, asignarla a un grupo o cambiar el orden (A-Z, Z-A, más recientes o más antiguas). Haz clic derecho en un grupo para cambiarle el nombre.
+- **Añadir y editar aplicaciones:** Añade aplicaciones o edita las existentes; puedes definir un icono, título y grupo personalizados.
+- **Apariencia personalizable:** Configura el tamaño de los iconos, el desenfoque, las esquinas redondeadas, las sombras y otras opciones.
+- **Navegación con teclado:** Recorre la cuadrícula e inicia aplicaciones con las flechas y `Enter`. Pulsa `Backspace` para salir de un grupo.
+- **Animaciones:** Fundidos suaves al mostrar y ocultar la ventana emergente.
 
 > **Nota:**
-> The Launchpad widget supports autocomplete for application names when adding or editing apps. In most cases, the icon will be extracted automatically for executables and shortcuts. However, for some applications (especially certain UWP apps or unusual shortcuts), icon extraction may not always succeed. If this happens, you can manually select an icon file.
+> Launchpad ofrece autocompletado de nombres de aplicaciones al añadirlas o editarlas. Normalmente, el icono se obtiene automáticamente de los ejecutables y accesos directos. En algunas aplicaciones (especialmente ciertas aplicaciones UWP o accesos directos poco habituales), puede que no sea posible extraerlo; en ese caso, puedes seleccionar manualmente un archivo de icono.
 
 > [!IMPORTANT]
-> Launchpad widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](../Styling.md#context-menu-styling).
-If you want to use different styles for the context menu, you can target the `.launchpad .context-menu` class to customize the appearance of the Launchpad widget menu.
+> Launchpad utiliza `QMenu` para el menú contextual, que admite varios estilos. Puedes personalizar su apariencia con CSS. Consulta [Estilos del menú contextual](../Styling.md#context-menu-styling) para obtener más información.
+Para aplicar estilos distintos al menú contextual, puedes usar el selector `.launchpad .context-menu`.
 
 ## Ejemplo de estilos
 

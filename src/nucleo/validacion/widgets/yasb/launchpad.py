@@ -30,7 +30,7 @@ class ShortcutsConfig(CustomBaseModel):
     add_app: str = "Ctrl+N"
     edit_app: str = "F2"
     show_context_menu: str = "Shift+F10"
-    delete_app: str = "Delete"
+    delete_app: str = "Eliminar"
 
 
 class LaunchpadCallbacksConfig(CallbacksConfig):
@@ -41,7 +41,7 @@ class LaunchpadCallbacksConfig(CallbacksConfig):
 
 class LaunchpadConfig(CustomBaseModel):
     label: str = "\udb85\udcde"
-    search_placeholder: str = "Search applications..."
+    search_placeholder: str = "Buscar aplicaciones..."
     app_icon_size: int = 64
     group_apps: bool = False
     window: WindowConfig = WindowConfig()

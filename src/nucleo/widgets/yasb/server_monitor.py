@@ -186,7 +186,8 @@ class ServerMonitor(BaseWidget):
                 widget_index += 1
         if self.config.tooltip:
             set_tooltip(
-                self._widget_container, f"{online_count} online, {offline_count} offline of {total_count} servers"
+                self._widget_container,
+                f"{online_count} en línea y {offline_count} fuera de línea de {total_count} servidores",
             )
 
     def _send_notification(self, run_id: int, offline_count: int, ssl_warning: bool, no_internet: bool = False) -> None:
@@ -198,9 +199,9 @@ class ServerMonitor(BaseWidget):
 
         toaster = NotificadorToast()
         if offline_count > 0 and self.config.desktop_notifications.offline and not no_internet:
-            toaster.show(self._icon_path, "Server Monitor", f"{offline_count} server(s) are offline")
+            toaster.show(self._icon_path, "Monitor de servidores", f"Hay {offline_count} servidor(es) fuera de línea")
         if ssl_warning and self.config.desktop_notifications.ssl:
-            toaster.show(self._icon_path, "Server Monitor", "Some servers have SSL certificate expiring soon")
+            toaster.show(self._icon_path, "Monitor de servidores", "El certificado SSL de algún servidor caducará pronto")
 
     def show_menu(self):
         self.dialog = WidgetEmergente(
@@ -227,7 +228,7 @@ class ServerMonitor(BaseWidget):
         header_layout.setSpacing(0)
 
         # Add refresh time
-        refresh_time = "Never" if not self._last_refresh_time else self._get_time_ago()
+        refresh_time = "Nunca" if not self._last_refresh_time else self._get_time_ago()
         refresh_label = QLabel(f"Última comprobación {refresh_time}")
         refresh_label.setProperty("class", "refresh-time")
         header_layout.addWidget(refresh_label)
@@ -274,19 +275,19 @@ class ServerMonitor(BaseWidget):
 
     def _get_time_ago(self):
         if not self._last_refresh_time:
-            return "Never"
+            return "Nunca"
 
         diff = datetime.now() - self._last_refresh_time
         seconds = int(diff.total_seconds())
 
         if seconds < 60:
-            return f"{seconds} seconds ago"
+            return f"Hace {seconds} s"
 
         minutes = seconds // 60
         if minutes == 1:
-            return "1 minute ago"
+            return "Hace 1 min"
         else:
-            return f"{minutes} minutes ago"
+            return f"Hace {minutes} min"
 
     def _update_menu_content(self):
         layout = self.dialog.layout()
@@ -409,15 +410,15 @@ class ServerMonitor(BaseWidget):
 
                 ssl_status = ""
                 if self.config.ssl_check and isinstance(server_data.get("ssl"), int):
-                    ssl_status = f", SSL expires in {server_data['ssl']} days"
+                    ssl_status = f", el certificado SSL caduca en {server_data['ssl']} días"
                 if server_data["status"] == "Online":
                     details_text = (
-                        f"{server_data_response_time}{ssl_status}, response code: {server_data['response_code']}"
+                        f"{server_data_response_time}{ssl_status}, código de respuesta: {server_data['response_code']}"
                     )
                 elif server_data.get("no_internet"):
-                    details_text = "Server is unreachable (no internet)"
+                    details_text = "No se puede acceder al servidor (sin conexión a Internet)"
                 else:
-                    details_text = "Server is offline"
+                    details_text = "El servidor está fuera de línea"
 
                 details = QLabel(details_text)
                 details.setProperty("class", "details")

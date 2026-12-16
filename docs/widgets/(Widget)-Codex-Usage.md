@@ -3,14 +3,12 @@ Muestra el porcentaje disponible en los periodos de límite que informa Codex CL
 
 ## Requisitos
 
-- A recent Codex CLI available in `PATH` (or configured with `codex_path`).
-- A ChatGPT-backed Codex login. Run `codex login` once if Codex is not already signed in.
+- Una versión reciente de Codex CLI disponible en `PATH` o configurada mediante `codex_path`.
+- Una sesión de Codex iniciada con ChatGPT. Ejecuta `codex login` si todavía no has iniciado sesión.
 
-The widget reuses the login managed by Codex itself. No additional login is needed on a machine
-where the CLI already works. API-key-only authentication may not expose ChatGPT subscription
-rate limits.
+El widget reutiliza la sesión que administra Codex, así que no hace falta iniciar sesión otra vez si la CLI ya funciona. La autenticación solo con una clave API puede no mostrar los límites de uso de la suscripción de ChatGPT.
 
-![Codex Usage widget in the YASB bar](../assets/5c5e8e22-f3da-4de7-b811-dbf41e87f5ba.png)
+![Widget de uso de Codex en la barra de YASB](../assets/5c5e8e22-f3da-4de7-b811-dbf41e87f5ba.png)
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -65,20 +63,20 @@ codex_usage:
 |---|---|---|---|
 | `label` | string | `Codex {primary_remaining}%` | Primary label template. |
 | `label_alt` | string | `Codex {secondary_window} {secondary_remaining}%` | Alternate label shown by `toggle_label`. |
-| `codex_path` | string | `codex` | Codex executable name or full path. |
-| `update_interval` | integer | `60` | Refresh timer in seconds (30-3600). |
-| `cache_ttl` | integer | `120` | Fresh-cache lifetime in seconds (0-3600). |
-| `timeout` | number | `15` | app-server response timeout in seconds (1-60). |
-| `tooltip` | boolean | `true` | Show remaining/used details on hover. |
-| `show_token_usage` | boolean | `true` | Aggregate local session token metadata for the model chart and monthly heatmap. |
-| `stale_icon` | string | `⚠` | Warning icon used by the `{stale}` placeholder. |
-| `progress_bar` | dictionary | [Ver más abajo](#example-configuration) | Native bar indicator showing the active window's remaining percentage. |
+| `codex_path` | string | `codex` | Codex executable name o full path. |
+| `update_interval` | integer | `60` | Refresh timer en segundos (30-3600). |
+| `cache_ttl` | integer | `120` | Fresh-cache lifetime en segundos (0-3600). |
+| `timeout` | number | `15` | app-server response timeout en segundos (1-60). |
+| `tooltip` | boolean | `true` | Show remaining/used details al pasar el cursor. |
+| `show_token_usage` | boolean | `true` | Aggregate local session token metadata para el model chart y monthly heatmap. |
+| `stale_icon` | string | `⚠` | Warning icon used by el `{stale}` placeholder. |
+| `progress_bar` | dictionary | [Ver más abajo](#example-configuration) | Native bar indicator showing el active window's remaining percentage. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 | `callbacks` | dictionary | [Ver más abajo](#callbacks) | Acciones del ratón. |
-| `menu` | dictionary | [Ver más abajo](#example-configuration) | Popup position, appearance, section visibility, and Fluent navigation icons. |
+| `menu` | dictionary | [Ver más abajo](#example-configuration) | Popup position, appearance, section visibility, y Fluent navigation icons. |
 
-The progress bar supports `circular`, `linear_horizontal`, and `linear_vertical`. `color` may be
-a single color or a list of gradient colors. Right-click toggles the active label/window, and
+La barra de progreso admite `circular`, `linear_horizontal` y `linear_vertical`. `color` puede ser
+un color único o una lista de colores para un degradado. El clic derecho alterna la etiqueta o ventana activa, y
 the progress bar follows it.
 
 <a id="callbacks"></a>
@@ -96,72 +94,72 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the details popup.
-- `refresh` - Refresh the usage now, without opening the popup.
+- `toggle_menu`: abre o cierra la ventana de detalles.
+- `refresh`: actualiza los datos de uso sin abrir la ventana emergente.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Ventana de detalles
 
-Left-click the widget to open a compact details window. The header and available rate-limit
-windows stay visible. The lower, fixed-height area shows one page at a time:
+Haz clic con el botón izquierdo en el widget para abrir una ventana compacta de detalles. El encabezado y los límites de uso disponibles
+permanecen visibles. El área inferior, de altura fija, muestra una página a la vez:
 
-- **Overview** - token totals for today, 7 days, 30 days, and one year, plus optional plan,
-  credits, updated time, live/cached status, and cached errors;
-- **Resets** - available account usage-limit resets and their expiration dates;
-- **Models** - the 30-day model breakdown when model data is available;
-- **Activity** - the monthly heatmap and its existing month navigation.
+- **Resumen**: totales de tokens de hoy, los últimos 7 y 30 días y el último año; también puede mostrar el plan,
+  credits, updated time, live/cached status, y cached errors;
+- **Restablecimientos**: límites de uso disponibles de la cuenta y sus fechas de vencimiento;
+- **Modelos**: desglose por modelo de los últimos 30 días, si hay datos disponibles;
+- **Actividad**: mapa de actividad mensual con navegación entre meses.
 
-Use the Fluent previous/next buttons to switch pages. The active page is retained while the
-persistent popup is reused. Navigation is hidden when only one page is available. Pages without
-valid token data are omitted, and disabling every optional page leaves the fixed rate-limit
-sections working normally.
+Usa los botones anterior y siguiente de Fluent para cambiar de página. La página activa se conserva mientras se reutiliza la
+ventana emergente persistente. La navegación se oculta si solo hay una página disponible. Se omiten las páginas sin
+datos de tokens válidos. Si se desactivan todas las páginas opcionales, las secciones fijas de límites de uso
+siguen funcionando con normalidad.
 
-The `menu` section switches control the lower area:
+La sección `menu` controla el área inferior:
 
-- `show_overview` shows token totals in the Overview page;
-- `show_details` shows account and freshness details in the Overview page. If token totals are
-  disabled but details are enabled, this page is labelled **Details**;
-- `show_resets` shows the Resets page when the Codex CLI reports reset-credit metadata;
-- `show_models` and `show_activity` control their respective pages.
+- `show_overview` muestra los totales de tokens en la página Resumen.
+- `show_details` muestra información de la cuenta y la antigüedad de los datos en Resumen. Si se desactivan los totales de tokens pero se
+  disabled but details son enabled, this page es labelled **Details**;
+- `show_resets` muestra la página Restablecimientos cuando Codex CLI proporciona metadatos de reinicio de créditos.
+- `show_models` y `show_activity` controlan sus respectivas páginas.
 
-`show_token_usage: false` remains the global switch for local token scanning. It hides token
-totals, Models, and Activity without affecting rate limits or the optional account details.
+`show_token_usage: false` remains el global switch para local token scanning. It hides token
+totals, Models, y Activity without affecting rate limits o el optional account details.
 
-Left-click again to close it. The middle-click `refresh` callback also refreshes without opening
+Haz clic de nuevo con el botón izquierdo para cerrar la ventana. El callback `refresh` del botón central también actualiza los datos sin abrirla.
 the window. Accounts without a secondary limit simply omit that section.
 
 ![Codex Usage details popup](../assets/8edf52ee-eec2-4e8f-9fec-3b84accb5f81.png)
 
-## Actualización Feedback
+## Confirmación de actualización
 
-Clicking the Fluent refresh button starts a rotating animation and displays `Refreshing…` in
-the popup header. When the request finishes, the header briefly shows `Refresh successful` or
-`Refresh failed`. The button is disabled while a refresh is running to prevent duplicate
-requests. The middle-click callback still refreshes silently when the popup is closed.
+Al hacer clic en el botón de actualización de Fluent, comienza una animación giratoria y aparece `Refreshing…` en
+el encabezado de la ventana. Cuando termina la solicitud, el encabezado muestra brevemente `Refresh successful` o
+`Refresh failed`. El botón se desactiva mientras la actualización está en curso para evitar solicitudes duplicadas.
+El callback del botón central sigue actualizando los datos en segundo plano cuando la ventana está cerrada.
 
-Token statistics are calculated from `token_count` metadata in the current user's local Codex
-session history. The scanner does not parse or retain prompt/response text, never opens
-`auth.json`, and uploads nothing. Set `show_token_usage: false` to disable local history scanning
-and hide these sections.
+Las estadísticas de tokens se calculan a partir de los metadatos `token_count` del historial local de sesiones de Codex del usuario actual.
+El analizador no procesa ni conserva el texto de las solicitudes o respuestas, nunca abre
+`auth.json` y no carga datos en ningún servidor. Usa `show_token_usage: false` para desactivar el análisis del historial local
+y ocultar estas secciones.
 
-The monthly heatmap opens on the current month and can navigate across the current and previous
-11 months. Months earlier than the first locally available Codex token record remain selectable
-but are marked as unavailable rather than incorrectly displayed as zero usage.
+El mapa mensual se abre en el mes actual y permite recorrer los 11 meses anteriores.
+Los meses anteriores al primer registro local de tokens de Codex siguen siendo seleccionables
+pero se marcan como no disponibles en lugar de mostrar incorrectamente un uso de cero.
 
 ## Marcadores
 
 - `{primary_remaining}` / `{secondary_remaining}` - percentage remaining.
 - `{primary_used}` / `{secondary_used}` - percentage already used.
-- `{primary_window}` / `{secondary_window}` - duration reported by Codex, such as `5h`, `7d`, or `1w`.
+- `{primary_window}` / `{secondary_window}` - duration reported by Codex, such as `5h`, `7d`, o `1w`.
 - `{primary_reset}` / `{secondary_reset}` - time until reset.
 - `{plan}` - account plan reported by Codex.
 - `{credits}` - available credit balance, when present.
-- `{stale}` - warning glyph when the last refresh failed and cached data is displayed.
+- `{stale}` - warning glyph when el last refresh failed y cached data es displayed.
 
-Window names are deliberately derived from `windowDurationMins` instead of assuming that every
-account has a 5-hour and weekly limit. Missing secondary limits render as `--` and are omitted
-from the popup.
+Window names son deliberately derived de `windowDurationMins` instead of assuming that every
+account has a 5-hour y weekly limit. Missing secondary limits render as `--` y son omitted
+from el popup.
 
 ## Estilos del widget
 
@@ -241,17 +239,11 @@ from the popup.
 .codex-usage-menu .details .error {}
 ```
 
-`menu.refresh_icon`, `menu.previous_page_icon`, and `menu.next_page_icon` default to the matching
-**Segoe Fluent Icons** glyphs and can be replaced without changing the Widget code. This font is
-included with Windows 11; Windows 10 users may need to install it as described in the YASB
-installation guide.
+De forma predeterminada, `menu.refresh_icon`, `menu.previous_page_icon` y `menu.next_page_icon` usan los glifos correspondientes de **Segoe Fluent Icons**. Puedes sustituirlos sin cambiar el código del widget. Esta fuente viene incluida en Windows 11; en Windows 10 quizá debas instalarla siguiendo la guía de instalación de YASB.
 
 ## Ejemplo de estilos
 
-This complete default follows the Windows 11 styling used by the Claude Usage widget. It uses
-readable Segoe UI sizes, compact Fluent controls, and thin separators instead of boxed cards.
-Qt scales these logical pixel sizes with the active Windows display scale. The colors indicate
-**remaining** capacity: green is healthy, amber is low, and red is critical.
+Este estilo predeterminado completo sigue el diseño de Windows 11 utilizado por el widget Claude Usage. Utiliza tamaños legibles de Segoe UI, controles Fluent compactos y separadores finos en lugar de tarjetas con borde. Qt adapta estos tamaños lógicos a la escala de pantalla activa de Windows. Los colores indican la capacidad **restante**: verde significa nivel adecuado, ámbar nivel bajo y rojo nivel crítico.
 
 ```css
 /* Bar */
@@ -526,6 +518,6 @@ Qt scales these logical pixel sizes with the active Windows display scale. The c
 
 ## Solución de problemas
 
-- `Codex CLI was not found`: install Codex, add it to `PATH`, or set `codex_path` to its full path.
-- `--` or a stale warning: run `codex` in a terminal and complete ChatGPT login, then middle-click the widget.
-- Shared/public configuration: do not bundle a user's `.codex` directory or credentials. Each user must install and sign in to Codex under their own Windows account.
+- `Codex CLI was not found`: install Codex, add it to `PATH`, o set `codex_path` to its full path.
+- `--` o a stale warning: run `codex` in a terminal y complete ChatGPT login, then middle-click el widget.
+- Shared/public configuration: do not bundle a user's `.codex` directory o credentials. Each user must install y sign in to Codex under their own Windows account.

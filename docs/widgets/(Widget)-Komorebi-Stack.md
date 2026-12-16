@@ -4,22 +4,22 @@ Muestra las ventanas de la pila actual.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
-| `label_offline`          | string  | `'Komorebi Offline'`     | The label to display when Komorebi is offline.                              |
-| `label_window`    | string  | `'{title}'`              | The format string for window buttons.                                    |
-| `label_window_active` | string | `'{title}'`              | The format string for the active window button.                          |
-| `label_no_window`       | string  | `''`                     | The label to display when no window is in focus.                                         |
-| `label_zero_index`        | boolean | `false`    | Whether to use zero-based indexing for window labels.                    |
-| `show_icons`        | string | `never`                                                                  | Whether to display app icons.                                  |
-| `icon_size`   | integer | `16`                                                                    | The size of the icon displayed.                              |
-| `max_length`        | integer | `None`    | The maximum length of the label text.              |
-| `max_length_active`        | integer | `None`    | The maximum length of the label text for the active window.              |
-| `max_length_overall`        | integer | `None`    | If specified, `max_length` will be calculated as `max_length_overall` divided by the number of inactive windows.       |
-| `max_length_ellipsis`        | string | `'...'`    | The ellipsis to use when the label text exceeds the maximum length.              |
-| `hide_if_offline`       | boolean | `false`         | Whether to hide the widget if Komorebi is offline.                          |
-| `show_only_stack`       | boolean | `false`         | Whether to hide the widget if no stacked windows in focus.                |
-| `rewrite`               | list    | `[]`            | Rewrite options for window titles and process names.                      |
-| `enable_scroll_switching` | boolean | `false`      | Enable scroll switching between windows.                                 |
-| `reverse_scroll_direction` | boolean | `false`      | Reverse scroll direction.                                                  |
+| `label_offline`          | string  | `'Komorebi Offline'`     | Etiqueta que se muestra cuando Komorebi no está conectado.                              |
+| `label_window`    | string  | `'{title}'`              | Plantilla de texto de los botones de ventana.                                    |
+| `label_window_active` | string | `'{title}'`              | Plantilla de texto del botón de la ventana activa.                          |
+| `label_no_window`       | string  | `''`                     | Etiqueta que se muestra cuando no hay ninguna ventana enfocada.                                         |
+| `label_zero_index`        | boolean | `false`    | Indica si la numeración de las ventanas empieza en cero.                    |
+| `show_icons`        | string | `never`                                                                  | Indica si se muestran los iconos de las aplicaciones.                                  |
+| `icon_size`   | integer | `16`                                                                    | Tamaño del icono mostrado.                              |
+| `max_length`        | integer | `None`    | Longitud máxima del texto de la etiqueta.              |
+| `max_length_active`        | integer | `None`    | Longitud máxima del texto de la ventana activa.              |
+| `max_length_overall`        | integer | `None`    | Si se define, `max_length` se calcula dividiendo `max_length_overall` entre la cantidad de ventanas inactivas.       |
+| `max_length_ellipsis`        | string | `'...'`    | Texto que se añade cuando la etiqueta supera la longitud máxima.              |
+| `hide_if_offline`       | boolean | `false`         | Indica si se oculta el widget cuando Komorebi no está conectado.                          |
+| `show_only_stack`       | boolean | `false`         | Indica si se oculta el widget cuando no hay ventanas apiladas enfocadas.                |
+| `rewrite`               | list    | `[]`            | Opciones para reescribir los títulos de ventana y los nombres de procesos.                      |
+| `enable_scroll_switching` | boolean | `false`      | Activa el cambio de ventana con la rueda del ratón.                                 |
+| `reverse_scroll_direction` | boolean | `false`      | Invierte la dirección de desplazamiento.                                                  |
 
 <a id="example-configuration"></a>
 ## Ejemplo de configuración
@@ -49,35 +49,35 @@ komorebi_stack:
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
-- **label_offline:** The label to display when Komorebi is offline.
-- **label_window:** The format string for window buttons, can be {title}, {index}, {process}, or {hwnd}.
-- **label_window_active:** The format string for the active window button, can be {title}, {index}, {process}, or {hwnd}.
-- **label_no_window:** The label to display when no window is in focus.
-- **label_zero_index:** Whether to use zero-based indexing for window labels.
-- **show_icons:** Whether to display app icons. Options are `always`, `never`, or `focused`.
-- **max_length:** The maximum number of characters to display for the label. If the title exceeds this length, it will be truncated.
-- **max_length_active:** The maximum number of characters to display for the active window label. If the title exceeds this length, it will be truncated.
-- **max_length_overall:** If specified, `max_length` is calculated as `max_length_overall` divided by the number of inactive windows.
-- **max_length_ellipsis:** The string to append to truncated window titles.
-- **hide_if_offline:** Whether to hide the widget if Komorebi is offline.
-- **show_only_stack:** Whether to hide the widget if no stacked windows in focus.
-- **rewrite:** A list of search-and-replace rules to be applied to window titles and process names. See [Rewrite Options](#rewrite-options) below.
-- **enable_scroll_switching:** Enable scroll switching between windows in the stack.
-- **reverse_scroll_direction:** Reverse scroll direction.
+- **label_offline:** Etiqueta que se muestra cuando Komorebi no está conectado.
+- **label_window:** Formato de texto para window buttons, can be {title}, {index}, {process}, o {hwnd}.
+- **label_window_active:** Formato del botón de la ventana activa. Admite `{title}`, `{index}`, `{process}` o `{hwnd}`.
+- **label_no_window:** Etiqueta que se muestra cuando no hay ninguna ventana enfocada.
+- **label_zero_index:** Indica si la numeración de las ventanas empieza en cero.
+- **show_icons:** Indica si se muestran los iconos de las aplicaciones: `always`, `never` o `focused`.
+- **max_length:** Longitud máxima de la etiqueta. Si el título la supera, se recorta.
+- **max_length_active:** Longitud máxima de la etiqueta de la ventana activa. Si el título la supera, se recorta.
+- **max_length_overall:** Si se define, `max_length` se calcula dividiendo este valor entre el número de ventanas inactivas.
+- **max_length_ellipsis:** Texto que se añade al final de los títulos de ventana recortados.
+- **hide_if_offline:** Indica si se oculta el widget cuando Komorebi no está conectado.
+- **show_only_stack:** Indica si se oculta el widget cuando no hay ventanas apiladas enfocadas.
+- **rewrite:** Lista ordenada de reglas de búsqueda y sustitución para los títulos de ventana y los nombres de procesos. Consulta [Opciones de sustitución](#rewrite-options).
+- **enable_scroll_switching:** Activa el cambio entre ventanas apiladas mediante la rueda del ratón.
+- **reverse_scroll_direction:** Invierte la dirección de desplazamiento.
 
-> Note:
-> Left click on window title switches to the window, and Middle click closes the window.
+> Nota:
+> El clic izquierdo en el título de una ventana cambia a ella; el clic central la cierra.
 
 <a id="rewrite-options"></a>
 ## Opciones de sustitución
 
-The `rewrite` option allows you to supply a list of search-and-replace rules to be applied, in order, to window titles and process names. Each rule is a dict with the following schema:
+La opción `rewrite` permite definir reglas ordenadas de búsqueda y sustitución para los títulos de ventana y los nombres de procesos. Cada regla es un diccionario con esta estructura:
 
-| Field       | Tipo | Required | Predeterminado | Descripción |
+| Campo       | Tipo | Obligatorio | Predeterminado | Descripción |
 |-------------|---------|----------|---------|--------------------------------------------------------------------------------------------------|
-| `pattern`   | string  | yes      | None   | A Python regular expression to match against the window title or process name. [More Info](https://docs.python.org/3/library/re.html)    |
-| `replacement`| string | yes      | None   | The replacement text; can use backrefs like `\1`, `\2`, etc.                                     |
-| `case`      | string  | no       | None   | If specified, the replacement will be converted to the specified case. Allowed values: `lower`, `upper`, `title`, `capitalize` |
+| `pattern`   | string  | sí      | None   | Expresión regular de Python que se compara con el título de la ventana o el nombre del proceso. [Más información](https://docs.python.org/3/library/re.html)    |
+| `replacement`| string | sí      | None   | Texto de sustitución; admite referencias inversas como `\1`, `\2`, etc.                                     |
+| `case`      | string  | no       | None   | Si se especifica, convierte el texto sustituido al formato indicado. Valores admitidos: `lower`, `upper`, `title`, `capitalize` |
 
 ### Ejemplo
 ```yaml

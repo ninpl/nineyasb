@@ -173,7 +173,7 @@ class PowerMenuWidget(BaseWidget):
                 self.config.blur,
                 self.config.blur_background,
                 self.config.animation_duration,
-                self.config.boton_row,
+                self.config.button_row,
                 self.config.buttons.model_dump(exclude_none=True),
                 self.config.show_user,
                 self.config.profile_image_size,

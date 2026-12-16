@@ -7,19 +7,19 @@ Muestra uso, temperatura y memoria de la GPU.
 | `label`               | string  | `"{info[utilization]}%"`                                                | Formato de la etiqueta principal.                                                   |
 | `label_alt`           | string  | `"{info[mem_used]}/{info[mem_total]}"`                                    | Formato de la etiqueta alternativa.                                               |
 | `class_name`          | string  | `""`                                                                    | Clase CSS adicional del widget.                                   |
-| `gpu_index`           | integer | `0`                                                                     | The index of the GPU to monitor (0 for the first GPU, 1 for the second, etc.). |
+| `gpu_index`           | integer | `0`                                                                     | Índice de la GPU que se supervisa (`0` para la primera, `1` para la segunda, etc.). |
 | `update_interval`     | integer | `2000`                                                                  | Intervalo en milisegundos para actualizar el widget (2000–60000).             |
-| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactly 9 icons representing GPU utilization histograms.                    |
-| `histogram_num_columns` | integer | `10`                                                                  | The number of columns in the histogram (1–128).                             |
+| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactamente 9 iconos que representan el uso de la GPU.                    |
+| `histogram_num_columns` | integer | `10`                                                                  | Cantidad de columnas del histograma (1–128).                             |
 | `callbacks`           | dict    | [Ver más abajo](#callbacks) | Funciones asociadas a los botones del ratón.                      |
-| `gpu_thresholds`      | dict    | `{'low': 30, 'medium': 60, 'high': 90}`                                 | Thresholds for GPU utilization levels.                                      |
+| `gpu_thresholds`      | dict    | `{'low': 30, 'medium': 60, 'high': 90}`                                 | Umbrales de uso de la GPU.                                      |
 | `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
-| `hide_decimal`        | bool    | `false`                                                                 | Hide decimal places for utilization, temperature, and power draw values.    |
-| `units`               | string  | `"metric"`                                                              | Temperature unit: `"metric"` for Celsius, `"imperial"` for Fahrenheit.     |
-| `menu`                | dict    | [Ver más abajo](#menu-options) | Configuration for the popup menu with graph and stats. |
+| `hide_decimal`        | bool    | `false`                                                                 | Oculta los decimales del uso, la temperatura y el consumo energético.    |
+| `units`               | string  | `"metric"`                                                              | Unidad de temperatura: `"metric"` para Celsius o `"imperial"` para Fahrenheit.     |
+| `menu`                | dict    | [Ver más abajo](#menu-options) | Configuración del menú emergente con gráfico y estadísticas. |
 | `keybindings`         | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
 
-> **About `gpu_index`:** If you have multiple GPUs, set `gpu_index` to select which one to monitor. Create multiple GPU widgets with different `gpu_index` values (e.g., 0, 1, 2, ...) to display stats for each card separately.
+> **Acerca de `gpu_index`:** si tienes varias GPU, indica cuál quieres supervisar. Crea varios widgets GPU con distintos valores de `gpu_index` (por ejemplo, `0`, `1`, `2`) para ver las estadísticas de cada tarjeta por separado.
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -36,7 +36,7 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu` - Open o close el popup menu.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -63,9 +63,10 @@ menu:
   unpin_icon: "\ue77a"
 ```
 
-## Histogram Icons
+<a id="histogram-icons"></a>
+## Iconos del histograma
 
-The default value of `histogram_icons` is:
+El valor predeterminado de `histogram_icons` es:
 
 ```yaml
 histogram_icons:
@@ -136,62 +137,62 @@ gpu:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: The format string for the GPU usage label. You can use placeholders like `{info[utilization]}` and `{info[temp]}` to dynamically insert GPU information.
-- **label_alt**: The alternative format string for the GPU usage label. Useful for displaying additional GPU details, such as a histogram.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **gpu_index**: The index of the GPU to monitor (`0` for the first GPU). Default `0`.
-- **units**: Temperature unit, `metric` for Celsius or `imperial` for Fahrenheit. Default `metric`.
-- **update_interval**: The interval in milliseconds at which the widget updates its information. Must be between 2000 and 60000 ms.
-- **gpu_thresholds:** A dictionary specifying the thresholds for GPU utilization levels. The keys are `low`, `medium`, and `high`, and the values are the percentage thresholds.
-- **hide_decimal**: Whether to hide decimal places in the GPU widget.
-- **histogram_icons**: A list of icons representing different levels of GPU utilization in the histogram. Exactly 9 icons are required, representing usage from 0% to 80%+.
-- **histogram_num_columns**: The number of columns to display in the GPU utilization histogram (1–128).
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **progress_bar**: A dictionary containing settings for the progress bar. It includes:
-  - **enabled**: Whether the progress bar is enabled.
-  - **progress_type**: The type of progress bar. Options are `"circular"`, `"linear_horizontal"`, or `"linear_vertical"`.
-  - **position**: The position of the progress bar, either "left" or "right".
-  - **size**: The length of the progress bar (or diameter if circular). Minimum is 1, maximum is 200.
-  - **thickness**: The thickness of the progress bar. Minimum is 1, maximum is 100.
-  - **radius**: The border radius for the linear progress bar corners. Minimum is 0, maximum is 100.
-  - **color**: The color of the progress bar. Color can be a single color or a gradient. For example, `color: "#57948a"` or `color: ["#57948a", "#ff0000"]` for a gradient.
-  - **background_color**: The background color of the progress bar.
-  - **animation**: Whether to enable smooth change of the progress bar value.
-- **menu**: Configuration for the popup menu that displays a usage graph and detailed GPU statistics. It includes:
-  - **enabled**: Whether the popup menu is enabled. Default: `false`.
-  - **blur**: Whether to apply a blur effect to the popup background. Default: `true`.
-  - **round_corners**: Whether the popup has rounded corners. Default: `true`.
-  - **round_corners_type**: The type of rounded corners, either `"normal"` or `"small"`. Default: `"normal"`.
-  - **border_color**: The border color of the popup. Default: `"System"`.
-  - **alignment**: Horizontal alignment of the popup relative to the widget: `"left"`, `"center"`, or `"right"`. Default: `"right"`.
-  - **direction**: Whether the popup opens `"up"` or `"down"`. Default: `"down"`.
-  - **offset_top**: Vertical offset in pixels from the widget. Default: `6`.
-  - **offset_left**: Horizontal offset in pixels from the widget. Default: `0`.
-  - **show_graph**: Whether to show the usage history graph. Default: `true`.
-  - **show_graph_grid**: Whether to display a square grid overlay on the graph. Default: `false`.
-  - **graph_history_size**: Number of data points to keep in the graph history. Must be between 10 and 180. Default: `60`.
-  - **pin_icon**: Icon displayed on the pin button when the popup is unpinned. Default: `"\ue718"`.
-  - **unpin_icon**: Icon displayed on the pin button when the popup is pinned. Default: `"\ue77a"`.
+- **label**: Formato de texto de la etiqueta de uso de GPU. Puedes usar marcadores como `{info[utilization]}` y `{info[temp]}` para insertar datos de GPU dinámicamente.
+- **label_alt**: Formato alternativo de la etiqueta de uso de GPU, útil para mostrar más información, como un histograma.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **gpu_index**: Índice de la GPU que se supervisa (`0` corresponde a la primera). Predeterminado: `0`.
+- **units**: Unidad de temperatura: `metric` para Celsius o `imperial` para Fahrenheit. Predeterminado: `metric`.
+- **update_interval**: Intervalo de actualización, en milisegundos. Debe estar entre 2000 y 60000.
+- **gpu_thresholds:** Diccionario con los umbrales de uso de GPU. Las claves son `low`, `medium` y `high`; sus valores indican porcentajes.
+- **hide_decimal**: Indica si se ocultan los decimales en el widget de GPU.
+- **histogram_icons**: Lista de iconos que representan distintos niveles de uso de GPU en el histograma. Se requieren exactamente 9 iconos, correspondientes a valores desde el 0 % hasta más del 80 %.
+- **histogram_num_columns**: Número de columnas del histograma de uso de GPU (1–128).
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **progress_bar**: Diccionario con los ajustes de la barra de progreso. Incluye:
+  - **enabled**: Indica si la barra de progreso está activada.
+  - **progress_type**: Tipo de barra: `"circular"`, `"linear_horizontal"` o `"linear_vertical"`.
+  - **position**: Posición de la barra: `"left"` o `"right"`.
+  - **size**: Longitud de la barra (o diámetro si es circular). El mínimo es 1 y el máximo, 200.
+  - **thickness**: Grosor de la barra. El mínimo es 1 y el máximo, 100.
+  - **radius**: Radio de las esquinas de la barra lineal. El mínimo es 0 y el máximo, 100.
+  - **color**: Color de la barra. Puede ser un color único o un degradado. Por ejemplo: `color: "#57948a"` o `color: ["#57948a", "#ff0000"]`.
+  - **background_color**: Color de fondo de la barra.
+  - **animation**: Si se debe activar smooth change of el progress bar value.
+- **menu**: Configuración del menú emergente con un gráfico del historial de uso y estadísticas detalladas de GPU. Incluye:
+  - **enabled**: Indica si la barra de progreso está activada.
+  - **blur**: Indica si se aplica un efecto de desenfoque al fondo del menú. Predeterminado: `true`.
+  - **round_corners**: Indica si el menú tiene esquinas redondeadas. Predeterminado: `true`.
+  - **round_corners_type**: Tipo de esquinas (`normal` o `small`). Predeterminado: `normal`.
+  - **border_color**: Color del borde del menú. Predeterminado: `System`.
+  - **alignment**: Alineación horizontal del menú respecto al widget (`left`, `center` o `right`). Predeterminado: `right`.
+  - **direction**: Dirección de apertura (`up` o `down`). Predeterminado: `down`.
+  - **offset_top**: Desplazamiento vertical del widget, en píxeles. Predeterminado: `6`.
+  - **offset_left**: Desplazamiento horizontal del widget, en píxeles. Predeterminado: `0`.
+  - **show_graph**: Indica si se muestra el gráfico del historial de uso. Predeterminado: `true`.
+  - **show_graph_grid**: Indica si se superpone una cuadrícula al gráfico. Predeterminado: `false`.
+  - **graph_history_size**: Número de puntos conservados en el historial del gráfico. Debe estar entre 10 y 180. Predeterminado: `60`.
+  - **pin_icon**: Icono del botón para fijar el menú cuando está desbloqueado. Predeterminado: `"\ue718"`.
+  - **unpin_icon**: Icono del botón para desbloquear el menú cuando está fijado. Predeterminado: `"\ue77a"`.
 
 ## Marcadores disponibles
 | Placeholder | Descripción |
 |-------------|-------------|
-| `{info[index]}` | GPU index (starting from 0) |
+| `{info[index]}` | GPU index (starting de 0) |
 | `{info[name]}` | GPU name |
 | `{info[utilization]}` | GPU utilization (%) |
 | `{info[mem_total]}` | Total dedicated VRAM |
 | `{info[mem_used]}` | Dedicated VRAM in use |
 | `{info[mem_free]}` | Dedicated VRAM free |
-| `{info[mem_shared_total]}` | Total shared system memory available to the GPU (useful for integrated GPUs) |
-| `{info[mem_shared_used]}` | Shared system memory currently in use by the GPU |
-| `{info[temp]}` | GPU temperature (°C or °F depending on `units`) |
+| `{info[mem_shared_total]}` | Total shared system memory available to el GPU (useful para integrated GPUs) |
+| `{info[mem_shared_used]}` | Shared system memory currently in use by el GPU |
+| `{info[temp]}` | GPU temperature (°C o °F depending en `units`) |
 | `{info[fan_speed]}` | Fan speed (%, 0 if unavailable) |
 | `{info[power_draw]}` | Power draw (W, 0 if unavailable) |
 | `{info[histograms][utilization]}` | Utilization history histogram |
 | `{info[histograms][mem_used]}` | Memory usage history histogram |
 
-> **Note on `mem_shared_*`:** Integrated GPUs (e.g., Intel HD Graphics, AMD Radeon integrated) have little or no dedicated VRAM and use system RAM instead. For these GPUs use `mem_shared_total` / `mem_shared_used` to see the actual memory usage.
+> **Note en `mem_shared_*`:** Integrated GPUs (e.g., Intel HD Graphics, AMD Radeon integrated) have little o no dedicated VRAM y use system RAM instead. For these GPUs use `mem_shared_total` / `mem_shared_used` to see el actual memory usage.
 
 
 ## Ejemplo de estilos
@@ -211,7 +212,8 @@ gpu:
 .gpu-widget .progress-container {}
 ```
 
-### Popup Menu Styles
+<a id="popup-menu-styles"></a>
+### Estilos del menú emergente
 ```css
 .gpu-popup {
     background-color: rgba(28, 28, 28, 0.7);

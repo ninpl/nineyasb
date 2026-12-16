@@ -368,7 +368,7 @@ class AppDialog(QDialog):
                     icon_path = save_app_icon(app_icon_source(path), tempfile.gettempdir())
                     self.icon_edit.setText(icon_path or "")
                     if not icon_path:
-                        self._show_warning("Failed to extract icon for the selected application.")
+                        self._show_warning("No se pudo extraer el icono de la aplicación seleccionada.")
                     break
 
         self._completer.activated.connect(on_title_selected)
@@ -499,7 +499,7 @@ class AppDialog(QDialog):
         if self.show_only_group:
             group = self.group_edit.text().strip()
             if not group:
-                self._show_warning("Please enter a group name.")
+                self._show_warning("Escribe un nombre para el grupo.")
                 self.group_edit.setFocus()
                 return
             super().accept()
@@ -510,17 +510,17 @@ class AppDialog(QDialog):
         icon = self.icon_edit.text().strip()
 
         if not title:
-            self._show_warning("Please enter a title.")
+            self._show_warning("Escribe un título.")
             self.title_edit.setFocus()
             return
 
         if not path:
-            self._show_warning("The specified path does not exist.")
+            self._show_warning("La ruta indicada no existe.")
             self.path_edit.setFocus()
             return
 
         if not os.path.isfile(icon):
-            self._show_warning("The specified icon file does not exist.")
+            self._show_warning("El archivo de icono indicado no existe.")
             self.icon_edit.setFocus()
             return
 
@@ -1154,9 +1154,9 @@ class LaunchpadWidget(BaseWidget):
     def _show_drop_overlay(self):
         """Show the drop overlay when dragging items over the launchpad"""
         if self._num_drag_items > 1:
-            overlay_label = f"Drop {self._num_drag_items} Apps Here"
+            overlay_label = f"Suelta aquí {self._num_drag_items} aplicaciones"
         else:
-            overlay_label = "Drop App Here"
+            overlay_label = "Suelta aquí la aplicación"
 
         if self._drop_overlay:
             # Update label text if overlay already exists
@@ -1357,12 +1357,12 @@ class LaunchpadWidget(BaseWidget):
                 # Shortcuts to shell items such as File Explorer have no file target; the shortcut launches them
                 target_path = file_path
             if not app_name or not target_path:
-                self._warning_dialog(f"Failed to resolve shortcut: {file_path}")
+                self._warning_dialog(f"No se pudo resolver el acceso directo: {file_path}")
                 return
             icon_png = save_app_icon(FileIcon(file_path), self._icons_dir)
             if not icon_png:
                 self._warning_dialog(
-                    f"Failed to extract icon for application<br><b>{file_path}</b><br>Please select an icon manually."
+                    f"No se pudo extraer el icono de la aplicación<br><b>{file_path}</b><br>Selecciona un icono manualmente."
                 )
 
             app_data = (app_name, target_path, icon_png or "")
@@ -1370,13 +1370,13 @@ class LaunchpadWidget(BaseWidget):
         elif ext == ".exe":
             title = self._get_file_description(file_path)
             if not title:
-                self._warning_dialog(f"Failed to get description for executable: {file_path}")
+                self._warning_dialog(f"No se pudo obtener la descripción del ejecutable: {file_path}")
                 return
             icon_png = save_app_icon(FileIcon(file_path), self._icons_dir)
 
             if not icon_png:
                 self._warning_dialog(
-                    f"Failed to extract icon for application<br><b>{file_path}</b><br>Please select an icon manually."
+                    f"No se pudo extraer el icono de la aplicación<br><b>{file_path}</b><br>Selecciona un icono manualmente."
                 )
 
             app_data = (title, file_path, icon_png or "")

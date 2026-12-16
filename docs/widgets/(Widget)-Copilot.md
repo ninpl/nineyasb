@@ -1,39 +1,41 @@
+<a id="widget-copilot"></a>
 # Widget: Copilot
 
 Muestra estadísticas de GitHub Copilot.
 
-> **Nota:** This widget requires a **GitHub Copilot Pro**, **Pro+**, or **Max** subscription. The free tier is not supported due to API limitations.
+> **Nota:** Este widget requiere una suscripción **GitHub Copilot Pro**, **Pro+** o **Max**. El nivel gratuito no es compatible debido a las limitaciones de la API.
 
-## Features
+<a id="features"></a>
+## Funciones
 
-- **AI Credits Tracking**: Shows used/allowance in the status bar
-- **Color-coded Thresholds**: Visual warnings when approaching limits
+- **Seguimiento de créditos de IA:** muestra el consumo y el límite en la barra de estado.
+- **Umbrales por color:** avisa visualmente cuando te acercas al límite.
 - **Detailed Menu**:
-  - Usage progress bar
-  - Spending breakdown (included, overage, total cost)
-  - Usage by AI model (Claude, GPT-4, Gemini, etc.)
-  - Daily usage chart (from start of month)
-- **Plan Support**: Pro (1,500 credits), Pro+ (7,000 credits), Max (20,000 credits) - configurable via `plan` option
-- **Automatic Refresh**: Configurable update interval
+  - Barra de progreso del consumo.
+  - Desglose del gasto (incluido, excedente y coste total).
+  - Consumo por modelo de IA (Claude, GPT-4, Gemini, etc.).
+  - Gráfico de consumo diario desde el inicio del mes.
+- **Planes compatibles:** Pro (1500 créditos), Pro+ (7000 créditos) y Max (20 000 créditos); se configura mediante `plan`.
+- **Actualización automática:** intervalo configurable.
 
 ## Requisitos
 
-- **GitHub Copilot Pro**, **Pro+**, or **Max** subscription (individual plans)
-  - *Note*: Organization-billed subscriptions (such as **Copilot Business** or **Copilot Enterprise**) are not supported because their usage metrics are managed at the organization level and cannot be retrieved via personal account endpoints.
+- Suscripción individual **GitHub Copilot Pro**, **Pro+** o **Max**.
+  - *Nota:* No se admiten suscripciones facturadas a una organización (como **Copilot Business** o **Copilot Enterprise**), ya que sus métricas se administran a nivel de organización y no se pueden consultar desde una cuenta personal.
 
 ## Autenticación
 
-The Copilot widget supports three ways to authenticate:
+El widget de Copilot admite tres métodos de autenticación:
 
-1. **OAuth sign-in (recommended)** - Leave the `token` option empty. When you click the widget it will open a sign-in dialog where you authorize with GitHub through your browser. The token is saved automatically and persists across restarts.
+1. **Inicio de sesión OAuth (recomendado):** deja vacía la opción `token`. Al hacer clic en el widget, se abrirá un cuadro para autorizar el acceso a GitHub desde el navegador. El token se guarda automáticamente y se conserva al reiniciar.
 
-2. **Fine-grained Personal Access Token** - Create one at [GitHub Token Settings](https://github.com/settings/personal-access-tokens/new) with the **Plan (read)** account permission and paste it into the `token` option.
+2. **Token de acceso personal con permisos específicos:** créalo en [la configuración de tokens de GitHub](https://github.com/settings/personal-access-tokens/new), asígnale el permiso de cuenta **Plan (read)** y pégalo en la opción `token`.
 
-3. **Environment variable** - Set `token: env` and define the `YASB_COPILOT_TOKEN` environment variable with your token.
+3. **Variable de entorno:** define `token: env` y establece `YASB_COPILOT_TOKEN` con el valor del token.
 
 ### Almacenamiento del token
 
-OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_copilot_token`. To sign out, simply delete this file and restart YASB.
+Los tokens OAuth se guardan en `%LOCALAPPDATA%\YASB\github_copilot_token`. Para cerrar sesión, elimina este archivo y reinicia YASB.
 
 ## Configuración
 
@@ -69,24 +71,24 @@ copilot:
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
-| `label` | string | `"{icon}"` | Label format for the bar. Supports `{icon}`, `{used}`, `{allowance}`, `{percentage}`, `{total_cost}`, `{additional_usage}`, `{status}`, `{reset_date}` |
-| `label_alt` | string | `"{used}/{allowance}"` | Alternative label (toggle with right-click) |
-| `token` | string | `""` | GitHub token. Leave empty to use OAuth sign-in, or set to `"env"` to read from `YASB_COPILOT_TOKEN` env var |
-| `plan` | string | `"pro"` | Your Copilot plan: `"pro"` (1,500 credits), `"pro_plus"` (7,000 credits) or `"max"` (20,000 credits) |
-| `tooltip` | boolean | `true` | Show tooltip on hover |
-| `update_interval` | integer | `3600` | Refresh interval in seconds |
-| `icons.copilot` | string | `"\uf4b8"` | Icon for Copilot (main widget and empty state) |
-| `icons.error` | string | `"\uf4b9"` | Icon for error display |
-| `thresholds.warning` | integer | `75` | Percentage threshold for warning state |
-| `thresholds.critical` | integer | `90` | Percentage threshold for critical state |
-| `menu` | dict | see [Menu](#menu) | Popup menu options. `chart` enables the daily usage chart (set to `false` to skip daily API calls) |
+| `label` | string | `"{icon}"` | Label format para el bar. Supports `{icon}`, `{used}`, `{allowance}`, `{percentage}`, `{total_cost}`, `{additional_usage}`, `{status}`, `{reset_date}` |
+| `label_alt` | string | `"{used}/{allowance}"` | Alternative label (toggle con right-click) |
+| `token` | string | `""` | GitHub token. Leave empty to use OAuth sign-in, o set to `"env"` to read de `YASB_COPILOT_TOKEN` env var |
+| `plan` | string | `"pro"` | Your Copilot plan: `"pro"` (1,500 credits), `"pro_plus"` (7,000 credits) o `"max"` (20,000 credits) |
+| `tooltip` | boolean | `true` | Show tooltip al pasar el cursor |
+| `update_interval` | integer | `3600` | Refresh interval en segundos |
+| `icons.copilot` | string | `"\uf4b8"` | Icon para Copilot (main widget y empty state) |
+| `icons.error` | string | `"\uf4b9"` | Icon para error display |
+| `thresholds.warning` | integer | `75` | Percentage threshold para warning state |
+| `thresholds.critical` | integer | `90` | Percentage threshold para critical state |
+| `menu` | dict | see [Menu](#menu) | Popup menu options. `chart` enables el daily usage chart (set to `false` to skip daily API calls) |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) |
 | `callbacks` | dict | [Ver más abajo](#callbacks) | Mouse callbacks, see [Callbacks](#callbacks) |
 
 <a id="menu"></a>
 ### Menú
 
-The `menu` option controls the popup. All keys are optional, the values below are the defaults.
+The `menu` option controls el popup. All keys son optional, el values below son el defaults.
 
 ```yaml
 menu:
@@ -106,9 +108,9 @@ menu:
 
 | Callback | Descripción |
 |----------|-------------|
-| `toggle_label` | Toggle between main and alt label |
-| `toggle_popup` | Show/hide the detailed menu |
-| `refresh` | Manually refresh data from API |
+| `toggle_label` | Toggle between main y alt label |
+| `toggle_popup` | Show/hide el detailed menu |
+| `refresh` | Manually refresh data de API |
 | `do_nothing` | Do nothing |
 
 ```yaml
@@ -118,37 +120,39 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-### Environment Variables
+<a id="environment-variables"></a>
+### Variables de entorno
 
-You can use an environment variable instead of hardcoding your token:
+Puedes utilizar una variable de entorno para no escribir el token directamente en la configuración:
 
 ```yaml
 token: "env"
 ```
 
-Then set this environment variable:
+Después, configura esta variable de entorno:
 - `YASB_COPILOT_TOKEN` - Your GitHub fine-grained PAT
 
-> **Nota:** Username is automatically detected from the token. You must set the `plan` option to match your subscription (`"pro"`, `"pro_plus"`, or `"max"`) as the GitHub API does not provide plan information.
+> **Nota:** El nombre de usuario se detecta automáticamente a partir del token. Debes ajustar la opción `plan` a tu suscripción (`"pro"`, `"pro_plus"` o `"max"`), ya que la API de GitHub no proporciona esa información.
 
 ## Marcadores de etiquetas
 
-The following placeholders can be used in `label` and `label_alt`:
+Puedes usar los siguientes marcadores en `label` y `label_alt`:
 
-| Placeholder | Descripción |
+| Marcador | Descripción |
 |-------------|-------------|
-| `{icon}` | The Copilot icon |
-| `{used}` | Number of AI Credits used this month |
-| `{allowance}` | Your monthly credit allowance/limit based on plan |
-| `{percentage}` | Usage percentage |
-| `{total_cost}` | Total cost of credits consumed this month |
-| `{additional_usage}` | Overage credits used beyond your allowance |
-| `{status}` | Connection status (`active` or `inactive`) |
+| `{icon}` | Icono de Copilot |
+| `{used}` | Créditos de IA utilizados este mes |
+| `{allowance}` | Límite mensual de créditos según el plan |
+| `{percentage}` | Porcentaje de uso |
+| `{total_cost}` | Coste total de los créditos consumidos este mes |
+| `{additional_usage}` | Créditos adicionales utilizados por encima del límite |
+| `{status}` | Connection status (`active` o `inactive`) |
 | `{reset_date}` | Cycle reset date (e.g. `Jul 01`) |
 
 ## Styling
 
-### Widget Classes
+<a id="widget-classes"></a>
+### Clases del widget
 
 ```css
 /* Main widget container */

@@ -27,6 +27,11 @@ from nucleo.validacion.widgets.yasb.codex_usage import CodexUsageConfig
 from nucleo.widgets.base import BaseWidget
 from nucleo.widgets.servicios.codex_usage.codex_api import CodexUsageService, as_dict, as_list
 
+MESES_ES = (
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+)
+
 
 class UsageBar(QFrame):
     """CSS-styleable progress track used by the details popup."""
@@ -294,19 +299,21 @@ class CodexUsageWidget(BaseWidget):
         if not isinstance(timestamp, (int, float)):
             return "--"
         reset = datetime.fromtimestamp(timestamp)
-        template = "%b %d, %H:%M" if reset.year == datetime.now().year else "%Y-%m-%d %H:%M"
-        return reset.strftime(template)
+        rendered_date = f"{reset.day} de {MESES_ES[reset.month - 1]}"
+        if reset.year != datetime.now().year:
+            rendered_date += f" de {reset.year}"
+        return f"{rendered_date}, {reset:%H:%M}"
 
     @staticmethod
     def _fmt_updated(timestamp: Any) -> str:
         if not isinstance(timestamp, (int, float)) or timestamp <= 0:
-            return "Never"
+            return "Nunca"
         seconds = max(0, int(time.time() - timestamp))
         if seconds < 60:
             return "Ahora mismo"
         if seconds < 3600:
-            return f"{seconds // 60}m ago"
-        return datetime.fromtimestamp(timestamp).strftime("%Y-%m-%d %H:%M")
+            return f"Hace {seconds // 60} min"
+        return datetime.fromtimestamp(timestamp).strftime("%d/%m/%Y %H:%M")
 
     @staticmethod
     def _level_class(remaining: Any) -> str:
@@ -376,17 +383,17 @@ class CodexUsageWidget(BaseWidget):
             secondary = self._window("secondary")
             lines = [
                 f"Codex {self._duration_name(primary.get('duration_mins'), 'primary')}: "
-                f"{self._percent(primary.get('remaining'))}% remaining "
-                f"({self._percent(primary.get('used'))}% used)",
+                f"{self._percent(primary.get('remaining'))}% restante "
+                f"({self._percent(primary.get('used'))}% usado)",
             ]
             if secondary:
                 lines.append(
                     f"Codex {self._duration_name(secondary.get('duration_mins'), 'secondary')}: "
-                    f"{self._percent(secondary.get('remaining'))}% remaining "
-                    f"({self._percent(secondary.get('used'))}% used)"
+                    f"{self._percent(secondary.get('remaining'))}% restante "
+                    f"({self._percent(secondary.get('used'))}% usado)"
                 )
             if self._data.get("stale"):
-                lines.append(f"Cached data: {self._data.get('error') or 'refresh pending'}")
+                lines.append(f"Datos en caché: {self._data.get('error') or 'actualización pendiente'}")
             set_tooltip(self, "\n".join(lines))
         actualizar_estilo_widget(*active_widgets)
 
@@ -477,8 +484,10 @@ class CodexUsageWidget(BaseWidget):
         if not isinstance(timestamp, (int, float)):
             return "No caduca" if prefix == "Caduca" else ""
         value = datetime.fromtimestamp(timestamp)
-        template = "%b %d" if value.year == datetime.now().year else "%b %d, %Y"
-        return f"{prefix} {value.strftime(template)}"
+        rendered_date = f"{value.day} de {MESES_ES[value.month - 1]}"
+        if value.year != datetime.now().year:
+            rendered_date += f" de {value.year}"
+        return f"{prefix} {rendered_date}"
 
     @staticmethod
     def _reset_credit_title(credit: dict[str, Any]) -> str:
@@ -593,7 +602,7 @@ class CodexUsageWidget(BaseWidget):
             periods_layout.setHorizontalSpacing(8)
             periods_layout.setVerticalSpacing(2)
             for column, (label, key) in enumerate(
-                (("TODAY", "today"), ("7 DAYS", "week"), ("30 DAYS", "month"), ("YEAR", "year"))
+                (("HOY", "today"), ("7 DÍAS", "week"), ("30 DÍAS", "month"), ("AÑO", "year"))
             ):
                 name = QLabel(label)
                 name.setProperty("class", "period-name")
@@ -711,7 +720,8 @@ class CodexUsageWidget(BaseWidget):
             history_start = date.today()
         self._heatmap_month = min(current_month, max(earliest_navigation_month, self._heatmap_month))
         if es_qobject_valido(self._heatmap_month_label):
-            self._heatmap_month_label.setText(self._heatmap_month.strftime("%B %Y").upper())
+            month_name = MESES_ES[self._heatmap_month.month - 1].upper()
+            self._heatmap_month_label.setText(f"{month_name} {self._heatmap_month.year}")
         if es_qobject_valido(self._heatmap_previous):
             self._heatmap_previous.setEnabled(self._heatmap_month > earliest_navigation_month)
         if es_qobject_valido(self._heatmap_next):
@@ -764,8 +774,8 @@ class CodexUsageWidget(BaseWidget):
 
         rows = (
             ("Plan", "plan"),
-            ("Credits", "credits"),
-            ("Updated", "updated"),
+            ("Créditos", "credits"),
+            ("Actualizado", "updated"),
             ("Status", "status"),
         )
         for row, (title, key) in enumerate(rows):
@@ -891,13 +901,13 @@ class CodexUsageWidget(BaseWidget):
         self._page_navigation.setVisible(show_navigation)
         if not show_navigation:
             return
-        overview_title = "Overview" if self.config.menu.show_overview else "Details"
-        titles = {"overview": overview_title, "resets": "Resets", "models": "Modelos", "activity": "Actividad"}
+        overview_title = "Resumen" if self.config.menu.show_overview else "Detalles"
+        titles = {"overview": overview_title, "resets": "Reinicios", "models": "Modelos", "activity": "Actividad"}
         self._page_previous.setEnabled(index > 0)
         self._page_next.setEnabled(index < len(visible_pages) - 1)
         self._page_indicator.setText(f"{titles[self._current_page]}  ·  {index + 1} / {len(visible_pages)}")
         self._page_indicator.setAccessibleName(
-            f"{titles[self._current_page]} page, {index + 1} of {len(visible_pages)}"
+            f"Página {titles[self._current_page]}, {index + 1} de {len(visible_pages)}"
         )
 
     def _build_menu(self) -> WidgetEmergente:
@@ -938,8 +948,8 @@ class CodexUsageWidget(BaseWidget):
         header_layout.addWidget(refresh)
         self._refresh_button = refresh
         layout.addWidget(header)
-        layout.addWidget(self._build_section("primary", "Primary"))
-        layout.addWidget(self._build_section("secondary", "Secondary"))
+        layout.addWidget(self._build_section("primary", "Principal"))
+        layout.addWidget(self._build_section("secondary", "Secundario"))
         layout.addWidget(self._build_pager())
         return menu
 
@@ -951,14 +961,14 @@ class CodexUsageWidget(BaseWidget):
             return
         available_count = summary.get("available_count")
         available_count = max(0, int(available_count)) if isinstance(available_count, (int, float)) else 0
-        suffix = "credit" if available_count == 1 else "credits"
+        suffix = "crédito" if available_count == 1 else "créditos"
         self._reset_credits_count.setText(f"{available_count} {suffix}")
 
         credits = summary.get("credits")
         credit_items = [item for raw in as_list(credits) or [] if (item := as_dict(raw)) is not None]
         if es_qobject_valido(self._reset_credits_empty):
             if credits is None and available_count:
-                message = f"{available_count} reset {suffix} available; details unavailable"
+                message = f"Hay {available_count} {suffix} disponibles para reiniciar; no se pudieron cargar los detalles."
             else:
                 message = "No hay créditos disponibles para reiniciar"
             self._reset_credits_empty.setText(message)
@@ -976,7 +986,7 @@ class CodexUsageWidget(BaseWidget):
             widgets["expiration"].setText(expiration)
             description = credit.get("description")
             tooltip = description.strip() if isinstance(description, str) and description.strip() else expiration
-            granted = self._fmt_credit_date(credit.get("granted_at"), "Granted")
+            granted = self._fmt_credit_date(credit.get("granted_at"), "Concedido")
             if granted:
                 tooltip = f"{tooltip}\n{granted}"
             widgets["frame"].setAccessibleName(f"{title}, {expiration}")
@@ -985,7 +995,7 @@ class CodexUsageWidget(BaseWidget):
     def _sync_menu(self) -> None:
         if not es_qobject_valido(self._menu):
             return
-        for name, fallback in (("primary", "Primary"), ("secondary", "Secondary")):
+        for name, fallback in (("primary", "Principal"), ("secondary", "Secundario")):
             widgets = self._section_widgets.get(name)
             if not widgets:
                 continue
@@ -998,10 +1008,10 @@ class CodexUsageWidget(BaseWidget):
             duration = self._duration_name(window.get("duration_mins"), fallback)
             widgets["title"].setText(duration)
             widgets["progress"].set_value(self._percent_value(remaining), level)
-            widgets["used"].setText(f"{self._percent(window.get('used'))}% used")
-            widgets["remaining"].setText(f"{self._percent(remaining)}% remaining")
+            widgets["used"].setText(f"{self._percent(window.get('used'))}% usado")
+            widgets["remaining"].setText(f"{self._percent(remaining)}% restante")
             widgets["remaining"].setProperty("class", f"remaining {level}")
-            widgets["reset"].setText(f"Resets in {self._fmt_reset(window.get('resets_at'))}")
+            widgets["reset"].setText(f"Se reinicia en {self._fmt_reset(window.get('resets_at'))}")
             widgets["date"].setText(self._fmt_reset_at(window.get("resets_at")))
             actualizar_estilo_widget(widgets["remaining"])
 

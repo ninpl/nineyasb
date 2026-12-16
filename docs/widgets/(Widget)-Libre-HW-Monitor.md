@@ -5,25 +5,25 @@ Muestra sensores de Libre Hardware Monitor.
 | Opción | Tipo | Predeterminado | Descripción |
 |--------------------------|---------|------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
 | `label`                  | string  | `"<span>\udb82\udcae </span> {info[value]}{info[unit]}"`                                       | Formato de la etiqueta principal.                                                                                                                    |
-| `label_alt`              | string  | `"<span>\uf437 </span>{info[histogram]} {info[value]} ({info[min]}/{info[max]}) {info[unit]}"` | Histograms. Formato de la etiqueta alternativa.                                                                                                    |
-| `sensor_id`              | string  | `"/amdcpu/0/load/0"`                                                                           | Libre Hardware Monitor SensorId from http://localhost:8085/data.json                                                                         |
-| `class_name`             | string  | `"libre-monitor-widget"`                                                                       | CSS class name for styling of different widget instances.                                                                                    |
+| `label_alt`              | string  | `"<span>\uf437 </span>{info[histogram]} {info[value]} ({info[min]}/{info[max]}) {info[unit]}"` | Formato de la etiqueta alternativa con histograma.                                                                                                    |
+| `sensor_id`              | string  | `"/amdcpu/0/load/0"`                                                                           | Libre Hardware Monitor SensorId de http://localhost:8085/data.json                                                                         |
+| `class_name`             | string  | `"libre-monitor-widget"`                                                                       | CSS class name para styling of different widget instances.                                                                                    |
 | `update_interval`        | integer | `1000`                                                                                         | Intervalo en milisegundos para actualizar el widget.                                                                                           |
-| `precision`              | integer | `2`                                                                                            | Floating point precision of the info[value].                                                                                                 |
-| `history_size`           | integer | `60`                                                                                           | The size of the min/max history.                                                                                                             |
-| `histogram_num_columns`  | integer | `10`                                                                                           | The number of columns in the histogram.                                                                                                      |
-| `histogram_fixed_min`    | float   | `None`                                                                                         | Histogram minimum value (-10000 to 10000). If None - set as history minimum value.                                                                             |
-| `histogram_fixed_max`    | float   | `None`                                                                                         | Histogram maximum value (-10000 to 10000). If None - set as history maximum value.                                                                             |
-| `sensor_id_error_label`  | string  | `N/A`                                                                                          | The label shown when the sensor id is invalid or the sensor does not exist/disabled.                                                         |
-| `connection_error_label` | string  | `Connection error...`                                                                          | The label shown when YASB can't connect to the Libre Hardware Monitor Web server. Either the server is not running or the IP/port is wrong.  |
-| `auth_error_label`       | string  | `Auth Failed...`                                                                               | The label shown when there is a username/password issue while connecting to LHM Web server if the authentication is enabled in LHM settings. |
-| `server_host`            | string  | `"localhost"`                                                                                  | Libre Hardware Monitor server host.                                                                                                          |
-| `server_port`            | integer | `8085`                                                                                         | Libre Hardware Monitor server port.                                                                                                          |
-| `server_username`        | string  | `""`                                                                                           | Libre Hardware Monitor username. Only needed if auth is enabled.                                                                             |
-| `server_password`        | string  | `""`                                                                                           | Libre Hardware Monitor password. Only needed if auth is enabled.                                                                             |
-| `histogram_icons`        | list    | [Ver más abajo](#histogram-icons) | Exactly 9 icons representing the histogram levels.                                                                                                     |
+| `precision`              | integer | `2`                                                                                            | Número de decimales de `info[value]`.                                                                                                 |
+| `history_size`           | integer | `60`                                                                                           | Tamaño del historial de valores mínimos y máximos.                                                                                                             |
+| `histogram_num_columns`  | integer | `10`                                                                                           | Número de columnas del histograma.                                                                                                      |
+| `histogram_fixed_min`    | float   | `None`                                                                                         | Valor mínimo fijo del histograma (-10000 a 10000). Si es `None`, se usa el mínimo del historial.                                                                             |
+| `histogram_fixed_max`    | float   | `None`                                                                                         | Valor máximo fijo del histograma (-10000 a 10000). Si es `None`, se usa el máximo del historial.                                                                             |
+| `sensor_id_error_label`  | string  | `N/D`                                                                                          | Etiqueta que se muestra si el identificador del sensor no es válido, no existe o está desactivado.                                                         |
+| `connection_error_label` | string  | `Error de conexión...`                                                                          | Etiqueta que se muestra si YASB no puede conectarse al servidor web de Libre Hardware Monitor, porque no está iniciado o la dirección IP o el puerto son incorrectos.  |
+| `auth_error_label`       | string  | `Error de autenticación...`                                                                               | Etiqueta que se muestra si hay un problema con el usuario o la contraseña al conectarse al servidor web de LHM con la autenticación activada. |
+| `server_host`            | string  | `"localhost"`                                                                                  | Nombre de host del servidor de Libre Hardware Monitor.                                                                                                          |
+| `server_port`            | integer | `8085`                                                                                         | Puerto del servidor de Libre Hardware Monitor.                                                                                                          |
+| `server_username`        | string  | `""`                                                                                           | Usuario de Libre Hardware Monitor. Solo se necesita si la autenticación está activada.                                                                             |
+| `server_password`        | string  | `""`                                                                                           | Contraseña de Libre Hardware Monitor. Solo se necesita si la autenticación está activada.                                                                             |
+| `histogram_icons`        | list    | [Ver más abajo](#histogram-icons) | Exactamente 9 iconos que representan los niveles del histograma.                                                                                                     |
 | `callbacks`              | dict    | [Ver más abajo](#callbacks) | Funciones asociadas a los botones del ratón.                                                                                       |
-| `libre_menu` |    dict    | [Ver más abajo](#libre-menu-options) | Configuration for the Libre Hardware Monitor menu. |
+| `libre_menu` |    dict    | [Ver más abajo](#libre-menu-options) | Configuración del menú de Libre Hardware Monitor. |
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="callbacks"></a>
@@ -42,11 +42,12 @@ Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
 - `update_label`: actualiza la etiqueta ahora.
-- `toggle_menu` - Open or close the popup menu.
+- `toggle_menu`: abre o cierra el menú emergente.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Libre Menu Options
+<a id="libre-menu-options"></a>
+## Opciones del menú de Libre Hardware Monitor
 
 La opción `libre_menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -66,9 +67,9 @@ libre_menu:
   sensors: []
 ```
 
-## Histogram Icons
+## Iconos del histograma
 
-The default value of `histogram_icons` is:
+El valor predeterminado de `histogram_icons` es:
 
 ```yaml
 histogram_icons:
@@ -83,7 +84,7 @@ histogram_icons:
   - "\u2588"
 ```
 
-## Ejemplo de configuración (GPU Temperature)
+## Ejemplo de configuración (temperatura de GPU)
 
 ```yaml
   libre_gpu:
@@ -154,48 +155,48 @@ histogram_icons:
 ## Set up instructions
 1. Install Libre Hardware Monitor https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
 2. Run Libre Hardware Monitor.
-3. Start the Remote Web Server (Options -> Remote Web Server -> Run).
-4. Find the required SensorId in the http://localhost:8085/data.json.
-5. Update the widget configuration with the required SensorId.
+3. Start el Remote Web Server (Options -> Remote Web Server -> Run).
+4. Busca el SensorId necesario en `http://localhost:8085/data.json`.
+5. Actualiza la configuración del widget con el SensorId correspondiente.
 
-**Note**: Libre Hardware Monitor and its web server must be running in the background for the widget to work. Autostart is recommended.
+**Nota:** Libre Hardware Monitor y su servidor web deben estar en ejecución para que el widget funcione. Se recomienda activar el inicio automático.
 
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label**: The format string for the Libre Monitor label. You can use placeholders like `{info[value]} {info[unit]}` to dynamically insert required information.
-- **label_alt**: The alternative format string for the Libre Monitor label. Useful for displaying additional details like histogram `{info[histogram]}` or min/max values `{info[min]} {info[max]}`.
-- **class_name**: Custom CSS class name for the widget instance. Useful when having multiple widgets with different styling.
-- **sensor_id**: The sensor ID of the Libre Hardware Monitor server. All the SensorIds can be found in the http://localhost:8085/data.json when the server is running (Options->Remote Web Server->Run).
-- **update_interval**: The interval in milliseconds at which the widget updates its information. Limited by the Libre Hardware Monitor update interval.
-- **precision**: Floating point precision of the `{info[value]}`.
-- **history_size**: The size of the min/max history. The history is reset when the widget/yasb is reloaded.
-- **histogram_fixed_min**: Set the fixed minimum value of the histogram. Actual sensor min value from the history is not changed. If not set manually it will be set as history minimum value.
-- **histogram_fixed_max**: Set the fixed maximum value of the histogram. Actual sensor max value from the history is not changed. If not set manually it will be set as history maximum value.
-- **histogram_icons**: A list of icons representing different values of the histogram.
-- **histogram_num_columns**: The number of columns to display in the histogram.
-- **sensor_id_error_label**: The label shown when the sensor id is invalid or the sensor does not exist/disabled.
-- **connection_error_label**: The label shown when YASB can't connect to the Libre Hardware Monitor Web server. Either the server is not running or the IP/port is wrong.
-- **auth_error_label**: The label shown when there is a username/password issue while connecting to LHM Web server if the authentication is enabled in LHM settings.
-- **server_host**: The host of the Libre Hardware Monitor server.
-- **server_port**: The port of the Libre Hardware Monitor server.
-- **server_username**: The username of the Libre Hardware Monitor server. Required if auth is enabled.
-- **server_password**: The password of the Libre Hardware Monitor server. Required if auth is enabled.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **libre_menu**: Configuration for the Libre Hardware Monitor menu. Controls visibility, appearance, and positioning.
-  - **blur**: Enable blur effect for the menu.
-  - **round_corners**: Enable round corners for menu.
-  - **round_corners_type**: Border type for menu can be `normal` and `small`. Default is `normal`.
-  - **border_color**: Border color for menu can be `None`, `System` or `Hex Color` `"#ff0000"`.
-  - **alignment**: Alignment of the menu. Possible values are `left`, `center`, and `right`.
-  - **direction**: Direction of the menu. Possible values are `up` and `down`.
-  - **offset_top**: Offset from the top of the widget in pixels.
-  - **offset_left**: Offset from the left of the widget in pixels.
-  - **header_label**: Header label for the menu. Empty string will not show the header (`header_label: ""`).
-  - **precision**: Floating point precision of the value.
-  - **columns**: Number of columns in the menu. Default is 1.
-  - **sensors**: List of sensors to display in the menu. Each item has a required `id` and an optional `name`.
+- **label**: Formato de texto de la etiqueta de Libre Monitor. Puedes usar marcadores como `{info[value]}` y `{info[unit]}` para insertar la información necesaria.
+- **label_alt**: Formato alternativo de la etiqueta de Libre Monitor. Útil para mostrar más información, como el histograma `{info[histogram]}` o los valores mínimo y máximo `{info[min]} {info[max]}`.
+- **class_name**: Nombre de clase CSS de la instancia del widget. Útil si hay varios widgets con estilos distintos.
+- **sensor_id**: Identificador del sensor en el servidor de Libre Hardware Monitor. Puedes consultar todos los SensorId en `http://localhost:8085/data.json` cuando el servidor esté en ejecución (Opciones > Servidor web remoto > Ejecutar).
+- **update_interval**: Intervalo de actualización del widget, en milisegundos. Está limitado por el intervalo de actualización de Libre Hardware Monitor.
+- **precision**: Número de decimales de `{info[value]}`.
+- **history_size**: Tamaño del historial de valores mínimos y máximos. El historial se reinicia al recargar el widget o YASB.
+- **histogram_fixed_min**: Fija el valor mínimo del histograma. No cambia el mínimo real del sensor en el historial. Si no se define, se usa el mínimo del historial.
+- **histogram_fixed_max**: Fija el valor máximo del histograma. No cambia el máximo real del sensor en el historial. Si no se define, se usa el máximo del historial.
+- **histogram_icons**: Lista de iconos que representan distintos valores del histograma.
+- **histogram_num_columns**: Número de columnas que se muestran en el histograma.
+- **sensor_id_error_label**: Etiqueta que se muestra si el identificador del sensor no es válido, no existe o está desactivado.
+- **connection_error_label**: Etiqueta que se muestra cuando YASB no puede conectarse al servidor web de Libre Hardware Monitor, porque no está en ejecución o porque la dirección IP o el puerto son incorrectos.
+- **auth_error_label**: Etiqueta que se muestra si hay un problema con el usuario o la contraseña al conectarse al servidor web de LHM con la autenticación activada.
+- **server_host**: Nombre de host del servidor de Libre Hardware Monitor.
+- **server_port**: Puerto del servidor de Libre Hardware Monitor.
+- **server_username**: Nombre de usuario del servidor de Libre Hardware Monitor. Es obligatorio si la autenticación está activada.
+- **server_password**: Contraseña del servidor de Libre Hardware Monitor. Es obligatoria si la autenticación está activada.
+- **keybindings**: Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **libre_menu**: Configuración de visibilidad, apariencia y posición del menú de Libre Hardware Monitor.
+  - **blur**: Activa el efecto de desenfoque del menú.
+  - **round_corners**: Activa las esquinas redondeadas del menú.
+  - **round_corners_type**: Tipo de esquinas (`normal` o `small`). Predeterminado: `normal`.
+  - **border_color**: Color del borde del menú: `None`, `System` o un color hexadecimal como `#ff0000`.
+  - **alignment**: Alineación del menú: `left`, `center` o `right`.
+  - **direction**: Dirección de apertura: `up` o `down`.
+  - **offset_top**: Desplazamiento desde la parte superior del widget, en píxeles.
+  - **offset_left**: Desplazamiento desde el lado izquierdo del widget, en píxeles.
+  - **header_label**: Texto del encabezado del menú. Si está vacío (`header_label: ""`), no se muestra.
+  - **precision**: Número de decimales del valor.
+  - **columns**: Número de columnas del menú. Predeterminado: `1`.
+  - **sensors**: Lista de sensores que se muestran en el menú. Cada elemento requiere un `id` y admite un `name` opcional.
 
 ## Ejemplo de estilos
 ```css
@@ -212,7 +213,8 @@ histogram_icons:
 .libre-menu .sensor-value {}
 ```
 
-## Ejemplo de estilos for Libre Hardware Monitor Menu
+<a id="ejemplo-de-estilos-for-libre-hardware-monitor-menu"></a>
+## Ejemplo de estilos para el menú de Libre Hardware Monitor
 ```css
 .libre-menu {
     background-color:rgba(17, 17, 27, 0.9);

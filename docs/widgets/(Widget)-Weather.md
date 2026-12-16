@@ -1,25 +1,25 @@
-# Opciones del widget: Weather
+# Opciones del widget: Tiempo
 
 Muestra las condiciones meteorológicas.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`         | string  | `'{icon}'`                                                            | The format string for the weather label. You can use placeholders like `{temp}`, `{icon}`, etc. |
-| `label_alt`     | string  | `'{temp}'`                                                            | The alternative format string for the weather label. Useful for displaying additional weather details. |
+| `label`         | string  | `'{icon}'`                                                            | Formato de la etiqueta. Admite marcadores como `{temp}`, `{icon}` y otros. |
+| `label_alt`     | string  | `'{temp}'`                                                            | Formato alternativo para mostrar más información meteorológica. |
 | `class_name`    | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
-| `tooltip`      | boolean | `true`                                                                  | Whether to show a tooltip with the min and max temperatures.                |
-| `update_interval` | integer | `3600`                                                                 | The interval in seconds to update the weather data. Must be between 60 and 36000000. |
-| `hide_decimal`  | boolean | `false`                                                                 | Whether to hide the decimal part of the temperature. |
-| `location`      | string  | `'0'`                                                                   | The location for which to fetch the weather data. |
-| `show_alerts`   | boolean | `false`                                                                 | Whether to show weather alerts. |
-| `units`         | string  | `'metric'`                                                              | The units for the weather data. Can be `'metric'` or `'imperial'`. |
-| `api_key`       | string  | `'0'`                                                                   | The API key for accessing the weather service. |
-| `icons`         | dict    | [Ver más abajo](#icons-options) | A dictionary of icons for different weather conditions. |
-| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the weather widget. |
+| `tooltip`      | boolean | `true`                                                                  | Muestra información emergente con las temperaturas mínima y máxima.                |
+| `update_interval` | integer | `3600`                                                                 | Intervalo de actualización en segundos, entre 60 y 36000000. |
+| `hide_decimal`  | boolean | `false`                                                                 | Oculta la parte decimal de la temperatura. |
+| `location`      | string  | `'0'`                                                                   | Ubicación de la que se consulta el tiempo. |
+| `show_alerts`   | boolean | `false`                                                                 | Muestra las alertas meteorológicas. |
+| `units`         | string  | `'metric'`                                                              | Unidades meteorológicas: `'metric'` o `'imperial'`. |
+| `api_key`       | string  | `'0'`                                                                   | Clave de API para acceder al servicio meteorológico. |
+| `icons`         | dict    | [Ver más abajo](#icons-options) | Diccionario de iconos para las distintas condiciones meteorológicas. |
+| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Acciones asociadas a los eventos del ratón en el widget. |
 | `keybindings`   | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
-| `weather_card`  | dict    | [Ver más abajo](#advanced-configuration) | Configuration for the weather card popup display. |
+| `weather_card`  | dict    | [Ver más abajo](#advanced-configuration) | Ajustes de la tarjeta meteorológica emergente. |
 
-> **note**: To use the weather widget, you need to obtain a free API key from [weatherapi.com](https://www.weatherapi.com/) and set it in the `api_key` option.
+> **Nota:** Para usar el widget del tiempo, obtén una clave de API gratuita en [weatherapi.com](https://www.weatherapi.com/) e introdúcela en `api_key`.
 
 <a id="callbacks"></a>
 ## Acciones de retorno
@@ -36,12 +36,13 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_card` - Open or close the weather card.
+- `toggle_card`: abre o cierra la tarjeta meteorológica.
 - `update_label`: actualiza la etiqueta ahora.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Icons Options
+<a id="icons-options"></a>
+## Opciones de iconos
 
 La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
@@ -64,39 +65,40 @@ icons:
   default: "\uebaa"
 ```
 
-## Minimal Configuration
+## Configuración mínima
 
 ```yaml
 weather:
   type: "yasb.weather.WeatherWidget"
   options:
     label: "<span>{icon}</span> {temp}"
-    label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
-    api_key: "3bf4cf9a7c3f40d6b31174128242807" # Get your free API key from https://www.weatherapi.com/
+    label_alt: "{location}: mín. {min_temp}, máx. {max_temp}, humedad {humidity}"
+    api_key: "TU_CLAVE_DE_API" # Obtén una clave gratuita en https://www.weatherapi.com/
     show_alerts: true
     tooltip: true
-    update_interval: 600 # Update interval in seconds, Min 600 seconds
+    update_interval: 600 # Intervalo de actualización en segundos (mínimo: 600)
     hide_decimal: true
-    units: "metric" # Can be 'metric' or 'imperial'
-    location: "Los Angeles, CA, USA" # You can use "USA Los Angeles 90006" {COUNTRY CITY ZIP_CODE}, or just city.
+    units: "metric" # Admite 'metric' o 'imperial'
+    location: "Madrid, España" # También puedes usar ciudad, país y código postal.
     callbacks:
       on_left: "toggle_card"
       on_middle: "do_nothing"
       on_right: "toggle_label"
 ```
 
-## Advanced Configuration
+<a id="advanced-configuration"></a>
+## Configuración avanzada
 
 ```yaml
 weather:
   type: "yasb.weather.WeatherWidget"
   options:
     label: "<span>{icon}</span> {temp}"
-    label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
-    api_key: "3bf4cf9a7c3f40d6b31174128242807" # Get your free API key from https://www.weatherapi.com/
+    label_alt: "{location}: mín. {min_temp}, máx. {max_temp}, humedad {humidity}"
+    api_key: "TU_CLAVE_DE_API" # Obtén una clave gratuita en https://www.weatherapi.com/
     show_alerts: true
     tooltip: true
-    update_interval: 600 # Update interval in seconds, Min 600 seconds
+    update_interval: 600 # Intervalo de actualización en segundos (mínimo: 600)
     hide_decimal: true
     units: "metric" # Can be 'metric' or 'imperial'
     location: "Los Angeles, CA, USA" # You can use "USA Los Angeles 90006" {COUNTRY CITY ZIP_CODE}, or just city.
@@ -160,55 +162,55 @@ weather:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the weather label. You can use placeholders like `{temp}`, `{min_temp}`, `{max_temp}`, `{feelslike}`, `{location}`, `{humidity}`, `{icon}`, `{conditions}`, `{wind}`, `{wind_dir}`, `{wind_degree}`, `{pressure}`, `{precip}`, `{uv}`, `{vis}`, `{cloud}`, `{hourly_chance_of_rain}`, `{hourly_chance_of_snow}`, `{daily_chance_of_rain}`, `{daily_chance_of_snow}`.
-- **label_alt:** The alternative format string for the weather label. Useful for displaying additional weather details.
-- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
-- **update_interval:** The interval in seconds to update the weather data. Must be between 60 and 36000000.
-- **hide_decimal:** Whether to hide the decimal part of the temperature.
-- **location:** The location for which to fetch the weather data. You can use example "USA Los Angeles 90006" {COUNTRY CITY ZIP_CODE}, or just city. Location can be set to `env`, this means you have to set `YASB_WEATHER_LOCATION` in environment variable or you can set it directly in the configuration file.
-- **api_key:** The API key for accessing the weather service. You can get free API key `weatherapi.com`. API key can be set to `env`, this means you have to set `YASB_WEATHER_API_KEY` in environment variable or you can set it directly in the configuration file.
-- **show_alerts:** Whether to show weather alerts.
-- **tooltip:** Whether to show a tooltip with the min and max temperatures, and precipitation chances (rain/snow are only shown when above 0%).
-- **units:** The units for the weather data. Can be `'metric'` or `'imperial'`.
-- **icons:** A dictionary of icons for different weather conditions `sunnyDay`, `clearNight`, `cloudyDay`, `cloudyNight`, `rainyDay`, `rainyNight`, `snowyDay`, `snowyNight`, `blizzardDay`, `blizzardNight`, `foggyDay`, `foggyNight`, `thunderstormDay`, `thunderstormNight`, `default`.
-- **weather_card:** Configuration for the weather card popup display. Controls visibility, appearance, and positioning.
-  - **blur:** Enable blur effect for the weather card.
-  - **round_corners:** Enable round corners for weather card.
-  - **round_corners_type:** Border type for weather card can be `normal` and `small`. Default is `normal`.
-  - **border_color:** Border color for weather card can be `None`, `System` or `Hex Color` `"#ff0000"`.
-  - **alignment:** Alignment of the weather card. Possible values are `left`, `center`, and `right`.
-  - **direction:** Direction of the weather card. Possible values are `up` and `down`.
-  - **offset_top:** Offset from the top of the widget in pixels.
-  - **offset_left:** Offset from the left of the widget in pixels.
-  - **icon_size:** Size of the weather icon in pixels.
-  - **show_hourly_forecast:** Whether to show the hourly forecast in the weather card. Set to `false` to disable hourly forecast.
-  - **time_format:** Time format for the weather card. Possible values are `12h` and `24h`.
-  - **hourly_point_spacing:** Spacing between hourly points on a curve.
-  - **hourly_icon_size:** Size of the hourly icon. Better to set 16, 32 or 64 for better quality. Icon smoothing should be enabled if using different scaling.
-  - **icon_smoothing:** Whether to smooth the icon on hourly view. Can be set to `false` for better sharpness.
-  - **temp_line_width:** Width of the temperature line. Setting this to `0` will hide the temperature line.
-  - **current_line_color:** Color of the current hour line.
-  - **current_line_width:** Width of the current hour line. Setting this to `0` will hide the current hour line.
-  - **current_line_style:** Style of the current hour line. Possible values are `solid`, `dash`, `dot`, `dashDot`, `dashDotDot`.
-  - **hourly_gradient:** Configuration for the gradient effect under the hourly line.
-    - **enabled:** Whether to enable the gradient effect under the hourly line.
-    - **top_color:** Top color of the gradient.
-    - **bottom_color:** Bottom color of the gradient.
-  - **hourly_forecast_buttons:** Configuration for the data type toggle buttons in the hourly forecast view.
-    - **enabled:** Whether to show the toggle buttons. Set to `false` to hide them.
-    - **default_view:** Which data type to show by default when opening the weather card. Options: `"temperature"` (default), `"rain"`, or `"snow"`.
-    - **temperature_icon:** Icon for the temperature button (default: `"\udb81\udd99"`).
-    - **rain_icon:** Icon for the rain chance button (default: `"\udb81\udd96"`).
-    - **snow_icon:** Icon for the snow chance button (default: `"\udb81\udd98"`).
-  - **weather_animation:** Configuration for the weather animation effects.
-    - **enabled:** Whether to enable the weather animation effects. Make sure to add css styles for the animations.
-    - **snow_overrides_rain:** Whether to override the rain animation with the snow animation (if overlapping).
-    - **temp_line_animation_style:** Which animation style to use for the temperature line. Options: `rain`, `snow`, `both`, or `none`.
-    - **rain_effect_intensity:** Intensity of the rain animation. (0.01 - 10.0, Default: 1.0)
-    - **snow_effect_intensity:** Intensity of the snow animation. (0.01 - 10.0, Default: 1.0)
-    - **scale_with_chance:** Whether to scale the animation intensity with the chance of rain/snow.
-    - **enable_debug:** Generate dummy hourly weather data for testing and styling.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
+- **label:** Formato de texto de la etiqueta del tiempo. Admite marcadores como `{temp}`, `{min_temp}`, `{max_temp}`, `{feelslike}`, `{location}`, `{humidity}`, `{icon}`, `{conditions}`, `{wind}`, `{wind_dir}`, `{wind_degree}`, `{pressure}`, `{precip}`, `{uv}`, `{vis}`, `{cloud}`, `{hourly_chance_of_rain}`, `{hourly_chance_of_snow}`, `{daily_chance_of_rain}` y `{daily_chance_of_snow}`.
+- **label_alt:** Formato alternativo de la etiqueta del tiempo, útil para mostrar más información meteorológica.
+- **class_name:** Clase CSS adicional para aplicar estilos personalizados al widget.
+- **update_interval:** Intervalo de actualización de los datos meteorológicos, en segundos. Debe estar entre 60 y 36 000 000.
+- **hide_decimal:** Indica si se oculta la parte decimal de la temperatura.
+- **location:** Ubicación de la que se obtienen los datos meteorológicos. Puedes indicar, por ejemplo, `USA Los Angeles 90006` ({PAÍS CIUDAD CÓDIGO_POSTAL}) o solo una ciudad. Usa `env` para leer la variable de entorno `YASB_WEATHER_LOCATION`, o escribe la ubicación directamente en el archivo de configuración.
+- **api_key:** Clave de API del servicio meteorológico. Puedes obtener una clave gratuita en `weatherapi.com`. Usa `env` para leer la variable de entorno `YASB_WEATHER_API_KEY`, o escribe la clave directamente en el archivo de configuración.
+- **show_alerts:** Indica si se muestran las alertas meteorológicas.
+- **tooltip:** Indica si se muestra una ayuda emergente con las temperaturas mínima y máxima y las probabilidades de precipitación. La lluvia y la nieve solo se muestran si la probabilidad es superior al 0 %.
+- **units:** Unidades de los datos meteorológicos: `metric` o `imperial`.
+- **icons:** Diccionario de iconos para las condiciones meteorológicas: `sunnyDay`, `clearNight`, `cloudyDay`, `cloudyNight`, `rainyDay`, `rainyNight`, `snowyDay`, `snowyNight`, `blizzardDay`, `blizzardNight`, `foggyDay`, `foggyNight`, `thunderstormDay`, `thunderstormNight` y `default`.
+- **weather_card:** Configuración de visibilidad, apariencia y posición de la tarjeta meteorológica emergente.
+  - **blur:** Activa el efecto de desenfoque de la tarjeta meteorológica.
+  - **round_corners:** Activa las esquinas redondeadas de la tarjeta.
+  - **round_corners_type:** Tipo de esquinas de la tarjeta: `normal` o `small`. Predeterminado: `normal`.
+  - **border_color:** Color del borde de la tarjeta: `None`, `System` o un color hexadecimal como `#ff0000`.
+  - **alignment:** Alineación de la tarjeta: `left`, `center` o `right`.
+  - **direction:** Dirección de apertura de la tarjeta: `up` o `down`.
+  - **offset_top:** Desplazamiento desde la parte superior del widget, en píxeles.
+  - **offset_left:** Desplazamiento desde el lado izquierdo del widget, en píxeles.
+  - **icon_size:** Tamaño del icono meteorológico, en píxeles.
+  - **show_hourly_forecast:** Indica si se muestra la previsión por horas en la tarjeta. Usa `false` para ocultarla.
+  - **time_format:** Formato de hora de la tarjeta: `12h` o `24h`.
+  - **hourly_point_spacing:** Separación entre los puntos de la curva horaria.
+  - **hourly_icon_size:** Tamaño de los iconos por hora. Se recomiendan 16, 32 o 64 para obtener mejor calidad. Activa el suavizado si se usa otra escala.
+  - **icon_smoothing:** Indica si se suavizan los iconos de la vista por horas. Puedes usar `false` para obtener bordes más nítidos.
+  - **temp_line_width:** Grosor de la línea de temperatura. Usa `0` para ocultarla.
+  - **current_line_color:** Color de la línea de la hora actual.
+  - **current_line_width:** Grosor de la línea de la hora actual. Usa `0` para ocultarla.
+  - **current_line_style:** Estilo de la línea de la hora actual: `solid`, `dash`, `dot`, `dashDot` o `dashDotDot`.
+  - **hourly_gradient:** Configuración del degradado bajo la línea de previsión por horas.
+    - **enabled:** Indica si se muestran los botones. Usa `false` para ocultarlos.
+    - **top_color:** Color superior del degradado.
+    - **bottom_color:** Color inferior del degradado.
+  - **hourly_forecast_buttons:** Configuración de los botones para cambiar el tipo de datos en la previsión por horas.
+    - **enabled:** Indica si se muestran los botones. Usa `false` para ocultarlos.
+    - **default_view:** Tipo de datos que se muestra al abrir la tarjeta. Opciones: `temperature` (predeterminada), `rain` o `snow`.
+    - **temperature_icon:** Icono del botón de temperatura (predeterminado: `"\udb81\udd99"`).
+    - **rain_icon:** Icono del botón de probabilidad de lluvia (predeterminado: `"\udb81\udd96"`).
+    - **snow_icon:** Icono del botón de probabilidad de nieve (predeterminado: `"\udb81\udd98"`).
+  - **weather_animation:** Configuración de las animaciones meteorológicas.
+    - **enabled:** Indica si se muestran los botones. Usa `false` para ocultarlos.
+    - **snow_overrides_rain:** Indica si la animación de nieve sustituye a la de lluvia cuando coinciden.
+    - **temp_line_animation_style:** Estilo de animación de la línea de temperatura: `rain`, `snow`, `both` o `none`.
+    - **rain_effect_intensity:** Intensidad de la animación de lluvia (0.01–10.0; predeterminado: 1.0).
+    - **snow_effect_intensity:** Intensidad de la animación de nieve (0.01–10.0; predeterminado: 1.0).
+    - **scale_with_chance:** Indica si la intensidad de la animación se ajusta a la probabilidad de lluvia o nieve.
+    - **enable_debug:** Genera datos meteorológicos horarios ficticios para pruebas y personalización de estilos.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
 ## Ejemplo de estilos

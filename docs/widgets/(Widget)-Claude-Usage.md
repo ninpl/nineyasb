@@ -2,24 +2,23 @@
 
 Muestra el consumo de la suscripción de Claude Code en los periodos móviles de cinco horas y siete días. El menú emergente presenta el progreso, los reinicios y los límites semanales por modelo.
 
-The data is read from the same OAuth credentials the Claude Code CLI uses
-(`~/.claude/.credentials.json`) and fetched from Anthropic's usage endpoint. No API key or
-extra configuration is required as long as you are signed in to Claude Code.
+Los datos se leen de las mismas credenciales OAuth que usa Claude Code CLI
+(`~/.claude/.credentials.json`) y se obtienen del endpoint de uso de Anthropic. No hace falta una clave API ni otra configuración si ya has iniciado sesión en Claude Code.
 
 | Opción            | Tipo    | Predeterminado | Descripción |
 |-------------------|---------|---------|-------------|
-| `label`           | string  | `'Claude {five_hour}%'` | The format string for the label. Supports the placeholders below. |
-| `label_alt`       | string  | `'Claude {seven_day}%'` | The alternative format string, toggled by the `toggle_label` callback. |
-| `update_interval` | integer | `60` | How often the label and reset countdown are refreshed, in seconds. Must be between 30 and 3600. |
-| `cache_ttl`       | integer | `120` | How long (seconds) a fetched result is cached on disk before the endpoint is queried again (0–3600). The endpoint is rate-limited, so keep this at a sane value. |
-| `five_hour_reset_format` | string | `'relative'` | How the 5-hour window's reset line is phrased in the popup: `relative` (`Resets in 4h 11m`) or `absolute` (`Resets on Sat @ 6:00 AM`). |
-| `seven_day_reset_format` | string | `'absolute'` | How the 7-day window's reset line is phrased in the popup: `relative` or `absolute`. |
-| `reset_show_date` | boolean | `true` | In `absolute` mode, include the month/day (`Resets on Sat, Jun 13 @ 6:00 AM`) so two windows resetting on the same weekday stay distinguishable. |
-| `token_history`   | dict    | `{'enabled': false, ...}` | Optional local token-usage history. See [Token history](#token-history). |
-| `status`          | dict    | `{'enabled': false, ...}` | Optional Claude API status indicator. See [API status](#api-status). |
-| `tooltip`         | boolean | `true` | Whether to show a summary tooltip on hover. |
+| `label`           | string  | `'Claude {five_hour}%'` | Formato de texto de la etiqueta. Admite los marcadores indicados más abajo. |
+| `label_alt`       | string  | `'Claude {seven_day}%'` | Plantilla alternativa que se activa con la acción `toggle_label`. |
+| `update_interval` | integer | `60` | Frecuencia de actualización de la etiqueta y la cuenta atrás de reinicio, en segundos (de 30 a 3600). |
+| `cache_ttl`       | integer | `120` | Tiempo durante el que se conserva en caché un resultado, en segundos, antes de consultar de nuevo el endpoint (de 0 a 3600). El endpoint limita las consultas; usa un valor razonable. |
+| `five_hour_reset_format` | string | `'relative'` | Formato del reinicio del periodo de cinco horas: `relative` (por ejemplo, `Se reinicia en 4 h 11 min`) o `absolute` (por ejemplo, `Se reinicia el sáb. a las 6:00`). |
+| `seven_day_reset_format` | string | `'absolute'` | Formato del reinicio del periodo de siete días: `relative` o `absolute`. |
+| `reset_show_date` | boolean | `true` | En el modo `absolute`, incluye el mes y el día para distinguir periodos que se reinician el mismo día de la semana. |
+| `token_history`   | dict    | `{'enabled': false, ...}` | Historial local opcional del uso de tokens. See [Token history](#token-history). |
+| `status`          | dict    | `{'enabled': false, ...}` | Indicador opcional del estado de la API de Claude. See [API status](#api-status). |
+| `tooltip`         | boolean | `true` | Indica si se muestra un resumen en la ayuda emergente al pasar el cursor. |
 | `callbacks`       | dict    | [Ver más abajo](#callbacks) | Acciones al hacer clic. |
-| `menu`            | dict    | [Ver más abajo](#menu-options) | Popup menu settings. |
+| `menu`            | dict    | [Ver más abajo](#menu-options) | Ajustes del menú emergente. |
 | `keybindings`     | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="callbacks"></a>
@@ -37,8 +36,8 @@ callbacks:
 Acciones disponibles:
 
 - `toggle_label`: alterna entre `label` y `label_alt`.
-- `toggle_menu` - Open or close the usage menu.
-- `refresh` - Fetch the usage again now, bypassing `cache_ttl`.
+- `toggle_menu`: abre o cierra el menú de uso.
+- `refresh`: vuelve a consultar el uso ahora, sin tener en cuenta `cache_ttl`.
 - `do_nothing`: no hace nada.
 - `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
@@ -63,24 +62,24 @@ menu:
 
 ## Marcadores
 
-The label is plain text by default. You can prepend a Nerd Font glyph in a `<span>` if you
-want an icon (e.g. `<span>\U000f06a9</span> {five_hour}%`), or embed your own image with an
-`<img>` tag (e.g. `<img src='C:/path/to/claude.svg' width='14' height='14'> {five_hour}%`). The
-following placeholders can be used in `label` / `label_alt`:
+La etiqueta es texto sin formato de forma predeterminada. Puedes anteponer un glifo Nerd Font dentro de `<span>` para mostrar un icono (por ejemplo, `<span>\U000f06a9</span> {five_hour}%`) o insertar una imagen con una etiqueta `<img>` (por ejemplo, `<img src='C:/path/to/claude.svg' width='14' height='14'> {five_hour}%).
+si quieres mostrar un icono (por ejemplo, `<span>\U000f06a9</span> {five_hour}%`) o insertar tu propia imagen con una etiqueta
+`<img>` (por ejemplo, `<img src='C:/path/to/claude.svg' width='14' height='14'> {five_hour}%).
+Puedes usar los siguientes marcadores en `label` y `label_alt`:
 
-- `{five_hour}` - 5-hour window utilization (percent, `--` when unavailable).
-- `{seven_day}` - 7-day window utilization (percent, `--` when unavailable).
-- `{five_hour_reset}` - time until the 5-hour window resets. Shown as a countdown when under a
+- `{five_hour}`: porcentaje de uso de la ventana de 5 horas (`--` si no está disponible).
+- `{seven_day}`: porcentaje de uso de la ventana de 7 días (`--` si no está disponible).
+- `{five_hour_reset}`: tiempo restante hasta que se restablezca la ventana de 5 horas. Si falta menos de un día, muestra una cuenta atrás (por ejemplo, `4h 27m`); en caso contrario, indica el día y la hora locales (por ejemplo, `Sat 6:00 AM`).
   day away (e.g. `4h 27m`), otherwise as a local weekday + time (e.g. `Sat 6:00 AM`).
-- `{seven_day_reset}` - time until the 7-day window resets (e.g. `Sat 6:00 AM`).
-- `{stale}` - a warning glyph shown only while Claude Code's OAuth token has expired, empty
+- `{seven_day_reset}`: tiempo restante hasta que se restablezca la ventana de 7 días (por ejemplo, `Sat 6:00 AM`).
+- `{stale}`: glifo de advertencia que solo se muestra cuando ha caducado el token OAuth de Claude Code; de lo contrario, queda vacío. Colócalo en su propio `<span>`.
   otherwise. Place it in its own `<span>` (e.g. `{five_hour}% <span class='stale'>{stale}</span>`).
-- `{session_tokens}` `{today_tokens}` `{week_tokens}` `{month_tokens}` `{year_tokens}` - compact
-  token totals (e.g. `1.2M`) for each period. Require `token_history.enabled`; `--` otherwise.
-- `{status}` - a status dot, coloured by the current Claude API status level via
+- `{session_tokens}`, `{today_tokens}`, `{week_tokens}`, `{month_tokens}` y `{year_tokens}`: totales compactos de tokens (por ejemplo, `1.2M`) para cada periodo. Requiere `token_history.enabled`; de lo contrario, muestra `--`.
+  token totals (e.g. `1.2M`) para each period. Require `token_history.enabled`; `--` otherwise.
+- `{status}`: punto de estado coloreado según el nivel actual de la API de Claude, con las clases `.status.<none|minor|major|critical>`. Colócalo en su propio `<span>`. Requiere `status.enabled`; de lo contrario, queda vacío.
   `.status.<none|minor|major|critical>` classes. Place it in its own `<span>`. Requires
   `status.enabled`; empty otherwise.
-- `{status_text}` - the status description (e.g. `All Systems Operational`).
+- `{status_text}`: descripción del estado (por ejemplo, `All Systems Operational`).
 
 ```yaml
 claude_usage:
@@ -108,66 +107,49 @@ claude_usage:
 <a id="description-of-options"></a>
 ## Descripción de las opciones
 
-- **label:** The format string for the label. Supports the placeholders listed above.
-- **label_alt:** The alternative format string, toggled with the `toggle_label` callback.
-- **update_interval:** How often the bar label and reset countdown are refreshed, in seconds (30-3600).
-- **cache_ttl:** How long a fetched result is cached on disk before the usage endpoint is queried again. Because the endpoint is rate-limited (HTTP 429), the widget serves the last cached value on any error instead of going blank.
-- **five_hour_reset_format / seven_day_reset_format:** How each window's reset line is phrased in the popup. `relative` shows a countdown (`Resets in 4h 11m`); `absolute` shows a local weekday and time (`Resets on Sat @ 6:00 AM`). The exact reset timestamp is always shown on the line below.
-- **reset_show_date:** In `absolute` mode, include the month/day in the reset line so the 5-hour and 7-day windows can be told apart when they fall on the same weekday. No effect in `relative` mode.
-- **tooltip:** Whether to show a summary tooltip on hover.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
-- **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **menu:** A dictionary specifying the popup menu settings:
-  - **blur:** Enable blur effect for the menu.
-  - **round_corners:** Enable round corners (not supported on Windows 10).
-  - **round_corners_type:** Type of round corners (`normal`, `small`).
-  - **border_color:** Border color of the menu.
-  - **alignment:** Horizontal alignment of the menu (`left`, `right`, `center`).
-  - **direction:** Whether the menu opens `down` or `up`.
-  - **offset_top / offset_left:** Pixel offsets for fine positioning.
-  - **pin_icon / unpin_icon:** Nerd Font glyphs for the pin button in the popup header. The button keeps the popup open and lets it be dragged when pinned.
+- **label:** Formato de texto de la etiqueta. Admite los marcadores indicados arriba.
+- **label_alt:** Formato alternativo que se activa con la acción `toggle_label`.
+- **update_interval:** Frecuencia con la que se actualizan la etiqueta de la barra y la cuenta atrás de restablecimiento, en segundos (30–3600).
+- **cache_ttl:** Tiempo que se conserva en disco un resultado antes de volver a consultar el servicio de uso. Como la API limita las solicitudes (HTTP 429), si hay un error se muestra el último valor almacenado en caché.
+- **five_hour_reset_format / seven_day_reset_format:** Formato de la línea de restablecimiento de cada ventana en la ventana emergente. `relative` muestra una cuenta atrás (`Resets in 4h 11m`); `absolute` muestra el día de la semana y la hora locales (`Resets on Sat @ 6:00 AM`). La marca de tiempo exacta aparece siempre en la línea siguiente.
+- **reset_show_date:** En el modo `absolute`, incluye el mes y el día en la línea de restablecimiento para distinguir las ventanas de 5 horas y 7 días si coinciden en el mismo día de la semana. No tiene efecto en el modo `relative`.
+- **tooltip:** Indica si se muestra un resumen en la ayuda emergente al pasar el cursor.
+- **keybindings:** Lista de atajos de teclado globales para este widget. Consulta [Combinaciones de teclas](../Keybindings.md).
+- **callbacks:** Acciones asociadas a los eventos del ratón. Consulta [Acciones de retorno](#callbacks).
+- **menu:** Diccionario con la configuración del menú emergente:
+  - **blur:** Activa el efecto de desenfoque del menú.
+  - **round_corners:** Activa las esquinas redondeadas. (No se admite en Windows 10.)
+  - **round_corners_type:** Tipo de esquinas (`normal` o `small`).
+  - **border_color:** Color del borde del menú.
+  - **alignment:** Alineación horizontal del menú (`left`, `right` o `center`).
+  - **direction:** Dirección de apertura del menú: `down` o `up`.
+  - **offset_top / offset_left:** Desplazamientos en píxeles para ajustar la posición.
+  - **pin_icon / unpin_icon:** Glifos Nerd Font de los botones para fijar y soltar el encabezado del menú. Al fijarlo, el menú permanece abierto y se puede arrastrar.
 
 ## Autenticación
 
-The widget reuses Claude Code's existing OAuth session. It reads the access token from
-`%USERPROFILE%\.claude\.credentials.json` (or `$CLAUDE_CONFIG_DIR\.credentials.json` when
-that environment variable is set) and never logs or stores it elsewhere. If you are not
-signed in to Claude Code, the widget shows `--` until you sign in.
+El widget reutiliza la sesión OAuth existente de Claude Code. Lee el token de acceso desde `%USERPROFILE%\.claude\.credentials.json` o, si está definida, desde `$CLAUDE_CONFIG_DIR\.credentials.json`. Nunca registra ni almacena el token en otro lugar. Si no has iniciado sesión en Claude Code, el widget muestra `--` hasta que lo hagas.
 
-Only Claude Code itself renews the OAuth token. If it has expired (e.g. you have not used
-Claude Code in a while), the usage endpoint rejects the request and the widget keeps serving
-the last cached values; the `{stale}` placeholder shows a warning glyph until the token is
-refreshed by running any Claude Code command. The `refresh` action forces a re-fetch but
-cannot renew an expired token.
+Solo Claude Code puede renovar el token OAuth. Si ha caducado (por ejemplo, porque no has usado Claude Code durante un tiempo), el servicio de uso rechaza la solicitud y el widget sigue mostrando los últimos valores almacenados en caché. El marcador `{stale}` muestra un glifo de advertencia hasta que el token se renueve al ejecutar cualquier comando de Claude Code. La acción `refresh` vuelve a consultar los datos, pero no puede renovar un token caducado.
 
 ## Actualización
 
-The popup header has a refresh button that forces an immediate re-fetch, bypassing `cache_ttl`.
-The same action is available as the `refresh` callback for any mouse button. While the menu is
-open, its sections redraw in place when fresh data arrives. A refresh is ignored while a fetch
-is already in flight.
+El encabezado de la ventana emergente incluye un botón para volver a consultar los datos de inmediato, sin tener en cuenta `cache_ttl`.
+La misma acción está disponible mediante el callback `refresh` asociado a cualquier botón del ratón. Mientras el menú está
+abierto, sus secciones se actualizan cuando llegan datos nuevos. Se ignoran las solicitudes de actualización mientras ya hay otra consulta
+en curso.
 
 <a id="per-model-weekly-caps"></a>
 ## Límites semanales por modelo
 
-Some plans give one or more models their own weekly cap on top of the shared 5-hour/7-day
-windows (e.g. a separate Fable limit). When the usage endpoint reports one, the popup gains an
-extra bar for it - titled with the model's name (`Fable Weekly`) - right after the 7-Day
-section, using the same progress bar, reset line and `low`/`medium`/`high` colouring as the
-built-in windows. There is no config option for this: it is read directly from the API response
-and appears or disappears with your plan, so a model added later needs no widget update.
+Algunos planes asignan a uno o más modelos un límite semanal propio, además de los límites compartidos de 5 horas y 7 días (por ejemplo, un límite independiente para Fable). Cuando el servicio de uso informa de uno, el menú muestra una barra adicional para ese modelo, con su nombre (por ejemplo, `Fable Weekly`), justo después de la sección de 7 días. La barra usa el mismo indicador de progreso, la línea de restablecimiento y los colores `low`, `medium` y `high` que las ventanas integradas. No requiere configuración: se lee directamente de la respuesta de la API y aparece según el plan.
 
 <a id="token-history"></a>
 ## Historial de tokens
 
-When `token_history.enabled` is `true`, the popup gains a **Tokens** section with a
-Session / Today / Week / Month / Year toggle, the selected period's total, and an optional
-usage graph. The same totals are available on the bar via the `{*_tokens}` placeholders.
+Cuando `token_history.enabled` es `true`, aparece una sección **Tokens** con un selector de periodo (sesión, hoy, semana, mes o año), el total del periodo seleccionado y, de forma opcional, un gráfico de uso. Los mismos totales están disponibles en la barra mediante los marcadores `{*_tokens}`.
 
-The data comes from Claude Code's own session transcripts (`~/.claude/projects/**/*.jsonl`):
-no API key and no network. Only numeric token counts, timestamps, the model name and the
-session id are read; message content is never touched. The scan is incremental (a file is
-re-parsed only when its size or mtime changes) and runs off the UI thread.
+Los datos se obtienen de las transcripciones locales de Claude Code (`~/.claude/projects/**/*.jsonl`), sin clave de API ni conexión de red. Solo se leen los recuentos numéricos de tokens, las marcas de tiempo, el nombre del modelo y el identificador de sesión; el contenido de los mensajes nunca se consulta. El análisis es incremental: un archivo se vuelve a analizar solo si cambia su tamaño o fecha de modificación, y se ejecuta fuera del hilo de la interfaz.
 
 ```yaml
     token_history:
@@ -181,22 +163,22 @@ re-parsed only when its size or mtime changes) and runs off the UI thread.
       scan_interval: 120        # seconds between transcript scans (30–3600)
 ```
 
-- **enabled:** (default `false`) Turn the Tokens section and `{*_tokens}` placeholders on.
-- **default_period:** (default `today`) Which period is selected when the menu first opens. One of `session`, `today`, `week`, `month`, `year`.
-- **show_graph / show_graph_grid:** (both default `false`) Show a usage graph for the selected period, with an optional grid.
-- **show_models:** (default `false`) Show a per-model token breakdown in the Tokens section, following the selected period. Top 5 models, computed from local transcripts.
-- **week_starts_on:** (default `monday`) First day of the week for the Week total. One of `monday`, `sunday`.
-- **count_cache_read:** (default `true`) Whether cache-read tokens count toward the totals. They dominate for heavy users; set `false` for "new work only".
-- **scan_interval:** (default `120`) Seconds between transcript scans (30–3600).
+- **enabled:** (predeterminado: `false`) Activa la sección Tokens y los marcadores `{*_tokens}`.
+- **default_period:** (predeterminado: `today`) Periodo seleccionado al abrir el menú por primera vez: `session`, `today`, `week`, `month` o `year`.
+- **show_graph / show_graph_grid:** (ambos desactivados de forma predeterminada) Muestran un gráfico del periodo seleccionado, con una cuadrícula opcional.
+- **show_models:** (predeterminado: `false`) Muestra el desglose por modelo del periodo seleccionado. Incluye los cinco modelos principales y se calcula a partir de las transcripciones locales.
+- **week_starts_on:** (predeterminado: `monday`) Primer día de la semana para el total semanal: `monday` o `sunday`.
+- **count_cache_read:** (predeterminado: `true`) Indica si los tokens leídos de la caché se incluyen en los totales. Usa `false` para contar solo el trabajo nuevo.
+- **scan_interval:** (predeterminado: `120`) Segundos entre análisis de transcripciones (30–3600).
 
-> Session is the most recently active session's whole lifetime, so it can span days and may exceed Today.
+> La sesión abarca toda la duración de la sesión más reciente, por lo que puede incluir varios días y superar el total de hoy.
 
 <a id="api-status"></a>
 ## Estado de la API
 
-When `status.enabled` is `true`, the widget can show a coloured dot reflecting the public
-Claude API status (`status.claude.com`, no authentication). Use the `{status}` placeholder on
-the bar, and/or an optional status line in the popup header (`show_in_menu`).
+When `status.enabled` es `true`, el widget can show a coloured dot reflecting el public
+Claude API status (`status.claude.com`, no authentication). Use el `{status}` placeholder on
+the bar, and/or an optional status line in el popup header (`show_in_menu`).
 
 ```yaml
     status:
@@ -206,9 +188,9 @@ the bar, and/or an optional status line in the popup header (`show_in_menu`).
       poll_interval: 300  # seconds between status checks (60–3600)
 ```
 
-- **enabled:** (default `false`) Turn the `{status}`/`{status_text}` placeholders and the menu status line on.
-- **show_in_menu:** (default `true`) Show a dot + description line in the popup header.
-- **icon:** (default `●`) The glyph used for the dot. Its colour comes from the `.status.<level>` class.
+- **enabled:** (default `false`) Turn el `{status}`/`{status_text}` placeholders y el menu status line on.
+- **show_in_menu:** (default `true`) Show a dot + description line in el popup header.
+- **icon:** (predeterminado: `\u25cf`) Glifo que se usa para el punto. El color procede de la clase `.status.<level>`.
 - **poll_interval:** (default `300`) Seconds between status checks (60–3600).
 
 ## Estilos del widget
@@ -268,10 +250,10 @@ the bar, and/or an optional status line in the popup header (`show_in_menu`).
 
 ## Ejemplo de estilos
 
-A full style covering every element, including the optional status, token-history and
-per-model rows. Matches the Windows 11 look the rest of the widgets (e.g. `control_center`)
-use: a translucent dark panel (pair with `menu.blur: true`), white/grey text hierarchy, a blue
-accent, and thin 1px separators between sections instead of boxed cards. Copy/paste and adjust
+A full style covering every element, including el optional status, token-history and
+per-model rows. Matches el Windows 11 look el rest of el widgets (e.g. `control_center`)
+use: a translucent dark panel (pair con `menu.blur: true`), white/grey text hierarchy, a blue
+accent, y thin 1px separators between sections instead of boxed cards. Copy/paste y adjust
 colours to taste.
 
 ```css

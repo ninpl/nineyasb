@@ -283,8 +283,8 @@ class GithubWidget(BaseWidget):
         custom_titles = {
             "Issue": "Issues",
             "PullRequest": "Solicitudes de incorporación",
-            "Release": "Releases",
-            "Discussion": "Discussions",
+            "Release": "Lanzamientos",
+            "Discussion": "Debates",
             "CheckSuite": "Conjuntos de comprobaciones",
         }
         if category_type in custom_titles:
@@ -357,7 +357,7 @@ class GithubWidget(BaseWidget):
         updated_at = notification.get("updated_at", "")
         relative_time = obtener_tiempo_relativo(updated_at)
         if relative_time:
-            repo_description = f"{repo_description} • Updated {relative_time}"
+            repo_description = f"{repo_description} • Actualizado {relative_time}"
 
         if len(repo_description) > self.config.max_field_size:
             repo_description = repo_description[: self.config.max_field_size - 3] + "..."
@@ -453,7 +453,7 @@ class GithubWidget(BaseWidget):
         main_layout.setSpacing(0)
         main_layout.setContentsMargins(0, 0, 0, 0)
 
-        header_label = QLabel("<span style='font-weight:bold'>GitHub</span> Notifications")
+        header_label = QLabel("<span style='font-weight:bold'>GitHub</span> · Notificaciones")
         header_label.setProperty("class", "header")
         main_layout.addWidget(header_label)
 

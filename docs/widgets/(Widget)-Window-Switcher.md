@@ -3,55 +3,57 @@ Cambia rápidamente entre aplicaciones abiertas.
 
 ## Opciones
 
-| Name | Tipo | Predeterminado | Descripción |
+| Nombre | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
-| label | string | `"\uf2d2"` | The icon or text displayed on the status bar. |
-| label_alt | string | `""` | The alternate label. |
-| icon_size | int | `48` | The size of the application icons. |
-| max_visible_apps | int | `5` | The maximum number of apps to show before enabling scrolling. |
-| show_title | boolean | `true` | Whether to display the focused app's title below the icons. |
-| preview | object | [Ver más abajo](#preview) | Defines window previews. |
-| callbacks | object | [Ver más abajo](#callbacks) | Defines widget interaction actions. |
-| popup | object | [Ver más abajo](#popup) | Defines popup styling and positioning. |
+| label | string | `"\uf2d2"` | Icono o texto que se muestra en la barra de estado. |
+| label_alt | string | `""` | Etiqueta alternativa. |
+| icon_size | int | `48` | Tamaño de los iconos de las aplicaciones. |
+| max_visible_apps | int | `5` | Cantidad máxima de aplicaciones que se muestran antes de activar el desplazamiento. |
+| show_title | boolean | `true` | Indica si se muestra el título de la aplicación enfocada debajo de los iconos. |
+| preview | object | [Ver más abajo](#preview) | Define las vistas previas de las ventanas. |
+| callbacks | object | [Ver más abajo](#callbacks) | Define las acciones de interacción del widget. |
+| popup | object | [Ver más abajo](#popup) | Define el estilo y la posición de la ventana emergente. |
 | keybindings | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 <a id="callbacks"></a>
 ### Acciones de retorno
-| Opción | Tipo | Predeterminado | Action |
+| Opción | Tipo | Predeterminado | Acción |
 | --- | --- | --- | --- |
-| on_left | string | `"toggle_window_switcher"` | Toggles the window switcher. |
-| on_middle | string | `"do_nothing"` | Optional action. |
-| on_right | string | `"do_nothing"` | Optional action. |
+| on_left | string | `"toggle_window_switcher"` | Muestra u oculta el selector de ventanas. |
+| on_middle | string | `"do_nothing"` | Acción opcional. |
+| on_right | string | `"do_nothing"` | Acción opcional. |
 
 <a id="preview"></a>
 ### Vista previa
-| Name | Tipo | Predeterminado | Descripción |
+| Nombre | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
 | enabled | boolean | `false` | Show live window previews. |
-| width | int | `240` | Preview width in pixels. Min 100, Max 360 |
+| width | int | `240` | Preview width en píxeles. Min 100, Max 360 |
 
 ### Popup
-Contains the styling parameters for the window switcher interface.
-| Name | Tipo | Predeterminado | Descripción |
+Contains el styling parameters para el window switcher interface.
+| Nombre | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
-| blur | boolean | `true` | Apply blur to the popup background. |
-| round_corners | boolean | `true` | Apply rounded corners to the popup. |
-| round_corners_type | string | `"normal"` | The type of rounded corners (`normal` or `small`). |
+| blur | boolean | `true` | Apply blur to el popup background. |
+| round_corners | boolean | `true` | Apply rounded corners to el popup. |
+| round_corners_type | string | `"normal"` | Tipo de esquinas redondeadas (`normal` o `small`). |
 | border_color | string | `"System"` | Border color. |
-| dark_mode | boolean | `true` | Apply dark mode to the popup. |
+| dark_mode | boolean | `true` | Apply dark mode to el popup. |
 
-## Keyboard Navigation
-When the popup is open, you can use the keyboard to navigate:
-- **Left**: Move to the previous window.
-- **Right**: Move to the next window.
-- **Enter/Space**: Select and switch to the currently focused window.
-- **Delete**: Close the selected window application.
-- **Escape**: Close the window switcher without changing focus.
+<a id="keyboard-navigation"></a>
+## Navegación con teclado
+Cuando el menú emergente esté abierto, puedes usar el teclado para navegar:
+- **Izquierda**: Ir a la ventana anterior.
+- **Derecha**: Ir a la ventana siguiente.
+- **Intro/Espacio**: Seleccionar y cambiar a la ventana enfocada.
+- **Supr**: Cerrar la aplicación de la ventana seleccionada.
+- **Escape**: Cerrar el selector de ventanas sin cambiar el foco.
 
-A keybinding with a modifier, like `alt+w`, works like Alt+Tab: hold `alt` and press `w` to cycle, release `alt` to switch.
+Una combinación con modificador, como `alt+w`, funciona como Alt+Tab: mantén pulsada `alt`, pulsa `w` para recorrer las ventanas y suelta `alt` para cambiar a la seleccionada.
 
-## Usage
-Add the widget configuration to your `config.yaml`:
+<a id="usage"></a>
+## Uso
+Añade la configuración del widget a `config.yaml`:
 
 ```yaml
 widgets:
@@ -72,12 +74,13 @@ widgets:
 ```
 
 > **Nota:**
-> **Layout & Quality Notes:**
-> - **Icon Blurriness:** If you set `icon_size` to a very large value (e.g., `80` or `128`), some application icons might appear blurry or pixelated. This is because many applications do not embed high-resolution icons in their `.exe` files (often maxing out at `64x64`). The widget extracts the absolute highest quality icon natively available, but if the app doesn't provide a large one, the image must be stretched.
-> - **Dynamic Screen Width:** The widget is fully screen-aware. To prevent the popup from bleeding off your monitor when using huge icons or a high `max_visible_apps` limit, the popup will dynamically cap its maximum width to **90% of your screen** and allow you to smoothly scroll through the remaining icons.
+> **Notas sobre la disposición y la calidad:**
+> - **Desenfoque de iconos:** Si asignas un valor muy alto a `icon_size` (por ejemplo, `80` o `128`), algunos iconos pueden verse borrosos o pixelados. Muchas aplicaciones no incluyen iconos de alta resolución en sus archivos `.exe` (a menudo, el máximo es `64x64`). El widget obtiene el icono de mayor calidad disponible; si la aplicación no ofrece uno suficientemente grande, tendrá que ampliarlo.
+> - **Ancho dinámico:** El widget tiene en cuenta el tamaño de la pantalla. Para evitar que el menú se salga del monitor cuando se usan iconos grandes o un valor alto en `max_visible_apps`, limita dinámicamente su ancho máximo al **90 % de la pantalla** y permite desplazarse por los iconos restantes.
 
-## CSS Example
-Because this is a really simple widget, all of the styling classes used by the widget and its components are included in this example below. You can use this as a starting point for styling the window switcher overlay in your `styles.css`.
+<a id="css-example"></a>
+## Ejemplo de CSS
+Como este widget es sencillo, el ejemplo incluye todas las clases de estilo que usan el widget y sus componentes. Puedes utilizarlo como punto de partida para personalizar la superposición del selector de ventanas en `styles.css`.
 
 ```css
 .ventana-switcher-widget {}

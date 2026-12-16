@@ -208,10 +208,11 @@ class WindowControlsWidget(BaseWidget):
         # Create buttons in configured order
         self._buttons: dict[str, QPushButton] = {}
         for btn_name in self.config.buttons:
-            label_text = getattr(self.config.boton_labels, btn_name, btn_name)
+            label_text = getattr(self.config.button_labels, btn_name, btn_name)
             btn = QPushButton(label_text)
             btn.setProperty("class", f"btn {btn_name}")
-            set_tooltip(btn, btn_name.capitalize())
+            etiquetas = {"close": "Cerrar", "minimize": "Minimizar", "maximize": "Maximizar", "restore": "Restaurar"}
+            set_tooltip(btn, etiquetas.get(btn_name, btn_name.capitalize()))
             btn.clicked.connect(self._make_button_handler(btn_name))
             self._widget_container_layout.addWidget(btn)
             self._buttons[btn_name] = btn
@@ -275,13 +276,13 @@ class WindowControlsWidget(BaseWidget):
         btn = self._buttons.get("maximize")
         if btn:
             if maximized:
-                btn.setText(self.config.boton_labels.restore)
+                btn.setText(self.config.button_labels.restore)
                 btn.setProperty("class", "btn restore")
-                set_tooltip(btn, "Restore")
+                set_tooltip(btn, "Restaurar")
             else:
-                btn.setText(self.config.boton_labels.maximize)
+                btn.setText(self.config.button_labels.maximize)
                 btn.setProperty("class", "btn maximize")
-                set_tooltip(btn, "Maximize")
+                set_tooltip(btn, "Maximizar")
             actualizar_estilo_widget(btn)
 
     def _on_poll_result(self, result: _ForegroundPollResult) -> None:

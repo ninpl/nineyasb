@@ -25,7 +25,7 @@ class MenuLabelsConfig(CustomBaseModel):
     sleep: str = "Sleep"
     system: str = "System Settings"
     about: str = "About This PC"
-    task_manager: str = "Task Manager"
+    task_manager: str = "Administrador de tareas"
 
 
 class CallbacksHomeConfig(CallbacksConfig):

@@ -38,7 +38,7 @@ class PowerMenuCallbacksConfig(CallbacksConfig):
 
 
 class PowerMenuConfig(CustomBaseModel):
-    label: str = "power"
+    label: str = "energía"
     uptime: bool = True
     show_user: bool = False
     blur: bool = False
