@@ -1,27 +1,28 @@
-# Open-Meteo Weather Widget Options
+# Opciones del widget: Open-Meteo Weather
 
 Displays your local weather, temperature, and wind speed. It features a built-in search to easily find your location and opens an interactive weather card popup showing a 7-day forecast, UV index, rain probability, and humidity.
 
-| Option             | Type    | Default                                                                            | Description                                                                                     |
+| Opción | Tipo | Predeterminado | Descripción |
 | ------------------ | ------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `label`            | string  | `'{icon}'`                                                                         | The format string for the weather label. You can use placeholders like `{temp}`, `{icon}`, etc. |
 | `label_alt`        | string  | `'{temp}'`                                                                         | The alternative format string for the weather label.                                            |
-| `class_name`       | string  | `""`                                                                               | Additional CSS class name for the widget.                                                       |
+| `class_name`       | string  | `""`                                                                               | Clase CSS adicional del widget.                                                       |
 | `tooltip`          | boolean | `true`                                                                             | Whether to show a tooltip with the min and max temperatures.                                    |
 | `update_interval`  | integer | `3600`                                                                             | The interval in seconds to update the weather data. Must be between 60 and 36000000.            |
 | `hide_decimal`     | boolean | `false`                                                                            | Whether to hide the decimal part of the temperature.                                            |
 | `units`            | string  | `'metric'`                                                                         | The units for the weather data. Can be `'metric'` or `'imperial'`.                              |
 | `forecast_days`    | integer | `7`                                                                                | Number of days to fetch and display in the forecast popup. Must be between 1 and 14.            |
-| `icons`            | dict    | [See below](#icons)                                                        | A dictionary of icons for different weather conditions.                                         |
-| `keybindings`      | list    | `[]`                                                                               | Optional hotkeys. See [Keybindings](./Keybindings).                                             |
-| `callbacks`        | dict    | [See below](#callbacks) | Callbacks for mouse events on the weather widget.                                               |
-| `weather_card`     | dict    | [See below](#advanced-configuration)                                               | Configuration for the weather card popup display.                                               |
+| `icons`            | dict    | [Ver más abajo](#icons)                                                        | A dictionary of icons for different weather conditions.                                         |
+| `keybindings`      | list    | `[]`                                                                               | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                             |
+| `callbacks`        | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the weather widget.                                               |
+| `weather_card`     | dict    | [Ver más abajo](#advanced-configuration)                                               | Configuration for the weather card popup display.                                               |
 
-> **Note**: This widget uses the free [Open-Meteo API](https://open-meteo.com/) - **no API key required**. Location is set through the built-in geocoding search when you first open the weather card.
+> **Nota:** This widget uses the free [Open-Meteo API](https://open-meteo.com/) - **no API key required**. Location is set through the built-in geocoding search when you first open the weather card.
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -30,15 +31,16 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_card` - Open or close the weather card.
-- `update_label` - Refresh the label now.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `update_label`: actualiza la etiqueta ahora.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Label Placeholders
+<a id="label-placeholders"></a>
+## Marcadores de etiquetas
 
 | Placeholder                   | Description                                                       |
 | ----------------------------- | ----------------------------------------------------------------- |
@@ -101,7 +103,7 @@ The file names must match the following icon keys (with `.png` or `.svg` extensi
 
 For example, `sunnyDay.png` or `sunnyDay.svg` in that folder will override the default icon for clear skies.
 
-> **Note**: Custom icons are cached in memory. If you add or change your custom icon files, you will need to **restart YASB** for the changes to take effect.
+> **Nota:** Custom icons are cached in memory. If you add or change your custom icon files, you will need to **restart YASB** for the changes to take effect.
 
 ## Minimal Configuration
 
@@ -191,11 +193,12 @@ open_meteo:
         scale_with_chance: true
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the weather label. See [Label Placeholders](#label-placeholders) for available placeholders.
 - **label_alt:** The alternative format string for the weather label. Toggled via `toggle_label` callback.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **update_interval:** The interval in seconds to update the weather data. Must be between 60 and 36000000.
 - **hide_decimal:** Whether to hide the decimal part of the temperature.
 - **tooltip:** Whether to show a tooltip with the min/max temperatures and precipitation info.
@@ -238,7 +241,7 @@ open_meteo:
     - **rain_effect_intensity:** Intensity of the rain animation. (0.01 - 10.0, Default: 1.0)
     - **snow_effect_intensity:** Intensity of the snow animation. (0.01 - 10.0, Default: 1.0)
     - **scale_with_chance:** Whether to scale the animation intensity with the chance of rain/snow.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
 ## Location Setup
@@ -263,7 +266,7 @@ The weather card shows:
 - **Hourly chart** (if `show_hourly_forecast` is enabled): Temperature curve, rain/snow toggle, weather icons, wind speed
 - Clicking a day in the forecast row switches the hourly chart to that day's data
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 .open-meteo-widget {}
@@ -460,5 +463,5 @@ The weather card shows:
 }
 ```
 
-## Preview of the Widget
-![Open Meteo YASB Widget](assets/28a7c57d-7641-41dc-80f8-6fb0147aea62.png)
+## Vista previa del widget
+![Open Meteo YASB Widget](../assets/28a7c57d-7641-41dc-80f8-6fb0147aea62.png)

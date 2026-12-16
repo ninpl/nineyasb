@@ -1,11 +1,10 @@
-# Pomodoro Timer Widget
-This widget implements a Pomodoro timer, which is a time management method that uses a timer to break work into intervals, traditionally 25 minutes in length, separated by short breaks. The Pomodoro Technique is designed to improve focus and productivity.
+# Widget: Temporizador PomodoroThis widget implements a Pomodoro timer, which is a time management method that uses a timer to break work into intervals, traditionally 25 minutes in length, separated by short breaks. The Pomodoro Technique is designed to improve focus and productivity.
 
-| Option     | Type   | Default | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|
 | `label`   | string | `\uf252 {remaining}` | The label format for displaying timer information. |
 | `label_alt`   | string | `{session}/{total_sessions} - {remaining}` | Alternative label format that can be toggled. |
-| `class_name`      | string  | `""` | Additional CSS class name for the widget. |
+| `class_name`      | string  | `""` | Clase CSS adicional del widget. |
 | `work_duration` | integer | `25` | The duration of work sessions in minutes. |
 | `break_duration` | integer | `5` | The duration of regular breaks in minutes. |
 | `long_break_duration` | integer | `15` | The duration of long breaks in minutes. |
@@ -16,15 +15,15 @@ This widget implements a Pomodoro timer, which is a time management method that 
 | `show_notification` | boolean | `true` | Show Windows notification when a timer finishes. |
 | `session_target` | integer | `0` | Target number of sessions (0 means unlimited). |
 | `hide_on_break` | boolean | `false` | Hide the widget during break sessions. |
-| `icons` | dict | [See below](#icons-options) | Icons used for different timer states. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks` | dict | [See below](#available-callbacks) | Configure widget interaction callbacks. |
-| `menu` | dict | [See below](#menu-options) | Configure the appearance and behavior of the timer menu. |
-| `progress_bar`       | dict    | [See below](#progress-bar-options) | Progress bar settings.    |
+| `icons` | dict | [Ver más abajo](#icons-options) | Icons used for different timer states. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Configure widget interaction callbacks. |
+| `menu` | dict | [Ver más abajo](#menu-options) | Configure the appearance and behavior of the timer menu. |
+| `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -33,9 +32,10 @@ icons:
   paused: "\uf254"
 ```
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -54,9 +54,10 @@ menu:
   circle_size: 160
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -71,7 +72,8 @@ progress_bar:
   animation: true
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 pomodoro:
@@ -113,7 +115,8 @@ pomodoro:
       on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: Format for displaying timer information. Available variables: `{remaining}`, `{elapsed}`, `{session}`, `{total_sessions}`, `{status}`, `{icon}`.
   - `{remaining}` - Time left in the current phase (work or break), counting down. Example: `24:15`
@@ -123,7 +126,7 @@ pomodoro:
   - `{status}` - Current timer state: `Work`, `Break`, or `Paused`.
   - `{icon}` - Icon for the current state, as configured in the `icons` option.
 - **label_alt**: Alternative label format that can be toggled with right-click (or configured callback). Supports the same variables as `label`.
-- **class_name**: Additional CSS class name for the widget. This allows for custom styling.
+- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
 - **work_duration**: The duration of work sessions in minutes (minimum 1).
 - **break_duration**: The duration of regular breaks in minutes (minimum 1).
 - **long_break_duration**: The duration of long breaks in minutes (minimum 1).
@@ -138,7 +141,7 @@ pomodoro:
     - **work**: Icon for work sessions.
     - **break**: Icon for break sessions.
     - **paused**: Icon for paused timer.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
 - **menu**: Configure the appearance and behavior of the timer menu including the circular progress indicator.
     - **blur:** Whether to enable blur effect.
@@ -165,9 +168,9 @@ pomodoro:
   - **background_color**: The background color of the progress bar.
   - **animation**: Whether to enable smooth change of the progress bar value.
 
-## Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+## Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -176,7 +179,7 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - **toggle_timer**: Start or pause the timer.
 - **reset_timer**: Reset the current timer.
@@ -184,8 +187,7 @@ Available actions:
 - **toggle_menu**: Show the timer management menu.
 
 
-## Available Style
-
+## Estilos disponibles
 ```css
 .pomodoro-widget {} /*Style for widget.*/
 .pomodoro-widget.your_class {} /* If you are using class_name option */
@@ -211,11 +213,10 @@ Available actions:
 .pomodoro-menu .boton:pressed {} /*Style for button pressed effect.*/
 
 /* Pomodoro progress bar styles if enabled */
-.pomodoro-widget .progress-container {} 
+.pomodoro-widget .progress-container {}
 ```
 
-## Example CSS
-
+## Ejemplo de CSS
 ```css
 .pomodoro-widget {
     padding: 0 6px 0 6px;
@@ -281,5 +282,5 @@ Available actions:
 }
 ```
 
-## Preview of the Widget
-![Pomodoro YASB Widget](assets/864209753-d1e2f3a4-b5c6-7890-1234-5678defabc90.png)
+## Vista previa del widget
+![Pomodoro YASB Widget](../assets/864209753-d1e2f3a4-b5c6-7890-1234-5678defabc90.png)

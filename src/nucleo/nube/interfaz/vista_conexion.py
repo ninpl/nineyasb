@@ -53,11 +53,11 @@ class ConnectView(QWidget):
         root.addWidget(logo)
         root.addSpacing(18)
 
-        title = BloqueTexto("YASB Cloud", variant="title")
+        title = BloqueTexto('NineYASB Cloud', variant="title")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         root.addWidget(title)
 
-        self._subtitle = BloqueTexto("Your bar setup, on every PC.", variant="body-secondary")
+        self._subtitle = BloqueTexto('Tu configuración de la barra, en todos tus equipos.', variant="body-secondary")
         self._subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._subtitle.setWordWrap(True)
         root.addWidget(self._subtitle)
@@ -67,7 +67,7 @@ class ConnectView(QWidget):
         idle = QVBoxLayout(self._idle)
         idle.setContentsMargins(0, 0, 0, 0)
         idle.setSpacing(0)
-        self._connect_btn = Boton("Sign in", variant="accent")
+        self._connect_btn = Boton('Iniciar sesión', variant="accent")
         self._connect_btn.setFixedHeight(34)
         self._connect_btn.setMinimumWidth(200)
         self._connect_btn.clicked.connect(self.connect_requested.emit)
@@ -94,16 +94,16 @@ class ConnectView(QWidget):
         status_row.setSpacing(8)
         status_row.setAlignment(Qt.AlignmentFlag.AlignCenter)
         status_row.addWidget(CargadorCircular(size=16, color=t["accent_fill_default"], parent=self._waiting))
-        self._status = BloqueTexto("Waiting for approval...", variant="body-secondary")
+        self._status = BloqueTexto('Esperando la aprobación…', variant="body-secondary")
         status_row.addWidget(self._status)
         waiting.addLayout(status_row)
         waiting.addSpacing(6)
 
-        reopen = Enlace("Open the browser again", parent=self._waiting)
+        reopen = Enlace('Volver a abrir el navegador', parent=self._waiting)
         reopen.clicked.connect(self.reopen_requested.emit)
         waiting.addWidget(reopen, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        cancel = Boton("Cancel", variant="default")
+        cancel = Boton('Cancelar', variant="default")
         cancel.setFixedHeight(30)
         cancel.clicked.connect(self.cancel_requested.emit)
         waiting.addWidget(cancel, alignment=Qt.AlignmentFlag.AlignCenter)
@@ -131,24 +131,24 @@ class ConnectView(QWidget):
         self._idle.show()
         self._terms.show()
         self._connect_btn.setEnabled(True)
-        self._connect_btn.setText("Sign in")
-        self._subtitle.setText("Your bar setup, on every PC.")
+        self._connect_btn.setText('Iniciar sesión')
+        self._subtitle.setText('Tu configuración de la barra, en todos tus equipos.')
 
     def show_connecting(self) -> None:
         self._connect_btn.setEnabled(False)
-        self._connect_btn.setText("Opening browser...")
+        self._connect_btn.setText('Abriendo el navegador…')
 
     def show_waiting(self, user_code: str) -> None:
         self._idle.hide()
         self._terms.hide()
         self._code.setText(user_code)
-        self._status.setText("Waiting for approval...")
-        self._subtitle.setText("Approve this device in the browser window that just opened.")
+        self._status.setText('Esperando la aprobación…')
+        self._subtitle.setText('Aprueba este dispositivo en la ventana del navegador que se acaba de abrir.')
         self._waiting.show()
 
     def set_status(self, message: str) -> None:
         self._status.setText(message)
 
-    def show_error(self, message: str, title: str = "Could Not Sign In") -> None:
+    def show_error(self, message: str, title: str = 'No se pudo iniciar sesión') -> None:
         self.show_idle()
         DialogoContenido(parent=self.window() or self, title=title, content=message, close_button_text="OK").show_dialog()

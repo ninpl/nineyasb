@@ -1,20 +1,19 @@
-# Recycle Bin Widget
-Recycle Bin widget is simple widget that shows the status of the recycle bin. It displays the number of items in the recycle bin and the total size of the items. The widget can be customized to show different icons and colors based on the status of the recycle bin.
+# Widget: Papelera de reciclajeRecycle Bin widget is simple widget that shows the status of the recycle bin. It displays the number of items in the recycle bin and the total size of the items. The widget can be customized to show different icons and colors based on the status of the recycle bin.
 
-| Option     | Type   | Default | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|
 | `label`   | string | `{icon} {items_count} {items_size}` | Format for displaying recycle bin information. Available variables: `{icon}`, `{items_count}`, `{items_size}`. |
 | `label_alt`   | string | `{icon} {items_count} {items_size}` | Alternative label format that can be toggled with left-click (or configured callback). |
-| `class_name`      | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
-| `icons` | dict | [See below](#icons-options) | Customize icons used for different recycle bin states. |
+| `class_name`      | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
+| `icons` | dict | [Ver más abajo](#icons-options) | Customize icons used for different recycle bin states. |
 | `tooltip`  | boolean  | `True`        | Whether to show the tooltip on hover. |
 | `show_confirmation` | boolean | `False` | Show Windows confirmation dialog before emptying. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks` | dict | [See below](#available-callbacks) | Configure widget interaction callbacks. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Configure widget interaction callbacks. |
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -22,7 +21,8 @@ icons:
   bin_filled: "\udb82\ude79"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   bin:
@@ -40,22 +40,23 @@ icons:
       show_confirmation: true
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: Format for displaying recycle bin information. Available variables: `{icon}`, `{items_count}`, `{items_size}`.
 - **label_alt**: Alternative label format that can be toggled with left-click (or configured callback).
-- **class_name**: Additional CSS class name for the widget. This allows for custom styling.
+- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
 - **icons**: Customize icons used for different recycle bin states. The default icons are:
   - **bin_empty**: Icon when the recycle bin is empty.
   - **bin_filled**: Icon when the recycle bin has items.
 - **tooltip**: Whether to show the tooltip on hover.
 - **show_confirmation**: Show Windows confirmation dialog before emptying.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
 
-## Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+## Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -64,15 +65,14 @@ callbacks:
   on_right: "open_bin"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - **toggle_label**: Toggle between main and alternative label format.
 - **empty_bin**: Empty the recycle bin.
 - **open_bin**: Open the recycle bin.
 
 
-## Available Style
-
+## Estilos disponibles
 ```css
 .recycle-bin-widget {} /*Style for widget.*/
 .recycle-bin-widget.your_class {} /* If you are using class_name option */

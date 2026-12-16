@@ -1,20 +1,22 @@
+<a id="menu-configuration-layout_menu"></a>
 # Komorebi Layout
 
 Shows the active window arrangement layout in Komorebi (like BSP, columns, rows, or floating). You can click to cycle layouts, toggle monocle or floating states, or open a menu to select a layout with descriptive icons.
 
-| Option          | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `hide_if_offline` | boolean | `false`                                                                 | Whether to hide the widget if offline.                                      |
 | `label`         | string  | `"{icon}"`                                                              | The label format string for the widget.                                     |
-| `layouts`       | list    | [See below](#layouts) | The list of layouts available for the widget.                              |
-| `layout_icons`  | dict    | [See below](#layout-icons-options) | The icons for each layout.                                                 |
-| `layout_menu`   | dict    | [See below](#menu-configuration-layout_menu) | Popup menu for layout selection.                                            |
-| `keybindings`   | list    | `[]`                                                                    | Optional hotkeys. See [Keybindings](./Keybindings).                         |
-| `callbacks`     | dict    | [See below](#callbacks) | Callbacks for mouse events on the widget.                                   |
+| `layouts`       | list    | [Ver más abajo](#layouts) | The list of layouts available for the widget.                              |
+| `layout_icons`  | dict    | [Ver más abajo](#layout-icons-options) | The icons for each layout.                                                 |
+| `layout_menu`   | dict    | [Ver más abajo](#menu-configuration-layout_menu) | Popup menu for layout selection.                                            |
+| `keybindings`   | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
+| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                                   |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -23,7 +25,7 @@ callbacks:
   on_right: "prev_layout"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `next_layout` - Switch to the next layout.
 - `prev_layout` - Switch to the previous layout.
@@ -38,8 +40,8 @@ Available actions:
 - `toggle_maximize` - Toggle maximize for the focused window.
 - `toggle_pause` - Pause or resume tiling.
 - `toggle_layout_menu` - Open or close the layout menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Layouts
 
@@ -65,7 +67,7 @@ layouts:
 
 ## Layout Icons Options
 
-The `layout_icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `layout_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 layout_icons:
@@ -85,11 +87,11 @@ layout_icons:
   tiling: "[T]"
 ```
 
-## Menu Configuration (`layout_menu`)
+## Configuración del menúuration (`layout_menu`)
 
 The `layout_menu` option allows you to configure the popup menu for layout selection. It accepts the following keys:
 
-| Option              | Type     | Default      | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|----------|--------------|-----------------------------------------------------------------------------|
 | `blur`              | boolean  | `true`       | Enables a blur effect in the menu popup.                                    |
 | `round_corners`     | boolean  | `true`       | If `true`, the menu has rounded corners.                                    |
@@ -101,7 +103,8 @@ The `layout_menu` option allows you to configure the popup menu for layout selec
 | `offset_left`       | integer  | `0`          | Horizontal offset for fine positioning of the menu.                         |
 | `show_layout_icons` | boolean  | `true`       | Whether to show icons for each layout in the menu.                          |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 komorebi_active_layout:
@@ -141,13 +144,14 @@ komorebi_active_layout:
       show_layout_icons: true
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **hide_if_offline**: Whether to hide the widget if offline.
 - **label**: The label format string for the widget.
 - **layouts**: The list of layouts available for the widget.
 - **layout_icons**: The icons for each layout.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **layout_menu**: A dictionary specifying the menu settings for the widget. It contains the following keys:
   - **blur**: Enable blur effect for the menu.
@@ -160,14 +164,14 @@ komorebi_active_layout:
   - **offset_left**: Set the offset from the left of the screen.
   - **show_layout_icons**: Whether to show icons for each layout in the menu.
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .komorebi-active-layout {}
 .komorebi-active-layout .widget-container {}
 .komorebi-active-layout .label {}
 ```
 
-## Example Style for Menu
+## Ejemplo de estilos for Menu
 ```css
 .komorebi-layout-menu {
     background-color:rgba(17, 17, 27, 0.4)
@@ -175,7 +179,7 @@ komorebi_active_layout:
 .komorebi-layout-menu .menu-item {
     padding: 8px 16px;
     font-size: 12px;
-    color: #cdd6f4; 
+    color: #cdd6f4;
     font-weight: 600;
 }
 .komorebi-layout-menu .menu-item-icon {
@@ -186,11 +190,11 @@ komorebi_active_layout:
     font-family: 'Segoe UI';
     padding-left:4px;
     font-size: 12px;
-} 
+}
 .komorebi-layout-menu .menu-item:hover {
     background-color:rgba(128, 130, 158, 0.15);
     color: #fff;
-} 
+}
 .komorebi-layout-menu .separator {
     max-height: 1px;
     background-color: rgba(255, 255, 255, 0.15);

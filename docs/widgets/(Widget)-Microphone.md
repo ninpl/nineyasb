@@ -1,26 +1,27 @@
-# Microphone Widget Configuration
+# Configuración del widget: Microphone
 
 Shows your microphone volume and mute status. You can adjust the recording level by scrolling your mouse wheel, click to mute/unmute, and click to open a popup where you can choose input devices and adjust levels.
 
-| Option            | Type    | Default                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `'{icon}'`                        | The format string for the microphone widget. Displays icon or level. |
 | `label_alt`       | string  | `'{icon} {level}%'`       | The alternative format string for the microphone widget. Displays icon or level. |
-| `class_name`      | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`      | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `mute_text` | string  | `'mute'` | Text used by `{level}` to indicate muted volume |
 | `tooltip`  | boolean  | `true`        | Whether to show the tooltip on hover. |
 | `scroll_step`     | int     | `2`                  | The step size for volume adjustment when scrolling. The value is in percentage points (1-100). |
 | `invert_wheel`     | boolean     | `false`                  | Whether to invert wheel scroll direction (useful on laptop trackpads) |
 | `icons`       | dict    | `{'normal': '\uf130', 'muted': '\uf131'}` | Icons for microphone widget |
-| `callbacks`       | dict    | [See below](#callbacks) | Callbacks for mouse events on the microphone widget. |
-| `keybindings`     | list    | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `mic_menu` | dict | [See below](#mic-menu-options) | Menu settings for the widget. |
-| `progress_bar`       | dict    | [See below](#progress-bar-options) | Progress bar settings.    |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the microphone widget. |
+| `keybindings`     | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `mic_menu` | dict | [Ver más abajo](#mic-menu-options) | Menu settings for the widget. |
+| `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -29,17 +30,17 @@ callbacks:
   on_right: "toggle_mute"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_mute` - Mute or unmute the microphone.
 - `toggle_mic_menu` - Open or close the microphone menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Mic Menu Options
 
-The `mic_menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `mic_menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 mic_menu:
@@ -53,9 +54,10 @@ mic_menu:
   offset_left: 0
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -70,7 +72,8 @@ progress_bar:
   animation: true
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 microphone:
@@ -95,17 +98,18 @@ microphone:
       on_right: "toggle_mute"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the microphone widget. Displays the microphone icon or level.
 - **label_alt:** The alternative format string for the microphone widget. Displays the microphone icon or level.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **tooltip:** Whether to show the tooltip on hover.
 - **mute_text:** Text used by `{level}` to indicate muted volume.
 - **scroll_step:** The step size for volume adjustment when scrolling. The value is in percentage points (1-100).
 - **invert_wheel:** Whether to invert wheel scroll direction (useful on laptop trackpads).
 - **icons:** A dictionary specifying the icons for the microphone widget. The keys are `normal` and `muted`, and the values are the unicode characters for the icons.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **mic_menu:** A dictionary specifying the menu settings for the widget. It contains the following keys:
   - **blur:** Enable blur effect for the menu.
@@ -127,8 +131,7 @@ microphone:
   - **background_color**: The background color of the progress bar.
   - **animation**: Whether to enable smooth change of the progress bar value.
 
-## Available Styles
-```css
+## Estilos disponibles```css
 .microphone-widget {}
 .microphone-widget.your_class {} /* If you are using class_name option */
 .microphone-widget .widget-container {}
@@ -140,7 +143,7 @@ microphone:
 .microphone-widget .label.no-device {} /* Applied when no microphone device is connected */
 .microphone-widget .icon.no-device {} /* Applied when no microphone device is connected */
 /* Microphone progress bar styles if enabled */
-.microphone-widget .progress-container {} 
+.microphone-widget .progress-container {}
 /* Microphone menu styles */
 .microphone-widget .microphone-menu {}
 /* System microphone volume */
@@ -153,14 +156,14 @@ microphone:
 .microphone-menu .microphone-container .device:hover {}
 ```
 
-## Example Styles
+## Ejemplo de estiloss
 ```css
 .microphone-widget .icon {
     color: #ff6b6b;
     margin: 0 2px 0 0;
 }
 .microphone-menu {
-    background-color: rgba(17, 17, 27, 0.4); 
+    background-color: rgba(17, 17, 27, 0.4);
     min-width: 300px;
 }
 /* System microphone volume */

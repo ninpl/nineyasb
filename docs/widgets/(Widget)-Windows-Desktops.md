@@ -1,18 +1,18 @@
-# Windows Desktops Widget
-
+# Widget: Escritorios de Windows
 Displays your Windows virtual desktops in the status bar so you can switch between them. You can click to change desktops, see custom indicators for the active desktop and for desktops that still have windows open, and show names or numbers for each desktop.
 
-| Option                     | Type    | Default                  | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
 | `label_workspace_btn`    | string  | `'{index}'`              | The format string for workspace buttons.                                    |
 | `label_workspace_active_btn` | string | `'{index}'`              | The format string for the active workspace button.                          |
 | `label_workspace_populated_btn` | string | `None`               | The format string for buttons of desktops that have windows open. |
 | `enable_scroll_switching` | boolean | `false`                 | Switch desktops with the mouse wheel over the widget.                       |
 | `reverse_scroll_direction` | boolean | `false`                | Reverse the mouse wheel direction for switching desktops.                   |
-| `keybindings`            | list    | `[]`                     | Optional hotkeys. See [Keybindings](./Keybindings).                         |
-| `callbacks`             | dict    | [See below](#available-callbacks) | Callbacks for mouse events on workspace buttons. |
+| `keybindings`            | list    | `[]`                     | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
+| `callbacks`             | dict    | [Ver más abajo](#available-callbacks) | Callbacks for mouse events on workspace buttons. |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 windows_workspaces:
@@ -26,18 +26,19 @@ windows_workspaces:
       on_right: "toggle_context_menu"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label_workspace_btn:** The format string for workspace buttons, can be icon, {index} or {name}.
 - **label_workspace_active_btn:** The format string for the active workspace button, can be icon, {index} or {name}.
 - **label_workspace_populated_btn:** The format string for buttons of desktops that are not active but have at least one window open, can be icon, {index} or {name}. If not set, `label_workspace_btn` is used. A window counts when it appears in Alt+Tab, windows pinned to all desktops are ignored.
 - **enable_scroll_switching:** Scroll down over the widget for the next desktop and up for the previous one. Going past the last desktop wraps around to the first.
 - **reverse_scroll_direction:** Swap the scroll directions, so scrolling up goes to the next desktop.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings) and the [example below](#keybindings-example).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md) and the [example below](#keybindings-example).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
 
-### Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+### Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -46,7 +47,7 @@ callbacks:
   on_right: "toggle_context_menu"
 ```
 
-Available actions:
+Acciones disponibles:
 
 | Callback               | Description                                                              |
 |------------------------|--------------------------------------------------------------------------|
@@ -90,7 +91,7 @@ windows_workspaces:
 
 Avoid combinations of `win` with a number key: Windows already uses them for taskbar apps, so those hotkeys fail to register.
 
-## Style
+## Estilos
 ```css
 .windows-desktops {} /*Style for widget.*/
 .windows-desktops .widget-container {} /*Style for widget container.*/
@@ -118,7 +119,7 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
 .windows-desktops-popup .boton.cancel {} /*Style for rename dialog cancel button.*/
 ```
 
-### Example
+### Ejemplo
 ```css
 .windows-desktops {
     padding: 0 4px 0 14px;
@@ -133,11 +134,11 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
     border: none;
     font-size: 14px;
     margin: 0 3px;
-    padding: 0 
+    padding: 0
 }
 .windows-desktops .ws-btn.active {
     color: #89b4fa;
-} 
+}
 .windows-desktops .ws-btn.populated {
     color: #cdd6f4;
 }
@@ -224,5 +225,5 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
 }
 ```
 
-> [!NOTE]  
+> [!NOTE]
 > You can use `button-x` to style each button separately. Where x is the index of the button. Index starts from 1.

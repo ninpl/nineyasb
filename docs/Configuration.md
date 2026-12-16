@@ -1,19 +1,26 @@
-# Config file
+<a id="komorebi-menu-bandeja"></a>
+<a id="desenfoque-informacion-emergente"></a>
+<a id="glazewm-menu-bandeja"></a>
+<a id="distribucion"></a>
+<a id="informacion-emergente"></a>
+<a id="estilo-de-barra"></a>
+<a id="alineacion"></a>
+# Archivo de configuración
 
-The configuration uses the YAML file format and is named `config` or `config.yaml`.
-Valid directories for this file are `C:/Users/{username}/.config/yasb/` or ENV variable `YASB_CONFIG_HOME` if set.
-All valid options for the widgets are listed on the widgets page.
+La configuración usa el formato YAML y se guarda como `config` o `config.yaml`.
+La ruta predeterminada es `C:/Users/{username}/.config/yasb/`. Si defines `YASB_CONFIG_HOME`, se usará esa carpeta.
+Las opciones disponibles para cada widget se describen en su [documentación](../README.md#widgets).
 
-## Environment Variables Support
+## Variables de entorno
 
-YASB supports loading environment variables from a `.env` file.  
-This allows you to securely store sensitive information (such as API keys or tokens) outside of your main `config.yaml`.
+YASB puede cargar variables de entorno desde un archivo `.env`.
+Así puedes guardar información sensible, como claves API o tokens, fuera de `config.yaml`.
 
-- The `.env` file should be placed in your config directory:  
-  `C:/Users/{username}/.config/yasb/.env`  
-  or in the directory specified by the `YASB_CONFIG_HOME` environment variable.
-- Variables defined in `.env` can be referenced in your `config.yaml` by setting the value to `env` (for example, `api_key: env` or `api_key: "$env:YASB_WEATHER_API_KEY"`).
-- The `.env` file is loaded automatically on startup.
+- Guarda `.env` en la carpeta de configuración:
+  `C:/Users/{username}/.config/yasb/.env`
+  o en la ruta indicada por la variable `YASB_CONFIG_HOME`.
+- Puedes referenciar las variables de `.env` desde `config.yaml` usando `env`, por ejemplo `api_key: env` o `api_key: "$env:YASB_WEATHER_API_KEY"`.
+- El archivo `.env` se carga automáticamente al iniciar.
 
 **Example `.env` file:**
 ```
@@ -25,60 +32,60 @@ QT_SCREEN_SCALE_FACTORS="1.25;1"
 QT_SCALE_FACTOR_ROUNDING_POLICY="PassThrough"
 ```
 
-## YASB Font Engine
-YASB supports different font engines to improve text rendering quality.
-You can set the font engine by defining the `YASB_FONT_ENGINE` environment variable in your `.env` file or in OS environment variables.
-Valid options are:
-- `native`: Uses the DirectWrite font rendering engine.
-- `gdi`: Uses the GDI font rendering engine.
-- `freetype`: Uses the FreeType font rendering engine.
+## Motor de fuentes de YASB
+YASB admite varios motores de fuentes para mejorar la representación del texto.
+Selecciona el motor con la variable `YASB_FONT_ENGINE`, ya sea en `.env` o en las variables de entorno de Windows.
+Los valores admitidos son:
+- `native`: Usa el motor de representación DirectWrite.
+- `gdi`: Usa el motor de representación GDI.
+- `freetype`: Usa el motor de representación FreeType.
 
-> **Note:**
-> The default font engine is GDI, changing the font engine may cause different font rendering quality. You can experiment with different engines to see which one works best for you. Font names can be different between engines, example: gdi `"font-family: 'JetBrainsMono NFP';"` may need to be changed to `"font-family: 'JetBrainsMono Nerd Font Propo'"` for DirectWrite.
+> **Nota:**
+> El motor predeterminado es GDI. Otros motores pueden representar las fuentes de forma distinta. Por ejemplo, con DirectWrite quizá debas cambiar `font-family: 'JetBrainsMono NFP';` por `font-family: 'JetBrainsMono Nerd Font Propo';`.
 
 
-## Status Bar Root Configuration
-| Option            | Type    | Default       | Description |
+## Opciones globales
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `watch_stylesheet`         | boolean | `true`        | Reload bar when style is changed. |
-| `watch_config`         | boolean    | `true`        | Reload bar when config is changed. |
-| `debug`      | boolean  | `false`   | Enable debug mode to see more logs |
-| `update_check`      | boolean  | `true`   | Enable automatic update check. This works only if the application is installed. |
-| `show_systray`      | boolean  | `true`   | Show or hide the YASB system tray icon. |
-| `system_colors`     | boolean  | `false`  | Enable automatic generation of CSS variables from Windows theme colors. |
-| `tooltip`           | object   | [See below](#tooltip-configuration) | Global tooltip configuration. |
-| `komorebi`      | object  | [See below](#komorebi-settings-for-tray-menu)   | Komorebi configuration for tray menu. |
-| `glazewm`      | object  | [See below](#glazewm-settings-for-tray-menu)   | Glazewm configuration for tray menu. |
+| `watch_stylesheet`         | boolean | `true`        | Recarga la barra cuando cambian los estilos. |
+| `watch_config`         | boolean    | `true`        | Recarga la barra cuando cambia la configuración. |
+| `debug`      | boolean  | `false`   | Activa el modo de depuración y amplía los registros. |
+| `update_check`      | boolean  | `true`   | Activa la búsqueda automática de actualizaciones. Solo funciona en una instalación. |
+| `show_systray`      | boolean  | `true`   | Muestra u oculta el icono de YASB en la bandeja del sistema. |
+| `system_colors`     | boolean  | `false`  | Genera automáticamente variables CSS a partir de los colores del tema de Windows. |
+| `tooltip`           | object   | [Ver más abajo](#informacion-emergente) | Configuración global de la información emergente. |
+| `komorebi`      | object  | [Ver más abajo](#komorebi-menu-bandeja)   | Opciones de Komorebi para el menú de la bandeja. |
+| `glazewm`      | object  | [Ver más abajo](#glazewm-menu-bandeja)   | Opciones de GlazeWM para el menú de la bandeja. |
 
-## Logging and Debugging
-YASB provides detailed logging to help troubleshoot widget or configuration issues.
+## Registros y diagnóstico
+YASB guarda información para ayudar a diagnosticar problemas de widgets o de configuración.
 
-- **Enable Debug Mode:** Set `debug: true` in your root configuration to output verbose logs.
-- **View Logs via CLI:** Run `yasbc log` in your terminal to stream real-time logs.
-- **View Log File:** Check the `yasb.log` file located in your config directory (default: `C:/Users/{username}/.config/yasb/`).
+- **Activar depuración:** establece `debug: true` en la configuración global.
+- **Ver registros en la CLI:** ejecuta `yasbc log` para recibirlos en tiempo real.
+- **Abrir el archivo de registro:** revisa `yasb.log` en la carpeta de configuración (de forma predeterminada, `C:/Users/{username}/.config/yasb/`).
 
-## Tooltip Configuration
-Global configuration for tooltips and their blur effects.
+## Información emergente
+Opciones globales de los mensajes emergentes y su efecto de desenfoque.
 
-| Option            | Type    | Default       | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `offset`          | integer | `5`           | The distance in pixels between the tooltip and the hovered item or bar. |
-| `blur_effect`     | object  | [See below](#tooltip-blur-effect-configuration) | Global tooltip blur configuration. |
+| `offset`          | integer | `5`           | Distancia en píxeles entre el mensaje y el elemento o la barra. |
+| `blur_effect`     | object  | [Ver más abajo](#desenfoque-informacion-emergente) | Configuración global del desenfoque. |
 
-### Tooltip Blur Effect Configuration
+### Desenfoque de la información emergente
 
-| Option            | Type    | Default       | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `enabled`         | boolean | `false`       | Whether the blur effect is enabled for tooltips. |
-| `dark_mode`       | boolean | `false`       | Whether to enable dark mode for the tooltip blur. |
-| `round_corners`   | boolean | `false`       | Whether to enable rounded corners for the tooltips. Note: This is only effective on Windows 11. |
-| `round_corners_type` | string | `'normal'` | The type of rounded corners, can be `normal` or `small`. Note: This is only effective on Windows 11. |
-| `border_color`    | string  | `'None'`      | The border color for the tooltip, can be `None`, `"system"`, or a hex color (e.g., `"#ff0000"`). Note: This is only effective on Windows 11. |
+| `enabled`         | boolean | `false`       | Activa el desenfoque de los mensajes emergentes. |
+| `dark_mode`       | boolean | `false`       | Activa el modo oscuro para el desenfoque. |
+| `round_corners`   | boolean | `false`       | Redondea las esquinas. Solo surte efecto en Windows 11. |
+| `round_corners_type` | string | `'normal'` | Tipo de esquina: `normal` o `small`. Solo surte efecto en Windows 11. |
+| `border_color`    | string  | `'None'`      | Color del borde: `None`, `"system"` o un color hexadecimal como `"#ff0000"`. Solo surte efecto en Windows 11. |
 
-> **Note:**
-> Rounded corners, border color and rounded corners type are only effective on Windows 11.
+> **Nota:**
+> Las esquinas redondeadas, el color del borde y el tipo de esquina solo surten efecto en Windows 11.
 
-**Example Configuration:**
+**Ejemplo:**
 ```yaml
 tooltip:
   offset: 5
@@ -91,16 +98,16 @@ tooltip:
 ```
 
 
-## Komorebi settings for tray menu
-Adds a Komorebi submenu to the YASB tray icon menu. None of the commands are set by default. The submenu is shown only when Komorebi is installed and at least one command is set, and it only lists the actions you set a command for.
+## Komorebi en el menú de la bandeja
+Añade un submenú de Komorebi al menú del icono de YASB. No hay comandos definidos de forma predeterminada. El submenú aparece si Komorebi está instalado y has definido al menos un comando; solo mostrará las acciones configuradas.
 
-| Option            | Type    | Default       | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `start_command`         | string | `None` | Command that starts Komorebi. |
-| `stop_command`         | string    | `None` | Command that stops Komorebi. |
-| `reload_command`      | string  | `None` | Command that reloads the Komorebi configuration. |
+| `start_command`         | string | `None` | Comando para iniciar Komorebi. |
+| `stop_command`         | string    | `None` | Comando para detener Komorebi. |
+| `reload_command`      | string  | `None` | Comando para recargar la configuración de Komorebi. |
 
-**Example Configuration:**
+**Ejemplo:**
 ```yaml
 komorebi:
   start_command: "komorebic start --whkd"
@@ -109,16 +116,16 @@ komorebi:
 ```
 
 
-## Glazewm settings for tray menu
-Adds a GlazeWM submenu to the YASB tray icon menu. None of the commands are set by default. The submenu is shown only when GlazeWM is installed and at least one command is set, and it only lists the actions you set a command for.
+## GlazeWM en el menú de la bandeja
+Añade un submenú de GlazeWM al menú del icono de YASB. No hay comandos definidos de forma predeterminada. El submenú aparece si GlazeWM está instalado y has definido al menos un comando; solo mostrará las acciones configuradas.
 
-| Option            | Type    | Default       | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `start_command`         | string | `None` | Command that starts GlazeWM. |
-| `stop_command`         | string    | `None` | Command that stops GlazeWM. |
-| `reload_command`      | string  | `None` | Command that reloads the GlazeWM configuration. |
+| `start_command`         | string | `None` | Comando para iniciar GlazeWM. |
+| `stop_command`         | string    | `None` | Comando para detener GlazeWM. |
+| `reload_command`      | string  | `None` | Comando para recargar la configuración de GlazeWM. |
 
-**Example Configuration:**
+**Ejemplo:**
 ```yaml
 glazewm:
   start_command: "glazewm.exe start"
@@ -127,37 +134,37 @@ glazewm:
 ```
 
 
-## Status Bar Configuration
-| Option            | Type    | Default       | Description |
+## Configuración de la barra
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `enabled`         | boolean | `true`        | Whether the status bar is enabled. |
-| `screens`         | list    | `['*']`       | The screens on which the status bar should be displayed. Use `['*']` for all unassigned screens, `['**']` for all screens (including assigned), or specify screen names like `['DELL P2419H (1)']`. |
-| `class_name`      | string  | `"yasb-bar"`  | The CSS class name for the status bar. |
-| `style`           | string  | `"bar"`       | The visual style of the status bar. Can be `"bar"` or `"adaptive"`. [See below](#bar-style) |
-| `style_adaptive_exclude` | list | `[]`          | Widgets the `"adaptive"` style leaves outside its painted surface. [See below](#bar-style) |
-| `context_menu`    | boolean | `true`        | Whether to enable the right-click context menu on the status bar. |
-| `alignment`       | object  | [See below](#bar-alignment) | The alignment settings for the status bar. |
-| `blur_effect`     | object  | [See below](#blur-effect-configuration) | The blur effect settings for the status bar. |
-| `window_flags`    | object  | [See below](#window-flags-configuration) | The window flags for the status bar. |
-| `dimensions`      | object  | `{width: "100%", height: 30}` | The dimensions of the status bar. Width can be a number (pixels), percentage string (e.g., `"100%"`, `"50%"`), or `"auto"` to resize based on content. When using `"auto"`, the bar will automatically resize as widget content changes, with a maximum width of the available screen width minus padding. |
-| `padding`         | object  | `{top: 0, left: 0, bottom: 0, right: 0}` | The padding for the status bar. |
-| `animation`       | object  | `{enabled: true, duration: 500}` | The animation settings for the status bar. Duration is in milliseconds. Animation is used to show/hide the bar smoothly. |
-| `widgets`         | list  | `left[], center[], right[]` | Active widgets and position. |
-| `layouts`         | object  | [See below](#layouts-configuration) | Configuration for widget layouts in each section (left, center, right). |
+| `enabled`         | boolean | `true`        | Activa o desactiva la barra. |
+| `screens`         | list    | `['*']`       | Pantallas donde se mostrará la barra. Usa `['*']` para las pantallas no asignadas, `['**']` para todas o indica nombres como `['DELL P2419H (1)']`. |
+| `class_name`      | string  | `"yasb-bar"`  | Nombre de la clase CSS de la barra. |
+| `style`           | string  | `"bar"`       | Estilo visual: `"bar"` o `"adaptive"`. [Consulta la descripción](#estilo-de-barra). |
+| `style_adaptive_exclude` | list | `[]`          | Widgets que `"adaptive"` deja fuera de la superficie dibujada. [Consulta la descripción](#estilo-de-barra). |
+| `context_menu`    | boolean | `true`        | Activa el menú contextual al hacer clic derecho en la barra. |
+| `alignment`       | object  | [Ver más abajo](#alineacion) | Alineación de la barra. |
+| `blur_effect`     | object  | [Ver más abajo](#desenfoque) | Efecto de desenfoque de la barra. |
+| `window_flags`    | object  | [Ver más abajo](#opciones-de-ventana) | Indicadores de ventana de la barra. |
+| `dimensions`      | object  | `{width: "100%", height: 30}` | Dimensiones de la barra. El ancho puede ser un número de píxeles, un porcentaje como `"100%"` o `"50%"`, o `"auto"` para ajustarse al contenido. Con `"auto"`, el ancho se adapta a los widgets sin superar el ancho disponible de pantalla menos el relleno. |
+| `padding`         | object  | `{top: 0, left: 0, bottom: 0, right: 0}` | Relleno de la barra. |
+| `animation`       | object  | `{enabled: true, duration: 500}` | Animación de la barra. La duración se expresa en milisegundos y se usa al mostrarla u ocultarla. |
+| `widgets`         | list  | `left[], center[], right[]` | Widgets activos y su ubicación. |
+| `layouts`         | object  | [Ver más abajo](#distribucion) | Distribución de widgets en cada sección (`left`, `center`, `right`). |
 
 > **note:**
-> Setting the width to `"auto"` is not recommended for widgets that constantly update data, such as CPU, memory, clock, etc. This can cause the bar to constantly resize, which may lead to flickering or performance issues.
+> No se recomienda `"auto"` si usas widgets que actualizan datos constantemente (CPU, memoria, reloj, etc.). La barra podría cambiar de tamaño continuamente y parpadear o consumir más recursos.
 
-> **Note:**
-> `screens` can be specified as a list of monitor names. If you want the bar to appear on all screens, use `['*']`. To specify a single screen, use `['DELL P2419H (1)']` or a similar name based on your monitor setup. To show the bar only and always on the primary screen, use `['primary']`.
+> **Nota:**
+> `screens` acepta una lista de nombres de pantalla. Usa `['*']` para las pantallas no asignadas o `['primary']` para mostrar la barra siempre en la principal.
 
 
-### Bar Style
+### Estilo de la barra
 
 | Option    | Description |
 |-----------|-------------|
-| `"bar"`      | The default. The bar is a solid rectangle filled by the `background-color` of `.yasb-bar`. |
-| `"adaptive"` | The bar surface follows its content. A thin rail is painted along the outer edge across the full width, and each widget group (left, center and right) drops to the full bar height as its own island hugging its widgets. The space between islands is transparent, so the wallpaper shows through. The outermost islands sit flush against the edges of the bar. Islands can be turned off from the stylesheet for a plain full-width bar, optionally with just its outer corners curved. |
+| `"bar"`      | Predeterminado: un rectángulo sólido con el `background-color` de `.yasb-bar`. |
+| `"adaptive"` | La superficie sigue el contenido. Se dibuja un borde fino a lo largo de la barra y cada grupo (`left`, `center`, `right`) forma una isla alrededor de sus widgets. El espacio entre islas es transparente y deja ver el fondo. Puedes desactivar las islas desde la hoja de estilos para usar una barra de ancho completo. |
 
 ```yaml
 bars:
@@ -165,19 +172,19 @@ bars:
     style: "adaptive"
 ```
 
-The rail height, corner radius, the padding around each group, and whether islands are drawn at
-all are set from the stylesheet so they reload with your theme. See
-[Adaptive bar style](./Styling#adaptive-bar-style) for the available properties.
+La altura del borde, el radio de las esquinas, el relleno de cada grupo y la opción de dibujar islas
+se controlan desde la hoja de estilos y se recargan con el tema. Consulta
+[el estilo de barra adaptativa](Styling.md#adaptive-bar-style) para ver las propiedades disponibles.
 
-> **Note:**
-> Islands need gaps to cut out, so with islands on this needs a bar wide enough to leave space
-> between the widget groups. A bar with `dimensions.width: "auto"`, or one whose widgets fill the
-> full width, is painted as a normal rectangle either way.
+> **Nota:**
+> Las islas necesitan espacio entre grupos. Con ellas activadas, deja espacio suficiente
+> entre los grupos. Una barra con `dimensions.width: "auto"`, o cuyos widgets ocupen
+> todo el ancho, se dibuja como un rectángulo normal.
 
-`style_adaptive_exclude` lists widgets the island shape does not paint under. The island stops
-before the widget and starts again after it, so a widget in the middle of a group splits it into
-two islands. It has nothing to do if islands are turned off from the stylesheet, there is only
-one surface left to exclude a widget from.
+`style_adaptive_exclude` enumera los widgets bajo los que no se dibuja la isla. Esta termina
+antes del widget y continúa después; así, un widget en medio de un grupo lo divide en
+dos islas. No tiene efecto si desactivas las islas en la hoja de estilos, pues queda
+una sola superficie.
 
 ```yaml
 bars:
@@ -186,54 +193,54 @@ bars:
     style_adaptive_exclude: ["systray", "weather"]
 ```
 
-Names come from your `widgets` section. The widget draws as usual, only the surface under it is
-gone. Widgets inside a Grouper cannot be named on their own, excluding the grouper leaves the whole
-group out.
+Los nombres se toman de la sección `widgets`. El widget se dibuja normalmente, pero la superficie
+desaparece bajo él. Los widgets dentro de un Agrupador no se excluyen por separado; al excluirlo,
+se excluye el grupo completo.
 
-### Bar Alignment
-| Option            | Type    | Default       | Description |
+### Alineación
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `position`        | string  | `"top"`       | The position of the status bar, can be `"top"` or `"bottom"` |
-| `align`          | string |  `"center"` | The alignment of the status bar, can be `"left"`, `"center"`, or `"right"` |
+| `position`        | string  | `"top"`       | Posición de la barra: `"top"` o `"bottom"`. |
+| `align`          | string |  `"center"` | Alineación de la barra: `"left"`, `"center"` o `"right"`. |
 
-### Animation Configuration
-Customize how the status bar transitions when shown or hidden:
+### Animación
+Configura la transición de la barra al aparecer o desaparecer:
 
-| Option     | Type    | Default   | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |------------|---------|-----------|-------------|
-| `enabled`  | boolean | `true`    | Whether to animate the bar when showing or hiding it. |
-| `duration` | integer | `500`     | The animation duration in milliseconds. |
-| `type`     | string  | `"slide"` | The style of animation to play. Can be `"slide"` (slides from the screen edge) or `"fade"` (fades in/out). |
+| `enabled`  | boolean | `true`    | Anima la barra al mostrarla u ocultarla. |
+| `duration` | integer | `500`     | Duración de la animación en milisegundos. |
+| `type`     | string  | `"slide"` | Tipo de animación: `"slide"` (entra desde el borde de la pantalla) o `"fade"` (aparece o desaparece gradualmente). |
 
 
-### Blur Effect Configuration
-| Option            | Type    | Default       | Description |
+### Desenfoque
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `enabled`         | boolean | `false`       | Whether the blur effect is enabled. |
-| `dark_mode`       | boolean | `false`       | Whether to enable dark mode and more shadow below the bar. |
-| `round_corners`   | boolean | `false`       | Whether to enable rounded corners for the bar. Note: This is only effective on Windows 11. |
-| `round_corners_type` | string | `'normal'` | The type of rounded corners, can be `normal` or `small`. Note: This is only effective on Windows 11. |
-| `border_color`    | string  | `'system'`   | The border color for the bar, can be `None`, `"system"`, or a hex color (e.g., `"#ff0000"`). Note: This is only effective on Windows 11. |
+| `enabled`         | boolean | `false`       | Activa el desenfoque. |
+| `dark_mode`       | boolean | `false`       | Activa el modo oscuro y una sombra más marcada bajo la barra. |
+| `round_corners`   | boolean | `false`       | Redondea las esquinas de la barra. Solo surte efecto en Windows 11. |
+| `round_corners_type` | string | `'normal'` | Tipo de esquina: `normal` o `small`. Solo surte efecto en Windows 11. |
+| `border_color`    | string  | `'system'`   | Color del borde: `None`, `"system"` o un color hexadecimal como `"#ff0000"`. Solo surte efecto en Windows 11. |
 
-> **Note:**
-> Rounded corners, border color and rounded corners type are only effective on Windows 11.
+> **Nota:**
+> Las esquinas redondeadas, el color del borde y el tipo de esquina solo surten efecto en Windows 11.
 
-### Window Flags Configuration
-| Option            | Type    | Default       | Description |
+### Opciones de ventana
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `always_on_top`   | boolean | `false`       | Whether the status bar should always stay on top of other windows. |
-| `windows_app_bar` | boolean | `false`       | Whether the status bar should behave like a Windows app bar. |
-| `hide_on_fullscreen` | boolean | `false`    | Whether the status bar should hide when a window is in fullscreen mode. |
-| `hide_on_maximized` | boolean | `false`    | Whether the status bar should auto-hide when any window is maximized on the bar's monitor. Only works when `windows_app_bar` is `false`. |
-| `auto_hide` | boolean | `false`    | Whether the status bar should auto-hide when not in use. |
+| `always_on_top`   | boolean | `false`       | Mantiene la barra sobre las demás ventanas. |
+| `windows_app_bar` | boolean | `false`       | Hace que la barra se comporte como una barra de aplicaciones de Windows. |
+| `hide_on_fullscreen` | boolean | `false`    | Oculta la barra cuando una ventana está en pantalla completa. |
+| `hide_on_maximized` | boolean | `false`    | Oculta la barra cuando una ventana está maximizada en su pantalla. Solo funciona si `windows_app_bar` es `false`. |
+| `auto_hide` | boolean | `false`    | Oculta automáticamente la barra cuando no se usa. |
 
-### Layouts Configuration
-Each section (left, center, right) can be configured with the following properties:
+### Distribución
+Cada sección (`left`, `center`, `right`) admite estas opciones:
 
-| Option            | Type    | Default       | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |-------------------|---------|---------------|-------------|
-| `alignment`       | string  | Section-dependent | Widget alignment within section ("left", "center", "right") |
-| `stretch`         | boolean | `true`        | Whether widgets should stretch to fill available space |
+| `alignment`       | string  | Section-dependent | Alineación de los widgets dentro de la sección (`left`, `center`, `right`). |
+| `stretch`         | boolean | `true`        | Estira los widgets para ocupar el espacio disponible. |
 
 Example:
 ```yaml
@@ -249,14 +256,14 @@ layouts:
     stretch: true
 ```
 
-## Multiple Bars Example
-> **Note:**
-> If you want to have different bars on each screen you will need to define on which screen the bar should be displayed, `screens` inside bar config is your monitor name. You can find your monitor names using `yasbc monitor-information` or inside device manager.
+## Ejemplo con varias barras
+> **Nota:**
+> Para mostrar barras distintas en cada pantalla, define el nombre del monitor en `screens`. Puedes consultar los nombres con `yasbc monitor-information`.
 
-### Screen Assignment Options
-- `screens: ['*']` - Show on all **unassigned** screens (screens not explicitly assigned to other bars)
-- `screens: ['**']` - Show on **all screens** (including screens assigned to other bars)
-- `screens: ['SCREEN_NAME']` - Show on specific screen(s)
+### Asignar pantallas
+- `screens: ['*']` - Muestra la barra en todas las pantallas **no asignadas** a otra barra.
+- `screens: ['**']` - Muestra la barra en **todas las pantallas**, incluidas las ya asignadas.
+- `screens: ['SCREEN_NAME']` - Muestra la barra en las pantallas indicadas.
 
 ```yaml
 bars:

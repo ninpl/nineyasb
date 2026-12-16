@@ -1,24 +1,25 @@
-# Memory Widget Configuration
+# Configuración del widget: Memory
 
 Displays your system RAM and swap memory usage in real-time. It features custom warning thresholds, real-time usage histograms, and circular progress indicators. Clicking it opens a popup menu with detailed memory allocation stats.
 
-| Option            | Type    | Default                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `'\uf4bc {virtual_mem_free}/{virtual_mem_total}'`                        | The format string for the memory widget. Displays free and total virtual memory. |
 | `label_alt`       | string  | `'\uf4bc VIRT: {virtual_mem_percent}% SWAP: {swap_mem_percent}%'`        | The alternative format string for the memory widget. Displays virtual and swap memory percentages. |
-| `class_name`        | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`        | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `update_interval` | integer | `5000`                                                                  | The interval in milliseconds to update the memory widget. Must be between 1000 and 60000. |
-| `callbacks`       | dict    | [See below](#callbacks) | Callbacks for mouse events on the memory widget. |
-| `histogram_icons`     | list    | [See below](#histogram-icons) | Exactly 9 icons representing RAM usage histograms.                                    |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the memory widget. |
+| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactly 9 icons representing RAM usage histograms.                                    |
 | `memory_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Thresholds for memory usage levels. |
-| `progress_bar`       | dict    | [See below](#progress-bar-options) | Progress bar settings.    |
+| `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 | `hide_decimal`       | boolean    | `false`                                                                 | Whether to hide decimal places in the memory widget. |
-| `menu`               | dict    | [See below](#menu-options) | Configuration for the popup menu with graph and stats. |
-| `keybindings`        | list    | `[]`                                                                    | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `menu`               | dict    | [Ver más abajo](#menu-options) | Configuration for the popup menu with graph and stats. |
+| `keybindings`        | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -27,16 +28,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -73,9 +75,10 @@ histogram_icons:
   - "\u2588"
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -90,7 +93,8 @@ progress_bar:
   animation: true
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 memory:
@@ -123,16 +127,17 @@ memory:
       graph_history_size: 60
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the memory widget. Displays free and total virtual memory.
 - **label_alt:** The alternative format string for the memory widget. Displays virtual and swap memory percentages.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **update_interval:** The interval in milliseconds to update the memory widget. Must be between 1000 and 60000.
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **memory_thresholds:** A dictionary specifying the thresholds for memory usage levels. The keys are `low`, `medium`, and `high`, and the values are the percentage thresholds.
 - **hide_decimal:** Whether to hide decimal places in the memory widget.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **histogram_icons**: A list of icons representing different levels of memory usage in the histogram. Exactly 9 icons are required, representing usage from 0% to 80%+. Can be used by putting `{histogram}` in the label.
 - **menu**: Configuration for the popup menu that displays a usage graph and detailed memory statistics. It includes:
   - **enabled**: Whether the popup menu is enabled. Default: `false`.
@@ -163,7 +168,7 @@ memory:
 The `label` and `label_alt` options use format strings that can include placeholders for memory metrics. These placeholders will be replaced with actual values when the widget is rendered. You can use `{virtual_mem_free}`, `{virtual_mem_percent}`, `{virtual_mem_total}`, `{virtual_mem_avail}`, `{virtual_mem_used}`, `{virtual_mem_outof}`, `{swap_mem_free}`, `{swap_mem_percent}`, `{swap_mem_total}`
 
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .memory-widget {}
 .memory-widget .widget-container {}

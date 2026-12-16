@@ -1,54 +1,52 @@
-# Styling
+# Estilos y temas
 
-## Style file    
+## Archivo de estilos
 
-Styling is done using the CSS file format and with a file named `styles.css`.
+Los estilos se definen en CSS y se guardan en `styles.css`.
 
-Default directories for this file are `C:/Users/{username}/.config/yasb/` or the ENV variable `YASB_CONFIG_HOME` if set.
+La ruta predeterminada es `C:/Users/{username}/.config/yasb/`, o la que indiques en `YASB_CONFIG_HOME`.
 
-## Themes & Community Styles
+## Temas de la comunidad
 
-If you don't want to design your own status bar layout or write CSS styling rules from scratch, you can use the built-in **Themes Manager** (`yasb_themes.exe`) to browse, preview, and install custom styles created by the community.
+Si no quieres diseñar una barra ni escribir CSS desde cero, usa el **Administrador de temas** (`yasb_themes.exe`) para explorar, previsualizar e instalar estilos de la comunidad.
 
-### Using the Themes Manager
+### Usar el Administrador de temas
 
-You can launch the Themes Manager in a few ways:
-* **System Tray Context Menu**: Right-click the YASB icon in your system tray and select **Get Themes**.
-* **Direct Execution**: Double-click `yasb_themes.exe` inside your YASB installation folder.
+Puedes abrirlo de estas formas:
+* **Menú de la bandeja:** haz clic derecho en el icono de YASB y elige **Obtener temas**.
+* **Abrir directamente:** ejecuta `yasb_themes.exe` desde la carpeta de instalación.
 
-Within the visual Themes Manager interface, you can:
-* **Search and Filter**: Quickly filter themes by name.
-* **Preview Readmes**: Click on any theme to read its custom features, keybindings, and optional widget setups.
-* **Inspect Screenshots**: Hover your cursor over any theme preview image to zoom in with a magnifier.
-* **One-Click Installation**: Click the install button to automatically download and activate the theme, backing up your existing config files.
+En la interfaz puedes:
+* **Buscar y filtrar:** filtra los temas por nombre.
+* **Leer la descripción:** consulta las funciones, los atajos y los widgets opcionales de cada tema.
+* **Ampliar capturas:** coloca el puntero sobre una imagen para verla con la lupa.
+* **Instalar con un clic:** descarga y activa un tema; antes se guarda una copia de tus archivos de configuración.
 
-### One-Click Theme Installation Protocol (`yasb-themes://`)
+### Enlaces de instalación de temas (`yasb-themes://`)
 
-YASB registers a custom URL protocol (`yasb-themes://`) with Windows. When you browse the community themes on the official [yasb.dev](https://yasb.dev) website and click a theme's install button, it will automatically open the Themes Manager on your computer and download the selected theme directly.
+YASB registra el protocolo `yasb-themes://` en Windows. Al pulsar instalar en un tema de [yasb.dev](https://yasb.dev), se abre el Administrador de temas y descarga el tema seleccionado.
 
 ***
 
-## Bar styling
+## Estilos de la barra
 
-The main YASB window can be styled with the following:
+Puedes aplicar estilos a la ventana principal con este selector:
 - `.yasb-bar`
 
-## Widget Group Styling
+## Estilos de los grupos de widgets
 
-Each widget group can be styled individually with the following:
+Puedes aplicar estilos a cada grupo de widgets por separado con estos selectores:
 - `.container-left`
 - `.container-center`
 - `.container-right`
 
-## Adaptive bar style
+<a id="adaptive-bar-style"></a>
 
-A bar with `style: "adaptive"` gets an extra `.adaptive` class and paints its own shape instead of
-a plain rectangle. By default a thin rail runs along the outer edge of the bar, and each widget
-group hangs below it as its own island, with transparent gaps between them. Islands are optional
-though, turn them off and it's a plain full-width bar that can still curve its outer corners.
+## Estilo de barra adaptativa
 
-The `background-color` of `.yasb-bar` fills that shape, so your existing colors keep working.
-The shape itself comes from the stylesheet and reloads with the rest of your theme.
+Una barra con `style: "adaptive"` recibe la clase `.adaptive` y dibuja su propia forma en lugar de un rectángulo. De forma predeterminada, una línea fina recorre el borde y cada grupo de widgets forma una isla debajo. Los espacios entre islas son transparentes. Puedes desactivarlas para usar una barra de ancho completo y conservar las esquinas exteriores curvas.
+
+El `background-color` de `.yasb-bar` rellena la forma y mantiene tus colores actuales. La forma se controla desde la hoja de estilos y se recarga con el tema.
 
 ```css
 .yasb-bar.adaptive {
@@ -61,34 +59,31 @@ The shape itself comes from the stylesheet and reloads with the rest of your the
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `-qproperty-railheight` | `4` | Height of the rail along the outer edge of the bar. |
-| `-qproperty-islandradius` | `16` | Radius of the curve between the rail and an island. Capped at `(height - railheight) / 2`, so on a 40px bar with a 4px rail you cannot go above `18`. |
-| `-qproperty-grouppadding` | `8` | Space around each group's content. This grows the island, it does not move the widgets. Use `padding` on `.container-left` and friends to move the widgets themselves. |
-| `-qproperty-islands` | `true` | Set to `false` for a solid, full-width bar instead of separate islands. `railheight`, `islandradius`, `grouppadding` and `style_adaptive_exclude` have nothing left to do in this mode, there are no islands left to split. `edgeradius` still works, so you can have a plain bar with just the two outer corners curved. |
-| `-qproperty-edgeradius` | `0` | Curves the outer islands down into the screen edges. `0` is off, [see below](#curving-into-the-screen-edges). |
-| `-qproperty-borderwidth` | `0` | Width of a border drawn inside the shape, the one a CSS `border` cannot follow. `0` is off, [see below](#bordering-the-shape). |
-| `-qproperty-bordercolor` | transparent | Colour of that border. Any CSS colour, including `rgba()`. |
+| `-qproperty-railheight` | `4` | Altura de la línea que recorre el borde exterior. |
+| `-qproperty-islandradius` | `16` | Radio de la curva entre la línea y la isla. El máximo es `(height - railheight) / 2`; en una barra de 40 px con una línea de 4 px, el límite es `18`. |
+| `-qproperty-grouppadding` | `8` | Espacio alrededor del contenido del grupo. Aumenta la isla sin mover los widgets. Para moverlos, usa `padding` en `.container-left` y los selectores relacionados. |
+| `-qproperty-islands` | `true` | Usa `false` para dibujar una barra sólida de ancho completo en vez de varias islas. `railheight`, `islandradius`, `grouppadding` y `style_adaptive_exclude` no tienen efecto en este modo. `edgeradius` sigue funcionando y curva las esquinas exteriores. |
+| `-qproperty-edgeradius` | `0` | Curva las islas exteriores hacia los bordes de la pantalla. `0` desactiva la opción; [consulta abajo](#curving-into-the-screen-edges). |
+| `-qproperty-borderwidth` | `0` | Ancho del borde interior que la propiedad CSS `border` no puede seguir. `0` lo desactiva; [consulta abajo](#bordering-the-shape). |
+| `-qproperty-bordercolor` | transparent | Color de ese borde. Admite colores CSS, incluido `rgba()`. |
 
-> **Note:**
-> These use a `-qproperty-` prefix, not Qt's own `qproperty-`. The leading dash is there so
-> editors and linters read it as a vendor-prefixed property and stay quiet instead of flagging
-> it as unknown. YASB strips the dash before the stylesheet reaches Qt, so the effect is
-> identical either way. Write `-qproperty-`, not `qproperty-`.
+> **Nota:**
+> Estas propiedades usan el prefijo `-qproperty-`, no el `qproperty-` de Qt. El guion inicial
+> hace que los editores y analizadores lo reconozcan como un prefijo de proveedor y no lo marquen
+> como desconocido. YASB elimina el guion antes de enviar la hoja de estilos a Qt, por lo que el
+> efecto es el mismo. Escribe `-qproperty-`, no `qproperty-`.
 
-> **Note:**
-> The property names are lowercase and only do something on `style: "adaptive"`. Scope them to
-> `.yasb-bar.adaptive` so your other bars ignore them.
+> **Nota:**
+> Los nombres de las propiedades van en minúsculas y solo funcionan con `style: "adaptive"`.
+> Limítalas a `.yasb-bar.adaptive` para que las demás barras las ignoren.
 
-> **Note:**
-> Qt reads a `qproperty` once, when the widget is polished, and never clears one you delete
-> ([Qt docs](https://doc.qt.io/qt-6/stylesheet-syntax.html#setting-qobject-properties)). Changing
-> a value works on save, but deleting a line keeps the old value until YASB restarts. Set it back
-> to the default instead of deleting it.
+> **Nota:**
+> Qt lee cada `qproperty` una sola vez, cuando prepara el widget, y no borra el valor si eliminas
+> la propiedad ([documentación de Qt](https://doc.qt.io/qt-6/stylesheet-syntax.html#setting-qobject-properties)).
+> Los cambios se aplican al guardar, pero al borrar una línea el valor anterior permanece hasta
+> reiniciar YASB. Restablece el valor predeterminado en vez de eliminar la línea.
 
-A CSS `border` will not follow the shape. Qt draws it on the bar's rectangle before the shape is
-cut out of it, so a `border-bottom` survives only where an island happens to reach the bottom of
-that rectangle, and disappears altogether once `edgeradius` moves it below the bar. Turn it off,
-and make the widget backgrounds transparent so the islands read as one surface.
+La propiedad CSS `border` no sigue la forma: Qt la dibuja en el rectángulo de la barra antes de recortarlo. Por eso `border-bottom` solo aparece donde una isla toca el borde inferior y desaparece si `edgeradius` baja la isla. Desactiva `border` y usa fondos transparentes en los widgets para que las islas parezcan una sola superficie.
 
 ```css
 .yasb-bar.adaptive {
@@ -99,11 +94,11 @@ and make the widget backgrounds transparent so the islands read as one surface.
 }
 ```
 
-### Bordering the shape
+<a id="bordering-the-shape"></a>
 
-`-qproperty-borderwidth` and `-qproperty-bordercolor` draw the border a CSS `border` cannot, along
-the island corners, the fillets either side of a gap and the edge curves. It is drawn inside the
-shape, so it does not change the bar's silhouette.
+### Dibujar el borde de la forma
+
+`-qproperty-borderwidth` y `-qproperty-bordercolor` dibujan un borde siguiendo las esquinas de las islas, las curvas junto a los espacios y los bordes exteriores. El borde va dentro de la forma y no cambia su silueta.
 
 ```css
 .yasb-bar.adaptive {
@@ -113,13 +108,13 @@ shape, so it does not change the bar's silhouette.
 }
 ```
 
-It follows the side of the bar the gaps are on and stops there, so it does not draw along the
-screen edges. Both properties are needed, either one alone leaves it off.
+El borde sigue el lado de la barra donde están los espacios y termina ahí; no recorre los bordes de la pantalla. Debes configurar ambas propiedades.
 
-### Curving into the screen edges
+<a id="curving-into-the-screen-edges"></a>
 
-`-qproperty-edgeradius` rounds the two corners where the bar meets the edges of the screen, so the
-desktop below looks like it has rounded top corners.
+### Curvar hacia los bordes de pantalla
+
+`-qproperty-edgeradius` redondea las esquinas donde la barra se une a los bordes de la pantalla.
 
 ```css
 .yasb-bar.adaptive {
@@ -127,19 +122,17 @@ desktop below looks like it has rounded top corners.
 }
 ```
 
-The bar window grows by that many pixels to have room for the curve. Your widgets do not move,
-and the space Windows reserves for the bar does not change, it is still `dimensions.height` plus
-`padding`.
+La ventana de la barra crece esos píxeles para dejar espacio a la curva. Los widgets no se mueven y Windows sigue reservando `dimensions.height` más `padding`.
 
-> **Note:**
-> This needs a bar that actually reaches the screen edges, so it is ignored unless
-> `dimensions.width` spans the screen. It also paints outside the bar, which means the small
-> corner areas will swallow clicks meant for the desktop.
+> **Nota:**
+> La barra debe llegar hasta los bordes de la pantalla; la opción se ignora si
+> `dimensions.width` no ocupa todo el ancho. También se dibuja fuera de la barra, por lo que
+> las pequeñas zonas de las esquinas interceptan los clics que se harían en el escritorio.
 
-## Generic Widget Style
+## Estilo general de widgets
 
-A style with the `.widget` selector would affect all the widgets. In practice, you may prefer to use more specific `.*-widget` selectors.
-Example: how to target the clock widget
+El selector `.widget` afecta a todos los widgets. Para aplicar cambios concretos, usa selectores más específicos como `.*-widget`.
+Por ejemplo, para modificar el widget del reloj:
 ```css
 .clock-widget {
 	border-top-left-radius: 18px;
@@ -147,43 +140,43 @@ Example: how to target the clock widget
 }
 ```
 
-## Default style for all elements
+## Estilo predeterminado de los elementos
 
 ```css
 * { font-size: 13px;color: #cdd6f4; }
 ```
 
-Example above will set the default font size and color of all elements unless overridden later on.
+El ejemplo establece el tamaño y el color predeterminados de todos los elementos, salvo que se sobrescriban después.
 
 
-## Style Icons
+## Estilos de iconos
 
-Icons can be styled with the following:
+Puedes aplicar estilos a los iconos con este selector:
 - `.icon`
 
-.icon class above will affect all icons inside the span tag in configuration file.
+La clase `.icon` afecta a los iconos dentro de etiquetas `span` en la configuración.
 `label: "<span>\uf4bc</span> {virtual_mem_free}"`
-You can specify different icon class in the configuration file as shown below.
+También puedes indicar otra clase para el icono en la configuración:
 
 ```yaml
 label: "<span class=\"icon-1\">\uf4bc</span> {virtual_mem_free}"
 ```
 
-> **Note**:
-> To avoid some icons being cut off on the sides, it's recommended to use the proportional version of your Nerd Font (e.g. `JetBrainsMono Nerd Font Propo`),
+> **Nota:**
+> Para evitar que los iconos se recorten por los lados, se recomienda usar la versión proporcional de Nerd Font, por ejemplo `JetBrainsMono Nerd Font Propo`.
 
 
-## Style Text
+## Estilos de texto
 
-Text can be styled with the following:
+Puedes aplicar estilos al texto con este selector:
 - `.label`
 
-## Widget Container Styling
+## Estilos del contenedor de widgets
 
-Each icon and text is wrapped in a container. This container can be styled with the following:
+Cada icono y texto está dentro de un contenedor. Puedes aplicarle estilos con este selector:
 - `.widget-container`
 
-Example how to target widget container
+Ejemplo para seleccionar el contenedor de un widget:
 
 ```css
 .clock-widget .widget-container {
@@ -196,13 +189,13 @@ Example how to target widget container
 }
 ```
 
-> **Note:**
-> Keep in mind that YASB is written in Python using Qt framework and utilizes a custom CSS engine, so styling might be different from regular CSS3.
+> **Nota:**
+> YASB está escrito en Python y usa Qt junto con un motor CSS propio; algunos estilos pueden diferir de CSS3 estándar.
 
-## Animations
-Animations can be added to widgets using [transition](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition) property. It follows the same syntax as CSS transitions, but uses custom [animation engine](https://github.com/Video-Nomad/qt-css-engine) for PyQt6/PySide6.
+## Animaciones
+Puedes animar widgets con la propiedad [transition](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition). Usa la sintaxis de CSS, pero se procesa con un [motor de animación](https://github.com/Video-Nomad/qt-css-engine) para PyQt6/PySide6.
 
-Example of simple color transition on hover:
+Ejemplo de transición de color al pasar el puntero:
 ```css
 .glazewm-workspaces .ws-btn {
     /* other properties... */
@@ -215,7 +208,7 @@ Example of simple color transition on hover:
     background: gray;
 }
 ```
-Example of widget size and background transition on class change using `all` keyword and padding:
+Ejemplo de transición del tamaño y el fondo cuando cambia la clase, usando `all` y `padding`:
 ```css
 .glazewm-workspaces .ws-btn {
     /* other properties... */
@@ -230,7 +223,7 @@ Example of widget size and background transition on class change using `all` key
     background: gray;
 }
 ```
-Same can be done with `width` and `height` properties, or `min/max-width` and `min/max-height` if widget requires that (usually when nested widgets are involved, like GlazeWM with icons):
+También puedes animar `width` y `height`, o `min/max-width` y `min/max-height` si el widget lo necesita, por ejemplo cuando contiene otros widgets como GlazeWM con iconos:
 ```css
 .glazewm-workspaces .ws-btn {
     /* other properties */
@@ -244,7 +237,7 @@ Same can be done with `width` and `height` properties, or `min/max-width` and `m
     max-width: 50px;
 }
 ```
-Global opacity transition for all widget containers to add subtle fade effect on click:
+Transición global de opacidad para crear un leve efecto de desvanecimiento al pulsar los contenedores:
 ```css
 .widget-container {
     opacity: 1.0;
@@ -256,36 +249,36 @@ Global opacity transition for all widget containers to add subtle fade effect on
     opacity: 0.5;
 }
 ```
-A `delay` can also be added to the transition as second time variable `transition: all 200ms 50ms ease-out`. Negative delay will result in animation starting instantly, but as if it was playing for the time of the delay.
+Puedes añadir un `delay` como segundo valor temporal: `transition: all 200ms 50ms ease-out`. Un retardo negativo inicia la animación inmediatamente, como si ya hubiera transcurrido ese tiempo.
 
-Easing functions can be used as well, for example `ease-in-out` or `cubic-bezier(0.5, 0.2, 0.3, 0.9)`. Check this tool for [cubic-bezier](https://cubic-bezier.com) visualization.
+También puedes usar funciones de aceleración como `ease-in-out` o `cubic-bezier(0.5, 0.2, 0.3, 0.9)`. Consulta esta [visualización de cubic-bezier](https://cubic-bezier.com).
 
-[Steps](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/steps) function is also supported.
+[Steps](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/steps) también es compatible.
 
-## Animation-supported pseudo-classes
+## Pseudoclases compatibles con animaciones
 - `:hover`
 - `:focus`
-- `:active` (Window focus pseudo. Not the same as `:active` in regular CSS)
-- `:pressed` (Equivalent to `:active` in regular CSS)
+- `:active` (indica el foco de la ventana; no equivale a `:active` de CSS estándar)
+- `:pressed` (equivale a `:active` de CSS estándar)
 - `:checked`
-- `:clicked` (Special case. Will play the full animation on click)
+- `:clicked` (caso especial: reproduce la animación completa al hacer clic)
 
-## Additional supported CSS properties
+## Otras propiedades CSS compatibles
 - `opacity`
 - `box-shadow`
 - `text-shadow`
-- `cursor` (not animatable)
+- `cursor` (no se puede animar)
 
-## Animation limitations
-Animations can't be added to sub-controls, for example `::item` or `::chunk` or others. Only regular QtCSS styling is available for those.
+## Limitaciones de las animaciones
+No se pueden animar subcontroles como `::item` o `::chunk`; en ellos solo se admite el estilo Qt CSS habitual.
 
-## Supported color functions (not animatable)
+## Funciones de color compatibles (no animables)
 - `linear-gradient()`
 - `radial-gradient()`
 - `conic-gradient()`
 
-## Follow OS Theme
-YASB can follow the OS theme, if you have OS dark style YASB will add class `.dark` on the root element, if you want to have different light and dark themes you can use the following CSS to achieve this.
+## Seguir el tema de Windows
+YASB puede seguir el tema de Windows. Si el modo oscuro está activo, añade la clase `.dark` al elemento raíz. Usa CSS como este para definir estilos claros y oscuros:
 
 ```css
 .yasb-bar {
@@ -310,13 +303,15 @@ YASB can follow the OS theme, if you have OS dark style YASB will add class `.da
 
 ```
 
-## Context Menu Styling
-Context menus can be styled using the `.context-menu` class. This allows you to customize the appearance of menus within YASB. 
-> **Note**:
-> If you want to have different menu styles for each widget please refer to the Widget documentation for more information on how to achieve this.
-> You can add dark class to context menu if you want to have a different style for dark mode as shown in the example below.
+<a id="context-menu-styling"></a>
 
-Example of context menu styling:
+## Estilos del menú contextual
+Puedes personalizar los menús contextuales de YASB con la clase `.context-menu`.
+> **Nota:**
+> Para definir un estilo distinto en cada widget, consulta la documentación de ese widget.
+> Añade la clase `dark` al menú si quieres aplicarle un estilo distinto en el modo oscuro.
+
+Ejemplo de estilo para menús contextuales:
 ```css
 /* Global context menu style */
 .context-menu,
@@ -399,13 +394,15 @@ Example of context menu styling:
 }
 ```
 
-> **Note**:
-> More information about context menu styling can be found in the [Qt documentation](https://doc.qt.io/qt-6/stylesheet-examples.html#customizing-qmenu). 
+> **Nota:**
+> Consulta la [documentación de Qt](https://doc.qt.io/qt-6/stylesheet-examples.html#customizing-qmenu) para más información sobre los menús contextuales.
 
-## Tooltip Styling
-Tooltips can be styled using the `.tooltip` class. This allows you to customize the appearance of tooltips within YASB.
+<a id="tooltip-styling"></a>
 
-Example of tooltip styling:
+## Estilos de información emergente
+Personaliza la apariencia de los mensajes emergentes de YASB con la clase `.tooltip`.
+
+Ejemplo de estilo para mensajes emergentes:
 ```css
 .tooltip {
     background-color: #18191a;
@@ -426,10 +423,10 @@ Example of tooltip styling:
 }
 ```
 
-## System Colors
-YASB can automatically fetch your Windows accent colors and provide them as CSS variables. To use this, you must first enable `system_colors: true` in your `config.yaml`.
+## Colores del sistema
+YASB puede obtener los colores de énfasis de Windows y exponerlos como variables CSS. Para activarlo, establece `system_colors: true` en `config.yaml`.
 
-Once enabled, YASB will generate a `yasb_colors.css` file in your configuration directory. You can import this file at the top of your `styles.css` to use the dynamic variables:
+YASB generará `yasb_colors.css` en la carpeta de configuración. Impórtalo al principio de `styles.css` para usar las variables:
 
 ```css
 @import "yasb_colors.css";
@@ -446,7 +443,7 @@ Once enabled, YASB will generate a `yasb_colors.css` file in your configuration 
 }
 ```
 
-Available color variables (each provides both a `var(--name)` and a `var(--name-rgb)` variant):
+Variables disponibles. Cada una tiene una variante `var(--nombre)` y otra `var(--nombre-rgb)`:
 - `--yasb-accent`
 - `--yasb-accent-dark1`
 - `--yasb-accent-dark2`
@@ -457,7 +454,7 @@ Available color variables (each provides both a `var(--name)` and a `var(--name-
 - `--yasb-background`
 - `--yasb-foreground`
 
-## Icons
-There is a nice app at [Character Map UWP](https://github.com/character-map-uwp/Character-Map-UWP) where you can select a font, click on icons, and copy the UTF-16 value. Alternatively, you can visit the Nerd Fonts site and do the same under the icons section.
+## Iconos
+[Character Map UWP](https://github.com/character-map-uwp/Character-Map-UWP) permite elegir una fuente, seleccionar iconos y copiar su valor UTF-16. También puedes buscar iconos en la sección correspondiente del sitio de Nerd Fonts.
 
 ![Character Map UWP](assets/361286571-e6e1654b-34c7-484f-961c-ace25cb50286.png)

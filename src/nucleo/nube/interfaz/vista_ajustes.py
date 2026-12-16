@@ -21,8 +21,8 @@ from nucleo.interfaz.tema import FAMILIAS_FUENTE, obtener_tokens
 
 # The card's two descriptions. A switch that will not move says nothing about why, so the
 # second names the reason and the limit of it.
-AUTO_BACKUP_DESCRIPTION = "Back up your configuration shortly after you change it"
-AUTO_BACKUP_NEEDS_PLAN = "Needs an active subscription. Your exclude rules are kept either way."
+AUTO_BACKUP_DESCRIPTION = 'Crea una copia de tu configuración poco después de modificarla'
+AUTO_BACKUP_NEEDS_PLAN = 'Requiere una suscripción activa. Tus reglas de exclusión se conservan en cualquier caso.'
 
 
 def label(text: str, font_size: int = 14, font_weight: int = 600, color_key: str = "text_primary") -> QLabel:
@@ -84,7 +84,7 @@ class RuleRow(Tarjeta):
         row.setSpacing(8)
         row.addWidget(label(rule, 14, 600, "text_primary"), 1)
 
-        remove = Boton("Remove", variant="default", font_size=13)
+        remove = Boton('Quitar', variant="default", font_size=13)
         remove.setFixedHeight(24)
         remove.clicked.connect(lambda: self.removed.emit(self.rule))
         row.addWidget(remove)
@@ -111,33 +111,33 @@ class ExcludedFilesCard(Tarjeta):
         heading = QVBoxLayout()
         heading.setContentsMargins(0, 0, 0, 0)
         heading.setSpacing(2)
-        heading.addWidget(label("Excluded files", 14, 600, "text_primary"))
-        heading.addWidget(label("Files and folders left out of every backup", 12, 600, "text_secondary"))
+        heading.addWidget(label('Archivos excluidos', 14, 600, "text_primary"))
+        heading.addWidget(label('Archivos y carpetas que se excluirán de las copias', 12, 600, "text_secondary"))
         header.addLayout(heading, 1)
 
-        preview = Boton("Preview", variant="default")
+        preview = Boton('Vista previa', variant="default")
         preview.setFixedHeight(28)
         preview.clicked.connect(self.preview_requested.emit)
         header.addWidget(preview, 0, Qt.AlignmentFlag.AlignVCenter)
 
-        add = Boton("Add rule", variant="accent")
+        add = Boton('Añadir regla', variant="accent")
         add.setFixedHeight(28)
         add.clicked.connect(self.add_requested.emit)
         header.addWidget(add, 0, Qt.AlignmentFlag.AlignVCenter)
         layout.addLayout(header)
 
         # Only the rule that silently overrides what the user typed. The rest is a link.
-        always = " and ".join(sorted(ALWAYS_INCLUDE))
+        always = ' y '.join(sorted(ALWAYS_INCLUDE))
         layout.addWidget(
             label(
-                f"Logs, caches and temporary files are already excluded. {always} are always kept.",
+                f"Los registros, la caché y los archivos temporales ya están excluidos. {always} siempre se incluyen.",
                 12,
                 600,
                 "text_secondary",
             )
         )
 
-        docs = Enlace("Learn more", font_size=13, font_weight="demibold")
+        docs = Enlace('Más información', font_size=13, font_weight="demibold")
         docs.clicked.connect(self.docs_requested.emit)
         layout.addWidget(docs, 0, Qt.AlignmentFlag.AlignLeft)
 
@@ -222,13 +222,13 @@ class SettingsView(QWidget):
 
         header = QHBoxLayout()
         header.setAlignment(Qt.AlignmentFlag.AlignVCenter)
-        header.addWidget(BloqueTexto("Settings", variant="subtitle"), alignment=Qt.AlignmentFlag.AlignVCenter)
+        header.addWidget(BloqueTexto('Ajustes', variant="subtitle"), alignment=Qt.AlignmentFlag.AlignVCenter)
         header.addStretch()
         back = Boton("", variant="default", padding="0")
         back.setIcon(svg_icon(BACK, 14, t["text_primary"]))
         back.setIconSize(QSize(14, 14))
         back.setFixedSize(32, 28)
-        back.setToolTip("Back")
+        back.setToolTip('Volver')
         back.clicked.connect(self.back_requested.emit)
         header.addWidget(back)
         root.addLayout(header)
@@ -242,7 +242,7 @@ class SettingsView(QWidget):
         self.auto_switch = InterruptorConEtiqueta(on_text="On", off_text="Off")
         self.auto_switch.toggled.connect(self._on_auto_toggled)
         self._auto_card = SettingCard(
-            "Automatic backup",
+            'Copia automática',
             AUTO_BACKUP_DESCRIPTION,
             self.auto_switch,
         )
@@ -251,11 +251,11 @@ class SettingsView(QWidget):
         self.debug_switch.toggled.connect(self._on_debug_toggled)
         debug = SettingCard(
             "Detailed logging",
-            "Record everything the app does, not only problems. Turn on before reporting a bug.",
+            'Registra todo lo que hace la aplicación, no solo los errores. Actívalo antes de informar de un problema.',
             self.debug_switch,
         )
 
-        open_log = Boton("Open", variant="default")
+        open_log = Boton('Abrir', variant="default")
         open_log.setFixedHeight(28)
         open_log.clicked.connect(self.open_log_requested.emit)
         log = SettingCard("Log file", str(Path(cloud_dir()) / APP_LOG_FILE), open_log)
@@ -317,7 +317,7 @@ class SettingsView(QWidget):
 
     def show_preview(self, excluded: int, total: int, saved: str) -> None:
         if excluded:
-            message = f"{excluded} of {total} files would be left out, saving {saved}."
+            message = f"Se excluirían {excluded} de {total} archivos; se ahorrarían {saved}."
         else:
-            message = "Your rules do not match anything in the configuration folder."
-        self.excluded.show_message("Preview", message, GravedadBarraInformacion.INFORMATIONAL)
+            message = 'Tus reglas no coinciden con ningún archivo de la carpeta de configuración.'
+        self.excluded.show_message('Vista previa', message, GravedadBarraInformacion.INFORMATIONAL)

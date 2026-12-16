@@ -1,29 +1,30 @@
-# GPU Widget Configuration
+# Configuración del widget: GPU
 
 Keeps track of your graphics card's usage, memory, and temperature. You can display usage graphs, toggle between metric and imperial temperature units, set warning thresholds, and click it to open a detailed status popup.
 
-| Option                | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `label`               | string  | `"{info[utilization]}%"`                                                | The primary label format.                                                   |
-| `label_alt`           | string  | `"{info[mem_used]}/{info[mem_total]}"`                                    | The alternative label format.                                               |
-| `class_name`          | string  | `""`                                                                    | Additional CSS class name for the widget.                                   |
+| `label`               | string  | `"{info[utilization]}%"`                                                | Formato de la etiqueta principal.                                                   |
+| `label_alt`           | string  | `"{info[mem_used]}/{info[mem_total]}"`                                    | Formato de la etiqueta alternativa.                                               |
+| `class_name`          | string  | `""`                                                                    | Clase CSS adicional del widget.                                   |
 | `gpu_index`           | integer | `0`                                                                     | The index of the GPU to monitor (0 for the first GPU, 1 for the second, etc.). |
-| `update_interval`     | integer | `2000`                                                                  | The interval in milliseconds to update the widget (2000–60000).             |
-| `histogram_icons`     | list    | [See below](#histogram-icons) | Exactly 9 icons representing GPU utilization histograms.                    |
+| `update_interval`     | integer | `2000`                                                                  | Intervalo en milisegundos para actualizar el widget (2000–60000).             |
+| `histogram_icons`     | list    | [Ver más abajo](#histogram-icons) | Exactly 9 icons representing GPU utilization histograms.                    |
 | `histogram_num_columns` | integer | `10`                                                                  | The number of columns in the histogram (1–128).                             |
-| `callbacks`           | dict    | [See below](#callbacks) | Callback functions for different mouse button actions.                      |
+| `callbacks`           | dict    | [Ver más abajo](#callbacks) | Funciones asociadas a los botones del ratón.                      |
 | `gpu_thresholds`      | dict    | `{'low': 30, 'medium': 60, 'high': 90}`                                 | Thresholds for GPU utilization levels.                                      |
-| `progress_bar`       | dict    | [See below](#progress-bar-options) | Progress bar settings.    |
+| `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 | `hide_decimal`        | bool    | `false`                                                                 | Hide decimal places for utilization, temperature, and power draw values.    |
 | `units`               | string  | `"metric"`                                                              | Temperature unit: `"metric"` for Celsius, `"imperial"` for Fahrenheit.     |
-| `menu`                | dict    | [See below](#menu-options) | Configuration for the popup menu with graph and stats. |
-| `keybindings`         | list    | `[]`                                                                    | Optional hotkeys. See [Keybindings](./Keybindings).                         |
+| `menu`                | dict    | [Ver más abajo](#menu-options) | Configuration for the popup menu with graph and stats. |
+| `keybindings`         | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
 
 > **About `gpu_index`:** If you have multiple GPUs, set `gpu_index` to select which one to monitor. Create multiple GPU widgets with different `gpu_index` values (e.g., 0, 1, 2, ...) to display stats for each card separately.
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -32,16 +33,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -78,9 +80,10 @@ histogram_icons:
   - "\u2588"
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -95,7 +98,8 @@ progress_bar:
   animation: true
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 gpu:
@@ -129,11 +133,12 @@ gpu:
       graph_history_size: 60
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: The format string for the GPU usage label. You can use placeholders like `{info[utilization]}` and `{info[temp]}` to dynamically insert GPU information.
 - **label_alt**: The alternative format string for the GPU usage label. Useful for displaying additional GPU details, such as a histogram.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **gpu_index**: The index of the GPU to monitor (`0` for the first GPU). Default `0`.
 - **units**: Temperature unit, `metric` for Celsius or `imperial` for Fahrenheit. Default `metric`.
 - **update_interval**: The interval in milliseconds at which the widget updates its information. Must be between 2000 and 60000 ms.
@@ -141,7 +146,7 @@ gpu:
 - **hide_decimal**: Whether to hide decimal places in the GPU widget.
 - **histogram_icons**: A list of icons representing different levels of GPU utilization in the histogram. Exactly 9 icons are required, representing usage from 0% to 80%+.
 - **histogram_num_columns**: The number of columns to display in the GPU utilization histogram (1–128).
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **progress_bar**: A dictionary containing settings for the progress bar. It includes:
   - **enabled**: Whether the progress bar is enabled.
@@ -169,9 +174,8 @@ gpu:
   - **pin_icon**: Icon displayed on the pin button when the popup is unpinned. Default: `"\ue718"`.
   - **unpin_icon**: Icon displayed on the pin button when the popup is pinned. Default: `"\ue77a"`.
 
-## Available Placeholders
-
-| Placeholder | Description |
+## Marcadores disponibles
+| Placeholder | Descripción |
 |-------------|-------------|
 | `{info[index]}` | GPU index (starting from 0) |
 | `{info[name]}` | GPU name |
@@ -190,7 +194,7 @@ gpu:
 > **Note on `mem_shared_*`:** Integrated GPUs (e.g., Intel HD Graphics, AMD Radeon integrated) have little or no dedicated VRAM and use system RAM instead. For these GPUs use `mem_shared_total` / `mem_shared_used` to see the actual memory usage.
 
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 .gpu-widget {}

@@ -1,18 +1,24 @@
-<p align="center"><img src="https://raw.githubusercontent.com/ninpl/nineyasb/v2/src/assets/images/app_icon.png" width="180"></p>
-<h2 align="center">Welcome to the YASB wiki!</h2>
+<p align="center"><img src="https://raw.githubusercontent.com/ninpl/nineyasb/v2/src/assets/images/app_icon.png" width="180" alt="NineYASB"></p>
+<h2 align="center">Bienvenido a la documentación de NineYASB v2</h2>
 
-First of all, **YASB** runs only on **Windows**.
+NineYASB v2 es una barra de estado para Windows. Esta documentación forma parte del repositorio y no requiere una wiki de GitHub.
 
-## New Here?
+## Empezar
 
-- [Installation](https://github.com/ninpl/nineyasb/wiki/Installation)
-- [FAQ](https://github.com/ninpl/nineyasb/wiki/FAQ)
+- [Instalación](Installation.md)
+- [Configuración](Configuration.md)
+- [Preguntas frecuentes](FAQ.md)
 
-## Seeking for help?
+## Personalización y uso
 
-- [Configuration](https://github.com/ninpl/nineyasb/wiki/Configuration)
-- [Styling](https://github.com/ninpl/nineyasb/wiki/Styling)
+- [Estilos y temas](Styling.md)
+- [Atajos de teclado](Keybindings.md)
+- [CLI](CLI.md)
+- [YASB Cloud](Cloud.md)
+- [Índice de widgets](../README.md#widgets)
 
-## How to contribute?
+## Desarrollo
 
-Please read the [Contributing](https://github.com/ninpl/nineyasb/wiki/Contributing) guide.
+- [Contribuir](Contributing.md)
+- [Crear un widget](Writing-Widget.md)
+- [Componentes de interfaz](UI-Components.md)

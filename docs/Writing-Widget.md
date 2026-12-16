@@ -1,4 +1,4 @@
-# Writing a New Widget
+# Cómo crear un widget
 
 ## 1. Create a class that inherits from the base widget class:
 
@@ -348,7 +348,7 @@ To save an icon to a file, for example when the user adds an app, use `load_icon
 
 ## 11. Python Code Style
 
--  Format and lint with Ruff, see [Contributing](./Contributing) for the commands.
+-  Format and lint with Ruff, see [Contributing](Contributing.md) for the commands.
 -  Add type hints. Pyright runs in strict mode.
 -  Keep methods focused and concise.
 

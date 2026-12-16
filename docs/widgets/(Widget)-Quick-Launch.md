@@ -1,10 +1,9 @@
-# Quick Launch Widget
-
+# Widget: Acceso rápido
 The Quick Launch widget provides a Spotlight style search launcher accessible from the bar. It displays a centered popup where you can search for applications, perform calculations, convert currencies, search browser bookmarks, search the web, run system commands, open Windows Settings pages, kill processes, find files and more, all from a single unified search interface.
 
 ## Widget Options
 
-| Option               | Type   | Default                                                                             | Description                                                                                                             |
+| Opción | Tipo | Predeterminado | Descripción |
 | -------------------- | ------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `label`              | string | `"\uf002"`                                                                          | The label/icon for the widget on the bar.                                                                               |
 | `search_placeholder` | string | `"Search applications..."`                                                          | Placeholder text for the search field.                                                                                  |
@@ -15,14 +14,15 @@ The Quick Launch widget provides a Spotlight style search launcher accessible fr
 | `home_page`          | bool   | `false`                                                                             | Show provider shortcut tiles when search is empty.                                                                      |
 | `compact_mode`       | bool   | `false`                                                                             | When enabled, the popup starts collapsed to just the search bar and only expands to show results when you start typing. |
 | `compact_text`       | bool   | `false`                                                                             | When enabled, each result row is single-line: the description is shown inline on the right side instead of on a second line below the title. |
-| `providers`          | dict   | [See below](#providers) | Configuration for each search provider.                                                                                 |
-| `popup`              | dict   | [See below](#popup-options) | Popup window appearance settings.                                                                                       |
+| `providers`          | dict   | [Ver más abajo](#providers) | Configuration for each search provider.                                                                                 |
+| `popup`              | dict   | [Ver más abajo](#popup-options) | Popup window appearance settings.                                                                                       |
 | `keybindings`        | list   | `[]`                                                                                | Global keybindings for toggling the popup.                                                                              |
-| `callbacks`          | dict   | [See below](#callbacks) | Mouse event callbacks.                                                                                                  |
+| `callbacks`          | dict   | [Ver más abajo](#callbacks) | Mouse event callbacks.                                                                                                  |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -31,15 +31,15 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_quick_launch` - Open or close the quick launch popup.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Popup Options
 
-| Option               | Type   | Default    | Description                                                               |
+| Opción | Tipo | Predeterminado | Descripción |
 | -------------------- | ------ | ---------- | ------------------------------------------------------------------------- |
 | `width`              | int    | `720`      | Width of the popup window in pixels.                                      |
 | `height`             | int    | `480`      | Height of the popup window in pixels.                                     |
@@ -99,7 +99,7 @@ Quick Launch uses a plugin-based provider system. Each provider handles a specif
 
 Searches installed applications (Start Menu shortcuts). This is the default provider when no prefix is used.
 
-| Option             | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ------------------ | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`          | bool   | `true`  | Enable/disable the apps provider.                                                    |
 | `prefix`           | string | `"*"`   | Trigger prefix. `"*"` means included in default results.                             |
@@ -112,7 +112,7 @@ Searches installed applications (Start Menu shortcuts). This is the default prov
 
 Fetches live cryptocurrency prices from Binance and supports quick conversions between trading pairs.
 
-| Option     | Type   | Default               | Description                                                               |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | --------------------- | ------------------------------------------------------------------------- |
 | `enabled`  | bool   | `false`               | Enable/disable the Binance provider.                                      |
 | `prefix`   | string | `crypto`              | Trigger prefix. Use `"*"` to include in default results.                  |
@@ -136,7 +136,7 @@ Fetches live cryptocurrency prices from Binance and supports quick conversions b
 
 Search and open browser bookmarks. Type `*` followed by a search term (e.g., `*github`, `*recipes`). Supports Chrome, Edge, Brave, Vivaldi, Chromium, and Firefox.
 
-| Option     | Type   | Default     | Description                                                                                                        |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false`     | Enable/disable the bookmarks provider.                                                                             |
 | `prefix`   | string | `"*"`       | Trigger prefix. `"*"` means included in default results.                                                           |
@@ -153,7 +153,7 @@ Bookmarks are cached in memory and automatically reloaded when the bookmark file
 
 Inline math evaluation. Type `=` followed by a math expression (e.g., `=2+2`, `=sqrt(144)`).
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the calculator provider.                                              |
 | `prefix`   | string | `"="`   | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -163,7 +163,7 @@ Inline math evaluation. Type `=` followed by a math expression (e.g., `=2+2`, `=
 
 Browse and restore Windows Clipboard History entries. Type `cb` to list recent items, `cb <term>` to filter, or `cb clear` to reveal the "Clear clipboard history" action. Supports plain text, rich text (HTML), and images with previews, press Enter to restore an item to the clipboard.
 
-| Option      | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ----------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`      | bool   | `false` | Enable/disable the clipboard history provider.                                       |
 | `prefix`       | string | `"cb"`  | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -183,7 +183,7 @@ Usage:
 
 Pick colors from the screen and convert between HEX, RGB, HSL, HSV, HWB, LAB, LCH, OKLAB, and OKLCH formats. Type `c:` followed by a color value (e.g., `c:#FF5500`, `c:rgb(255,85,0)`, `c:coral`).
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `true`  | Enable/disable the color provider.                                                   |
 | `prefix`   | string | `"c:"`  | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -207,7 +207,7 @@ Shows all nine representations (HEX, RGB, HSL, HSV, HWB, LAB, LCH, OKLAB, OKLCH)
 
 Convert between currencies using ECB (European Central Bank) daily rates. Type `$` followed by an amount and currency codes (e.g., `$100 usd eur`, `$50 gbp jpy`). Rates are cached locally for 12 hours. Works offline using cached data.
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the currency provider.                                                |
 | `prefix`   | string | `"$"`   | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -230,7 +230,7 @@ Click a result to copy the converted value to the clipboard.
 
 A collection of common developer utilities accessible from Quick Launch. All operations are local - no network requests, no API keys, instant results.
 
-| Option     | Type   | Default | Description                                  |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | -------------------------------------------- |
 | `enabled`  | bool   | `false` | Enable/disable the Developer Tools provider. |
 | `prefix`   | string | `"dev"` | Prefix to activate the provider.             |
@@ -266,7 +266,7 @@ A collection of common developer utilities accessible from Quick Launch. All ope
 
 Search and copy emojis to the clipboard. Type `:` followed by a name (e.g., `:smile`, `:fire`, `:heart`).
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the emoji provider.                                                   |
 | `prefix`   | string | `":"`   | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -278,7 +278,7 @@ Searches emoji names, aliases, and tags. Click a result to copy the emoji charac
 
 Search files and folders on the system. Type `/` followed by a filename (e.g., `/readme.txt`). Supports glob patterns like `/*.mp3` or `/config*.json`.
 
-| Option      | Type   | Default  | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ----------- | ------ | -------- | ------------------------------------------------------------------------------------ |
 | `enabled`      | bool   | `false`  | Enable/disable the file search provider.                                             |
 | `prefix`       | string | `"/"`    | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -306,7 +306,7 @@ Search files and folders on the system. Type `/` followed by a filename (e.g., `
 
 Browse GitHub notifications directly from Quick Launch. Type `gh` to see your notifications grouped by unread/read status, sorted by most recent. Clicking a notification opens it in the browser and marks it as read. Uses the same GitHub API layer as the bar widget.
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the GitHub Notifications provider.                                    |
 | `prefix`   | string | `"gh"`  | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -336,7 +336,7 @@ Browse and search Hacker News stories directly from Quick Launch. Type `hn` to s
 
 Clicking a story opens it in your default browser. Right-click a story to open the HN comments page or copy the URL.
 
-| Option      | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ----------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`   | bool   | `false` | Enable/disable the Hacker News provider.                                             |
 | `prefix`    | string | `"hn"`  | Trigger prefix to activate the provider.                                             |
@@ -382,7 +382,7 @@ Each story result displays:
 
 Provides local network interface details, public IP lookup, subnet calculator, IP analysis, DNS lookup, and MAC address listing. All operations except public IP are fully offline.
 
-| Option     | Type   | Default | Description                                    |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ---------------------------------------------- |
 | `enabled`  | bool   | `false` | Enable/disable the IP / Network Info provider. |
 | `prefix`   | string | `"ip"`  | Prefix to activate the provider.               |
@@ -416,7 +416,7 @@ Provides local network interface details, public IP lookup, subnet calculator, I
 
 Search and terminate running processes. Type `!` followed by a process name (e.g., `!notepad`).
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the kill process provider.                                            |
 | `prefix`   | string | `"!"`   | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -440,7 +440,7 @@ Port numbers are matched by digits (substring match). For example, `pv udp 5` ca
 
 Selecting a normal (non-`kill`) result copies a short summary string to the clipboard.
 
-| Option                | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | --------------------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`             | bool   | `false` | Enable/disable the port viewer provider.                                             |
 | `prefix`              | string | `"pv"`  | Trigger prefix.                                                                      |
@@ -452,7 +452,7 @@ Selecting a normal (non-`kill`) result copies a short summary string to the clip
 
 Quick access to Windows Settings pages. Type `@` followed by a setting name (e.g., `@wifi`, `@bluetooth`, `@display`).
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the settings provider.                                                |
 | `prefix`   | string | `"@"`   | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -476,7 +476,7 @@ Snippets support template variables that get resolved at the moment you use them
 
 Right-click a snippet for options like Copy to clipboard, Edit, or Delete.
 
-| Option       | Type   | Default | Description                                                                                                                       |
+| Opción | Tipo | Predeterminado | Descripción |
 | ------------ | ------ | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `enabled`    | bool   | `true`  | Enable/disable the snippets provider.                                                                                             |
 | `prefix`     | string | `";"`   | Trigger prefix. Use `"*"` to include in default results.                                                                          |
@@ -487,7 +487,7 @@ Right-click a snippet for options like Copy to clipboard, Edit, or Delete.
 
 Browse and launch SSH connections from your `~/.ssh/config` file. Type `ssh` to list all defined hosts. Supports opening a terminal session normally or as administrator, and copying the SSH command to the clipboard.
 
-| Option            | Type   | Default            | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ----------------- | ------ | ------------------ | ------------------------------------------------------------------------------------ |
 | `enabled`         | bool   | `false`            | Enable/disable the SSH provider.                                                     |
 | `prefix`          | string | `"ssh"`            | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -509,7 +509,7 @@ Browse and launch SSH connections from your `~/.ssh/config` file. Type `ssh` to 
 
 Exposes common system actions. Type `>` followed by a command name (e.g., `>shutdown`, `>lock`).
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the system commands provider.                                         |
 | `prefix`   | string | `">"`   | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -521,7 +521,7 @@ Available commands: `shutdown`, `restart`, `sleep`, `hibernate`, `lock`, `sign o
 
 Convert between units of measurement. Type `~` followed by a value and unit (e.g., `~10 kg to lb`, `~100 f to c`). Supports length, weight, volume, speed, data sizes, time, and temperature.
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the unit converter provider.                                          |
 | `prefix`   | string | `"~"`   | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -543,7 +543,7 @@ If no target unit is specified, common conversions within the same category are 
 
 Search and open recently used projects, folders, and files directly in Visual Studio Code. Type `vsc` (or your configured prefix) to see your recent VSCode history, or `vsc <query>` to fuzzy search through them. Results are intelligently scored based on the search query.
 
-| Option     | Type   | Default | Description                              |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ---------------------------------------- |
 | `enabled`  | bool   | `false` | Enable/disable the VSCode provider.      |
 | `prefix`   | string | `"vsc"` | Prefix to activate the provider.         |
@@ -564,7 +564,7 @@ Search and open recently used projects, folders, and files directly in Visual St
 
 Opens a web search in the default browser. Type `?` followed by a search query (e.g., `?python docs`). The configured engine appears **first** in the results, followed by all other available engines so you can pick any of them with a single click.
 
-| Option     | Type   | Default    | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ---------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false`    | Enable/disable the web search provider.                                              |
 | `prefix`   | string | `"?"`      | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -610,7 +610,7 @@ You can add your own engines through the `custom_engines`, and remove default en
 
 Quickly search and switch to currently open application windows. Type `win` followed by the window title or application name to filter the list. When no query is provided, windows are listed in Z-order.
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false`  | Enable/disable the window switcher provider.                                         |
 | `prefix`   | string | `"win"` | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -620,7 +620,7 @@ Quickly search and switch to currently open application windows. Type `win` foll
 
 Browse and launch Windows Terminal profiles. Type `wt` to list all available profiles from installed terminal variants (Stable, Preview, Canary). Profiles are grouped by terminal installation. Supports launching profiles normally or as administrator via the context menu.
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the Windows Terminal provider.                                        |
 | `prefix`   | string | `"wt"`  | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -648,7 +648,7 @@ Browse and launch Windows Terminal profiles. Type `wt` to list all available pro
 
 Browse and manage Windows Subsystem for Linux (WSL) distributions. Type `wsl` to list all installed distributions with their running state. Supports starting and stopping distros, opening a shell, setting the default, and unregistering. Optionally shows distributions available to install from the online catalog.
 
-| Option        | Type   | Default  | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ------------- | ------ | -------- | ------------------------------------------------------------------------------------ |
 | `enabled`     | bool   | `false`  | Enable/disable the WSL provider.                                                     |
 | `prefix`      | string | `"wsl"`  | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -668,7 +668,7 @@ Browse and manage Windows Subsystem for Linux (WSL) distributions. Type `wsl` to
 
 Show current time in cities around the world. Type `tz` to see your pinned cities (or a default set if nothing is pinned), or `tz tokyo` to filter by city name. Click a result to copy the formatted time to the clipboard. Right-click a city to pin or unpin it. Pinned cities appear first when searching and are shown as the default view.
 
-| Option     | Type   | Default | Description                                                                          |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
 | `enabled`  | bool   | `false` | Enable/disable the world clock provider.                                             |
 | `prefix`   | string | `"tz"`  | Trigger prefix. Use `"*"` to include in default results.                             |
@@ -714,8 +714,7 @@ Prefixes are configurable per provider. Set `prefix` to `"*"` to include a provi
 | `tz`   | World Clock          | `tz tokyo`         |
 | `wsl`  | WSL                  | `wsl ubuntu`       |
 
-## Example Minimal Configuration enabling just the apps provider
-
+## Configuración mínima de ejemplo para activar solo el proveedor de aplicaciones
 ```yaml
 quick_launch:
   type: "yasb.quick_launch.QuickLaunchWidget"
@@ -740,7 +739,7 @@ quick_launch:
         action: "toggle_quick_launch"
 ```
 
-## Example Configuration enabling multiple providers
+## Ejemplo de configuración enabling multiple providers
 
 ```yaml
 quick_launch:
@@ -879,7 +878,8 @@ quick_launch:
         action: "toggle_quick_launch"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The label/icon displayed on the bar. Can contain HTML with icon fonts.
 - **search_placeholder:** Placeholder text shown in the search input when empty.
@@ -922,10 +922,10 @@ quick_launch:
     - **_round_corners_type:_** Type of corner rounding (`"normal"` or `"small"`).
     - **_border_color:_** Border color of the popup window (`"System"` for system accent color, HEX value, or `"None"`).
     - **_dark_mode:_** Force dark mode colors for the popup (Windows 11).
-- **keybindings:** A list of global keybindings. Each entry must specify `keys` (a key combination string, e.g., `"win+space"`) and `action` (the callback to invoke, e.g., `"toggle_quick_launch"`). An optional `screen` (`"active"`, `"cursor"` or `"primary"`, default `"active"`) selects the screen where the popup is shown. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global keybindings. Each entry must specify `keys` (a key combination string, e.g., `"win+space"`) and `action` (the callback to invoke, e.g., `"toggle_quick_launch"`). An optional `screen` (`"active"`, `"cursor"` or `"primary"`, default `"active"`) selects the screen where the popup is shown. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 /* Quick Launch Widget */
@@ -1129,9 +1129,9 @@ quick_launch:
 > [!NOTE]
 > This widget uses SVG icons by default, which cannot be styled with CSS. Also, keep in mind that styling may be limited for certain elements.
 
-> [!IMPORTANT]  
-> Quick Launch widget uses the `QMenu`, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Styling](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
+> [!IMPORTANT]
+> Quick Launch widget uses the `QMenu`, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Styling](../Styling.md#context-menu-styling).
 
-## Preview of the Widget
+## Vista previa del widget
 
-![Quick Launch YASB Widget](assets/3c5a8b2f-e7d1f4a9-6c8b-4d2e-9f1a3e5c7b2d.png)
+![Quick Launch YASB Widget](../assets/3c5a8b2f-e7d1f4a9-6c8b-4d2e-9f1a3e5c7b2d.png)

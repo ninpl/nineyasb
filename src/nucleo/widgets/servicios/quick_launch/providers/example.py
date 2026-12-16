@@ -231,7 +231,7 @@ class ExampleProvider(BaseProvider):
             {
                 "title": "YASB Documentation",
                 "description": "Official wiki and guides",
-                "url": "https://github.com/ninpl/nineyasb/wiki",
+                "url": "https://github.com/ninpl/nineyasb/tree/v2/docs",
             },
             {
                 "title": "YASB GitHub Repository",

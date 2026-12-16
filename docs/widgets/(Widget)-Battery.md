@@ -1,26 +1,27 @@
-# Battery Widget Configuration
+# Configuración del widget: Battery
 
 Helps you keep an eye on your battery's charge level, remaining life, health, and charging status. It comes with clean circular or linear progress bars, blinking animations while charging, and alerts based on custom battery level thresholds.
 
-| Option                  | Type    | Default                                      | Description                                                                 |
+| Opción                  | Tipo    | Predeterminado                                      | Description                                                                 |
 |-------------------------|---------|----------------------------------------------|-----------------------------------------------------------------------------|
-| `label`                 | string  | `{icon}`                                     | The primary label format.                                                   |
-| `label_alt`             | string  | `{percent}% \| remaining: {time_remaining}` | The alternative label format.                                               |
-| `class_name`            | string  | `""`                                         | Additional CSS class name for the widget.                                    |
-| `update_interval`       | integer | `5000`                                       | The interval in milliseconds to update the widget (0–60000).                |
-| `time_remaining_natural`| boolean | `False`                                      | Whether to display the remaining time in a natural format.                  |
-| `time_remaining_unlimited_icon`| string | `unlimited`                                      | Which string to use to display unlimited time remaining.                  |
-| `hide_unsupported`| boolean | `True`                                      | Whether to hide the widget if the current system does not have battery info.                  |
-| `charging_options`      | dict    | [See below](#charging-options) | Options for charging state display.                                         |
-| `status_thresholds`     | dict    | [See below](#status-thresholds-options) | Thresholds for different battery statuses.                                  |
-| `status_icons`          | dict    | [See below](#status-icons-options) | Icons for different battery statuses.                                       |
-| `keybindings`           | list    | `[]`                                         | Optional hotkeys. See [Keybindings](./Keybindings).                         |
-| `callbacks`             | dict    | [See below](#callbacks) | Callback functions for different mouse button actions.                      |
-| `progress_bar`          | dict    | [See below](#progress-bar-options) | Progress bar settings.                                      |
+| `label`                 | string  | `{icon}`                                     | Formato de la etiqueta principal.                                                   |
+| `label_alt`             | string  | `{percent}% \| remaining: {time_remaining}` | Formato de la etiqueta alternativa.                                               |
+| `class_name`            | string  | `""`                                         | Clase CSS adicional del widget.                                    |
+| `update_interval`       | integer | `5000`                                       | Intervalo en milisegundos para actualizar el widget (0–60000).                |
+| `time_remaining_natural`| boolean | `False`                                      | Indica si el tiempo restante se muestra en formato natural.                  |
+| `time_remaining_unlimited_icon`| string | `unlimited`                                      | Texto para indicar que el tiempo restante es ilimitado.                  |
+| `hide_unsupported`| boolean | `True`                                      | Indica si se oculta el widget cuando el sistema no proporciona información de batería.                  |
+| `charging_options`      | dict    | [Ver más abajo](#charging-options) | Opciones para mostrar el estado de carga.                                         |
+| `status_thresholds`     | dict    | [Ver más abajo](#status-thresholds-options) | Umbrales para los distintos estados de la batería.                                  |
+| `status_icons`          | dict    | [Ver más abajo](#status-icons-options) | Iconos para los distintos estados de la batería.                                       |
+| `keybindings`           | list    | `[]`                                         | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
+| `callbacks`             | dict    | [Ver más abajo](#callbacks) | Funciones asociadas a los botones del ratón.                      |
+| `progress_bar`          | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.                                      |
 
-## Charging Options
+<a id="charging-options"></a>
+## Opciones de carga
 
-The `charging_options` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `charging_options` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 charging_options:
@@ -29,9 +30,10 @@ charging_options:
   blink_interval: 500
 ```
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -40,16 +42,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `update_label` - Refresh the label now.
-- `toggle_label` - Switch between `label` and `label_alt`.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `update_label`: actualiza la etiqueta ahora.
+- `toggle_label`: alterna entre `label` y `label_alt`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Status Thresholds Options
+<a id="status-thresholds-options"></a>
+## Umbrales de estado
 
-The `status_thresholds` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `status_thresholds` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 status_thresholds:
@@ -60,9 +63,10 @@ status_thresholds:
   full: 100
 ```
 
-## Status Icons Options
+<a id="status-icons-options"></a>
+## Iconos de estado
 
-The `status_icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `status_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 status_icons:
@@ -74,9 +78,10 @@ status_icons:
   icon_full: "\uf240"
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -91,7 +96,7 @@ progress_bar:
   animation: true
 ```
 
-## Label Placeholders
+## Marcadores de etiquetas
 
 | Placeholder           | Description                                      | Example Output |
 |-----------------------|--------------------------------------------------|----------------|
@@ -109,9 +114,10 @@ progress_bar:
 | `{health}`            | Battery health percentage                        | `96.8`         |
 | `{chemistry}`         | Battery chemistry type                           | `LiP`          |
 
-> **Note:** Extended battery info (`{power}`, `{voltage}`, `{temperature}`, etc.) requires hardware support. If not available, displays `N/A`.
+> **Nota:** Extended battery info (`{power}`, `{voltage}`, `{temperature}`, etc.) requires hardware support. If not available, displays `N/A`.
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 ```yaml
 battery:
   type: "yasb.battery.BatteryWidget"
@@ -141,12 +147,13 @@ battery:
 ```
 
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: The primary label format for the battery widget. You can use placeholders like `{icon}` to dynamically insert the battery icon.
 - **label_alt**: The alternative label format for the battery widget. Useful for displaying additional battery details such as `{percent}%` and `remaining: {time_remaining}`.
-- **class_name**: Additional CSS class name for the widget. This allows for custom styling.
-- **update_interval**: The interval in milliseconds to update the widget.
+- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
+- **update_interval**: Intervalo en milisegundos para actualizar el widget.
 - **time_remaining_natural**: A boolean indicating whether to display the remaining time in a natural format.
 - **time_remaining_unlimited_icon**: A string to display unlimited time remaining.
 - **hide_unsupported**: A boolean indicating whether to hide the widget if the current system does not have battery information.
@@ -167,7 +174,7 @@ battery:
   - **icon_medium**: The icon for medium status.
   - **icon_high**: The icon for high status.
   - **icon_full**: The icon for full status.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **progress_bar**: A dictionary containing settings for the progress bar. It includes:
   - **enabled**: Whether the progress bar is enabled.
@@ -180,7 +187,7 @@ battery:
   - **background_color**: The background color of the progress bar.
   - **animation**: Whether to enable smooth change of the progress bar value.
 
-## Style
+## Estilos
 ```css
 .battery-widget {}
 .battery-widget .widget-container {}
@@ -205,7 +212,7 @@ battery:
 .battery-widget .progress-container {}
 ```
 
-## Style Example
+## Estilos Example
 ```css
 .battery-widget {
     padding: 0 8px;

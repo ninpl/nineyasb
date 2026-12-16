@@ -1,8 +1,8 @@
-# Cava Widget Configuration
+# Configuración del widget: Cava
 
 > NOTE: This widget requires `cava` version >= 0.10.4 to be installed on your system. You can install the latest MSI from the [Cava releases page](https://github.com/karlstav/cava/releases). Cava needs to be accessible in the system PATH. After installing, fully stop YASB and start it again (do not use restart) so that YASB can pick up the new environment variables. If it still does not work, restart your PC.
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `class_name` | string | "" | Additional CSS class names for the widget container |
 | `source` | string | "auto" | Audio input source device. Use `"auto"` for the default device, or specify a device name to capture from a specific audio device. Requires cava >= 0.10.4 with device selection support |
@@ -33,12 +33,13 @@
 | `hide_empty` | boolean | false | Hide widget when no audio is playing (requires `sleep_timer` to be enabled) |
 | `bar_type`         | string  | `bars`  | Type of bar display. Can be 'bars', 'bars_mirrored', 'waves', or 'waves_mirrored'. |
 | `edge_fade` | integer or array | 0 | Apply fade effect to edges in pixels. Can be a single integer (applies to both sides) or an array `[left, right]` for separate control. 0 to disable. **Note:** When both sides have fade, each is capped to half the widget width to prevent overlap. When only one side has fade, it can use the full widget width |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings) |
-| `callbacks`         | dict    | [See below](#callbacks) | Callbacks for mouse events on the widget. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) |
+| `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -47,13 +48,14 @@ callbacks:
   on_right: "reload_cava"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `reload_cava` - Stop and restart the Cava process.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   cava:
@@ -74,7 +76,8 @@ Available actions:
       hide_empty: true
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **class_name**: Additional CSS class names for the widget container. (optional)
 - **source**: Audio input source device. Set to `"auto"` (default) to use the system default audio device, or specify a device name to capture audio from a specific device. This is useful when you have multiple audio outputs and want to visualize a particular one. Requires cava >= 0.10.4 with device selection support.
@@ -108,10 +111,10 @@ Available actions:
   - **Single value** (e.g., `15`): Applies the same fade width to both left and right edges
   - **Array format** (e.g., `[10, 20]`): Applies different fade widths - first value for left edge, second for right edge
   - Set to `0` or `[0, 0]` to disable. **Important:** When both sides have fade, each is automatically capped to half the widget width to prevent overlapping. When only one side has fade (e.g., `[180, 0]`), it can use the full widget width.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-> **Note:** The `waves` and `waves_mirrored` ignore the `bar_spacing` option.
+> **Nota:** The `waves` and `waves_mirrored` ignore the `bar_spacing` option.
 
 ### Allowed Callbacks:
 ```
@@ -123,7 +126,7 @@ Available actions:
 
 More information on this option is documented in the [example config file](https://github.com/karlstav/cava/blob/master/example_files/config)
 
-## Style
+## Estilos
 ```css
 .cava-widget {
     padding: 0;

@@ -1,207 +1,175 @@
-# YASB Cloud
-YASB Cloud keeps a copy of your YASB configuration online so you can put it back later. It is useful when you break something and want yesterday's setup, when you reinstall Windows, or when you keep the same bar on a desktop and a laptop.
+# NineYASB Cloud
 
-Your configuration is packed up and encrypted on your PC before anything is uploaded.
+NineYASB Cloud guarda una copia de tu configuración en línea para que puedas recuperarla más adelante, por ejemplo tras reinstalar Windows o para compartir el mismo diseño entre equipos.
 
-YASB Cloud comes with YASB. There is nothing extra to install. You can use it from the app window or from the command line, and both do the same things.
+La configuración se empaqueta y cifra en tu PC antes de subirla. NineYASB Cloud viene integrado en la aplicación; puedes usar la ventana o la CLI.
 
-## What you need
-An account and an active subscription. You can create both at [cloud.yasb.dev](https://cloud.yasb.dev).
+## Requisitos
 
-If your subscription ends you can still open the app, sign in and restore your existing backups for 14 days, you just cannot make new ones. At the end of those 14 days the stored backups are deleted. We email you before that happens, and subscribing again at any point before the deadline brings everything back.
+Necesitas una cuenta y una suscripción activa. Puedes crearla en [cloud.yasb.dev](https://cloud.yasb.dev).
 
-## Signing in
-Open YASB Cloud and click **Sign in**. Your browser opens and the app shows a short code.
+Si vence la suscripción, durante 14 días aún podrás iniciar sesión y restaurar copias existentes, pero no crear nuevas. Después, las copias guardadas se eliminan. Se envía un aviso por correo antes de la fecha límite. Si vuelves a suscribirte antes, se recuperan.
 
-Check that the code in your browser matches the one in the app before you approve. If they do not match, someone else is trying to sign in and you should close the page.
+## Iniciar sesión
 
-Once you approve, the app signs itself in and stays signed in. You will not be asked again unless you sign out.
+Abre NineYASB Cloud y pulsa **Iniciar sesión**. El navegador mostrará un código breve. Antes de aprobar, comprueba que coincida con el que aparece en la aplicación. Si no coincide, cierra la página.
 
-![Signing in](assets/b770ea1a-a670-4d6e-9acb-484d9762fa56.png)
+Al aprobarlo, la aplicación inicia sesión y la conserva hasta que cierres sesión.
 
-## The backups list
-After signing in you see your backups, newest first. Each row shows the note you gave it, then the date, the size, which PC it came from and which YASB version made it.
+![Inicio de sesión](assets/b770ea1a-a670-4d6e-9acb-484d9762fa56.png)
 
-Every row starts with a small icon. A shield means that backup is private. A highlighted share icon means it has a public link.
+## Lista de copias
 
-At the bottom you see the account you are signed in as, your plan, and how much of your storage is used.
+Tras iniciar sesión aparecen las copias, de la más reciente a la más antigua. Cada fila muestra la nota, la fecha, el tamaño, el equipo de origen y la versión de YASB.
 
-![Backups list](assets/738bd466-81a9-4322-aaef-57ea3626df3a.png)
+Un escudo indica que la copia es privada. El icono de compartir resaltado indica que tiene un enlace público. En la parte inferior se muestran la cuenta, el plan y el espacio usado.
 
-## Backing up
-Click **Backup Now**. You can type a note (up to 100 characters) so you recognise it later, for example "before I tried the new theme". If you leave it empty, the name of your PC is used.
+![Lista de copias](assets/738bd466-81a9-4322-aaef-57ea3626df3a.png)
 
-The app packs your configuration folder, encrypts it, and uploads it. Log files, caches and temporary files are left out automatically.
+## Crear una copia
 
-## Automatic backup
-Turn on **Automatic backup** in settings and YASB Cloud backs itself up shortly after you change something. It waits until you have stopped editing, so a session of tweaking produces one backup instead of twenty.
+Pulsa **Crear copia ahora**. Puedes añadir una nota de hasta 100 caracteres para reconocerla. Si la dejas vacía, se usa el nombre del equipo.
 
-### How the check works
-Nothing runs in the background while you are not using it. Turning the switch on creates a Windows scheduled task called **YASB Cloud Automatic Backup**, which runs every five minutes. Each run is a separate short-lived process: it looks at your configuration folder, decides whether to do anything, and exits. Most runs never touch the network.
+La aplicación empaqueta y cifra la carpeta de configuración antes de subirla. Los registros, la caché y los archivos temporales se excluyen automáticamente.
 
-To decide, it lists every file a backup would include and notes each one's size and modification time. It does not read file contents, so the check stays fast even on a large configuration. That list is compared against the previous run.
+## Copia automática
 
-A backup happens only when the folder looks **identical on two runs in a row** and that exact state has not already been uploaded. So a change is noticed on one run and uploaded on the next, which means a backup lands somewhere between five and ten minutes after your last edit. Keep editing and the clock keeps resetting, which is why a long session produces one backup at the end rather than one every five minutes.
+Activa **Copia automática** en los ajustes para crear una copia después de modificar la configuración. La aplicación espera a que termines de editar para no generar una copia por cada cambio.
 
-Automatic backups are named after your PC with `(auto)` after it, so you can tell them apart from the ones you made yourself.
+### Cómo se comprueban los cambios
 
-### When it does not back up
-Backing up manually, or restoring a backup, both count as up to date. The next check sees nothing new and stays quiet rather than immediately uploading the same thing again.
+Al activar esta opción se crea una tarea programada de Windows llamada **NineYASB Cloud Automatic Backup**, que se ejecuta cada cinco minutos. Cada ejecución es un proceso breve: revisa la carpeta de configuración, decide si debe hacer algo y termina. Normalmente no accede a la red.
 
-If your PC is off, asleep, or you are signed out, the check simply does not run or does nothing. A missed run is picked up the next time the machine is available. Being signed out does not remove the task, so signing back in resumes automatic backup on its own.
+La comprobación registra el tamaño y la fecha de modificación de cada archivo que incluiría una copia; no lee su contenido. Solo se sube una copia cuando la lista de archivos permanece igual en dos comprobaciones consecutivas y ese estado aún no se ha guardado. Por eso la copia aparece entre cinco y diez minutos después del último cambio.
 
-If an upload fails, or you are offline, nothing is recorded as backed up and the next quiet check tries again. There is no retry storm and no error to dismiss, it just catches up.
+Las copias automáticas usan el nombre del equipo seguido de `(auto)`.
 
-Battery is not a blocker. Windows normally skips scheduled tasks on battery power, which would mean automatic backup silently never running on a laptop, so the task is created with that behaviour switched off.
+### Cuándo no se crea una copia
 
-### Subscription
-Automatic backup needs an active subscription. If your subscription ends, the next check turns the setting off, removes the scheduled task, and shows a notification with a link to your account, rather than retrying forever.
+Después de crear una copia manual o restaurar una, el siguiente chequeo no vuelve a subir el mismo estado.
 
-This only happens on a clear answer from the server. Being offline or catching the service during maintenance leaves the setting alone.
+Si el equipo está apagado o suspendido, o si no has iniciado sesión, la tarea no se ejecuta. La siguiente oportunidad será cuando el equipo esté disponible. La tarea permanece activa mientras cierras sesión.
 
-## Restoring a backup
-Pick a backup, open **Actions** and choose **Restore**.
+Si no hay conexión o falla la carga, no se marca el estado como guardado; una comprobación posterior lo intentará de nuevo.
 
-This replaces your configuration folder with the one from the backup. Anything you added since that backup is removed, so you end up with exactly the setup you saved rather than a mixture of the two.
+La tarea permite ejecutarse con batería para que Windows no la omita en portátiles.
 
-Before it touches anything, YASB Cloud saves a copy of your current configuration on your PC. If the restore fails halfway, your old setup is put back automatically. The last five of these copies are kept.
+### Suscripción
 
-YASB stops during the restore and starts again afterwards. If it does not come back, start it with `yasbc start`.
+La copia automática requiere una suscripción activa. Si vence, la siguiente comprobación desactiva la opción, elimina la tarea y muestra un aviso con un enlace a tu cuenta. Si no hay conexión o el servicio está en mantenimiento, la preferencia no cambia.
 
-## Saving a copy without restoring
-If you want to look at a backup without replacing anything, choose **Save a copy** and pick a folder. The files are written into a new folder named after the date of the backup, so nothing already in that folder is overwritten.
+## Restaurar una copia
 
-This is the safe way to take one file out of an old backup.
+Elige una copia, abre **Acciones** y pulsa **Restaurar**.
 
-## Sharing a backup
-**Share publicly** creates a link that anyone can use to download that backup.
+La carpeta actual se reemplaza por la de la copia; los cambios posteriores a esa copia se eliminan. Antes de empezar, NineYASB guarda una copia local de la configuración actual. Si la restauración falla, recupera esa copia automáticamente. Conserva las cinco copias locales más recientes.
 
-Be careful with this. The backup is your configuration exactly as it was, so if any of your files contain an API key, a token or a password, whoever opens the link gets those too. Share a backup you made for the purpose, not your everyday one.
+NineYASB se cierra durante la restauración y vuelve a iniciarse al terminar. Si no se abre automáticamente, ejecuta `yasbc start`.
 
-Once shared, the row gets **Copy link** and **Stop sharing**. Stopping makes the link dead immediately.
+## Guardar una copia sin restaurarla
 
-## Excluded files
-Some things do not belong in a backup. Logs, caches and temporary files are already left out, and so are folders like `.git`, `.venv` and `node_modules`.
+Elige **Guardar una copia** y selecciona una carpeta. Los archivos se guardan en una subcarpeta con la fecha de la copia, sin sobrescribir los archivos que ya existan. Es la forma recomendada de recuperar un solo archivo antiguo.
 
-You can add your own rules under **Excluded files** in settings. There is room for up to 100 rules, each up to 200 characters long.
+## Compartir una copia
 
-- A rule without a slash matches a file name anywhere in your configuration folder. `*.env` leaves out every `.env` file, wherever it is.
-- A rule with a slash matches the path instead. `secrets/*` leaves out everything in the `secrets` folder.
+**Compartir públicamente** crea un enlace que permite descargar la copia. Recuerda que contiene la configuración completa. Si incluye claves API, tokens o contraseñas, quienes tengan el enlace también podrán verlos. Comparte una copia preparada para ese fin, no la que usas a diario.
 
-Rules are not case sensitive, so `*.ENV` and `*.env` do the same thing.
+Después de compartir, la fila ofrece **Copiar enlace** y **Dejar de compartir**. Al dejar de compartir, el enlace se invalida inmediatamente.
 
-`config.yaml` and `styles.css` are always included and no rule can remove them. YASB cannot start without them, and a backup missing them looks fine until the day you need it.
+## Archivos excluidos
 
-Click **Preview** to see how many files your rules would leave out before you rely on them.
+Los registros, la caché y los archivos temporales se omiten, al igual que carpetas como `.git`, `.venv` y `node_modules`.
 
-![Excluded files](assets/b08a5c71-84bc-4bea-a07e-0fc52791d113.png)
+En **Archivos excluidos** puedes añadir hasta 100 reglas, de hasta 200 caracteres cada una:
 
-## Other settings
-**Detailed logging** writes much more to the log file. Leave it off unless you are chasing a problem or someone has asked you for a log.
+- Una regla sin barras coincide con el nombre del archivo en cualquier carpeta. `*.env` excluye todos los archivos `.env`.
+- Una regla con barra coincide con la ruta. `secretos/*` excluye el contenido de la carpeta `secretos`.
+- Las reglas no distinguen mayúsculas de minúsculas.
 
-**Log file** shows where the log lives and opens the folder for you.
+`config.yaml` y `styles.css` siempre se incluyen. Pulsa **Vista previa** para comprobar qué archivos excluirían tus reglas.
 
-## Command line
-Everything in the app is also available as `yasbc cloud`.
+![Archivos excluidos](assets/b08a5c71-84bc-4bea-a07e-0fc52791d113.png)
 
-```bash
+## Otros ajustes
+
+**Registro detallado** añade más información al registro. Déjalo desactivado salvo que estés investigando un problema o te pidan los registros.
+
+**Archivo de registro** muestra la ruta del registro y abre su carpeta.
+
+## Línea de comandos
+
+Las mismas funciones están disponibles en `yasbc cloud`:
+
+```powershell
 yasbc cloud --help
 ```
 
-### Commands
-- `auth` - Sign in through your browser.
-- `logout` - Sign out on this machine.
-- `status` - Show the signed-in account, plan and usage.
-- `list` - List your backups.
-- `backup` - Back up the configuration directory now.
-- `restore` - Replace the configuration with a backup.
-- `save` - Save a backup to a folder without restoring it.
-- `delete` - Delete a backup from YASB Cloud.
-- `share` - Publish a backup and print its link.
-- `unshare` - Stop sharing a backup.
+### Comandos
 
-### Naming a backup
-Commands that act on a backup take either `latest` or an id from `yasbc cloud list`.
+- `auth`: inicia sesión en el navegador.
+- `logout`: cierra sesión en este equipo.
+- `status`: muestra cuenta, plan y uso.
+- `list`: lista las copias.
+- `backup`: crea una copia ahora.
+- `restore`: reemplaza la configuración por una copia.
+- `save`: guarda la copia en una carpeta sin restaurarla.
+- `delete`: elimina una copia de NineYASB Cloud.
+- `share`: publica una copia e imprime el enlace.
+- `unshare`: deja de compartirla.
 
-```bash
+### Identificar una copia
+
+Los comandos que actúan sobre una copia aceptan `latest` o el identificador que muestra `yasbc cloud list`. Puedes usar el identificador corto:
+
+```powershell
 yasbc cloud list
-```
-
-```bash
 yasbc cloud restore latest
 ```
 
-You do not need to type the whole id. The short one shown by `list` is enough.
+### Ejemplos
 
-### Examples
-Sign in, then check what you have:
+Inicia sesión y comprueba la cuenta:
 
-```bash
+```powershell
 yasbc cloud auth
-```
-
-```bash
 yasbc cloud status
 ```
 
-Back up with a note:
+Crea una copia con una nota:
 
-```bash
-yasbc cloud backup --note "before switching to the dark theme"
+```powershell
+yasbc cloud backup --note "antes de cambiar al tema oscuro"
 ```
 
-Find an old backup and put it back. `-y` skips the confirmation, so leave it off the first time:
+Guarda una copia en una carpeta sin restaurarla:
 
-```bash
-yasbc cloud list --search laptop
+```powershell
+yasbc cloud save latest --output D:\CopiasYASB
 ```
 
-```bash
-yasbc cloud restore a1b2c3d4e5f6
+Comparte y deja de compartir una copia:
+
+```powershell
+yasbc cloud share latest
+yasbc cloud unshare latest
 ```
 
-Take a copy without touching your current setup:
+Elimina una copia de forma permanente:
 
-```bash
-yasbc cloud save latest C:\Users\me\Desktop
+```powershell
+yasbc cloud delete latest
 ```
 
-Share one, then stop sharing it:
+## Ubicación de los archivos
 
-```bash
-yasbc cloud share a1b2c3d4e5f6
-```
+Las copias descargadas se guardan en la carpeta temporal del sistema y luego se extraen a la ubicación de configuración de YASB. Las copias de recuperación locales están en una subcarpeta de NineYASB Cloud dentro de esa configuración.
 
-```bash
-yasbc cloud unshare a1b2c3d4e5f6
-```
+## Preguntas comunes
 
-Long backup lists are shown fifty at a time:
+**¿Puedo abrir NineYASB Cloud sin iniciar sesión?** Sí. Puedes consultar la ventana y los ajustes; inicia sesión para administrar las copias en línea.
 
-```bash
-yasbc cloud list --page 2
-```
+**¿Qué pasa si restauro y me arrepiento?** La configuración sustituida se guarda localmente antes de restaurar. Esa copia está disponible en la carpeta de recuperación.
 
-Press Ctrl-C to cancel. Nothing is left half finished: a cancelled backup is thrown away, and a cancelled restore puts your old configuration back. A restore interrupted in its very last moment may still finish, so glance at your bar before assuming nothing happened.
+**¿Las copias se cifran?** Sí. Se cifran en el equipo antes de subirlas.
 
-## Where your files are
-Everything YASB Cloud keeps on your PC is in `%LOCALAPPDATA%\YASB\cloud`.
-
-That includes your sign-in, your settings, the log files, and the safety copies made before a restore. Your actual configuration stays where it always was, in `.config\yasb`.
-
-## Common questions
-**Do I need to leave anything running?** No. There is no background service. Automatic backup is a scheduled check that runs and exits.
-
-**Will a backup include my secrets?** If they are in your configuration folder, yes. Use an exclude rule to keep them out, and check it with **Preview** before you trust it.
-
-**What happens if my PC dies mid-restore?** Your previous configuration is saved first and put back automatically. If even that fails, the app tells you where the copy is.
-
-**Can I use the same account on two PCs?** Yes. Sign in on both. Each backup records which PC it came from, so you can tell them apart.
-
-**What happens to my backups if I stop paying?** They stay for 14 days and you can restore any of them in that time. After 14 days they are deleted. You get an email before the deadline, and subscribing again before it restores everything.
-
-**Can I move to a smaller plan?** Only if what you are storing fits it. Nothing is ever deleted to make a plan fit, so if you are over the smaller plan's limits, delete some backups first and then switch.
-
-**I signed out but I am still listed as a device.** Signing out ends the session properly. If you had no connection at the time, the app tells you so, and you can remove the device from your account page.
-
-**Where do I report a problem?** Turn on **Detailed logging**, reproduce the problem, then open the log folder from settings and attach `cloud.log`.
+**¿Puedo compartir una copia?** Sí, pero el enlace da acceso a todos los archivos que incluya. Revisa antes si contienen secretos.

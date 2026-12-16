@@ -1,8 +1,7 @@
-# Komorebi Workspaces Widget
-
+# Widget: Espacios de trabajo de Komorebi
 Displays your Komorebi workspaces with clear indicators for active and populated states. You can switch workspaces by clicking or scrolling, toggle between tiling and floating layers, and see running app icons directly on the workspace buttons.
 
-| Option                     | Type    | Default                  | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
 | `label_offline`          | string  | `'Komorebi Offline'`     | The label to display when Komorebi is offline.                              |
 | `label_workspace_btn`    | string  | `'{index}'`              | The format string for workspace buttons.                                    |
@@ -10,8 +9,8 @@ Displays your Komorebi workspaces with clear indicators for active and populated
 | `label_workspace_populated_btn` | string | `'{index}'`              | The format string for the populated workspace button.                          |
 | `label_default_name`       | string  | `''`                     | The default name for workspaces.                                            |
 | `label_float_override`     | string  | `'Override Active'`                     | The label to display when Komorebi's float override is active. |
-| `toggle_workspace_layer`  | dict    | [See below](#toggle-workspace-layer-options) | Controls toggling between tiling and floating layers.  |
-| `app_icons`    | dict    | [See below](#app-icons-options) | Controls the display of opened app icons per workspace. |
+| `toggle_workspace_layer`  | dict    | [Ver más abajo](#toggle-workspace-layer-options) | Controls toggling between tiling and floating layers.  |
+| `app_icons`    | dict    | [Ver más abajo](#app-icons-options) | Controls the display of opened app icons per workspace. |
 | `hide_if_offline`       | boolean | `false`         | Whether to hide the widget if Komorebi is offline.                          |
 | `label_zero_index`        | boolean | `false`    | Whether to use zero-based indexing for workspace labels.                    |
 | `hide_empty_workspaces`  | boolean | `false`      | Whether to hide empty workspaces.                                           |
@@ -20,7 +19,7 @@ Displays your Komorebi workspaces with clear indicators for active and populated
 
 ## Toggle Workspace Layer Options
 
-The `toggle_workspace_layer` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `toggle_workspace_layer` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 toggle_workspace_layer:
@@ -31,7 +30,7 @@ toggle_workspace_layer:
 
 ## App Icons Options
 
-The `app_icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `app_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 app_icons:
@@ -44,7 +43,8 @@ app_icons:
   hide_floating: false
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 komorebi_workspaces:
@@ -62,7 +62,7 @@ komorebi_workspaces:
       enabled: false
       tiling_label: "Tiling"
       floating_label: "Floating"
-    app_icons: 
+    app_icons:
       enabled_populated: false
       enabled_active: false
       size: 12
@@ -72,7 +72,8 @@ komorebi_workspaces:
       hide_floating: false
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label_offline:** The label to display when Komorebi is offline.
 - **label_workspace_btn:** The format string for workspace buttons, can be icon, {name} or {index}.
 - **label_workspace_active_btn:** The format string for the active workspace button, can be icon, {name} or {index}.
@@ -97,7 +98,7 @@ komorebi_workspaces:
 - **enable_scroll_switching:** Enable scroll switching between workspaces.
 - **reverse_scroll_direction:** Reverse scroll direction.
 
-## Style
+## Estilos
 ```css
 .komorebi-workspaces {} /*Style for widget.*/
 .komorebi-workspaces .offline-status {} /*Style for offline status text.*/
@@ -124,6 +125,6 @@ If `app_icons` is enabled (either `enabled_populated` or `enabled_active`), you 
 .komorebi-workspaces .ws-btn.active .icon {} /*Style for icon in active buttons.*/
 ```
 
-> [!NOTE]  
+> [!NOTE]
 > You can use `button-x` to style each button separately. Where x is the index of the button.
 > If `app_icons` is enabled, you can use `icon-x` to style each icon separately. Where x is the index of the icon.

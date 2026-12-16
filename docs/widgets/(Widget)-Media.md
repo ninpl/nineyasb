@@ -1,11 +1,11 @@
-# Media Widget Options
+# Opciones del widget: Media
 
 A player control widget that shows you what song or video is currently playing. It displays album art, has inline media buttons (play, pause, skip), scrolls long titles, and opens a popup menu with a progress bar and player controls.
 
 > [!NOTE]
 > Timeline and seeking only work if the player reports position and duration through the Windows media API. A lot of browsers and some apps don't, or they send junk values, so the seek slider can sit disabled, jump around, or not move at all. YASB just shows what the system gives us - if the source app doesn't expose a usable timeline, there isn't much we can do about it.
 
-| Option                                | Type      | Default                                                   | Description                                                         |
+| Opción | Tipo | Predeterminado | Descripción |
 | -------------------------             | --------- | ---------                                                 | -------------------------------------                               |
 | `label`                               | string    | `"{title}"`                                               | The main label format for the media widget.                         |
 | `label_alt`                           | string    | `"{artist} - {title}"`                                    | The alternative label format for the media widget.                  |
@@ -30,14 +30,15 @@ A player control widget that shows you what song or video is currently playing. 
 | `icons.next_track`                    | string    | `\uf051`                                                  | Icon for the next track button.                                     |
 | `icons.play`                          | string    | `\uf04b`                                                  | Icon for the play button.                                           |
 | `icons.pause`                         | string    | `\uf04c`                                                  | Icon for the pause button.                                          |
-| `media_menu`                          | dict      | [See below](#media-menu-options)                          | Media menu popup.                                                   |
-| `media_menu_icons`                    | dict      | [See below](#media-menu-icons)                            | Media menu icons for popup.                                         |
-| `scrolling_label`                     | dict      | [See below](#scrolling-label-options)                             | Widget label scrolling options                                      |
-| `progress_bar`                        | dict      | [See below](#widget-progress-bar)                                | On widget progress bar options.                                     |
-| `keybindings`                         | list      | `[]`                                                      | Optional hotkeys. See [Keybindings](./Keybindings).                 |
-| `callbacks`                           | dict      | [See below](#available-callbacks) | Callbacks for mouse events on the widget.                           |
+| `media_menu`                          | dict      | [Ver más abajo](#media-menu-options)                          | Media menu popup.                                                   |
+| `media_menu_icons`                    | dict      | [Ver más abajo](#media-menu-icons)                            | Media menu icons for popup.                                         |
+| `scrolling_label`                     | dict      | [Ver más abajo](#scrolling-label-options)                             | Widget label scrolling options                                      |
+| `progress_bar`                        | dict      | [Ver más abajo](#widget-progress-bar)                                | On widget progress bar options.                                     |
+| `keybindings`                         | list      | `[]`                                                      | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                 |
+| `callbacks`                           | dict      | [Ver más abajo](#available-callbacks) | Acciones para los eventos del ratón en el widget.                           |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 media:
@@ -151,9 +152,9 @@ media:
       alignment: "bottom"  # The alignment of the progress bar inside the widget container. Can be "top", "bottom", or "center".
 ```
 
-## Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+## Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -162,7 +163,7 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_label`: Toggles the visibility of the label.
 - `toggle_play_pause`: Toggles between play and pause states.
@@ -170,13 +171,14 @@ Available actions:
 - `open_media_source`: Opens the source that is playing the media.
 - `do_nothing`: A placeholder callback that does nothing when triggered.
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the media label. You can use placeholders like `{title}` and `{artist}` to dynamically insert media information.
 - **label_alt:** The alternative format string for the media label. Useful for displaying additional media details.
 - **separator:** The dynamic separator `{s}` that will be stripped from the label if it's at the end or start of the label. Useful when parts of the label are not present at the source to avoid having separator at the end/beginning of the label.
 - **class_name:** The CSS class name for the widget. This allows you to apply custom styles to the widget. (optional)
 - **hide_empty:** Whether to hide the widget when there is no media information available.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
 - **max_field_size:** Maximum field sizes for the labels.
   - **label:** Maximum size for the main label. If the label exceeds this size, it will be truncated.
@@ -237,8 +239,7 @@ Available actions:
 - The scrolling label uses `max_field_size` to limit its size.
 - The scrolling label will disable `thumbnail_padding` option and `.media-widget .label { margin: ... }` should be used instead.
 
-## Available Styles
-```css
+## Estilos disponibles```css
 .media-widget {}
 .media-widget .widget-container {}
 .media-widget .label {}
@@ -280,7 +281,7 @@ Available actions:
 
 ```
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .media-widget {
     padding: 0;
@@ -324,8 +325,7 @@ Available actions:
 }
 ```
 
-## Example Popup Style
-```css
+## Ejemplo de estilos de la ventana emergente```css
 .media-menu {
     min-width: 440px;
     max-width: 440px;
@@ -354,7 +354,7 @@ Available actions:
     font-family: 'Segoe UI';
     margin-top: 10px;
 }
-/* The source class name is the same as what you see in the media widget; just replace spaces with dashes and convert it to lowercase. 
+/* The source class name is the same as what you see in the media widget; just replace spaces with dashes and convert it to lowercase.
 Example: "Windows Media" becomes "windows-media" */
 .media-menu .source.aimp {
     background-color: #6f42c1;
@@ -492,10 +492,10 @@ Example: "Windows Media" becomes "windows-media" */
 }
 
 .media-menu .app-volume-container {
-    background-color: rgba(255, 255, 255, 0.05); 
+    background-color: rgba(255, 255, 255, 0.05);
     padding: 8px 6px;
     border-radius: 16px;
-    margin-left: 10px; 
+    margin-left: 10px;
 }
 .media-menu .app-volume-container .volume-slider::groove {
     background: rgba(255, 255, 255, 0.1);
@@ -508,7 +508,7 @@ Example: "Windows Media" becomes "windows-media" */
 }
 .media-menu .app-volume-container .volume-slider::groove:hover {
     background: rgba(255, 255, 255, 0.1);
-    width:  6px;    
+    width:  6px;
     border-radius: 3px;
 }
 .media-menu .app-volume-container .volume-slider::sub-page {
@@ -520,16 +520,16 @@ Example: "Windows Media" becomes "windows-media" */
     font-size: 16px;
     color: #ffffff;
     font-family: "Segoe Fluent Icons";
-    margin-top: 4px; 
+    margin-top: 4px;
 }
 .media-menu .app-volume-container .unmute-button {
     color: #a0a0a0;
 }
 ```
 
-> [!NOTE] 
+> [!NOTE]
 > The style example above uses the Segoe Fluent Icons font for buttons, you can use any other icon font or custom icons as per your design requirements.
 
 
-## Preview of the Widget
-![Media YASB Widget](assets/f1c8a395-6b4e7d21-8a5c-9f3b-4d7e2a9c5f8b.png)
+## Vista previa del widget
+![Media YASB Widget](../assets/f1c8a395-6b4e7d21-8a5c-9f3b-4d7e2a9c5f8b.png)

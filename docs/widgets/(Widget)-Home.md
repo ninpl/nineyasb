@@ -1,8 +1,8 @@
-# Home Menu Widget Configuration
+# Configuración del widget: Home Menu
 
 A start button for your status bar that opens a customizable launcher menu. You can add quick shortcuts to your favorite apps, folders, websites, and standard power actions (like sleep or shutdown) in a clean, styled popup menu.
 
-| Option          | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`         | string  | `"\ue71a"`                                | Icon or text for button. |
 | `menu_list`     | list    | `None` | List of menu items. Supports `path`, `uri`, or `command`. |
@@ -16,13 +16,14 @@ A start button for your status bar that opens a customizable launcher menu. You 
 | `direction`     | string  | `"down"`                                                           | Direction of the menu. Possible values: `"up"`, `"down"`. |
 | `offset_top`      | int     | `6`                                                                     | Distance from the top or bottom edge of the bar. |
 | `offset_left`     | int     | `0`                                                                     | Distance from the left or right edge of the bar. |
-| `menu_labels`   | dict | [See below](#menu-labels-options) | Custom label names for system and power items. | 
-| `keybindings`   | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks`     | dict | [See below](#callbacks) | Mouse event callbacks. |
+| `menu_labels`   | dict | [Ver más abajo](#menu-labels-options) | Custom label names for system and power items. |
+| `keybindings`   | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks`     | dict | [Ver más abajo](#callbacks) | Mouse event callbacks. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -31,15 +32,15 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Labels Options
-
-The `menu_labels` option accepts the following keys. All keys are optional, the values shown are the defaults.
+<a id="menu-labels-options"></a>
+## Opciones de etiquetas del menú
+La opción `menu_labels` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu_labels:
@@ -54,7 +55,8 @@ menu_labels:
   task_manager: "Task Manager"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 home:
@@ -92,9 +94,10 @@ home:
       about: "About This PC"
       task_manager: "Task Manager"
 ```
- 
 
-## Description of Options
+
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: Icon or text for button.
 - **menu_list**: List of menu items. Each item needs a `title` and one of:
@@ -113,10 +116,10 @@ home:
 - **offset_top**: Distance from the top or bottom edge of the bar.
 - **offset_left**: Distance from the left or right edge of the bar.
 - **menu_labels**: Custom label names for system and power items. Use this option to change the default labels for system and power menu items.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .home-widget {
     padding: 0 4px 0 12px;
@@ -128,13 +131,13 @@ home:
     color: #cdd6f4;
 }
 .home-menu {
-    background-color:rgba(17, 17, 27, 0.5); 
+    background-color:rgba(17, 17, 27, 0.5);
 }
 .home-menu .menu-item {
     padding: 6px 48px 7px 16px;
     font-size: 12px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--text); 
+    color: var(--text);
     font-weight: 600;
 }
 .home-menu .menu-item:hover {
@@ -147,4 +150,4 @@ home:
 }
 ```
 
-![Home YASB Widget](assets/456789123-f4e5d6c7-89ab-4cde-1234-56789abcdef.png)
+![Home YASB Widget](../assets/456789123-f4e5d6c7-89ab-4cde-1234-56789abcdef.png)

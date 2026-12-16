@@ -1,11 +1,10 @@
-# Codex Usage Widget
-
+# Widget: Uso de Codex
 Display the remaining percentage in the rate-limit windows reported by the Codex CLI. The
 widget uses Codex's app-server protocol, so it never reads `~/.codex/auth.json`, copies access
 tokens, or calls a private web endpoint. Fetching runs in a background thread and the last
 normalized result is cached when Codex is temporarily unavailable.
 
-## Requirements
+## Requisitos
 
 - A recent Codex CLI available in `PATH` (or configured with `codex_path`).
 - A ChatGPT-backed Codex login. Run `codex login` once if Codex is not already signed in.
@@ -14,9 +13,10 @@ The widget reuses the login managed by Codex itself. No additional login is need
 where the CLI already works. API-key-only authentication may not expose ChatGPT subscription
 rate limits.
 
-![Codex Usage widget in the YASB bar](assets/5c5e8e22-f3da-4de7-b811-dbf41e87f5ba.png)
+![Codex Usage widget in the YASB bar](../assets/5c5e8e22-f3da-4de7-b811-dbf41e87f5ba.png)
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 codex_usage:
@@ -62,9 +62,9 @@ codex_usage:
       next_page_icon: "\uE76C"
 ```
 
-## Options
+## Opciones
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |---|---|---|---|
 | `label` | string | `Codex {primary_remaining}%` | Primary label template. |
 | `label_alt` | string | `Codex {secondary_window} {secondary_remaining}%` | Alternate label shown by `toggle_label`. |
@@ -75,18 +75,19 @@ codex_usage:
 | `tooltip` | boolean | `true` | Show remaining/used details on hover. |
 | `show_token_usage` | boolean | `true` | Aggregate local session token metadata for the model chart and monthly heatmap. |
 | `stale_icon` | string | `⚠` | Warning icon used by the `{stale}` placeholder. |
-| `progress_bar` | dictionary | [See below](#example-configuration) | Native bar indicator showing the active window's remaining percentage. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks` | dictionary | [See below](#callbacks) | Mouse actions. |
-| `menu` | dictionary | [See below](#example-configuration) | Popup position, appearance, section visibility, and Fluent navigation icons. |
+| `progress_bar` | dictionary | [Ver más abajo](#example-configuration) | Native bar indicator showing the active window's remaining percentage. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks` | dictionary | [Ver más abajo](#callbacks) | Acciones del ratón. |
+| `menu` | dictionary | [Ver más abajo](#example-configuration) | Popup position, appearance, section visibility, and Fluent navigation icons. |
 
 The progress bar supports `circular`, `linear_horizontal`, and `linear_vertical`. `color` may be
 a single color or a list of gradient colors. Right-click toggles the active label/window, and
 the progress bar follows it.
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -95,15 +96,15 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the details popup.
 - `refresh` - Refresh the usage now, without opening the popup.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Details Popup
+## Ventana de detalles
 
 Left-click the widget to open a compact details window. The header and available rate-limit
 windows stay visible. The lower, fixed-height area shows one page at a time:
@@ -133,9 +134,9 @@ totals, Models, and Activity without affecting rate limits or the optional accou
 Left-click again to close it. The middle-click `refresh` callback also refreshes without opening
 the window. Accounts without a secondary limit simply omit that section.
 
-![Codex Usage details popup](assets/8edf52ee-eec2-4e8f-9fec-3b84accb5f81.png)
+![Codex Usage details popup](../assets/8edf52ee-eec2-4e8f-9fec-3b84accb5f81.png)
 
-## Refresh Feedback
+## Actualización Feedback
 
 Clicking the Fluent refresh button starts a rotating animation and displays `Refreshing…` in
 the popup header. When the request finishes, the header briefly shows `Refresh successful` or
@@ -151,7 +152,7 @@ The monthly heatmap opens on the current month and can navigate across the curre
 11 months. Months earlier than the first locally available Codex token record remain selectable
 but are marked as unavailable rather than incorrectly displayed as zero usage.
 
-## Placeholders
+## Marcadores
 
 - `{primary_remaining}` / `{secondary_remaining}` - percentage remaining.
 - `{primary_used}` / `{secondary_used}` - percentage already used.
@@ -165,7 +166,7 @@ Window names are deliberately derived from `windowDurationMins` instead of assum
 account has a 5-hour and weekly limit. Missing secondary limits render as `--` and are omitted
 from the popup.
 
-## Widget Style
+## Estilos del widget
 
 ```css
 .codex-usage {}
@@ -248,7 +249,7 @@ from the popup.
 included with Windows 11; Windows 10 users may need to install it as described in the YASB
 installation guide.
 
-## Example Style
+## Ejemplo de estilos
 
 This complete default follows the Windows 11 styling used by the Claude Usage widget. It uses
 readable Segoe UI sizes, compact Fluent controls, and thin separators instead of boxed cards.
@@ -526,7 +527,7 @@ Qt scales these logical pixel sizes with the active Windows display scale. The c
 }
 ```
 
-## Troubleshooting
+## Solución de problemas
 
 - `Codex CLI was not found`: install Codex, add it to `PATH`, or set `codex_path` to its full path.
 - `--` or a stale warning: run `codex` in a terminal and complete ChatGPT login, then middle-click the widget.

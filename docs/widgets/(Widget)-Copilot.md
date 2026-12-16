@@ -1,14 +1,14 @@
-# Copilot Widget
+# Widget: Copilot
 
 The Copilot widget displays your GitHub Copilot AI credits billing usage with a detailed menu showing statistics, usage breakdown by model, and a daily usage chart.
 
-> **Note**: This widget requires a **GitHub Copilot Pro**, **Pro+**, or **Max** subscription. The free tier is not supported due to API limitations.
+> **Nota:** This widget requires a **GitHub Copilot Pro**, **Pro+**, or **Max** subscription. The free tier is not supported due to API limitations.
 
 ## Features
 
 - **AI Credits Tracking**: Shows used/allowance in the status bar
 - **Color-coded Thresholds**: Visual warnings when approaching limits
-- **Detailed Menu**: 
+- **Detailed Menu**:
   - Usage progress bar
   - Spending breakdown (included, overage, total cost)
   - Usage by AI model (Claude, GPT-4, Gemini, etc.)
@@ -16,12 +16,12 @@ The Copilot widget displays your GitHub Copilot AI credits billing usage with a 
 - **Plan Support**: Pro (1,500 credits), Pro+ (7,000 credits), Max (20,000 credits) - configurable via `plan` option
 - **Automatic Refresh**: Configurable update interval
 
-## Requirements
+## Requisitos
 
 - **GitHub Copilot Pro**, **Pro+**, or **Max** subscription (individual plans)
   - *Note*: Organization-billed subscriptions (such as **Copilot Business** or **Copilot Enterprise**) are not supported because their usage metrics are managed at the organization level and cannot be retrieved via personal account endpoints.
 
-## Authentication
+## Autenticación
 
 The Copilot widget supports three ways to authenticate:
 
@@ -65,9 +65,9 @@ copilot:
       chart: true
 ```
 
-### Options
+### Opciones
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `label` | string | `"{icon}"` | Label format for the bar. Supports `{icon}`, `{used}`, `{allowance}`, `{percentage}`, `{total_cost}`, `{additional_usage}`, `{status}`, `{reset_date}` |
 | `label_alt` | string | `"{used}/{allowance}"` | Alternative label (toggle with right-click) |
@@ -80,8 +80,8 @@ copilot:
 | `thresholds.warning` | integer | `75` | Percentage threshold for warning state |
 | `thresholds.critical` | integer | `90` | Percentage threshold for critical state |
 | `menu` | dict | see [Menu](#menu) | Popup menu options. `chart` enables the daily usage chart (set to `false` to skip daily API calls) |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings) |
-| `callbacks` | dict | [See below](#callbacks) | Mouse callbacks, see [Callbacks](#callbacks) |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) |
+| `callbacks` | dict | [Ver más abajo](#callbacks) | Mouse callbacks, see [Callbacks](#callbacks) |
 
 ### Menu
 
@@ -100,9 +100,10 @@ menu:
   chart: true
 ```
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-| Callback | Description |
+| Callback | Descripción |
 |----------|-------------|
 | `toggle_label` | Toggle between main and alt label |
 | `toggle_popup` | Show/hide the detailed menu |
@@ -127,13 +128,13 @@ token: "env"
 Then set this environment variable:
 - `YASB_COPILOT_TOKEN` - Your GitHub fine-grained PAT
 
-> **Note**: Username is automatically detected from the token. You must set the `plan` option to match your subscription (`"pro"`, `"pro_plus"`, or `"max"`) as the GitHub API does not provide plan information.
+> **Nota:** Username is automatically detected from the token. You must set the `plan` option to match your subscription (`"pro"`, `"pro_plus"`, or `"max"`) as the GitHub API does not provide plan information.
 
-## Label Placeholders
+## Marcadores de etiquetas
 
 The following placeholders can be used in `label` and `label_alt`:
 
-| Placeholder | Description |
+| Placeholder | Descripción |
 |-------------|-------------|
 | `{icon}` | The Copilot icon |
 | `{used}` | Number of AI Credits used this month |
@@ -220,13 +221,13 @@ The following placeholders can be used in `label` and `label_alt`:
 .copilot-menu .empty-message {}
 ```
 
-## Example Styles
+## Ejemplo de estiloss
 
 ```css
 /* Bar widget */
 .copilot-widget .icon {
     font-size: 14px;
-    padding-right: 1px;	 
+    padding-right: 1px;
 }
 .copilot-widget .label.warning,
 .copilot-widget .icon.warning {
@@ -250,7 +251,7 @@ The following placeholders can be used in `label` and `label_alt`:
     padding: 12px 0 12px 12px;
     color: white;
 }
- 
+
 /* Section containers */
 .copilot-menu .section {
     background-color: rgba(0, 0, 0, 0.2);
@@ -262,7 +263,7 @@ The following placeholders can be used in `label` and `label_alt`:
     background-color:transparent;
     border: none
 }
- 
+
 .copilot-menu .section-title {
     font-size: 13px;
     font-weight: 600;
@@ -414,5 +415,5 @@ The following placeholders can be used in `label` and `label_alt`:
 }
 ```
 
-## Preview of the Widget
-![Copilot YASB Widget](assets/a3f72e91-8dc4b5a0-e6f1-9c82-7d0e45f8a1b693c2.png)
+## Vista previa del widget
+![Copilot YASB Widget](../assets/a3f72e91-8dc4b5a0-e6f1-9c82-7d0e45f8a1b693c2.png)

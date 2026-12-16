@@ -1,18 +1,17 @@
-# Grouper Widget
-
+# Widget: Agrupador
 A handy container widget that groups multiple other widgets together in the bar. It helps you keep your status bar organized by sharing a single styled background, margins, and borders, and lets you collapse or expand the group with a toggle button.
 
-| Option              | Type    | Default                                                   | Description                                                           |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-----------------------------------------------------------|-----------------------------------------------------------------------|
 | `class_name`        | string  | `'grouper'`                                               | The name identifier for the grouper widget instance.                 |
 | `widgets`           | list    | `[]`                                                      | List of widget names to group together inside this container.        |
 | `hide_empty`        | boolean | `False`                                                   | If true, the grouper widget will be hidden if all its child widgets are hidden. |
-| `collapse_options`  | dict    | [See below](#collapse-options) | Options for collapsible grouper functionality.                        |
-| `keybindings`       | list    | `[]`                                                      | Optional hotkeys. See [Keybindings](./Keybindings) and the actions below. |
+| `collapse_options`  | dict    | [Ver más abajo](#collapse-options) | Options for collapsible grouper functionality.                        |
+| `keybindings`       | list    | `[]`                                                      | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) and the actions below. |
 
 ## Collapse Options
 
-| Option              | Type    | Default   | Description                                                           |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-----------|-----------------------------------------------------------------------|
 | `enabled`           | boolean | `False`   | Enable/disable collapse functionality.                                |
 | `exclude_widgets`   | list    | `[]`      | List of widget names (from `widgets`) to exclude from collapsing. These widgets remain visible when collapsed. |
@@ -25,7 +24,8 @@ A handy container widget that groups multiple other widgets together in the bar.
 |-------------------|--------------------------------------------------|
 | `toggle_collapse` | Toggle the collapsed/expanded state of the grouper. |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 systeminfo-grouper:
@@ -106,7 +106,8 @@ widgets:
   ]
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **class_name:** A unique identifier for the grouper widget instance. This is used for CSS styling.
 - **widgets:** A list of widget names that should be grouped together inside this container. The widgets are referenced by their configuration names defined elsewhere in the config file. The widgets will be displayed horizontally in the order specified.
@@ -118,15 +119,14 @@ widgets:
   - **collapsed_label:** Icon or text displayed on the collapse button when the grouper is collapsed.
   - **label_position:** Where to place the collapse button relative to the grouped widgets (`"left"` or `"right"`).
 
-## Style
+## Estilos
 
 ```css
 .grouper .container {} /* Style for the container holding grouped widgets */
 .grouper .grouper-button {} /* Style for the collapse/expand button */
 ```
 
-## Example CSS
-
+## Ejemplo de CSS
 ```css
 .systeminfo-grouper .container { /* The name of the css class is the name given in the config */
     background-color: rgba(46, 52, 64, 0.8);

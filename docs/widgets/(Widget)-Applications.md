@@ -1,8 +1,8 @@
-# Applications Widget Options
+# Opciones del widget: Applications
 
 A simple launcher that puts shortcut buttons for your favorite apps and tools right on the bar. You can launch any command or program with a click, set up custom icons (using text symbols or local images), and customize the hover tooltips.
 
-| Option     | Type   | Default | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|
 | `label`   | string | Required | The label for the applications widget.                                      |
 | `class_name` | string | `""` | The CSS class name for styling the widget. Optional.                        |
@@ -10,7 +10,8 @@ A simple launcher that puts shortcut buttons for your favorite apps and tools ri
 | `app_list`  | list   | Required | Application list with command. |
 | `tooltip`  | bool   | `True`| Enable or disable tooltips for application names. |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 apps:
@@ -28,7 +29,8 @@ apps:
       - {icon: "\udb81\udc4d",launch: "\"C:\\Program Files\\Mozilla Firefox\\firefox.exe\" -private-window www.reddit.com"} # open reddit in private window in firefox
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The label for the applications widget.
 - **class_name:** The CSS class name for styling the widget. Optional.
 - **image_icon_size:** The size of the icon in pixels if the icon is an image.
@@ -38,12 +40,12 @@ apps:
   - **name:** (Optional, default `None`) The name of the application to display as a tooltip when hovering over the icon.
 - **tooltip:** A boolean to enable or disable tooltips for application names.
 
-> [!NOTE]  
+> [!NOTE]
 > If you use image as icon, you need to provide the full path to the image. Recommended to use small images.
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .apps-widget {}
 .apps-widget .widget-container {}
-.apps-widget .widget-container .label { /*icons*/ } 
+.apps-widget .widget-container .label { /*icons*/ }
 ```

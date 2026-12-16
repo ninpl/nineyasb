@@ -1,8 +1,8 @@
-# Power Menu Widget
-
+<a id="popup-options-when-menu_style-popup"></a>
+# Widget: Menú de energía
 Gives you quick buttons to shut down, restart, sleep, lock, or log out of your PC. You can display your user avatar, check your PC's uptime, and choose between a full-screen blurred overlay or a compact popup menu.
 
-| Option              | Type    | Default     | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------|-----------------------------------------------------------------------------|
 | `label`             | string  | `"power"`   | The label for the power menu widget.                                        |
 | `uptime`            | boolean | `true`      | Whether to display the system uptime.                                       |
@@ -12,15 +12,16 @@ Gives you quick buttons to shut down, restart, sleep, lock, or log out of your P
 | `animation_duration`| integer | `200`       | The duration of the animation in milliseconds. Must be between 0 and 2000. (fullscreen mode only) |
 | `button_row`        | integer | `3`         | The number of buttons in a row. Must be between 1 and 6. (fullscreen mode only) |
 | `menu_style`        | string  | `"fullscreen"` | The menu display style: `"fullscreen"` for full-screen overlay or `"popup"` for compact popup anchored to the bar button. |
-| `popup`             | dict    | [See below](#popup-options-when-menu_style-popup) | Popup appearance/position options. Only used when `menu_style` is `"popup"`. |
+| `popup`             | dict    | [Ver más abajo](#popup-options-when-menu_style-popup) | Popup appearance/position options. Only used when `menu_style` is `"popup"`. |
 | `profile_image_size`| integer | `64`        | Profile avatar size in pixels. Must be between 16 and 256.                    |
 | `buttons`           | dict    | Required    | A dictionary defining the buttons and their properties. `restart`, `shutdown` and `cancel` are required. |
-| `keybindings`       | list    | `[]`        | Optional hotkeys. See [Keybindings](./Keybindings).                         |
-| `callbacks`         | dict    | [See below](#callbacks) | Callbacks for mouse events on the widget. |
+| `keybindings`       | list    | `[]`        | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
+| `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -29,15 +30,15 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_power_menu` - Toggle the power menu overlay or popup window.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Popup Options (when `menu_style: "popup"`)
 
-| Option              | Type    | Default     | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------|-----------------------------------------------------------------------------|
 | `blur`              | boolean | `true`      | Whether to apply blur effect to the popup.                                  |
 | `round_corners`     | boolean | `true`      | Whether to round the popup corners.                                         |
@@ -48,8 +49,7 @@ Available actions:
 | `offset_top`        | integer | `6`         | Vertical offset in pixels.                                                  |
 | `offset_left`       | integer | `0`         | Horizontal offset in pixels.                                                |
 
-## Available Buttons
-
+## Botones disponibles
 Each button is defined as a key-value pair where the key is the action name and the value is a list of `[icon, label]`.
 
 | Boton Key        | Required | Description                                                         |
@@ -64,7 +64,8 @@ Each button is defined as a key-value pair where the key is the action name and 
 | `force_shutdown`  | No       | Forces shutdown, closing all apps without saving (`shutdown /s /f /t 0`). |
 | `force_restart`   | No       | Forces restart, closing all apps without saving (`shutdown /r /f /t 0`).  |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 power_menu:
@@ -87,7 +88,7 @@ power_menu:
       cancel: ["\udb81\udf3a", "Cancel"]
 ```
 
-## Example Configuration (Compact Popup)
+## Ejemplo de configuración (Compact Popup)
 
 ```yaml
 power_menu:
@@ -117,7 +118,8 @@ power_menu:
       cancel: ["", "Cancel"]
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The label for the power menu widget.
 - **uptime:** Whether to display the system uptime. (fullscreen mode only)
 - **show_user:** Whether to display the user profile info above the buttons.
@@ -129,11 +131,10 @@ power_menu:
 - **popup:** Popup configuration (blur, round_corners, alignment, direction, offsets). Only used when `menu_style` is `"popup"`.
 - **profile_image_size:** Profile avatar size in pixels. Must be between 16 and 256.
 - **buttons:** A dictionary defining the buttons and their properties. Possible properties are: `lock`, `signout`, `sleep`, `shutdown`, `restart`, `hibernate`, `cancel`, `force_shutdown`, `force_restart`. Note: `cancel` button is not shown in popup mode since the popup auto-closes on outside click.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Available Styles
-
+## Estilos disponibles
 ### Fullscreen Mode
 ```css
 .power-menu-overlay {}
@@ -186,7 +187,7 @@ power_menu:
 .power-menu-compact .boton.force-restart {}
 ```
 
-## Example Styles
+## Ejemplo de estiloss
 
 ### Fullscreen Mode
 ```css
@@ -268,7 +269,7 @@ power_menu:
 .power-menu-compact .profile-info {
     padding: 12px 0 24px 0;
 }
- 
+
 .power-menu-compact .profile-info .profile-username {
     font-size: 16px;
     font-weight: 600;
@@ -299,7 +300,7 @@ power_menu:
     font-weight: 600;
     padding: 2px 8px;
     margin-top: 16px;
-    border-radius: 6px; 
+    border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .power-menu-compact .manage-accounts:hover {

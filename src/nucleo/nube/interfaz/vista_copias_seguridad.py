@@ -103,7 +103,7 @@ class BackupItemWidget(Tarjeta):
         mark.setFixedWidth(20)
         mark.setStyleSheet("background: transparent;")
         if shared:
-            mark.setToolTip("Anyone with the link can download this backup")
+            mark.setToolTip('Cualquiera que tenga el enlace puede descargar esta copia')
         layout.addWidget(mark, 0, Qt.AlignmentFlag.AlignVCenter)
 
         text_layout = QVBoxLayout()
@@ -115,18 +115,18 @@ class BackupItemWidget(Tarjeta):
         layout.addLayout(text_layout, 1)
 
         sharing = (
-            [("copy_link", "Copy link"), ("unshare", "Stop sharing")]
+            [("copy_link", 'Copiar enlace'), ("unshare", 'Dejar de compartir')]
             if snapshot.share_url
-            else [("share", "Share publicly")]
+            else [("share", 'Compartir públicamente')]
         )
         self.menu_dropdown = ListaDesplegable(
             items=[
-                ("actions", "Actions"),
-                ("restore", "Restore"),
-                ("download", "Save a copy"),
+                ("actions", 'Acciones'),
+                ("restore", 'Restaurar'),
+                ("download", 'Guardar una copia'),
                 *sharing,
-                ("rename", "Edit note"),
-                ("delete", "Delete"),
+                ("rename", 'Editar nota'),
+                ("delete", 'Eliminar'),
             ],
             parent=self,
         )
@@ -193,7 +193,7 @@ class BackupsView(QWidget):
 
         header = QHBoxLayout()
         header.setAlignment(Qt.AlignmentFlag.AlignVCenter)
-        header.addWidget(BloqueTexto("Backups", variant="subtitle"), alignment=Qt.AlignmentFlag.AlignVCenter)
+        header.addWidget(BloqueTexto('Copias de seguridad', variant="subtitle"), alignment=Qt.AlignmentFlag.AlignVCenter)
         header.addStretch()
 
         self.spinner_container = QWidget()
@@ -206,7 +206,7 @@ class BackupsView(QWidget):
         self.backup_spinner.hide()
         header.addWidget(self.spinner_container)
 
-        self.backup_btn = Boton("Backup Now", variant="accent")
+        self.backup_btn = Boton('Crear copia ahora', variant="accent")
         self.backup_btn.setFixedHeight(28)
         self.backup_btn.setEnabled(self._can_write)
         self.backup_btn.clicked.connect(self.backup_now_requested.emit)
@@ -218,7 +218,7 @@ class BackupsView(QWidget):
         self.settings_btn.setIcon(svg_icon(GEAR, 15, t["text_primary"]))
         self.settings_btn.setIconSize(QSize(15, 15))
         self.settings_btn.setFixedSize(32, 28)
-        self.settings_btn.setToolTip("Settings")
+        self.settings_btn.setToolTip('Ajustes')
         self.settings_btn.clicked.connect(self.settings_requested.emit)
         header.addWidget(self.settings_btn)
 
@@ -267,18 +267,18 @@ class BackupsView(QWidget):
         """
         self._running = running
         self.backup_spinner.setVisible(running)
-        self.backup_btn.setText(label if running and label else "Backup Now")
+        self.backup_btn.setText(label if running and label else 'Crear copia ahora')
         self.backup_btn.setEnabled(self._can_write and not running)
 
-    def show_error(self, message: str, title: str = "Error"):
+    def show_error(self, message: str, title: str = 'Error'):
         DialogoContenido(parent=self.window() or self, title=title, content=message, close_button_text="OK").show_dialog()
 
     def show_share_link(self, url: str) -> None:
         self._dialog = DialogoContenido(
             parent=self.window() or self,
-            title="Share link",
-            content=f"{url}\n\nAnyone who has this link can download this backup.",
-            primary_button_text="Copy link",
+            title='Enlace para compartir',
+            content=f"{url}\n\nCualquiera que tenga este enlace podrá descargar esta copia.",
+            primary_button_text='Copiar enlace',
             default_button=BotonDialogoContenido.PRIMARY,
         )
 
@@ -304,7 +304,7 @@ class BackupsView(QWidget):
             title=title,
             content=message,
             primary_button_text=action,
-            close_button_text="Cancel",
+            close_button_text='Cancelar',
             default_button=BotonDialogoContenido.PRIMARY if accent_action else BotonDialogoContenido.CLOSE,
         )
         self._dialog.primary_button_click.connect(on_accept)
@@ -442,9 +442,9 @@ class BackupsView(QWidget):
 
     def _handle_item_delete(self, snapshot_id: str):
         self.confirm(
-            "Delete this backup?",
+            '¿Eliminar esta copia?',
             "This cannot be undone.",
-            "Delete",
+            'Eliminar',
             lambda: self._begin_delete(snapshot_id),
         )
 

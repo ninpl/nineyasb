@@ -1,20 +1,21 @@
-# Notifications Widget Configuration
+# Configuración del widget: Notifications
 
 Displays the number of Windows notifications in your status bar. Clicking it opens a menu with the notifications Windows holds, grouped by app, and you can set it to auto-hide when you have no new notifications.
 
-| Option            | Type    | Default                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `"{count} new notifications"`                        | The format string for the notifications widget.     |
 | `label_alt`       | string  | `"{count} new notifications"`        | The alternative format string for the notifications widget. |
-| `class_name`      | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`      | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `tooltip`  | boolean  | `true`        | Whether to show tooltips. |
-| `icons`           | dict    | [See below](#icons-options) | Icons for different notification states. |
+| `icons`           | dict    | [Ver más abajo](#icons-options) | Icons for different notification states. |
 | `hide_empty`       | boolean  | `false`  | Whether to hide the widget when there are no notifications. |
-| `menu`            | dict    | [See below](#menu-options) | Settings for the notification menu. |
-| `keybindings`     | list    | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks`       | dict    | [See below](#available-callbacks) | Callbacks for mouse events on the notifications widget. |
+| `menu`            | dict    | [Ver más abajo](#menu-options) | Settings for the notification menu. |
+| `keybindings`     | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks`       | dict    | [Ver más abajo](#available-callbacks) | Callbacks for mouse events on the notifications widget. |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   notifications:
@@ -40,9 +41,10 @@ Displays the number of Windows notifications in your status bar. Clicking it ope
         on_middle: "toggle_label"
 ```
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -59,7 +61,7 @@ menu:
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -70,11 +72,12 @@ icons:
   dismiss: "\uf00d"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the notifications widget. The string can contain the `{count}` placeholder which will be replaced with the number of notifications (`9+` above nine) and the `{icon}` placeholder which will be replaced with the icon representing the notification state.
 - **label_alt:** The alternative format string for the notifications widget. The string can contain the `{count}` placeholder which will be replaced with the number of notifications (`9+` above nine) and the `{icon}` placeholder which will be replaced with the icon representing the notification state.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **tooltip:** Whether to show tooltips.
 - **icons:** A dictionary specifying the icons used by the widget:
   - `new`: shown when there is at least one notification.
@@ -92,7 +95,7 @@ icons:
   - **offset_top:** Vertical offset of the menu in pixels.
   - **offset_left:** Horizontal offset of the menu in pixels.
   - **app_icon_size:** Size of the app icon next to each app name in the menu, in pixels.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
 
 Clicking a notification hands it to its app: a link opens, and an app that registered for its notifications (Chrome and most desktop apps) opens what the notification is about. An app that registered nothing is brought to the front or started. Either way the notification is removed, as it is in the Notification Center.
@@ -103,9 +106,9 @@ Clicking a notification hands it to its app: a link opens, and an app that regis
 > [!NOTE]
 > The menu needs the **Let apps access your notifications** switch under Settings > Privacy & security > Notifications. When it is off the menu says so and links to that page, while the count on the bar keeps working.
 
-## Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+## Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -114,7 +117,7 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - **toggle_menu:** Toggles the notification menu.
 - **toggle_notification:** Toggles the Windows Notification Center.
@@ -122,7 +125,7 @@ Available actions:
 - **do_nothing:** A placeholder callback that does nothing.
 - **clear_notifications:** Clears all notifications.
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .notification-widget {
     padding: 0 0px 0 4px;
@@ -176,8 +179,7 @@ Available actions:
 .notification-menu .footer .label {}
 ```
 
-## Example Menu Style
-```css
+## Ejemplo de estilos del menú```css
 .notification-menu {
     background-color: rgb(44, 44, 44);
     min-width: 400px;
@@ -334,5 +336,5 @@ Available actions:
 }
 ```
 
-## Preview of the Widget
-![Notifications YASB Widget](assets/d4e1f893-a2b6-43fc-9c71-3b5a82ef4d0b.png)
+## Vista previa del widget
+![Notifications YASB Widget](../assets/d4e1f893-a2b6-43fc-9c71-3b5a82ef4d0b.png)

@@ -54,7 +54,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/ninpl/nineyasb"
-Documentation = "https://github.com/ninpl/nineyasb/wiki"
+Documentation = "https://github.com/ninpl/nineyasb/tree/v2/docs"
 Repository = "https://github.com/ninpl/nineyasb"
 Issues = "https://github.com/ninpl/nineyasb/issues"
 Changelog = "https://github.com/ninpl/nineyasb/releases/latest"

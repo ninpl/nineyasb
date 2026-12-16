@@ -1,8 +1,7 @@
-# GlazeWM Workspaces Widget
-
+# Widget: Espacios de trabajo de GlazeWM
 Displays your GlazeWM workspaces so you can see which ones are active or have windows open. You can switch workspaces by scrolling, customize buttons for active/focused states, show app icons for running programs on the buttons, and see an offline status message if the window manager is closed.
 
-| Option                   | Type    | Default                                          | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------------------------|---------|--------------------------------------------------|-----------------------------------------------------------------------------|
 | `offline_label`          | string  | `'GlazeWM Offline'`                              | The label to display when GlazeWM is offline.                               |
 | `populated_label`        | string  | `None`                                       | Optional label for populated workspaces.                                    |
@@ -16,11 +15,11 @@ Displays your GlazeWM workspaces so you can see which ones are active or have wi
 | `glazewm_server_uri`     | string  | `'ws://localhost:6123'`                          | Optional GlazeWM server uri.                                                |
 | `enable_scroll_switching` | boolean | `true`      | Enable scroll switching between workspaces.                                 |
 | `reverse_scroll_direction` | boolean | `false`      | Reverse scroll direction.                                                  |
-| `app_icons`    | dict    | [See below](#app-icons-options) | Controls the display of opened app icons per workspace. `enabled_focused` falls back to `enabled_active` if not explicitly set to a non-None bool value.  |
+| `app_icons`    | dict    | [Ver más abajo](#app-icons-options) | Controls the display of opened app icons per workspace. `enabled_focused` falls back to `enabled_active` if not explicitly set to a non-None bool value.  |
 
 ## App Icons Options
 
-The `app_icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `app_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 app_icons:
@@ -34,7 +33,8 @@ app_icons:
   hide_floating: false
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 glazewm_workspaces:
@@ -44,7 +44,7 @@ glazewm_workspaces:
     hide_if_offline: false
     monitor_exclusive: true
     enable_scroll_switching: true
-    app_icons: 
+    app_icons:
       enabled_populated: false
       enabled_active: false
       size: 16
@@ -62,7 +62,8 @@ glazewm_workspaces:
     # empty_label: "{name} {display_name} \uebb5"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **offline_label:** The label to display when GlazeWM is offline.
 - **populated_label:** Optional label for populated workspaces. If not set, name or display_name from GlazeWM will be used.
 - **empty_label:** Optional label for empty workspaces. If not set, name or display_name from GlazeWM will be used.
@@ -103,7 +104,7 @@ workspaces:
   # and so on...
 ```
 
-## Style
+## Estilos
 ```css
 .glazewm-workspaces {} /*Style for widget.*/
 .glazewm-workspaces .ws-btn {} /*Style for workspace buttons.*/
@@ -126,8 +127,7 @@ If `app_icons` is enabled (either `enabled_populated`, `enabled_active`, or `ena
 ...
 ```
 
-## Example CSS
-```css
+## Ejemplo de CSS```css
 .glazewm-workspaces {
     margin: 0;
 }

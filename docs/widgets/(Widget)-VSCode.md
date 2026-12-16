@@ -1,8 +1,8 @@
-# Visual Studio Code Widget
+# Widget: Visual Studio Code
 
 Shows a list of your recently opened projects in Visual Studio Code. It opens a clean popup list where you can quickly launch any of your recent folders or files in VS Code with a single click.
 
-| Option           | Type     | Default                        | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|
 | `label`             | string  | `'<span>\udb82\ude1e</span>'` | The format string for the widget. |
 | `label_alt`         | string  | `'<span>\udb82\ude1e</span> recents'` | The alternative format string for the widget. |
@@ -14,13 +14,14 @@ Shows a list of your recently opened projects in Visual Studio Code. It opens a 
 | `state_storage_path` | string | `''` | Absolute path to the folder containing editor data, examples are shown below. |
 | `modified_date_format` | string | `'Date modified: %Y-%m-%d %H:%M'` | The format for the modified date of the files and folders. |
 | `cli_command` | string | `'code'` | The CLI command to execute when a workspace is clicked, doesn't need to contain folder name. For example, `code`, `windsurf`. |
-| `menu`              | dict    | [See below](#menu-options) | Menu settings for the widget. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks` | dict | [See below](#callbacks) | Callbacks for mouse events on the widget. |
+| `menu`              | dict    | [Ver más abajo](#menu-options) | Menu settings for the widget. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks` | dict | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -29,16 +30,17 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -52,7 +54,8 @@ menu:
   offset_left: 0
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 vscode:
@@ -79,7 +82,8 @@ vscode:
         offset_left: 0
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the widget.
 - **label_alt:** The alternative format string for the widget.
 - **menu_title:** The title of the menu.
@@ -91,10 +95,10 @@ vscode:
 - **state_storage_path:** Absolute path to the folder containing editor data. For example, `C:\Users\user\.vscode-shared\sharedStorage\state.vscdb` for Visual Studio Code, `C:\Users\user\AppData\Roaming\Windsurf\User\globalStorage\state.vscdb` for Windsurf, etc. If left empty, it will use the default VSCode path.
 - **modified_date_format:** The date format for the modified date of the files and folders. It uses Python's `strftime` format. For example, '%Y-%m-%d %H:%M' for `2025-06-01 12:00`.
 - **cli_command:** The cli command to execute when a workspace is clicked, doesn't need to contain folder name. For example, `code`, `windsurf`.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Widget Style
+## Estilos del widget
 ```css
 .vscode-widget {}
 .vscode-widget .widget-container {}
@@ -118,7 +122,7 @@ vscode:
 .vscode-menu .no-recent {}
 ```
 
-## Example Style for the Visual Studio Code Widget
+## Ejemplo de estilos for the Visual Studio Code Widget
 
 ```css
 .vscode-widget .icon {
@@ -207,5 +211,5 @@ vscode:
 }
 ```
 
-## Preview of the Widget
-![Visual Studio Code YASB Widget](assets/ee9942e2-56694a11-2a9c-0b46-0b1f1f5401b0.png)
+## Vista previa del widget
+![Visual Studio Code YASB Widget](../assets/ee9942e2-56694a11-2a9c-0b46-0b1f1f5401b0.png)

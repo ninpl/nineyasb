@@ -1,26 +1,27 @@
-# Taskbar Widget Configuration
+# Configuración del widget: Taskbar
 
 Puts your running apps on the status bar, working just like a standard taskbar. You can pin your favorite apps, group every window of an app under one icon, drag and drop buttons to reorder them, hover to see window preview thumbnails, and right-click to minimize, focus, or close windows.
 
-| Option            | Type    | Default                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `icon_size`           | integer  | 16                        | The size of icons |
 | `show_only_visible` | boolean | `false` | Whether to show only visible applications in the taskbar. |
 | `strict_filtering` | boolean | `true` | Whether to enforce strict filtering of applications based on their properties. |
 | `ignore_apps`       | dict    | `processes:[], titles[], classes:[]` | Ignore applications by process name, title, or class. |
 | `tooltip`  | boolean  | `False`       | Whether to show the tooltip on hover. |
-| `title_label`       | dict    | [See below](#title-label-options) | Title label configuration for displaying window titles.                     |
+| `title_label`       | dict    | [Ver más abajo](#title-label-options) | Title label configuration for displaying window titles.                     |
 | `monitor_exclusive` | boolean | `False` | Whether the application should be exclusive to the monitor. |
 | `hide_empty`        | boolean | `False` | Whether to hide the taskbar widget when there are no applications to display. |
-| `callbacks`         | dict    | [See below](#callbacks) | Callbacks for mouse events on the widget.                                   |
-| `preview`           | dict    | [See below](#preview-options) | Configuration for window preview thumbnails.                                |
+| `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                                   |
+| `preview`           | dict    | [Ver más abajo](#preview-options) | Configuration for window preview thumbnails.                                |
 | `grouping`          | dict    | `{'enabled': False, 'show_count': True}` | Combine all windows of the same app into a single button. |
 | `animation`         | dict    | `{'enabled': True, 'duration': 200}` | Configuration for animations when switching between applications. |
-| `keybindings`       | list    | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `keybindings`       | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -29,17 +30,17 @@ callbacks:
   on_right: "context_menu"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_window` - Bring the window of the button under the cursor to the foreground, restoring it if minimized. For a pinned app, launch it.
 - `close_app` - Close the window of the button under the cursor.
 - `context_menu` - Show the context menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Title Label Options
 
-The `title_label` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `title_label` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 title_label:
@@ -49,9 +50,9 @@ title_label:
   max_length: 30
 ```
 
-## Preview Options
-
-The `preview` option accepts the following keys. All keys are optional, the values shown are the defaults.
+<a id="preview-options"></a>
+## Opciones de vista previa
+La opción `preview` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 preview:
@@ -64,7 +65,8 @@ preview:
   peek: false
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 taskbar:
@@ -100,7 +102,8 @@ taskbar:
       classes: []
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **icon_size:** The size of icons which will show in the widget. Set to `0` to disable icons completely and show only title labels.
 - **show_only_visible:** If set to `True`, the taskbar will only show applications that are currently visible on the screen.
@@ -120,7 +123,7 @@ taskbar:
 - **animation:** A dictionary specifying the animation settings when switching between applications. It includes:
   - enabled: A boolean flag to enable or disable animations. Default `true`.
   - duration: The duration of the animation in milliseconds. Default `200`.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **preview:** A dictionary specifying the configuration for window preview thumbnails. It includes:
   - enabled: A boolean flag to enable or disable window previews.
@@ -140,8 +143,7 @@ taskbar:
 > Note:
 > Applications are grouped by the same identity used for pinning, so a grouped button also takes over the slot of its pinned app. File Explorer windows are identified by their folder, which is what lets you pin folders separately, so they group per folder. The folder is read when the window opens, navigating an existing window does not move it to another group.
 
-## Available CSS Classes
-```css
+## Clases CSS disponibles```css
 .taskbar-widget {} /* Main container for the taskbar widget */
 .taskbar-widget .widget-container {} /* Container for the widget */
 /* Application containers */
@@ -163,7 +165,7 @@ taskbar:
 .taskbar-preview .close-button {} /* Close button on the preview */
 ```
 
-## Style Example
+## Estilos Example
 ```css
 .taskbar-widget .app-container {
     margin: 0 2px;
@@ -185,7 +187,7 @@ taskbar:
     background-color: rgba(255, 255, 255, 0.15);
 }
 .taskbar-widget .app-container .app-title {
-    padding-left: 4px; 
+    padding-left: 4px;
     font-size: 12px;
 }
 .taskbar-widget .app-container .app-count {
@@ -213,15 +215,15 @@ taskbar:
 /* The taskbar preview is really limited on styling options, so don't use margins or paddings here. Use the config for that instead. */
 .taskbar-preview {
     border-radius: 8px;
-    background-color: rgba(38, 38, 38, 0.8); 
+    background-color: rgba(38, 38, 38, 0.8);
 }
 .taskbar-preview .preview-item {
-    background-color: rgba(38, 38, 38, 0.01); 
+    background-color: rgba(38, 38, 38, 0.01);
 }
 .taskbar-preview .preview-item:hover {
-    background-color: rgba(255, 255, 255, 0.1); 
+    background-color: rgba(255, 255, 255, 0.1);
 }
-.taskbar-preview .preview-item.flashing { 
+.taskbar-preview .preview-item.flashing {
     background-color: rgba(241, 127, 127, 0.45);
 }
 .taskbar-preview .header {

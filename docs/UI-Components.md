@@ -1,3 +1,16 @@
+<a id="inputdialog"></a>
+<a id="textbox"></a>
+<a id="link"></a>
+<a id="dropdown"></a>
+<a id="contentdialog"></a>
+<a id="button"></a>
+<a id="dropdownbutton"></a>
+<a id="slider"></a>
+<a id="card"></a>
+<a id="infobar"></a>
+<a id="toggleswitch"></a>
+<a id="textblock"></a>
+<a id="stepindicator"></a>
 # UI Components
 
 YASB includes a built-in UI component system based on [WinUI3 design tokens](https://github.com/microsoft/microsoft-ui-xaml). These components handle theming, animations, and accessibility automatically. Use them when building widgets that need dialogs, buttons, toggles, or other interactive elements.

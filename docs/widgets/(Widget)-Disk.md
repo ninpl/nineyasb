@@ -1,24 +1,25 @@
-# Disk Widget Configuration
+# Configuración del widget: Disk
 
 Shows how much storage space you have left on your local drives. You can customize warning thresholds, add circular progress indicators, click to open a drive in File Explorer, and click to show a popup monitoring multiple drives at the same time.
 
-| Option            | Type    | Default                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `'{volume_label} {space[used][percent]}'`                        | The format string for the disk widget. |
 | `label_alt`       | string  | `'{volume_label} {space[used][gb]} / {space[total][gb]}'`        | The alternative format string for the disk widget. |
-| `class_name`      | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`      | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `volume_label`       | string  | `'C'`        | Partition which you want to show in the bar |
 | `decimal_display` | integer | `1`                                                                  | The number of decimal places to show, default 1 (min 0 max 3) |
 | `update_interval` | integer | `60`                                                                  | The interval in seconds to update the disk widget. Must be between 0 and 3600. |
-| `group_label` | dict | [See below](#group-label-options) | Group labels for multiple disks. This will show the labels of multiple disks in a popup window. |
-| `keybindings`     | list    | `[]`                                                                    | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks`       | dict    | [See below](#callbacks) | Callbacks for mouse events. |
+| `group_label` | dict | [Ver más abajo](#group-label-options) | Group labels for multiple disks. This will show the labels of multiple disks in a popup window. |
+| `keybindings`     | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events. |
 | `disk_thresholds` | dict  | `{'low': 25, 'medium': 50, 'high': 90}`                                 | Thresholds for Disk usage levels. |
-| `progress_bar`       | dict    | [See below](#progress-bar-options) | Progress bar settings.    |
+| `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -27,17 +28,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_group` - Open or close the group label popup.
-- `update_label` - Refresh the label now.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `update_label`: actualiza la etiqueta ahora.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Group Label Options
 
-The `group_label` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `group_label` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 group_label:
@@ -53,9 +54,10 @@ group_label:
   offset_left: 0
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -70,7 +72,8 @@ progress_bar:
   animation: true
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 disk:
@@ -99,11 +102,12 @@ disk:
           high: 90
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the disk widget.
 - **label_alt:** The alternative format string for the disk widget.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **volume_label:** Partition/volume which you want to show in the bar.
 - **decimal_display:** The number of decimal places to show, default 1 (min 0 max 3).
 - **update_interval:** The interval in seconds to update the disk widget. Must be between 0 and 3600.
@@ -119,7 +123,7 @@ disk:
   - **direction:** Direction of the group label. Possible values are `up` and `down`.
   - **offset_top:** Offset from the top of the screen.
   - **offset_left:** Offset from the left of the screen.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **progress_bar**: A dictionary containing settings for the progress bar. It includes:
   - **enabled**: Whether the progress bar is enabled.
@@ -135,7 +139,7 @@ disk:
 ## Label Format Variables
 The following variables can be used in `label` and `label_alt`:
 
-| Variable | Description | Example Output |
+| Variable | Descripción | Example Output |
 |----------|-------------|----------------|
 | `{volume_label}` | The drive letter | `C` |
 | `{space[total][mb]}` | Total space in MB | `953674.32MB` |
@@ -160,7 +164,7 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 | `medium` - `high` | `status-high` |
 | Above `high` | `status-critical` |
 
-## Widget Style
+## Estilos del widget
 ```css
 .disk-widget {}
 .disk-widget.your_class {} /* If you are using class_name option */
@@ -182,10 +186,10 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 .disk-group-label-bar::chunk {}
 
 /* Disk progress bar styles if enabled */
-.disk-widget .progress-container {} 
+.disk-widget .progress-container {}
 ```
 
-## Example Style for Threshold Classes
+## Ejemplo de estilos for Threshold Classes
 ```css
 .disk-widget .widget-container .label.status-low {
     color: #a6e3a1; /* Green */
@@ -201,7 +205,7 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 }
 ```
 
-## Example Style for Group Label
+## Ejemplo de estilos for Group Label
 ```css
 .disk-group {
     background-color:rgba(17, 17, 27, 0.75);
@@ -238,8 +242,7 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 }
 ```
 
-## Example Settings for Group Label and show menu
-```yaml
+## Ejemplo de ajustes para la etiqueta de grupo y el menú```yaml
   disk:
     type: "yasb.disk.DiskWidget"
     options:
@@ -247,7 +250,7 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
         label_alt: "<span>\uf473</span>"
         group_label:
           volume_labels: ["C", "D", "E", "F"]
-          show_label_name: true 
+          show_label_name: true
           blur: True
           round_corners: True
           round_corners_type: "normal"
@@ -259,13 +262,13 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
           on_left: "toggle_group"
 ```
 
-## Style for Group Label and show menu
+## Estilos for Group Label and show menu
 ```css
 .disk-widget {
     padding: 0 6px 0 6px;
 }
 .disk-group {
-    background-color:rgba(17, 17, 27, 0.4); 
+    background-color:rgba(17, 17, 27, 0.4);
 }
 .disk-group-row {
     min-width: 220px;
@@ -299,5 +302,5 @@ Based on `disk_thresholds` configuration, the widget applies CSS classes to styl
 }
 ```
 
-## Preview of the Widget
-![Disk YASB Widget](assets/758425162-b61ef748-4280-0884-dc5f59c2ba8d.png)
+## Vista previa del widget
+![Disk YASB Widget](../assets/758425162-b61ef748-4280-0884-dc5f59c2ba8d.png)

@@ -1,11 +1,11 @@
-# OBS Widget Options
+# Opciones del widget: OBS
 
 ObsWidget is a custom widget that integrates with OBS (Open Broadcaster Software) via WebSocket to display and control recording, streaming, virtual camera, studio mode, current scene name, and live stream statistics.
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `connection` | dict | `{host: "localhost", port: 4455, password: ""}` | Connection info for OBS WebSocket Server |
-| `icons` | dict | [See below](#icons-options) | Icons for recording states, virtual camera, studio mode, and streaming |
+| `icons` | dict | [Ver más abajo](#icons-options) | Icons for recording states, virtual camera, studio mode, and streaming |
 | `hide_when_not_recording` | boolean | `false` | Hide widget when not recording |
 | `blinking_icon` | boolean | `true` | Blink record/stream icon when active |
 | `show_record_time` | boolean | `false` | Show recording duration |
@@ -16,12 +16,12 @@ ObsWidget is a custom widget that integrates with OBS (Open Broadcaster Software
 | `show_scene_name` | boolean | `false` | Show current OBS program scene name |
 | `show_stream_stats` | boolean | `false` | Show stream bitrate (kbps) and dropped frames while streaming |
 | `tooltip` | boolean | `true` | Enable or disable tooltips for buttons |
-| `keybindings` | list | `[]` | Optional hotkeys, see [Callbacks (Hotkey Only)](#callbacks-hotkey-only) and [Keybindings](./Keybindings) |
+| `keybindings` | list | `[]` | Optional hotkeys, see [Callbacks (Hotkey Only)](#callbacks-hotkey-only) and [Keybindings](../Keybindings.md) |
 
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -36,7 +36,8 @@ icons:
   streaming_stopped: "\udb82\udd02"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 obs:
@@ -68,7 +69,8 @@ obs:
     tooltip: true
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **connection:** Connection info for OBS WebSocket Server. Go to Tools -> WebSocket Server Settings in OBS to enable the WebSocket server.
 - **icons:** Icons for different states:
@@ -98,11 +100,12 @@ Each button in the widget responds to left click:
 | Studio mode button | Toggle studio mode on/off |
 | Stream button | Toggle stream on/off |
 
-## Callbacks (Hotkey Only)
+<a id="callbacks-hotkey-only"></a>
+## Acciones de retorno (Hotkey Only)
 
 Callbacks are available only via keybindings and cannot be assigned to mouse clicks on the widget.
 
-| Callback | Description |
+| Callback | Descripción |
 |----------|-------------|
 | `toggle_record` | Toggle recording on/off |
 | `start_record` | Start recording |
@@ -134,7 +137,7 @@ obs:
         action: "toggle_stream"
 ```
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 .obs-widget {

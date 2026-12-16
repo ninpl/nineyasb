@@ -1,23 +1,23 @@
-# Todo Widget
-
+# Widget: Tareas
 The Todo widget provides a simple task management interface directly in your YASB bar. It displays the number of tasks, completed tasks, and allows you to add, check, categorize, and delete tasks. The widget is highly customizable with icons, categories, and menu options. Widget data is stored in a JSON file (`todo.json`) in the YASB config directory.
 
-| Option         | Type    | Default                                      | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |----------------|---------|----------------------------------------------|-----------------------------------------------------------------------------|
 | `label`        | string  | `\uf4a0 {count}/{completed}`      | Main label format.  Use `{count}` for active (not completed) tasks, `{completed}` for completed tasks, `{total}` for all tasks. |
 | `label_alt`    | string  | `\uf4a0 Tasks: {count}`                      | Alternative label format.                                                    |
 | `data_path`    | string  | `""`                                        | Custom path to JSON file for storing tasks. Leave empty to use default location (`~/.config/yasb/todo.json`). Supports `~` for home directory. |
-| `menu`         | dict    | [See below](#menu-options) | Popup menu settings.                                                         |
-| `icons`        | dict    | [See below](#icons-options) | Icons for add, delete, check, etc.                                           |
+| `menu`         | dict    | [Ver más abajo](#menu-options) | Popup menu settings.                                                         |
+| `icons`        | dict    | [Ver más abajo](#icons-options) | Icons for add, delete, check, etc.                                           |
 | `categories`   | dict    | `default`, `urgent`, `important`, `soon`, `today` | Task categories and their labels.                                            |
-| `keybindings`  | list    | `[]`                                         | Optional hotkeys. See [Keybindings](./Keybindings).                          |
-| `callbacks`    | dict    | [See below](#callbacks) | Mouse event callbacks.                  |
+| `keybindings`  | list    | `[]`                                         | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                          |
+| `callbacks`    | dict    | [Ver más abajo](#callbacks) | Mouse event callbacks.                  |
 
 
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -26,16 +26,17 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -51,7 +52,7 @@ menu:
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -66,7 +67,8 @@ icons:
   no_tasks: "\uf4a0"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 todo:
@@ -111,7 +113,8 @@ todo:
       on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**:  Main label format, supports `{count}` for active (not completed) tasks, `{completed}` for completed tasks, and `{total}` for all tasks.
 - **label_alt**: Alternative label format.
@@ -127,7 +130,7 @@ todo:
   - **offset_left**: Horizontal offset for the menu.
 - **icons**: Customize icons for actions:
   - **add**: Icon or text for adding tasks button
-  - **edit**: Icon or text for editing tasks button   
+  - **edit**: Icon or text for editing tasks button
   - **delete** Icon or text for deleting tasks button
   - **date** Icon for date label
   - **category** Icon for category label
@@ -136,16 +139,15 @@ todo:
   - **sort**: Icon for sorting tasks.
   - **no_tasks** Icon displayed when no tasks are available.
 - **categories**: Define task categories and their labels. By default `default` (General), `urgent` (Urgent), `important` (Important), `soon` (Complete soon) and `today` (End of day) are available.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
 
-> [!IMPORTANT]  
-> Todo widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
+> [!IMPORTANT]
+> Todo widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](../Styling.md#context-menu-styling).
 > If you want to use different styles for the context menu, you can target the `.todo-menu .context-menu` class to customize the appearance of the Todo widget menu.
 
-## Available Styles
-
+## Estilos disponibles
 ```css
 .todo-widget {}
 .todo-widget .icon {}
@@ -221,7 +223,7 @@ todo:
 .todo-menu .app-dialog .category-button:checked {}
 ```
 
-## Example Styles
+## Ejemplo de estiloss
 
 ```css
 /* Todo Widget Styles */
@@ -509,5 +511,5 @@ todo:
 }
 ```
 
-## Preview of the Widget
-![Todo YASB Widget](assets/5b36a854-bc554dc6-757d-4c27-903e0e8d07b4.png)
+## Vista previa del widget
+![Todo YASB Widget](../assets/5b36a854-bc554dc6-757d-4c27-903e0e8d07b4.png)

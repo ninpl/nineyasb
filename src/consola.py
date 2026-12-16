@@ -380,19 +380,19 @@ class ManejadorConsola:
             if not args.silent:
                 print(
                     textwrap.dedent(f"""\
-                    Start YASB Reborn v{YASB_VERSION} in background.
+                    Iniciar NineYASB v{YASB_VERSION} en segundo plano.
 
-                    # Community
-                    * Join the Discord https://discord.gg/qkeunvBFgX - Chat, ask questions, share your desktops and more...
-                    * GitHub discussions https://github.com/ninpl/nineyasb/discussions - Ask questions, share your ideas and more...
+                    # Comunidad
+                    * Únete a Discord https://discord.gg/qkeunvBFgX - conversa, pregunta y comparte tu escritorio.
+                    * Debates en GitHub https://github.com/ninpl/nineyasb/discussions - pregunta y comparte tus ideas.
 
-                    # Documentation
-                    * Read the docs https://github.com/ninpl/nineyasb/wiki - how to configure and use YASB
-                    * Read the FAQ https://github.com/ninpl/nineyasb/wiki/FAQ
+                    # Documentación
+                    * Guías https://github.com/ninpl/nineyasb/tree/v2/docs - configuración y uso de NineYASB.
+                    * Preguntas frecuentes https://github.com/ninpl/nineyasb/blob/v2/docs/FAQ.md
                     
-                    # Support the project
-                    * Consider sponsoring the project on GitHub Sponsors or Buy Me a Coffee
-                    * Thank you for using YASB!
+                    # Apoya el proyecto
+                    * Puedes apoyar el proyecto en GitHub Sponsors o Buy Me a Coffee.
+                    * ¡Gracias por usar NineYASB!
                 """)
                 )
             subprocess.Popen(["yasb.exe"])

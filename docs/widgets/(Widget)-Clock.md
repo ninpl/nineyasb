@@ -1,25 +1,25 @@
-# Clock Widget Configuration
+# Configuración del widget: Clock
 
 Shows the current time in whatever format you like. You can cycle through different timezones, set up alarms, and open a built-in calendar that shows holidays and week numbers. The calendar can also show upcoming holidays for your country.
 
-| Option              | Type    | Default                                                                               | Description                                                                                                         |
+| Opción | Tipo | Predeterminado | Descripción |
 | ------------------- | ------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `label`             | string  | `'\uf017 {%H:%M:%S}'`                                                                 | The format string for the clock. You can use placeholders like `{%H:%M:%S}`, `{icon}`, or `{alarm}` to dynamically insert time information. |
 | `label_alt`         | string  | `'\uf017 {%d-%m-%y %H:%M:%S}'`                                                        | The alternative format string for the clock. Useful for displaying additional time details.                         |
-| `class_name`        | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`        | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `tooltip`           | boolean | `true`                                                                                | Whether to show the tooltip on hover.                                                                               |
 | `locale`            | string  | `""`                                                                                  | The locale to use for the clock. If not specified, it defaults to an empty string.                                  |
 | `update_interval`   | integer | `1000`                                                                                | The interval in milliseconds to update the clock. Must be between 0 and 60000.                                      |
 | `timezones`         | list    | `[]`                                                                                  | A list of timezones to cycle through. Each timezone should be a valid timezone string.                              |
 | `icons`         | dict    | `{}`                                                                                      | A dictionary of icons for the different times of day. Keys should be in format `clock_HH` where HH is 00-23. |
-| `alarm_icons`       | dict    | [See below](#alarm-icons-options) | Icons for alarm states (enabled, disabled, snooze).                                                                  |
-| `calendar` | dict | [See below](#calendar-options) | Calendar settings for the widget. |
-| `keybindings`       | list    | `[]`                                                                                  | Optional hotkeys. See [Keybindings](./Keybindings).                                                                 |
-| `callbacks`         | dict    | [See below](#callbacks) | Callbacks for mouse events on the clock widget.                                                                     |
+| `alarm_icons`       | dict    | [Ver más abajo](#alarm-icons-options) | Icons for alarm states (enabled, disabled, snooze).                                                                  |
+| `calendar` | dict | [Ver más abajo](#calendar-options) | Calendar settings for the widget. |
+| `keybindings`       | list    | `[]`                                                                                  | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                                                 |
+| `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el reloj.                                                                     |
 
 ## Alarm Icons Options
 
-The `alarm_icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `alarm_icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 alarm_icons:
@@ -28,9 +28,10 @@ alarm_icons:
   snooze: "\uf1f6"
 ```
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -39,21 +40,21 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
-- `update_label` - Refresh the label now.
+- `toggle_label`: alterna entre `label` y `label_alt`.
+- `update_label`: actualiza la etiqueta ahora.
 - `next_timezone` - Switch to the next timezone in `timezones`.
 - `toggle_calendar` - Open or close the calendar popup.
 - `context_menu` - Show the context menu.
 - `toggle_timer` - Open the timer dialog.
 - `toggle_alarm` - Open the alarm dialog.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Calendar Options
 
-The `calendar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `calendar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 calendar:
@@ -74,7 +75,8 @@ calendar:
   extended: false
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 clock:
@@ -106,7 +108,7 @@ clock:
       enabled: "\uf0f3"
       disabled: "\uf0a2"
       snooze: "\uf1f6"
-    calendar: 
+    calendar:
       blur: true
       round_corners: true
       round_corners_type: "normal"
@@ -127,11 +129,12 @@ clock:
       on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the clock. You can use placeholders like `{%H:%M:%S}`, `{icon}`, or `{alarm}` to dynamically insert time information and icons.
 - **label_alt:** The alternative format string for the clock. Useful for displaying additional time details.
-- **class_name:** Additional CSS class name for the widget. This can be used to apply custom styles.
+- **class_name:** Clase CSS adicional del widget. This can be used to apply custom styles.
 - **locale:** The locale to use for the clock. If not specified, it defaults to an empty string.
 - **tooltip:** Whether to show the tooltip on hover. When enabled, shows date, time, timezone, and active alarms information.
 - **update_interval:** The interval in milliseconds to update the clock. Must be between 0 and 60000.
@@ -157,7 +160,7 @@ clock:
   - **show_week_numbers:** Whether to show week numbers in the calendar.
   - **show_years:** Whether to show the year label in the calendar popup.
   - **extended:** Show extended calendar with alarm/timer controls and upcoming holidays.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
 Clock format https://docs.python.org/3/library/time.html#time.strftime
@@ -167,7 +170,7 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
 - `subdivision` allows you to select a specific region or state within the country (e.g., "CA" for California, "Z" for Buenos Aires).
 - For a full list of supported country codes and subdivisions, see the [holidays available countries documentation](https://github.com/vacanza/holidays?tab=readme-ov-file#available-countries).
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 /* Clock widget base styles */
@@ -231,10 +234,10 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
 .active-alarm-window .alarm-info {}
 .active-alarm-window .boton {}
 
-/* Context menu styles use global styles. For more info, see https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling */
+/* Context menu styles use global styles. For more info, see ../Styling.md#context-menu-styling */
 ```
 
-## Example Style for the Calendar
+## Ejemplo de estilos for the Calendar
 
 ```css
 /* Clock Widget Styles */
@@ -492,5 +495,5 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
 }
 ```
 
-## Preview of the Widget
-![Clock YASB Widget](assets/792254956-fr651bd1-gtdc-8966-e89a5edca704.png)
+## Vista previa del widget
+![Clock YASB Widget](../assets/792254956-fr651bd1-gtdc-8966-e89a5edca704.png)

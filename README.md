@@ -1,153 +1,118 @@
 <p align="center">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/hero-light.png" />
-      <img src="./docs/assets/readme/hero-dark.png" />
-  </picture>
+      <img src="./docs/assets/readme/hero-dark.png" alt="NineYASB" />
+    </picture>
 </p>
-<h1 align="center">
-  <span>YASB Reborn</span>
-</h1>
+<h1 align="center">NineYASB v2</h1>
+<p align="center">Barra de estado configurable para Windows, escrita en Python, con widgets, temas y opciones de personalización.</p>
+
 <p align="center">
-  <span align="center">YASB (Yet Another Status Bar) is a highly configurable status bar for Windows, written in Python, with support for many widgets, easy theming, and deep customization.</span>
+  <a href="docs/Installation.md">Instalación</a> ·
+  <a href="docs/Configuration.md">Configuración</a> ·
+  <a href="docs/Styling.md">Temas y estilos</a> ·
+  <a href="docs/FAQ.md">Preguntas frecuentes</a> ·
+  <a href="https://github.com/amnweb/yasb-themes">Temas de la comunidad</a> ·
+  <a href="https://discord.gg/qkeunvBFgX">Discord</a>
 </p>
 
-<h3 align="center">
-  <a href="https://github.com/ninpl/nineyasb/wiki/Installation">Installation</a>
-  <span> · </span>
-  <a href="https://github.com/ninpl/nineyasb/wiki">Documentation</a>
-  <span> · </span>
-  <a href="https://github.com/amnweb/yasb-themes">Themes</a>
-  <span> · </span>
-  <a href="https://github.com/ninpl/nineyasb/discussions">Discussions</a>
-  <span> · </span>
-  <a href="https://discord.gg/qkeunvBFgX">Discord</a>
-</h3>
-<br/><br/>
+## Acerca del proyecto
 
-## 📋 Installation
+NineYASB mantiene la rama v2 de YASB con una interfaz y documentación en español. Esta rama sigue basada en YASB v2; la rama `main` de este repositorio contiene la línea v3. Consulta [cómo instalar desde el código fuente](docs/Installation.md) y la [guía de configuración](docs/Configuration.md).
 
-For detailed installation instructions and system requirements, visit the [installation docs](https://github.com/ninpl/nineyasb/wiki/Installation).
-But to get started quickly, choose one of the installation methods below:
-<br/><br/>
-<details open>
-<summary><strong>Download .msi from GitHub</strong></summary>
-<br/>
-Go to the <a href="https://github.com/ninpl/nineyasb/releases/latest">YASB GitHub releases</a>, click Assets to reveal the downloads, and choose the installer that matches your architecture and install scope. For most devices, that's the x64 per-user installer.
-</details>
+## Instalación rápida desde el código fuente
 
-<details>
-<summary><strong>WinGet</strong></summary>
-<br/>
-Download YASB from <a href="https://github.com/microsoft/winget-cli#installing-the-client">WinGet</a>. Updating YASB via winget will respect the current YASB installation scope. To install YASB, run the following command from the command line / PowerShell:
+Requisitos: Windows 10 u 11 y Python 3.14 o posterior. Desde PowerShell, clona la rama `v2`, crea un entorno virtual e instala el proyecto:
 
-*User scope installer [default]*
 ```powershell
-winget install AmN.yasb
+git clone --branch v2 https://github.com/ninpl/nineyasb.git
+cd nineyasb
+py -3.15 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e .
+python .\src\principal.py
 ```
 
-*Machine-wide scope installer*
-```powershell
-winget install --scope machine AmN.yasb
-```
-</details>
+Si `py -3.15` no está disponible en tu equipo, sustituye ese comando por la ruta al ejecutable de Python 3.15. El asistente inicial crea `config.yaml` y `styles.css` en la carpeta de configuración de YASB. Consulta la [guía de instalación](docs/Installation.md) para más opciones.
 
-<details>
-<summary><strong>Scoop</strong></summary>
-<br/>
-Download YASB from <a href="https://scoop.sh/">Scoop</a>. Updating YASB via Scoop will respect the current YASB installation scope. To install YASB using Scoop, run the following command from the command line / PowerShell:
+## Widgets
 
-*Install YASB using Scoop*
-```powershell
-scoop bucket add extras
-scoop install extras/yasb
-```
-</details>
+Cada enlace abre la documentación incluida en este repositorio:
 
-<details>
-<summary><strong>Chocolatey</strong></summary>
-<br/>
-Download YASB from <a href="https://chocolatey.org/">Chocolatey</a>. Updating YASB via Chocolatey will respect the current YASB installation scope. To install YASB using Chocolatey, run the following command from the command line / PowerShell:
-
-*Install YASB using Chocolatey*
-```powershell
-choco install yasb
-```
-</details>
-
-## 💻 Demo
-![Dark Themea](https://raw.githubusercontent.com/ninpl/nineyasb/v2/docs/assets/readme/demo-dark.jpg)
-![Light Theme](https://raw.githubusercontent.com/ninpl/nineyasb/v2/docs/assets/readme/demo-light.jpg)
-
-
-## 🛠️ List of currently available widgets in YASB.
-
-| Widget | Description |
+| Widget | Descripción |
 | --- | --- |
-| [Active Windows Title](https://github.com/ninpl/nineyasb/wiki/(Widget)-Active-Windows-Title) | Displays the title of the currently active window. |
-| [Applications](https://github.com/ninpl/nineyasb/wiki/(Widget)-Applications) | Shows a list of predefined applications. |
-| [Audio Visualizer](https://github.com/ninpl/nineyasb/wiki/(Widget)-Audio-Visualizer) | Native audio visualizer for the default output device (WASAPI loopback)
-| [Battery](https://github.com/ninpl/nineyasb/wiki/(Widget)-Battery) | Displays the current battery status. |
-| [Bluetooth](https://github.com/ninpl/nineyasb/wiki/(Widget)-Bluetooth) | Shows the current Bluetooth status and connected devices. |
-| [Brightness](https://github.com/ninpl/nineyasb/wiki/(Widget)-Brightness) | Displays and change the current brightness level. |
-| [Cava](https://github.com/ninpl/nineyasb/wiki/(Widget)-Cava) | Displays audio visualizer using Cava. |
-| [Claude Usage](https://github.com/ninpl/nineyasb/wiki/(Widget)-Claude-Usage) | Shows your Claude subscription usage. |
-| [Codex Usage](https://github.com/ninpl/nineyasb/wiki/(Widget)-Codex-Usage) | Shows your Codex rate-limit usage. |
-| [Copilot](https://github.com/ninpl/nineyasb/wiki/(Widget)-Copilot) | GitHub Copilot usage with a detailed menu showing statistics |
-| [CPU](https://github.com/ninpl/nineyasb/wiki/(Widget)-CPU) | Shows the current CPU usage and information. |
-| [Clock](https://github.com/ninpl/nineyasb/wiki/(Widget)-Clock) | Displays the current time and date, with customizable formats. |
-| [Control Center](https://github.com/ninpl/nineyasb/wiki/(Widget)-Control-Center) | A customizable quick-settings control center with quick actions, sliders, and media controls. |
-| [Custom](https://github.com/ninpl/nineyasb/wiki/(Widget)-Custom) | Create a custom widget. |
-| [Do Not Disturb](https://github.com/ninpl/nineyasb/wiki/(Widget)-Dnd) | Monitor and toggle Windows Focus Assist (Do Not Disturb). |
-| [Github](https://github.com/ninpl/nineyasb/wiki/(Widget)-Github) | Shows notifications from GitHub. |
-| [GlazeWM Binding Mode](https://github.com/ninpl/nineyasb/wiki/(Widget)-GlazeWM-Binding-Mode) | GlazeWM binding mode widget. |
-| [GlazeWM Tiling Direction](https://github.com/ninpl/nineyasb/wiki/(Widget)-GlazeWM-Tiling-Direction) | GlazeWM tiling direction widget. |
-| [GlazeWM Workspaces](https://github.com/ninpl/nineyasb/wiki/(Widget)-GlazeWM-Workspaces) | GlazeWM workspaces widget. |
-| [Glucose Monitor](https://github.com/ninpl/nineyasb/wiki/(Widget)-Glucose-Monitor) | Nightscout CGM Widget. |
-| [Grouper](https://github.com/ninpl/nineyasb/wiki/(Widget)-Grouper) | Groups multiple widgets together in a container. |
-| [GPU](https://github.com/ninpl/nineyasb/wiki/(Widget)-GPU) | Displays GPU utilization, temperature, and memory usage. |
-| [Home](https://github.com/ninpl/nineyasb/wiki/(Widget)-Home) | A customizable home widget menu. |
-| [Disk](https://github.com/ninpl/nineyasb/wiki/(Widget)-Disk) | Displays disk usage information. |
-| [Language](https://github.com/ninpl/nineyasb/wiki/(Widget)-Language) | Shows the current input language and allows switching between languages. |
-| [Launchpad](https://github.com/ninpl/nineyasb/wiki/(Widget)-Launchpad) | A customizable launchpad for quick access to applications. |
-| [Libre Hardware Monitor](https://github.com/ninpl/nineyasb/wiki/(Widget)-Libre-HW-Monitor) | Connects to Libre Hardware Monitor to get sensor data. |
-| [Media](https://github.com/ninpl/nineyasb/wiki/(Widget)-Media) | Displays media controls and information. |
-| [Media Lite](https://github.com/ninpl/nineyasb/wiki/(Widget)-Media-Lite) | A vertical and minimal album-style media widget. |
-| [Memory](https://github.com/ninpl/nineyasb/wiki/(Widget)-Memory) | Shows current memory usage and information. |
-| [Microphone](https://github.com/ninpl/nineyasb/wiki/(Widget)-Microphone) | Displays the current microphone status. |
-| [Notifications](https://github.com/ninpl/nineyasb/wiki/(Widget)-Notifications) | Shows the number of notifications from Windows. |
-| [Notes](https://github.com/ninpl/nineyasb/wiki/(Widget)-Notes) | A simple notes widget that allows you to add, delete, and view notes. |
-| [OBS](https://github.com/ninpl/nineyasb/wiki/(Widget)-Obs) | Integrates with OBS Studio to show various streaming information. |
-| [Open Meteo](https://github.com/ninpl/nineyasb/wiki/(Widget)-Open-Meteo) | Displays weather information using the Open Meteo API. |
-| [Power Plan](https://github.com/ninpl/nineyasb/wiki/(Widget)-Power-Plan) | Displays the current power plan and allows switching between plans. |
-| [Server Monitor](https://github.com/ninpl/nineyasb/wiki/(Widget)-Server-Monitor) | Monitors server status. |
-| [Systray](https://github.com/ninpl/nineyasb/wiki/(Widget)-Systray) | Displays system tray icons. |
-| [Traffic](https://github.com/ninpl/nineyasb/wiki/(Widget)-Traffic) | Displays network traffic information. |
-| [Todo](https://github.com/ninpl/nineyasb/wiki/(Widget)-Todo) | Organizes your tasks and to-do lists. |
-| [Taskbar](https://github.com/ninpl/nineyasb/wiki/(Widget)-Taskbar) | A customizable taskbar for launching applications. |
-| [Pomodoro](https://github.com/ninpl/nineyasb/wiki/(Widget)-Pomodoro) | A Pomodoro timer widget. |
-| [Power Menu](https://github.com/ninpl/nineyasb/wiki/(Widget)-Power-Menu) | A menu for power options. |
-| [Quick Launch](https://github.com/ninpl/nineyasb/wiki/(Widget)-Quick-Launch) | A powerful and customizable quick launcher widget, supporting many different plugins. |
-| [Recycle Bin](https://github.com/ninpl/nineyasb/wiki/(Widget)-Recycle-Bin) | Shows the status of the recycle bin. |
-| [Update Checker](https://github.com/ninpl/nineyasb/wiki/(Widget)-Update-Check) | Checks for available updates using Windows Update, Winget and Scoop. |
-| [Visual Studio Code](https://github.com/ninpl/nineyasb/wiki/(Widget)-VSCode) | Shows recently opened folders in Visual Studio Code. |
-| [Volume](https://github.com/ninpl/nineyasb/wiki/(Widget)-Volume) | Shows and controls the system volume. |
-| [Wallpapers](https://github.com/ninpl/nineyasb/wiki/(Widget)-Wallpapers) | Wallpapers manager widget. |
-| [Weather](https://github.com/ninpl/nineyasb/wiki/(Widget)-Weather) | Displays current weather information. |
-| [WiFi](https://github.com/ninpl/nineyasb/wiki/(Widget)-WiFi) | Shows the current WiFi status and available networks. |
-| [WHKD](https://github.com/ninpl/nineyasb/wiki/(Widget)-Whkd) | Shows the current hotkey binding mode of WHKD. |
-| [Windows-Desktops](https://github.com/ninpl/nineyasb/wiki/(Widget)-Windows-Desktops) | Windows virtual desktops widget. |
-| [Window Controls](https://github.com/ninpl/nineyasb/wiki/(Widget)-Window-Controls) | Window Controls widget provides buttons for minimizing, maximizing/restoring, and closing the focused window. |
-| [Window Switcher](https://github.com/ninpl/nineyasb/wiki/(Widget)-Window-Switcher) | A fast, lightweight app switcher. |
-| [Komorebi Control](https://github.com/ninpl/nineyasb/wiki/(Widget)-Komorebi-Control) | Komorebi control widget. |
-| [Komorebi Layout](https://github.com/ninpl/nineyasb/wiki/(Widget)-Komorebi-Layout) | Shows the current layout of Komorebi. |
-| [Komorebi Stack](https://github.com/ninpl/nineyasb/wiki/(Widget)-Komorebi-Stack) | Shows windows in the current Komorebi stack. |
-| [Komorebi Workspaces](https://github.com/ninpl/nineyasb/wiki/(Widget)-Komorebi-Workspaces) | Komorebi workspaces widget. |
+| [Ventana activa](<docs/widgets/(Widget)-Active-Windows-Title.md>) | Muestra el título de la ventana activa. |
+| [Aplicaciones](<docs/widgets/(Widget)-Applications.md>) | Abre aplicaciones configuradas. |
+| [Visualizador de audio](<docs/widgets/(Widget)-Audio-Visualizer.md>) | Visualiza el audio de salida del sistema. |
+| [Batería](<docs/widgets/(Widget)-Battery.md>) | Muestra el estado y la carga de la batería. |
+| [Bluetooth](<docs/widgets/(Widget)-Bluetooth.md>) | Muestra el estado de Bluetooth y los dispositivos. |
+| [Brillo](<docs/widgets/(Widget)-Brightness.md>) | Consulta y ajusta el brillo de las pantallas. |
+| [Cava](<docs/widgets/(Widget)-Cava.md>) | Muestra un visualizador de audio Cava. |
+| [Uso de Claude](<docs/widgets/(Widget)-Claude-Usage.md>) | Consulta el uso de Claude. |
+| [Uso de Codex](<docs/widgets/(Widget)-Codex-Usage.md>) | Consulta los límites y el uso de Codex. |
+| [Copilot](<docs/widgets/(Widget)-Copilot.md>) | Muestra estadísticas de GitHub Copilot. |
+| [CPU](<docs/widgets/(Widget)-CPU.md>) | Muestra el uso y la información del procesador. |
+| [Reloj](<docs/widgets/(Widget)-Clock.md>) | Muestra la hora, la fecha, alarmas y temporizadores. |
+| [Centro de control](<docs/widgets/(Widget)-Control-Center.md>) | Agrupa accesos rápidos, controles y ajustes del sistema. |
+| [Personalizado](<docs/widgets/(Widget)-Custom.md>) | Permite crear widgets personalizados. |
+| [Disco](<docs/widgets/(Widget)-Disk.md>) | Muestra el espacio utilizado en los discos. |
+| [No molestar](<docs/widgets/(Widget)-Dnd.md>) | Consulta y cambia el modo de concentración de Windows. |
+| [GitHub](<docs/widgets/(Widget)-Github.md>) | Muestra notificaciones de GitHub. |
+| [Modo de teclas GlazeWM](<docs/widgets/(Widget)-GlazeWM-Binding-Mode.md>) | Indica el modo de teclas de GlazeWM. |
+| [Dirección de mosaico GlazeWM](<docs/widgets/(Widget)-GlazeWM-Tiling-Direction.md>) | Muestra la dirección de mosaico de GlazeWM. |
+| [Espacios de trabajo GlazeWM](<docs/widgets/(Widget)-GlazeWM-Workspaces.md>) | Muestra los espacios de trabajo de GlazeWM. |
+| [Monitor de glucosa](<docs/widgets/(Widget)-Glucose-Monitor.md>) | Consulta datos de glucosa de Nightscout. |
+| [Agrupador](<docs/widgets/(Widget)-Grouper.md>) | Agrupa varios widgets en un contenedor. |
+| [GPU](<docs/widgets/(Widget)-GPU.md>) | Muestra uso, temperatura y memoria de la GPU. |
+| [Inicio](<docs/widgets/(Widget)-Home.md>) | Menú personalizable de accesos directos. |
+| [Control de Komorebi](<docs/widgets/(Widget)-Komorebi-Control.md>) | Permite controlar Komorebi. |
+| [Diseño de Komorebi](<docs/widgets/(Widget)-Komorebi-Layout.md>) | Muestra el diseño actual de Komorebi. |
+| [Pila de Komorebi](<docs/widgets/(Widget)-Komorebi-Stack.md>) | Muestra las ventanas de la pila actual. |
+| [Espacios de trabajo Komorebi](<docs/widgets/(Widget)-Komorebi-Workspaces.md>) | Muestra los espacios de trabajo de Komorebi. |
+| [Idioma](<docs/widgets/(Widget)-Language.md>) | Muestra y permite cambiar el idioma de entrada. |
+| [Launchpad](<docs/widgets/(Widget)-Launchpad.md>) | Organiza accesos rápidos a aplicaciones. |
+| [Monitor de hardware Libre](<docs/widgets/(Widget)-Libre-HW-Monitor.md>) | Muestra sensores de Libre Hardware Monitor. |
+| [Multimedia](<docs/widgets/(Widget)-Media.md>) | Muestra información y controles multimedia. |
+| [Multimedia compacto](<docs/widgets/(Widget)-Media-Lite.md>) | Reproductor multimedia compacto. |
+| [Memoria](<docs/widgets/(Widget)-Memory.md>) | Muestra el uso de memoria. |
+| [Micrófono](<docs/widgets/(Widget)-Microphone.md>) | Muestra y controla el micrófono. |
+| [Notas](<docs/widgets/(Widget)-Notes.md>) | Crea y administra notas. |
+| [Notificaciones](<docs/widgets/(Widget)-Notifications.md>) | Muestra las notificaciones de Windows. |
+| [OBS](<docs/widgets/(Widget)-Obs.md>) | Muestra información de OBS Studio. |
+| [Open-Meteo](<docs/widgets/(Widget)-Open-Meteo.md>) | Consulta la previsión meteorológica de Open-Meteo. |
+| [Pomodoro](<docs/widgets/(Widget)-Pomodoro.md>) | Temporizador Pomodoro. |
+| [Menú de energía](<docs/widgets/(Widget)-Power-Menu.md>) | Ofrece opciones de energía y sesión. |
+| [Plan de energía](<docs/widgets/(Widget)-Power-Plan.md>) | Muestra y cambia el plan de energía. |
+| [Acceso rápido](<docs/widgets/(Widget)-Quick-Launch.md>) | Buscador configurable con proveedores y acciones. |
+| [Papelera](<docs/widgets/(Widget)-Recycle-Bin.md>) | Muestra y administra la papelera de reciclaje. |
+| [Monitor de servidores](<docs/widgets/(Widget)-Server-Monitor.md>) | Comprueba el estado de servidores. |
+| [Bandeja del sistema](<docs/widgets/(Widget)-Systray.md>) | Muestra iconos del área de notificación. |
+| [Barra de tareas](<docs/widgets/(Widget)-Taskbar.md>) | Muestra y administra aplicaciones abiertas. |
+| [Tareas](<docs/widgets/(Widget)-Todo.md>) | Organiza tareas y listas pendientes. |
+| [Tráfico de red](<docs/widgets/(Widget)-Traffic.md>) | Muestra el tráfico de red. |
+| [Actualizaciones](<docs/widgets/(Widget)-Update-Check.md>) | Comprueba actualizaciones de Windows, Winget y Scoop. |
+| [Visual Studio Code](<docs/widgets/(Widget)-VSCode.md>) | Muestra espacios de trabajo recientes de VS Code. |
+| [Volumen](<docs/widgets/(Widget)-Volume.md>) | Consulta y controla el volumen del sistema. |
+| [Fondos de pantalla](<docs/widgets/(Widget)-Wallpapers.md>) | Administra los fondos de pantalla. |
+| [Tiempo](<docs/widgets/(Widget)-Weather.md>) | Muestra las condiciones meteorológicas. |
+| [WHKD](<docs/widgets/(Widget)-Whkd.md>) | Muestra el modo de atajos de WHKD. |
+| [Wi-Fi](<docs/widgets/(Widget)-WiFi.md>) | Muestra el estado y las redes Wi-Fi disponibles. |
+| [Controles de ventana](<docs/widgets/(Widget)-Window-Controls.md>) | Minimiza, maximiza y cierra la ventana activa. |
+| [Selector de ventanas](<docs/widgets/(Widget)-Window-Switcher.md>) | Cambia rápidamente entre aplicaciones abiertas. |
+| [Escritorios virtuales](<docs/widgets/(Widget)-Windows-Desktops.md>) | Administra los escritorios virtuales de Windows. |
 
+## Documentación
 
-## 🤝 Contributors
-Thanks to our amazing contributors!
+- [Instalación](docs/Installation.md)
+- [Configuración](docs/Configuration.md)
+- [Atajos de teclado](docs/Keybindings.md)
+- [Estilos y temas](docs/Styling.md)
+- [CLI](docs/CLI.md)
+- [Preguntas frecuentes](docs/FAQ.md)
+- [Cómo contribuir](docs/Contributing.md)
+- [Cómo crear widgets](docs/Writing-Widget.md)
 
-[![YASB Contributors](https://contrib.rocks/image?repo=ninpl/nineyasb)](https://github.com/ninpl/nineyasb/graphs/contributors)
+## Comunidad y contribuciones
 
-## 🔑 Code Signing Policy
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)
+Puedes informar de problemas o proponer cambios en la sección [Issues](https://github.com/ninpl/nineyasb/issues). Los temas de la comunidad se mantienen en el repositorio externo [yasb-themes](https://github.com/amnweb/yasb-themes).

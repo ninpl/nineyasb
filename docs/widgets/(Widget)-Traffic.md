@@ -1,12 +1,12 @@
-# Traffic Widget Options
+# Opciones del widget: Traffic
 
 Displays your network upload and download speeds in real-time. You can filter by specific network adapters, choose between bits and bytes, align the labels, and set the widget to hide itself when your PC is offline.
 
-| Option          | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`         | string  | `'\ueb01 \ueab4 {download_speed} \| \ueab7 {upload_speed}'`                | The format string for the traffic widget. Displays download and upload speeds. |
 | `label_alt`     | string  | `'\ueb01 \ueab4 {upload_speed} \| \ueab7 {download_speed}'`                | The alternative format string for the traffic widget. Displays upload and download speeds. |
-| `class_name`    | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`    | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `update_interval` | integer | `1000`                                                                 | The interval in milliseconds to update the traffic data. |
 | `interface`       | string  | `auto`                                                                  | The network interface to monitor. If not specified, the widget will use the default interface. |
 | `hide_if_offline` | boolean | `false`                                                                 | Hide the widget if the network interface is offline.                        |
@@ -15,13 +15,14 @@ Displays your network upload and download speeds in real-time. You can filter by
 | `speed_unit`     | string  | `'bits'`                                                                | The unit of speed to display. Can be `bits` or `bytes`. |
 | `hide_decimal` | boolean | `False`                                                                 | Hide decimal in the label. If set to `True`, the label will not show decimal places in the speed values. |
 | `speed_threshold` | dict   | `{'min_upload': 1000, 'min_download': 1000}` | Minimum speed threshold for upload and download in bits. If the speed is below this threshold, the widget will not display the speed values. |
-| `callbacks`     | dict    | [See below](#available-callbacks) | Callbacks for mouse events on the traffic widget. |
-| `menu`          | dict    | [See below](#menu-options) | Menu options for the widget. |
-| `keybindings`   | list    | `[]`                       | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `callbacks`     | dict    | [Ver más abajo](#available-callbacks) | Callbacks for mouse events on the traffic widget. |
+| `menu`          | dict    | [Ver más abajo](#menu-options) | Menu options for the widget. |
+| `keybindings`   | list    | `[]`                       | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
 
-## Menu Options
-| Option               | Type    | Default    | Description                                                  |
+<a id="menu-options"></a>
+## Opciones del menú
+| Opción | Tipo | Predeterminado | Descripción |
 |----------------------|---------|------------|--------------------------------------------------------------|
 | `blur`               | bool    | `true`     | Blur background behind the popup.                            |
 | `round_corners`      | bool    | `true`     | Enable rounded corners on the popup.                         |
@@ -34,9 +35,9 @@ Displays your network upload and download speeds in real-time. You can filter by
 | `show_interface_name` | bool    | `true`     | Show the name of the network interface in the menu.          |
 | `show_internet_info` | bool    | `true`     | Show the internet connection information in the menu. Connected or disconnected status. |
 
-## Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+## Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -45,15 +46,14 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_label`: Toggles the label between the main and alternative formats.
 - `toggle_menu`: Toggles the visibility of the menu.
 - `reset_data`: Resets all traffic data.
 - `update_label`: Refreshes the label now.
 
-## Available Placeholders
-- `{download_speed}` - Current download speed
+## Marcadores disponibles- `{download_speed}` - Current download speed
 - `{upload_speed}` - Current upload speed
 - `{session_uploaded}` - Data uploaded during the current session
 - `{session_downloaded}` - Data downloaded during the current session
@@ -62,7 +62,8 @@ Available actions:
 - `{alltime_uploaded}` - Total data uploaded (all time)
 - `{alltime_downloaded}` - Total data downloaded (all time)
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 ```yaml
 traffic:
   type: "yasb.traffic.TrafficWidget"
@@ -84,10 +85,11 @@ traffic:
       on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the traffic widget. Displays download and upload speeds.
 - **label_alt:** The alternative format string for the traffic widget. Displays upload and download speeds.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **update_interval:** The interval in milliseconds to update the traffic data.
 - **interface:** The network interface to monitor. If not specified, the widget will use the default interface.
 - **hide_if_offline:** Hide the widget if the network interface is offline.
@@ -96,16 +98,15 @@ traffic:
 - **speed_unit:** The unit of speed to display. Can be `bits` or `bytes`.
 - **hide_decimal:** Hide decimal in the label. If set to `True`, the label will not show decimal places in the speed values.
 - **speed_threshold:** A dictionary specifying the minimum speed threshold for upload and download in bits. If the speed is below this threshold, the widget will not display the speed values.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
 - **menu:** A dictionary specifying the menu options for the widget. See **Menu Options** above for details.
 
-> [!NOTE]  
+> [!NOTE]
 > YASB stores traffic data in the `%LOCALAPPDATA%\Yasb` directory, including all-time upload/download statistics and daily totals. Session data is temporary and resets when YASB restarts.
 
 
-## Available CSS Classes
-```css
+## Clases CSS disponibles```css
 /* Main widget styling */
 .traffic-widget { }
 .traffic-widget.your_class {} /* If you are using class_name option */
@@ -142,13 +143,13 @@ traffic:
 /* Speed columns values and units styling */
 .traffic-menu .upload-speed-value { }
 .traffic-menu .download-speed-value { }
-.traffic-menu .upload-speed-unit { }   
+.traffic-menu .upload-speed-unit { }
 .traffic-menu .download-speed-unit { }
-.traffic-menu .upload-speed-placeholder { } 
+.traffic-menu .upload-speed-placeholder { }
 .traffic-menu .download-speed-placeholder { }
 
 /* Separator styling between upload and download speeds columns */
-.traffic-menu .speed-separator { } 
+.traffic-menu .speed-separator { }
 
 /* Text labels styling */
 .traffic-menu .data-text { }
@@ -172,8 +173,7 @@ traffic:
 ```
 
 
-## Example styling
-```css
+## Ejemplo de estilos```css
 .traffic-menu {
     background-color: rgba(24, 25, 27, 0.85);
     min-width: 280px;
@@ -302,5 +302,5 @@ traffic:
 }
 ```
 
-## Preview of the Widget
-![Traffic YASB Widget](assets/d937ad0d-94feed9b-557f-b331-10e7a654c7d0.png)
+## Vista previa del widget
+![Traffic YASB Widget](../assets/d937ad0d-94feed9b-557f-b331-10e7a654c7d0.png)

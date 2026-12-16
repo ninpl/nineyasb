@@ -1,119 +1,79 @@
-# Frequently Asked Questions
+# Preguntas frecuentes
 
-## Installation Issues
+## Instalación y arranque
 
-### Q: Why aren't the icons showing up correctly?
-**A:** This usually means the status bar fonts are missing on your system. 
-- You can fix this easily by running the **Setup Wizard** (delete your config files or run `yasbc reset` to open it), which can download and install both **JetBrains Mono Nerd Font** and **Segoe Fluent Icons** automatically.
-- Alternatively, you can download and install them manually. The default setup recommends [JetBrains Mono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip). 
-- If you're on Windows 10, make sure you also install Segoe Fluent Icons from Microsoft.
-- Remember to restart YASB after installing any new fonts so it can detect them.
+### ¿Qué versión de Python necesito?
 
-### Q: Why doesn't the blur effect work?
-**A:** Check these points:
-- Windows 10/11 transparency effects are enabled in system settings
-- The `blur_effect` is enabled in config.yaml
-- Your GPU drivers are updated
-- Windows composition is enabled
+NineYASB v2 requiere Python 3.14 o posterior. Usa un entorno virtual con la versión elegida y ejecuta `python src/principal.py` desde la carpeta del repositorio.
 
-## Configuration Issues
+### ¿Por qué no aparecen los iconos?
 
-### Q: Where are the configuration files located?
-**A:** Default location: `C:/Users/{username}/.config/yasb/`
-Required files:
-- `config.yaml` - Main configuration
-- `styles.css` - Visual styling
+El tema predeterminado usa Segoe Fluent Icons. Windows 11 la incluye; en Windows 10 debes instalarla desde [Microsoft](https://aka.ms/SegoeFluentIcons). Algunos temas también necesitan una Nerd Font. Reinicia NineYASB tras instalar fuentes.
 
-### Q: How to set custom configuration directory?
-**A:** Set the `YASB_CONFIG_HOME` environment variable to the desired directory path.
+### ¿Por qué no funciona el efecto de desenfoque?
 
-### Q: YASB crashes after updating?
-**A:** After updates:
-- Check release notes for breaking changes
-- Compare your config with the latest example config
-- Backup your configs before updating
+Comprueba que los efectos de transparencia estén activos en Windows, que `blur_effect` esté habilitado en `config.yaml` y que los controladores gráficos estén actualizados.
 
-### Q: How to reset YASB settings?
-**A:** You can delete the `config.yaml` and `styles.css` files from your configuration directory, or simply open a terminal and run the CLI command:
-```bash
-yasbc reset
-```
-On the next launch, YASB will automatically start the interactive **Setup Wizard** to help you reinstall fonts and set up your layouts and window managers again.
+### ¿Dónde se guardan la configuración y los registros?
 
-### Q: How to change the bar position?
-**A:** Modify the `alignment.position` value of your bar in `config.yaml`:
-- `top` - Top of the screen
-- `bottom` - Bottom of the screen
+De forma predeterminada, en `%USERPROFILE%\.config\yasb`. Ahí se encuentran `config.yaml`, `styles.css` y `yasb.log`. Si defines `YASB_CONFIG_HOME`, se usa la carpeta indicada por esa variable.
 
-### Q: How to check for updates?
-**A:** There are three ways to check for and apply updates in YASB:
-- **Automatic Background Checks:** If `update_check` is set to `true` in your `config.yaml`, YASB will periodically check for new versions in the background and show a Windows toast notification when an update is found.
-- **System Tray Context Menu:** When an update is available, a red badge will appear on the YASB tray icon. Right-click the YASB icon in your system tray and select the **Update Available** option to open the visual update installer.
-- **CLI Command:** You can manually run updates from your terminal by executing:
-```bash
-  yasbc update
-```
+### ¿Cómo cambio la carpeta de configuración?
 
-### Q: How to change the bar size?
-**A:** Adjust the bar `dimensions.width` and `dimensions.height` values in `config.yaml` to change the bar size.
+Define la variable de entorno `YASB_CONFIG_HOME` con la ruta que quieras y reinicia NineYASB.
 
-### Q: How to troubleshoot issues or check logs for errors?
-**A:** You can view logs and enable more detailed debug information to help troubleshoot issues:
-- **Enable Debug Mode:** Set `debug: true` in your `config.yaml` to enable verbose logging. This is especially helpful for troubleshooting widget or application errors.
-- **View Logs via CLI:** Run `yasbc log` in your terminal to stream real-time logs.
-- **View Log File:** Check the `yasb.log` file located in your config directory (default: `C:/Users/{username}/.config/yasb/`).
+### ¿Cómo restablezco la configuración?
 
-### Q: How do I make YASB start automatically when Windows boots?
-**A:** You can set YASB to run on startup in two ways:
-- **System Tray Menu:** Right-click the YASB icon in your system tray (bottom-right of your screen) and toggle **Enable Autostart**.
-- **CLI Commands:** Open a terminal and run `yasbc enable-autostart`. If you experience delayed startups or need it to run with admin rights, you can register it as a Windows Scheduled Task instead by running `yasbc enable-autostart --task`.
+Ejecuta `yasbc reset`. El asistente inicial volverá a aparecer en el siguiente inicio. Antes de restablecer, guarda una copia de `config.yaml` y `styles.css` si quieres conservarlos.
 
+## Barra y widgets
 
-## Widget Issues
+### ¿Cómo cambio la posición de la barra?
 
-### Q: Weather widget not working?
-**A:** Verify:
-- Valid API key from [weatherapi.com](https://www.weatherapi.com)
-- Correct `api_key` and `location` in settings
-- Active internet connection
+En la configuración de la barra, cambia `alignment.position` a `top` o `bottom`.
 
-### Q: Missing applications in Taskbar widget?
-**A:** Note:
-- Only shows running applications with visible windows
-- Check filter settings in `config.yaml`
+### ¿Por qué no funciona el widget del tiempo?
 
-## Performance Issues
+El widget Open-Meteo necesita que configures una ubicación. Si usas otro widget meteorológico, revisa los requisitos de su proveedor y los valores que aparecen en la [documentación de widgets](../README.md#widgets).
 
-### Q: High CPU usage?
-**A:** Common causes:
-- Low `update_interval` values
-- Too many real-time widgets
+### ¿Por qué no aparecen algunas aplicaciones en la barra de tareas?
 
-### Q: Delayed startup?
-**A:** Solutions:
-- Use `yasbc enable-autostart --task` to create a scheduled task for YASB
-- Check startup programs for conflicts
+El widget muestra ventanas visibles y puede aplicar filtros definidos en `config.yaml`. Comprueba sus opciones de exclusión.
 
-## Styling Issues
+## Actualizaciones y rendimiento
 
-### Q: How to customize appearance?
-**A:** Edit `styles.css`:
+### ¿Cómo compruebo si hay actualizaciones?
+
+El comprobador de actualizaciones consulta el canal configurado en `config.yaml`. También puedes ejecutar `yasbc update` si el servicio de actualización está disponible para tu instalación.
+
+### ¿Por qué NineYASB tarda en iniciar o usa mucha CPU?
+
+Un intervalo de actualización demasiado corto y muchos widgets en tiempo real pueden aumentar el uso de recursos. Revisa `update_interval` en los widgets y desactiva los que no utilices.
+
+## Registros y diagnóstico
+
+### ¿Cómo reviso errores?
+
+Activa `debug: true` en `config.yaml` para ampliar el registro. Ejecuta `yasbc log` para ver mensajes en tiempo real o revisa `yasb.log` en la carpeta de configuración.
+
+## Apariencia
+
+### ¿Cómo personalizo el aspecto?
+
+Edita `styles.css`. Por ejemplo:
+
 ```css
-.yasb-bar { /* Main bar */ }
-.widget { /* All widgets */ }
-.clock-widget { /* Specific widget */ }
+.yasb-bar { /* Barra principal */ }
+.widget { /* Todos los widgets */ }
+.clock-widget { /* Widget del reloj */ }
 ```
 
-### Q: CSS not working?
-**A:** Limitations:
-- Basic CSS properties supported
-- No advanced CSS3 features
-- Check syntax in styles.css
-- Restart YASB after changes
+### ¿Por qué no se aplican mis reglas CSS?
 
+Comprueba la sintaxis y usa las propiedades compatibles con el motor de estilos de Qt. Guarda el archivo y recarga NineYASB desde el icono de la bandeja o con `yasbc reload`.
 
-## Getting Help
+## Ayuda
 
-- Check the [Wiki](https://github.com/ninpl/nineyasb/wiki)
-- Join [Discord](https://discord.gg/qkeunvBFgX)
-- Open an [issue](https://github.com/ninpl/nineyasb/issues)
+- [Documentación del repositorio](Home.md)
+- [Issues de NineYASB](https://github.com/ninpl/nineyasb/issues)
+- [Discord de la comunidad](https://discord.gg/qkeunvBFgX)

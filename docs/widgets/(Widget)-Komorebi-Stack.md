@@ -1,7 +1,6 @@
-# Komorebi Stack Widget
-*This widget displays information about each window in the currently active Komorebi stack.*
+# Widget: Pila de Komorebi*This widget displays information about each window in the currently active Komorebi stack.*
 
-| Option                     | Type    | Default                  | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
 | `label_offline`          | string  | `'Komorebi Offline'`     | The label to display when Komorebi is offline.                              |
 | `label_window`    | string  | `'{title}'`              | The format string for window buttons.                                    |
@@ -20,7 +19,8 @@
 | `enable_scroll_switching` | boolean | `false`      | Enable scroll switching between windows.                                 |
 | `reverse_scroll_direction` | boolean | `false`      | Reverse scroll direction.                                                  |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 komorebi_stack:
@@ -45,19 +45,20 @@ komorebi_stack:
     enable_scroll_switching : true
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label_offline:** The label to display when Komorebi is offline.
 - **label_window:** The format string for window buttons, can be {title}, {index}, {process}, or {hwnd}.
 - **label_window_active:** The format string for the active window button, can be {title}, {index}, {process}, or {hwnd}.
-- **label_no_window:** The label to display when no window is in focus.  
+- **label_no_window:** The label to display when no window is in focus.
 - **label_zero_index:** Whether to use zero-based indexing for window labels.
 - **show_icons:** Whether to display app icons. Options are `always`, `never`, or `focused`.
 - **max_length:** The maximum number of characters to display for the label. If the title exceeds this length, it will be truncated.
 - **max_length_active:** The maximum number of characters to display for the active window label. If the title exceeds this length, it will be truncated.
 - **max_length_overall:** If specified, `max_length` is calculated as `max_length_overall` divided by the number of inactive windows.
-- **max_length_ellipsis:** The string to append to truncated window titles.  
+- **max_length_ellipsis:** The string to append to truncated window titles.
 - **hide_if_offline:** Whether to hide the widget if Komorebi is offline.
-- **show_only_stack:** Whether to hide the widget if no stacked windows in focus.   
+- **show_only_stack:** Whether to hide the widget if no stacked windows in focus.
 - **rewrite:** A list of search-and-replace rules to be applied to window titles and process names. See [Rewrite Options](#rewrite-options) below.
 - **enable_scroll_switching:** Enable scroll switching between windows in the stack.
 - **reverse_scroll_direction:** Reverse scroll direction.
@@ -65,7 +66,8 @@ komorebi_stack:
 > Note:
 > Left click on window title switches to the window, and Middle click closes the window.
 
-## Rewrite Options
+<a id="rewrite-options"></a>
+## Opciones de sustitución
 
 The `rewrite` option allows you to supply a list of search-and-replace rules to be applied, in order, to window titles and process names. Each rule is a dict with the following schema:
 
@@ -75,7 +77,7 @@ The `rewrite` option allows you to supply a list of search-and-replace rules to 
 | `replacement`| string | yes      | None   | The replacement text; can use backrefs like `\1`, `\2`, etc.                                     |
 | `case`      | string  | no       | None   | If specified, the replacement will be converted to the specified case. Allowed values: `lower`, `upper`, `title`, `capitalize` |
 
-### Example
+### Ejemplo
 ```yaml
 komorebi_stack:
   type: "komorebi.stack.StackWidget"
@@ -98,7 +100,7 @@ komorebi_stack:
         replacement: "VSCode"
 ```
 
-## Style
+## Estilos
 ```css
 .komorebi-stack {} /*Style for widget.*/
 .komorebi-stack .widget-container {} /*Style for widget container.*/
@@ -114,13 +116,13 @@ komorebi_stack:
 .komorebi-stack .no-window{} /*Style for no window label.*/
 ```
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .komorebi-stack {
     margin: 4px 0;
 }
 .komorebi-stack .widget-container {
-    background-color: #282936; 
+    background-color: #282936;
     border-radius: 4px;
 }
 .komorebi-stack .ventana {

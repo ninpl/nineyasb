@@ -1,28 +1,29 @@
-# WiFi Widget Options
+# Opciones del widget: WiFi
 
 Displays your Wi-Fi signal strength and the name of the network (SSID) you are connected to. It features custom icons for connection states and click actions to open network settings or toggle Wi-Fi.
 
-| Option                    | Type      | Default                                                                                  | Description                                                     |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------------------     | --------- | -------------------------------------------------------------------------                | --------------------------------------------------------------- |
 | `label`                   | string    | `"{wifi_icon}"`                                                                          | The label format for the WiFi widget.                           |
 | `label_alt`               | string    | `"{wifi_icon} {wifi_name}"`                                                              | The alternative label format for the WiFi widget.               |
 | `update_interval`         | integer   | `1000`                                                                                   | Update interval in milliseconds (0-60000).                      |
-| `class_name`              | string    | `""`                                                                                     | Additional CSS class name for the widget.                       |
-| `wifi_icons`              | list      | [See below](#wifi-icons) | Icons for different WiFi signal strengths.                      |
+| `class_name`              | string    | `""`                                                                                     | Clase CSS adicional del widget.                       |
+| `wifi_icons`              | list      | [Ver más abajo](#wifi-icons) | Icons for different WiFi signal strengths.                      |
 | `ethernet_label`          | string    | `"{wifi_icon}"`                                                                          | The label format during active Ethernet connection.             |
 | `ethernet_label_alt`      | string    | `"{wifi_icon} {ip_addr}"`                                                                | The alternative label format during active Ethernet connection. |
 | `ethernet_icon`           | string    | `"\ueba9"`                                                                               | The icon to indicate Ethernet connection.                       |
 | `get_exact_wifi_strength` | boolean   | `false`                                                                                  | Whether to get the exact WiFi signal strength.                  |
 | `hide_if_ethernet`        | boolean   | `false`                                                                                  | Whether to hide the widget if an Ethernet connection is active. |
-| `callbacks`               | dict      | [See below](#callbacks) | Callbacks for mouse events on the widget.                       |
-| `menu_config`             | dict      | [See below](#menu-config-options) | Popup menu configuration.                                       |
-| `keybindings`             | list      | `[]`                                                                                     | Optional hotkeys. See [Keybindings](./Keybindings).             |
+| `callbacks`               | dict      | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                       |
+| `menu_config`             | dict      | [Ver más abajo](#menu-config-options) | Popup menu configuration.                                       |
+| `keybindings`             | list      | `[]`                                                                                     | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).             |
 
-> **Note:** Available label replacements: "{wifi_icon}", "{wifi_name}", "{wifi_strength}", "{ip_addr}"
+> **Nota:** Available label replacements: "{wifi_icon}", "{wifi_name}", "{wifi_strength}", "{ip_addr}"
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -31,16 +32,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Config Options
+<a id="menu-config-options"></a>
+## Configuración del menú Options
 
-The `menu_config` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu_config` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu_config:
@@ -77,7 +79,8 @@ wifi_icons:
   - "\udb82\udd28"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 wifi:
@@ -124,18 +127,19 @@ wifi:
       ]
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the WiFi Widget. Default is `"{wifi_icon}"`.
 - **label_alt:** The format string for the WiFi Widget when the it's in the alternative state. Default is `"{wifi_icon} {wifi_name}"`.
 - **update_interval:** The interval in milliseconds at which the widget updates (0-60000). Default is `1000`.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling. Default is `""`.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling. Default is `""`.
 - **get_exact_wifi_strength:** A boolean value that determines whether to get the exact WiFi signal strength. This may require location access permissions in Windows 11. Default is `False`.
 - **ethernet_label:** The format string for the WiFi Widget during active Ethernet connection. Default is `"{wifi_icon}"`.
 - **ethernet_label_alt:** The format string for the WiFi Widget during active Ethernet connection when the widget is in the alternative state. Default is `"{wifi_icon} {ip_addr}"`.
 - **ethernet_icon**: The icon that indicates an active Ethernet connection. It will be used as `{wifi_icon}` whenever there's no active WiFi connection. Default is "\ueba9".
 - **hide_if_ethernet:** A boolean value that determines whether to hide the widget if an Ethernet connection is active. Default is `False`.
 - **wifi_icons:** A list of icons to use for different WiFi signal strengths. Default is `["\udb82\udd2e","\udb82\udd1f","\udb82\udd22","\udb82\udd25","\udb82\udd28",]`.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **menu_config:** A dictionary of options for the popup menu. It contains the following keys: `blur`, `round_corners`, `round_corners_type`, `border_color`, `alignment`, `direction`, `offset_top`, `offset_left`, `wifi_icons_secured`, and `wifi_icons_unsecured`.
 
@@ -144,7 +148,7 @@ wifi:
 - Optional exact wifi strength will not work if the location access is disabled in the Windows 11 settings.
 - WiFi popup menu will not work if the location access is disabled in the Windows 11 settings and will show an error message.
 
-## Available Style Classes for the Widget
+## Clases de estilo disponibles for the Widget
 ```css
 .wifi-widget {}
 .wifi-widget.your_class {} /* If you are using class_name option */
@@ -154,7 +158,7 @@ wifi:
 .wifi-widget .widget-container .icon {}
 ```
 
-## Available Style Classes for the Menu
+## Clases de estilo disponibles for the Menu
 ```css
 .wifi-menu {}
 .wifi-menu .progress-bar {}
@@ -181,7 +185,7 @@ wifi:
 .context-menu::item {}
 ```
 
-## Example Style for the Menu
+## Ejemplo de estilos for the Menu
 ```css
 .wifi-menu {
     font-family: 'Segoe UI';
@@ -324,5 +328,5 @@ wifi:
 }
 ```
 
-## Preview of the Widget
-![WiFi YASB Widget](assets/457922931-4ba996e6-0ee6-4f68-9528-2a2f14002104.gif)
+## Vista previa del widget
+![WiFi YASB Widget](../assets/457922931-4ba996e6-0ee6-4f68-9528-2a2f14002104.gif)

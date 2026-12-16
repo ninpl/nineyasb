@@ -1,17 +1,16 @@
-# Update Check Widget
-
+# Widget: Comprobación de actualizaciones
 This widget checks for available updates using Windows Update, Winget, and Scoop.
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > - [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/) must be installed and configured for Winget update checking to work.
 > - [Scoop](https://scoop.sh/) must be installed and configured for Scoop update checking to work.
 > - Each source can be enabled or disabled independently.
 
-## Options
+## Opciones
 
 ### Windows Update Options
 
-| Option          | Type    | Default    | Description                                                  |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|------------|--------------------------------------------------------------|
 | `enabled`       | boolean | `false`    | Enable Windows Update checking.                              |
 | `label`         | string  | `'{count}'`| Format string for the widget label. `{count}` shows update count. |
@@ -21,7 +20,7 @@ This widget checks for available updates using Windows Update, Winget, and Scoop
 
 ### Winget Update Options
 
-| Option          | Type    | Default    | Description                                                  |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|------------|--------------------------------------------------------------|
 | `enabled`       | boolean | `false`    | Enable Winget package update checking.                       |
 | `label`         | string  | `'{count}'`| Format string for the widget label. `{count}` shows update count. |
@@ -31,7 +30,7 @@ This widget checks for available updates using Windows Update, Winget, and Scoop
 
 ### Scoop Update Options
 
-| Option          | Type    | Default    | Description                                                  |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|------------|--------------------------------------------------------------|
 | `enabled`       | boolean | `false`    | Enable Scoop package update checking.                        |
 | `label`         | string  | `'{count}'`| Format string for the widget label. `{count}` shows update count. |
@@ -45,7 +44,8 @@ This widget checks for available updates using Windows Update, Winget, and Scoop
 - **Left-click** on Windows Update container: opens Windows Update settings.
 - **Right-click** on any container: forces a re-check for that source.
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 update_check:
@@ -68,8 +68,7 @@ update_check:
       exclude: []
 ```
 
-## Available Styles
-
+## Estilos disponibles
 ```css
 .update-check-widget {}
 .update-check-widget .widget-container {}
@@ -110,8 +109,7 @@ Example:
 }
 ```
 
-## Example
-
+## Ejemplo
 ```css
 .update-check-widget {
     padding: 0 4px;
@@ -127,7 +125,7 @@ Example:
     border-radius: 4px;
     border: 1px solid #8267ff;
 }
- 
+
 .update-check-widget .widget-container.paired-left {
     margin-left: 2px;
 }
@@ -155,5 +153,5 @@ Example:
     color: #ffffff;
     font-weight: 600;
     font-size: 14px;
-} 
+}
 ```

@@ -1,145 +1,124 @@
-# YASB CLI (Command Line Interface)
+# CLI de NineYASB
 
-The YASB CLI is a command line interface that allows you to interact with the YASB status bar. The CLI is a powerful tool that allows you to manage your YASB bar, start, stop, enable autostart, disable autostart, reload, update and watch the logs in the terminal.
+La CLI permite administrar la barra desde PowerShell o desde otra terminal. El ejecutable se llama `yasbc`.
 
-## Usage
-`yasbc [command] [options]`
+## Uso
 
-## Commands
-- `start` - Start the status bar.
-- `stop` - Stop the status bar.
-- `enable-autostart` - Enable autostart for the status bar on system boot.
-- `disable-autostart` - Disable autostart for the status bar on system boot.
-- `enable-crash-dumps` - Save a crash dump file when YASB crashes.
-- `disable-crash-dumps` - Stop saving crash dump files.
-- `reload` - Reload the status bar configuration.
-- `monitor-information` - Show information about connected monitors.
-- `hide-bar` - Hide the status bar.
-- `show-bar` - Show the status bar.
-- `toggle-bar` - Toggle the visibility of the status bar.
-- `update` - Update the application to the latest version.
-- `set-channel` - Set the update channel (stable, preview).
-- `migrate-config` - Find and fix deprecated options in your configuration file.
-- `log` - Stream the status bar logs in real-time.
-- `reset` - Restore default config files and clear cache.
-- `config-dir` - Open the configuration directory in Windows File Explorer.
-- `cloud` - Back up and restore your configuration with YASB Cloud. See [YASB Cloud](./Cloud).
-- `help` - Show the help message.
-
-## Options
-- `-h`, `--help` - Show the help message.
-- `-v`, `--version` - Show the YASB and YASB-CLI versions.
-- `-c`, `--config` - Print the absolute path to your configuration folder.
-- `-s`, `--silent` - Disable normal print status messages for `start`, `stop`, and `reload`.
-- `-f`, `--force` - Force stop the application. Used with the `stop` command.
-- `-s`, `--screen` - Name of the screen to target. Used with `show-bar`, `hide-bar` and `toggle-bar`.
-
-> **Note:**
-> You can use the `--silent` option with the `start`, `stop` and `reload` commands to prevent non-error messages from being displayed.
-
-## Autostart
-
-To enable autostart for the status bar on system boot, use the following command:
-```bash
-yasbc enable-autostart
+```powershell
+yasbc [comando] [opciones]
 ```
-To disable autostart for the status bar on system boot, use the following command:
-```bash
+
+## Comandos
+
+| Comando | Función |
+| --- | --- |
+| `start` | Inicia la barra. |
+| `stop` | Cierra YASB. |
+| `enable-autostart` | Activa el inicio automático. |
+| `disable-autostart` | Desactiva el inicio automático. |
+| `enable-crash-dumps` | Pide a Windows que guarde volcados si YASB se bloquea. |
+| `disable-crash-dumps` | Deja de guardar volcados. |
+| `reload` | Recarga la configuración. |
+| `monitor-information` | Muestra información de las pantallas conectadas. |
+| `hide-bar` / `show-bar` | Oculta o muestra la barra. |
+| `toggle-bar` | Alterna la visibilidad de la barra. |
+| `update` | Busca e instala una actualización disponible. |
+| `set-channel` | Cambia el canal (`stable` o `preview`). |
+| `migrate-config` | Busca opciones obsoletas en la configuración y ofrece migrarlas. |
+| `log` | Muestra los registros en tiempo real. |
+| `reset` | Restaura los archivos de configuración y limpia la caché. |
+| `config-dir` | Abre la carpeta de configuración en el Explorador. |
+| `cloud` | Administra copias de seguridad de YASB Cloud. Consulta [YASB Cloud](Cloud.md). |
+| `help` | Muestra la ayuda. |
+
+## Opciones
+
+- `-h`, `--help`: muestra la ayuda.
+- `-v`, `--version`: muestra las versiones de YASB y de la CLI.
+- `-c`, `--config`: imprime la ruta completa de la carpeta de configuración.
+- `-s`, `--silent`: oculta los mensajes normales de `start`, `stop` y `reload`.
+- `-f`, `--force`: fuerza el cierre; se usa con `stop`.
+- `-s`, `--screen`: indica la pantalla para `show-bar`, `hide-bar` o `toggle-bar`.
+
+## Inicio automático
+
+```powershell
+yasbc enable-autostart
 yasbc disable-autostart
 ```
-To create task scheduler for autostart on windows, use the following command:
-```bash
-yasbc enable-autostart --task
-```
 
-To disable task scheduler for autostart on windows, use the following command:
-```bash
+Para usar el Programador de tareas de Windows:
+
+```powershell
+yasbc enable-autostart --task
 yasbc disable-autostart --task
 ```
-> **Note:**
-> Creating a task scheduler for autostart on Windows requires administrator privileges.
 
-## Crash Dumps
+Crear una tarea requiere privilegios de administrador.
 
-If YASB closes on its own with nothing in the log (a silent crash), Windows records the crash in Event Viewer but does not save a dump file, so there is nothing left to debug afterwards. To tell Windows to keep one, use the following command:
-```bash
+## Volcados de errores
+
+Si YASB se cierra de forma inesperada y no deja información útil en el registro, puedes pedir a Windows que guarde un volcado de memoria:
+
+```powershell
 yasbc enable-crash-dumps
-```
-To stop saving crash dumps, use the following command:
-```bash
 yasbc disable-crash-dumps
 ```
-Dumps are written to the `dumps` folder inside your configuration directory, and the last 5 are kept. When reporting a crash, attach the newest `.dmp` file together with your `yasb.log`.
 
-> **Note:**
-> Enabling and disabling crash dumps requires administrator privileges. A dump is a snapshot of memory, so it can contain data from your configuration such as API keys or tokens.
+Los archivos se guardan en la carpeta `dumps` de la configuración y se conservan los cinco más recientes. Al comunicar un bloqueo, adjunta el último `.dmp` y `yasb.log`. Activar o desactivar esta función requiere privilegios de administrador. Un volcado de memoria puede incluir claves y tokens presentes en la configuración.
 
-## Show and Hide the Status Bar
-To hide the status bar on all screens, use the following command:
-```bash
+## Mostrar u ocultar la barra
+
+```powershell
 yasbc hide-bar
-```
-To hide the status bar on a specific screen, use the following command:
-```bash
-yasbc hide-bar --screen <screen_name>
-```
-To show the status bar on all screens, use the following command:
-```bash
+yasbc hide-bar --screen <nombre_pantalla>
 yasbc show-bar
-```
-To show the status bar on a specific screen, use the following command:
-```bash
-yasbc show-bar --screen <screen_name>
-```
-To toggle the visibility of the status bar on all screens, use the following command:
-```bash
+yasbc show-bar --screen <nombre_pantalla>
 yasbc toggle-bar
+yasbc toggle-bar --screen <nombre_pantalla>
 ```
-To toggle the visibility of the status bar on a specific screen, use the following command:
-```bash
-yasbc toggle-bar --screen <screen_name>
-```
-To update YASB to the latest version with current update channel, use the following command:
-```bash
+
+Para buscar actualizaciones:
+
+```powershell
 yasbc update
 ```
 
-## Reset YASB
-To reset YASB to the default config files and clear cache, use the following command:
-```bash
+## Restablecer YASB
+
+```powershell
 yasbc reset
 ```
 
-> **Note:**
-> This will remove all config files and clear cache.
+El restablecimiento elimina la configuración y limpia la caché. Guarda una copia de tus archivos si quieres conservarlos.
 
-## Switch Update Channel
-To switch the update channel to preview, use the following command:
-```bash
+## Cambiar el canal de actualizaciones
+
+```powershell
 yasbc set-channel preview
 ```
 
-## Open Configuration Folder
-To quickly locate your settings, you can print the config folder path:
-```bash
+## Abrir la carpeta de configuración
+
+Imprime la ruta o abre la carpeta en el Explorador:
+
+```powershell
 yasbc --config
-```
-Or open the folder directly in Windows File Explorer:
-```bash
 yasbc config-dir
 ```
 
-## Streaming Live Logs
-To watch live log entries generated by YASB (very helpful for debugging custom widgets or styles):
-```bash
+## Ver registros en tiempo real
+
+```powershell
 yasbc log
 ```
-> [!NOTE]
-> Set `debug: true` in your `config.yaml` if you want verbose logs. Press `Ctrl+C` in your terminal to exit the log viewer.
 
-## Upgrading Old Configurations
-If you've updated YASB and want to check if your existing `config.yaml` contains any outdated settings:
-```bash
+Para obtener más detalles, establece `debug: true` en `config.yaml`. Pulsa `Ctrl+C` para salir del visor.
+
+## Migrar una configuración antigua
+
+```powershell
 yasbc migrate-config
 ```
-This tool scans your settings, shows you which options will be renamed or removed, and prompts you before applying changes. A backup file (`config.yaml.bak`) is automatically created before any edits are made.
+
+La herramienta informa qué opciones cambiará y pide confirmación antes de aplicarlo. Antes de editar, crea una copia `config.yaml.bak`.

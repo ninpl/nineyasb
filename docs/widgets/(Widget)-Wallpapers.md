@@ -1,8 +1,8 @@
-# Wallpapers Widget Options
+# Opciones del widget: Wallpapers
 
 Change your desktop wallpaper from the bar. Click the widget to open a gallery of your images, then double click one to set it.
 
-| Option               | Type     | Default        | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |----------------------|----------|----------------|-----------------------------------------------------------------------------|
 | `label`           | string   | `"{icon}"`     | The format string for the wallpaper widget label. |
 | `tooltip`  | boolean  | `true`        | Whether to show the tooltip on hover. |
@@ -13,11 +13,12 @@ Change your desktop wallpaper from the bar. Click the widget to open a gallery o
 | `gallery`         | object   | `{}`        | The gallery options for the wallpaper widget. |
 | `run_after`       | list     | `[]`        | A list of commands to run after the wallpaper is changed. |
 | `keybindings`     | list     | `[]`        | Hotkeys that open the gallery without clicking the widget. |
-| `callbacks`         | dict   | [See below](#callbacks) | Dictionary of callbacks to run when the widget is clicked.                 |
+| `callbacks`         | dict   | [Ver más abajo](#callbacks) | Dictionary of callbacks to run when the widget is clicked.                 |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -26,12 +27,12 @@ callbacks:
   on_right: "change_wallpaper"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_gallery` - Open or close the wallpaper gallery.
 - `change_wallpaper` - Change the wallpaper to another image from `image_path`.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Minimal Configuration
 ```yaml
@@ -40,7 +41,7 @@ wallpapers:
   options:
     label: "<span>\ue7aa</span>"
     # Example path to folder with images. Can be a single string or a list of strings.
-    image_path: "C:\\Users\\{Username}\\Images" 
+    image_path: "C:\\Users\\{Username}\\Images"
     gallery:
       image_width: 220
       image_corner_radius: 8
@@ -53,8 +54,8 @@ wallpapers:
   options:
     label: "<span>\ue7aa</span>"
     # Example path to folder with images. Can be a single string or a list of strings.
-    # image_path: "C:\\Users\\{Username}\\Images" 
-    image_path: 
+    # image_path: "C:\\Users\\{Username}\\Images"
+    image_path:
       - "C:\\Users\\{Username}\\Images"
       - "D:\\Wallpapers\\Nature"
     change_automatically: false # Automatically change wallpaper
@@ -81,7 +82,8 @@ wallpapers:
       on_right: "change_wallpaper"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the wallpaper widget label.
 - **update_interval:** The interval in seconds to update the wallpaper. Must be between 60 and 86400.
 - **tooltip:** Whether to show the tooltip on hover.
@@ -163,7 +165,7 @@ The gallery opens on the wallpaper currently set on the screen it opens on, so w
 Thumbnails are cached in `%LOCALAPPDATA%\YASB\wallpaper_thumbnails`, so reopening the gallery does not decode every image again. The cache is kept under 100 MB, and thumbnails older than 30 days are removed. It is safe to delete the folder at any time.
 
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .wallpapers-widget {
     padding: 0 6px 0 6px;

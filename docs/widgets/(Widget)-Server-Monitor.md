@@ -1,8 +1,7 @@
-# Server Monitor Widget
-
+# Widget: Monitor de servidores
 Monitors a list of remote servers to make sure they are online and their SSL certificates are valid. It alerts you about certificate expirations, sends desktop notifications when a server goes offline, and shows detailed server statuses in a popup menu.
 
-| Option            | Type    | Default                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `'{icon}'`                        | The format string for the widget. |
 | `label_alt`       | string  | `'{online}/{offline} of {total}'`        | The alternative format string for the widget. |
@@ -14,14 +13,15 @@ Monitors a list of remote servers to make sure they are online and their SSL cer
 | `desktop_notifications`  | dict | `{'ssl': false, 'offline': false}` | Desktop notification settings. Show desktop notifications for SSL warnings and offline servers. |
 | `timeout`         | integer | `5`                                                                 | The timeout in seconds for server checks. Must be between 1 and 30. |
 | `servers`         | list    | `[]`                                                                   | A list of server entries, each with `name` and `url`. |
-| `menu` | dict | [See below](#menu-options) | Menu settings for the widget. |
-| `icons`          | dict     | [See below](#icons-options) | Icons for different server states and actions. |
-| `keybindings`     | list    | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks`       | dict    | [See below](#callbacks) | Callbacks for mouse events on the server monitor widget. |
+| `menu` | dict | [Ver más abajo](#menu-options) | Menu settings for the widget. |
+| `icons`          | dict     | [Ver más abajo](#icons-options) | Icons for different server states and actions. |
+| `keybindings`     | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the server monitor widget. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -30,16 +30,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -55,7 +56,7 @@ menu:
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -65,7 +66,8 @@ icons:
   reload: "\udb81\udc50"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   server_monitor:
@@ -104,9 +106,10 @@ icons:
           on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
-- **label:** The format string for the widget. 
+- **label:** The format string for the widget.
 - **label_alt:** The alternative format string for the widget.
 - **update_interval:** The interval in seconds to update the widget. Must be between 10 and 36000.
 - **tooltip:** Whether to show the tooltip.
@@ -130,10 +133,10 @@ icons:
   - **offset_top:** Set the offset from the top of the widget.
   - **offset_left:** Set the offset from the left of the widget.
 - **icons:** Icons for different server states and actions.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .server-widget {
     padding: 0 6px 0 6px
@@ -173,7 +176,7 @@ icons:
 }
 .server-menu-container {
     background-color:rgba(17, 17, 27, 0.74);
-} 
+}
 .server-menu-container .row {
     font-family: 'Segoe UI';
     max-height: 40px;
@@ -221,9 +224,9 @@ icons:
     color: #cdd6f4;
     padding:50px 8px;
     min-width: 300px;
-    background-color:transparent    
+    background-color:transparent
 }
 ```
 
-## Preview of the Widget
-![Server Monitor YASB Widget](assets/985054922-dcf91bd1-xert-3056-t62a7ebdca33.png)
+## Vista previa del widget
+![Server Monitor YASB Widget](../assets/985054922-dcf91bd1-xert-3056-t62a7ebdca33.png)

@@ -1,20 +1,22 @@
-# WHKD Widget Options
+# Opciones del widget: WHKD
 
 Whkd is a simple hotkey daemon for Windows that reacts to input events by executing commands. More information can be found [here](https://github.com/LGUG2Z/whkd).
 
-| Option           | Type     | Default                        | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|
 | `label`          | string   | `"\uf11c"`                       | The string for the label button.  |
 | `special_keys`   | list     | `[]`                             | A list of special keys to be used as hotkeys.  |
-| `keybindings`    | list     | `[]`                             | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `keybindings`    | list     | `[]`                             | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-| Callback | Description |
+| Callback | Descripción |
 |----------|-------------|
 | `open_popup` | Opens the whkd shortcuts list window |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   whkd:
@@ -26,7 +28,7 @@ Whkd is a simple hotkey daemon for Windows that reacts to input events by execut
           key_replace: "\ue70f"
         - key: "ctrl"
           key_replace: "Ctrl"
-        - key: "alt" 
+        - key: "alt"
           key_replace: "Alt"
         - key: "shift"
           key_replace: "Shift"
@@ -39,20 +41,21 @@ Whkd is a simple hotkey daemon for Windows that reacts to input events by execut
         - key: "down"
           key_replace: "\u2193"
 ```
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The string for the label button.
 - **special_keys:** A list of special keys to be used as hotkeys. The list contains dictionaries with two keys: `key` and `key_replace`. The `key` is the special key to be used as a hotkey and the `key_replace` is the string to replace the special key with.
   - **key:** The special key to be used as a hotkey.
   - **key_replace:** The string to replace the special key with.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings). The available action is `open_popup`.
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md). The available action is `open_popup`.
 
-> [!NOTE]  
+> [!NOTE]
 > The special keys are keys which you can style and replace with custom icons. Special keys settings are optional. If you don't want to use special keys, you can leave the `special_keys` option empty.
 
-> [!NOTE]  
+> [!NOTE]
 > To use header like on screenshot below, you need to edit whkdrc and comment string with double hash `##`. Example `## Open Applications`
-## Style
+## Estilos
 ```css
 .whkd-widget {}
 .whkd-widget .windget-container {}
@@ -70,8 +73,7 @@ Whkd is a simple hotkey daemon for Windows that reacts to input events by execut
 .whkd-popup .keybind-header {}
 ```
 
-## Example Styling
-```css
+## Ejemplo de estilos```css
 .whkd-widget {
     padding: 0 6px 0 6px;
 }
@@ -144,5 +146,5 @@ Whkd is a simple hotkey daemon for Windows that reacts to input events by execut
     border-radius: 8px;
 }
 ```
-## Preview of the Widget
-![WHKD YASB Widget](assets/765432109-1a2b3c4d-5e6f-78ab-9012-3456789abcd.png)
+## Vista previa del widget
+![WHKD YASB Widget](../assets/765432109-1a2b3c4d-5e6f-78ab-9012-3456789abcd.png)

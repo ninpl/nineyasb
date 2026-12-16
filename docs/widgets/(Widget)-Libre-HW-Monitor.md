@@ -1,14 +1,14 @@
-# Libre Hardware Monitor Widget Configuration
+# Configuración del widget: Libre Hardware Monitor
 
 Displays hardware stats (like CPU temperatures, fan speeds, and voltages) from a local Libre Hardware Monitor server. You can display real-time histograms, set warning levels, customize text precision, and click to view a complete hardware stats popup.
 
-| Option                   | Type    | Default                                                                                        | Description                                                                                                                                  |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------------------------|---------|------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| `label`                  | string  | `"<span>\udb82\udcae </span> {info[value]}{info[unit]}"`                                       | The primary label format.                                                                                                                    |
-| `label_alt`              | string  | `"<span>\uf437 </span>{info[histogram]} {info[value]} ({info[min]}/{info[max]}) {info[unit]}"` | Histograms. The alternative label format.                                                                                                    |
+| `label`                  | string  | `"<span>\udb82\udcae </span> {info[value]}{info[unit]}"`                                       | Formato de la etiqueta principal.                                                                                                                    |
+| `label_alt`              | string  | `"<span>\uf437 </span>{info[histogram]} {info[value]} ({info[min]}/{info[max]}) {info[unit]}"` | Histograms. Formato de la etiqueta alternativa.                                                                                                    |
 | `sensor_id`              | string  | `"/amdcpu/0/load/0"`                                                                           | Libre Hardware Monitor SensorId from http://localhost:8085/data.json                                                                         |
 | `class_name`             | string  | `"libre-monitor-widget"`                                                                       | CSS class name for styling of different widget instances.                                                                                    |
-| `update_interval`        | integer | `1000`                                                                                         | The interval in milliseconds to update the widget.                                                                                           |
+| `update_interval`        | integer | `1000`                                                                                         | Intervalo en milisegundos para actualizar el widget.                                                                                           |
 | `precision`              | integer | `2`                                                                                            | Floating point precision of the info[value].                                                                                                 |
 | `history_size`           | integer | `60`                                                                                           | The size of the min/max history.                                                                                                             |
 | `histogram_num_columns`  | integer | `10`                                                                                           | The number of columns in the histogram.                                                                                                      |
@@ -21,14 +21,15 @@ Displays hardware stats (like CPU temperatures, fan speeds, and voltages) from a
 | `server_port`            | integer | `8085`                                                                                         | Libre Hardware Monitor server port.                                                                                                          |
 | `server_username`        | string  | `""`                                                                                           | Libre Hardware Monitor username. Only needed if auth is enabled.                                                                             |
 | `server_password`        | string  | `""`                                                                                           | Libre Hardware Monitor password. Only needed if auth is enabled.                                                                             |
-| `histogram_icons`        | list    | [See below](#histogram-icons) | Exactly 9 icons representing the histogram levels.                                                                                                     |
-| `callbacks`              | dict    | [See below](#callbacks) | Callback functions for different mouse button actions.                                                                                       |
-| `libre_menu` |    dict    | [See below](#libre-menu-options) | Configuration for the Libre Hardware Monitor menu. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `histogram_icons`        | list    | [Ver más abajo](#histogram-icons) | Exactly 9 icons representing the histogram levels.                                                                                                     |
+| `callbacks`              | dict    | [Ver más abajo](#callbacks) | Funciones asociadas a los botones del ratón.                                                                                       |
+| `libre_menu` |    dict    | [Ver más abajo](#libre-menu-options) | Configuration for the Libre Hardware Monitor menu. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -37,17 +38,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
-- `update_label` - Refresh the label now.
+- `toggle_label`: alterna entre `label` y `label_alt`.
+- `update_label`: actualiza la etiqueta ahora.
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Libre Menu Options
 
-The `libre_menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `libre_menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 libre_menu:
@@ -82,7 +83,7 @@ histogram_icons:
   - "\u2588"
 ```
 
-## Example Configuration (GPU Temperature)
+## Ejemplo de configuración (GPU Temperature)
 
 ```yaml
   libre_gpu:
@@ -159,7 +160,8 @@ histogram_icons:
 
 **Note**: Libre Hardware Monitor and its web server must be running in the background for the widget to work. Autostart is recommended.
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: The format string for the Libre Monitor label. You can use placeholders like `{info[value]} {info[unit]}` to dynamically insert required information.
 - **label_alt**: The alternative format string for the Libre Monitor label. Useful for displaying additional details like histogram `{info[histogram]}` or min/max values `{info[min]} {info[max]}`.
@@ -179,7 +181,7 @@ histogram_icons:
 - **server_port**: The port of the Libre Hardware Monitor server.
 - **server_username**: The username of the Libre Hardware Monitor server. Required if auth is enabled.
 - **server_password**: The password of the Libre Hardware Monitor server. Required if auth is enabled.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **libre_menu**: Configuration for the Libre Hardware Monitor menu. Controls visibility, appearance, and positioning.
   - **blur**: Enable blur effect for the menu.
@@ -195,7 +197,7 @@ histogram_icons:
   - **columns**: Number of columns in the menu. Default is 1.
   - **sensors**: List of sensors to display in the menu. Each item has a required `id` and an optional `name`.
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .libre-monitor-widget {}
 .libre-monitor-widget .widget-container {}
@@ -210,7 +212,7 @@ histogram_icons:
 .libre-menu .sensor-value {}
 ```
 
-## Example Style for Libre Hardware Monitor Menu
+## Ejemplo de estilos for Libre Hardware Monitor Menu
 ```css
 .libre-menu {
     background-color:rgba(17, 17, 27, 0.9);

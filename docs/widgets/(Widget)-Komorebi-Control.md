@@ -1,7 +1,6 @@
-# Komorebi Control Widget
-*This widget provides a control interface for Komorebi, allowing users to start, stop, and reload the application. It also includes options for running AutoHotKey and WHKD, as well as displaying the Komorebi version.*
+# Widget: Control de Komorebi*This widget provides a control interface for Komorebi, allowing users to start, stop, and reload the application. It also includes options for running AutoHotKey and WHKD, as well as displaying the Komorebi version.*
 
-| Option            | Type    | Default                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `"\udb80\uddd9"`                        | Icon or text label. |
 | `icons`           | dict  | `{'start': "\uead3", 'stop': "\uead7", 'reload': "\uead2"}`        | Boton icons. |
@@ -10,13 +9,14 @@
 | `run_masir`       | boolean | `false`                                                                  | Whether to run Masir.                                                |
 | `config_path`     | string  | `None`                                                                   | Path to the Komorebi configuration file. If not set, uses default location. |
 | `show_version`    | boolean | `true`                                                                   | Whether to show the komorebi version.                                          |
-| `komorebi_menu`   | dict | [See below](#komorebi-menu-options) | Settings for the Komorebi menu. |
-| `keybindings`     | list    | `[]`                                                                     | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks`       | dict    | [See below](#callbacks) | Callbacks for mouse events. |
+| `komorebi_menu`   | dict | [Ver más abajo](#komorebi-menu-options) | Settings for the Komorebi menu. |
+| `keybindings`     | list    | `[]`                                                                     | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -25,15 +25,15 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_menu` - Open or close the popup menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Komorebi Menu Options
 
-The `komorebi_menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `komorebi_menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 komorebi_menu:
@@ -47,7 +47,8 @@ komorebi_menu:
   offset_left: 0
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   komorebi_control:
@@ -73,7 +74,8 @@ komorebi_menu:
           offset_left: 0
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** Icon or text label.
 - **icons:** Boton icons.
@@ -94,10 +96,10 @@ komorebi_menu:
   - **direction:** Direction of the menu (up, down).
   - **offset_top:** Top offset for the menu.
   - **offset_left:** Left offset for the menu.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Widget Style
+## Estilos del widget
 ```css
 .komorebi-control-widget {}
 .komorebi-control-widget .widget-container {}
@@ -114,9 +116,9 @@ komorebi_menu:
 .komorebi-control-menu .boton:disabled {}
 .komorebi-control-menu .footer {}
 .komorebi-control-menu .footer .text {}
-``` 
+```
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .komorebi-control-widget .label {
     font-size: 14px;
@@ -148,5 +150,5 @@ komorebi_menu:
 }
 ```
 
-## Preview of the Widget
-![Komorebi Control YASB Widget](assets/768254j6-dx9t65f3-gm2v-3045-u5l8eabcfd19.png)
+## Vista previa del widget
+![Komorebi Control YASB Widget](../assets/768254j6-dx9t65f3-gm2v-3045-u5l8eabcfd19.png)

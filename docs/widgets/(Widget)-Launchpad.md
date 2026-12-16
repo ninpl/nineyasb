@@ -1,25 +1,26 @@
-# Launchpad Widget
+# Widget: Launchpad
 
 The Launchpad widget provides a customizable application launcher grid for quick access to your applications. It allows you to launch, add, edit, or remove applications from a visually organized popup. Launchpad supports drag-and-drop functionality, search, app grouping, and context menus for managing your applications. It supports UWP apps, executables, and URLs, making it a versatile tool for accessing your favorite programs.
 
-## Options
+## Opciones
 
-| Option                | Type     | Default                | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------------|----------|------------------------|-----------------------------------------------------------------------------|
 | `label`               | string   | `'\udb85\udcde'`| The label/icon for the widget on the bar.                                   |
 | `search_placeholder`  | string   | `"Search applications..."`     | Placeholder text for the search field.                                      |
 | `app_icon_size`       | int      | `64`                   | Size of application icons in pixels.                                        |
-| `window`              | dict     | [See below](#window-options) | Popup window size and fullscreen options.                                   |
-| `window_style`        | dict     | [See below](#window-style-options) | Popup window styling (blur, corners, border, etc).                          |
+| `window`              | dict     | [Ver más abajo](#window-options) | Popup window size and fullscreen options.                                   |
+| `window_style`        | dict     | [Ver más abajo](#window-style-options) | Popup window styling (blur, corners, border, etc).                          |
 | `window_animation`    | dict     | `{fade_in_duration: 400, fade_out_duration: 400}`                | Animation settings for showing/hiding the popup.                            |
 | `group_apps`          | bool     | `false`                | Enable grouping to organize apps by category.                               |
-| `callbacks`           | dict     | [See below](#callbacks) | Mouse event callbacks.      |
-| `keybindings`         | list     | `[]`                   | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `shortcuts`           | dict     | [See below](#shortcuts) | Keyboard shortcuts for popup actions. |
+| `callbacks`           | dict     | [Ver más abajo](#callbacks) | Mouse event callbacks.      |
+| `keybindings`         | list     | `[]`                   | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `shortcuts`           | dict     | [Ver más abajo](#shortcuts) | Keyboard shortcuts for popup actions. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -28,15 +29,15 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_launchpad` - Open or close the launchpad popup.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Window Options
 
-The `window` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `window` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 window:
@@ -48,7 +49,7 @@ window:
 
 ## Window Style Options
 
-The `window_style` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `window_style` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 window_style:
@@ -58,7 +59,8 @@ window_style:
   border_color: "system"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 launchpad:
@@ -87,7 +89,7 @@ launchpad:
 
 ## Shortcuts
 
-You can customize keyboard shortcuts for common actions in the Launchpad popup using the `shortcuts` option.  
+You can customize keyboard shortcuts for common actions in the Launchpad popup using the `shortcuts` option.
 The following shortcuts are available by default:
 
 | Shortcut Name         | Default Key      | Action                                      |
@@ -110,7 +112,8 @@ launchpad:
       delete_app: "Delete"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The label/icon for the widget on the bar.
 - **search_placeholder:** Placeholder text for the search field in the popup.
@@ -128,7 +131,7 @@ launchpad:
 - **window_animation:** Animation settings for showing/hiding the popup.
   - ***fade_in_duration:*** Duration of the fade-in animation in milliseconds.
   - ***fade_out_duration:*** Duration of the fade-out animation in milliseconds.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **shortcuts**: Keyboard shortcuts for common actions in the Launchpad popup.
   - **Ctrl+N**: Open the "Add New App" dialog.
@@ -152,14 +155,14 @@ The Launchpad widget is a powerful application launcher designed for quick acces
 - **Keyboard Navigation:** Navigate the grid and launch apps using arrow keys and Enter. Press Backspace to exit groups.
 - **Animations:** Smooth fade-in and fade-out animations for the popup window.
 
-> **Note:**
+> **Nota:**
 > The Launchpad widget supports autocomplete for application names when adding or editing apps. In most cases, the icon will be extracted automatically for executables and shortcuts. However, for some applications (especially certain UWP apps or unusual shortcuts), icon extraction may not always succeed. If this happens, you can manually select an icon file.
 
-> [!IMPORTANT]  
-> Launchpad widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
+> [!IMPORTANT]
+> Launchpad widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](../Styling.md#context-menu-styling).
 If you want to use different styles for the context menu, you can target the `.launchpad .context-menu` class to customize the appearance of the Launchpad widget menu.
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 /* Widget style */
@@ -361,7 +364,7 @@ If you want to use different styles for the context menu, you can target the `.l
     max-width: 110px;
     min-width: 110px;
     min-height: 110px;
-    max-height: 110px; 
+    max-height: 110px;
 }
 .launchpad .app-icon:focus {
     border: 2px solid #89b4fa;
@@ -450,6 +453,6 @@ If you want to use different styles for the context menu, you can target the `.l
 }
 ```
 
-## Preview of the Widget
+## Vista previa del widget
 
-![Launchpad YASB Widget](assets/cf6e095b-804e2221-a7a8-a36b-44bde9433392.png)
+![Launchpad YASB Widget](../assets/cf6e095b-804e2221-a7a8-a36b-44bde9433392.png)

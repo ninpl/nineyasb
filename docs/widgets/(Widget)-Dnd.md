@@ -1,20 +1,20 @@
-# Do Not Disturb Widget Configuration
+# Configuración del widget: Do Not Disturb
 
 A widget that allows you to monitor and toggle Windows Focus Assist (Do Not Disturb) directly from your status bar. Works natively on Windows 10 and Windows 11 via the undocumented `QuietHoursSettings` COM API.
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 | :--- | :--- | :--- | :--- |
 | `label` | `str` | `"{icon}"` | The primary text shown on the widget. |
 | `label_alt` | `str` | `"{icon} {status}"` | The alternate text shown after calling the `toggle_label` callback. |
 | `class_name` | `str` | `""` | A custom CSS class added to the widget container. |
 | `tooltip` | `bool` | `true` | Whether to show the status tooltip on hover. |
 | `default_active_mode` | `str` | `"priority"` | The mode that will be activated when toggling from "disabled". Valid options: `"priority"` or `"alarms"`. |
-| `callbacks` | `dict` | [See below](#callbacks) | Custom mouse actions mapped to widget functions. |
-| `icons` | `dict` | [See below](#icons-options) | A dictionary mapping statuses to font/icon strings. |
+| `callbacks` | `dict` | [Ver más abajo](#callbacks) | Custom mouse actions mapped to widget functions. |
+| `icons` | `dict` | [Ver más abajo](#icons-options) | A dictionary mapping statuses to font/icon strings. |
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -23,9 +23,10 @@ icons:
   alarms: "\uf1f6"
 ```
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -34,24 +35,25 @@ callbacks:
   on_right: "cycle_status"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_label` - Toggles between `label` and `label_alt`.
 - `toggle_status` - Toggles between "disabled" and the most recent active restricted mode ("priority" or "alarms").
 - `cycle_status` - Cycles the mode sequentially: `disabled` -> `priority` -> `alarms` -> `disabled`.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Label Placeholders
+## Marcadores de etiquetas
 
 The `label` and `label_alt` options support the following placeholders:
 
-| Placeholder | Output Example | Description |
+| Placeholder | Output Example | Descripción |
 | :--- | :--- | :--- |
 | `{icon}` | `\uf0f3` | The icon corresponding to the current state. |
 | `{status}` | `disabled`, `priority`, or `alarms` | The string identifier of the current state. |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 dnd:
@@ -65,11 +67,12 @@ dnd:
       on_right: "cycle_status"
     icons:
       disabled: "\uf0f3"
-      priority: "\uf186" 
-      alarms: "\uf1f6" 
+      priority: "\uf186"
+      alarms: "\uf1f6"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: The primary text shown on the widget. You can use placeholders like `{icon}` and `{status}`.
 - **label_alt**: The alternate text shown after calling the `toggle_label` callback.
@@ -82,9 +85,9 @@ dnd:
   - **priority**: Icon displayed when "Priority Only" is active.
   - **alarms**: Icon displayed when "Alarms Only" is active.
 
-> **Note:** On Windows 11, the native Do Not Disturb toggle button in the taskbar only switches between `disabled` (Off) and `priority` (On). The `alarms` state is typically only activated via Windows Settings or by using the `cycle_status` callback in this widget.
+> **Nota:** On Windows 11, the native Do Not Disturb toggle button in the taskbar only switches between `disabled` (Off) and `priority` (On). The `alarms` state is typically only activated via Windows Settings or by using the `cycle_status` callback in this widget.
 
-## Style
+## Estilos
 
 ```css
 .dnd-widget {}
@@ -101,7 +104,7 @@ dnd:
 .dnd-widget .widget-container .icon.status-alarms {}
 ```
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 .dnd-widget {
@@ -120,25 +123,25 @@ dnd:
 
 /* Disabled - Green */
 .dnd-widget .icon.status-disabled {
-    color: #a6e3a1; 
+    color: #a6e3a1;
 }
 .dnd-widget .label.status-disabled {
-    color: #a6e3a1; 
+    color: #a6e3a1;
 }
 
 /* Priority Only - Yellow */
 .dnd-widget .icon.status-priority {
-    color: #f9e2af; 
+    color: #f9e2af;
 }
 .dnd-widget .label.status-priority {
-    color: #f9e2af; 
+    color: #f9e2af;
 }
 
 /* Alarms Only - Red */
 .dnd-widget .icon.status-alarms {
-    color: #f38ba8; 
+    color: #f38ba8;
 }
 .dnd-widget .label.status-alarms {
-    color: #f38ba8; 
+    color: #f38ba8;
 }
 ```

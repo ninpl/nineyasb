@@ -1,24 +1,25 @@
-# Control Center Widget Configuration
+# Configuración del widget: Control Center
 
 A customizable quick-settings control center. It sits in your status bar as a simple launcher icon and opens an interactive popup panel where you can toggle quick actions, adjust brightness and audio levels, check media playback, and manage power plans.
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |---|---|---|---|
 | `label` | string | `"<span>\ue90a</span>"` | Main widget launcher icon. |
 | `label_alt` | string | `"<span>\ue90a</span>"` | Alternative launcher label. |
-| `class_name` | string | `""` | Additional CSS class name for the widget. |
+| `class_name` | string | `""` | Clase CSS adicional del widget. |
 | `tooltip` | boolean | `False` | Enable launcher tooltip. When enabled, buttons inside the popup will also display tooltips. |
-| `sections` | dict | [See below](#sections-configuration) | Control visibility and settings of each popup section (`system_controls`, `quick_actions`, `sliders`, `power`, `media`). |
-| `sections_order` | list | [See below](#sections-order) | Defines visibility and render order of sections from top to bottom. |
-| `popup` | dict | [See below](#popup-settings-popup) | Popup positioning and backdrop effect settings. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks` | dict | [See below](#callbacks) | Mouse callbacks for the launcher widget. |
+| `sections` | dict | [Ver más abajo](#sections-configuration) | Control visibility and settings of each popup section (`system_controls`, `quick_actions`, `sliders`, `power`, `media`). |
+| `sections_order` | list | [Ver más abajo](#sections-order) | Defines visibility and render order of sections from top to bottom. |
+| `popup` | dict | [Ver más abajo](#popup-settings-popup) | Popup positioning and backdrop effect settings. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks` | dict | [Ver más abajo](#callbacks) | Mouse callbacks for the launcher widget. |
 
 ---
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -27,13 +28,14 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_menu` - Open or close the control center popup.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Sections Order
+<a id="sections-order"></a>
+## Orden de las secciones
 
 The default value of `sections_order` is:
 
@@ -46,7 +48,8 @@ sections_order:
   - "media"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 control_center:
@@ -136,14 +139,15 @@ control_center:
 
 ---
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 ### Launcher Options
 - **label**: The icon or label displayed on the status bar.
 - **label_alt**: The alternative label for the launcher.
-- **class_name**: Additional CSS class name for the widget.
+- **class_name**: Clase CSS adicional del widget.
 - **tooltip**: If `true`, hovering over the bar launcher will show a tooltip. Also enables tooltips for buttons inside the popup.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
 ### Popup Settings (`popup`)
@@ -286,7 +290,7 @@ Common class names for styling the control center. Each section is wrapped in `.
 ```
 
 > [!NOTE]
-> The `.context-menu` class is used by global configurations. For general customization, refer to [Styling.md](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
+> The `.context-menu` class is used by global configurations. For general customization, refer to [Styling.md](../Styling.md#context-menu-styling).
 > If you need a widget-specific context menu style for the Control Center, you can scope the rules using a selector like `.control-center-menu .context-menu`.
 
 ### Full CSS Example
@@ -299,7 +303,7 @@ Common class names for styling the control center. Each section is wrapped in `.
 }
 
 /* SECTIONS */
-/* Left and right padding of 12 px + 4 px margin for quick action and power plan, 
+/* Left and right padding of 12 px + 4 px margin for quick action and power plan,
 which is 16 pixels same as the other sections. */
 .control-center-menu .section {
     background: rgba(255, 255, 255, 0);
@@ -395,7 +399,7 @@ which is 16 pixels same as the other sections. */
     border: 1px solid rgba(255, 255, 255, 0.08);
     min-height: 48px;
     border-radius: 6px;
-    color: rgb(255, 255, 255); 
+    color: rgb(255, 255, 255);
 }
 .control-center-menu .section.quick-actions .boton .icon:hover {
     background-color: rgba(255, 255, 255, 0.08);
@@ -574,5 +578,5 @@ which is 16 pixels same as the other sections. */
 }
 ```
 
-## Preview of the Widget
-![Control Center YASB Widget](assets/fb7acafb-294e-41e4-86bf-0b3f829d0223.png)
+## Vista previa del widget
+![Control Center YASB Widget](../assets/fb7acafb-294e-41e4-86bf-0b3f829d0223.png)

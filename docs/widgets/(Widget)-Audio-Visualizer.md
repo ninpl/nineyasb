@@ -1,12 +1,13 @@
-# Audio Visualizer Widget Configuration
+# Configuración del widget: Audio Visualizer
 
 Native audio visualizer for an output device (WASAPI loopback). No external audio app or process needed.
 
-## How it captures audio
+## Cómo captura el audio
 
 Audio comes from a WASAPI loopback capture on an output device. With the default `source: "auto"` that is whatever Windows currently has set as the default playback device - the same device shown selected in the Windows volume mixer. This is automatic and dynamic: switching outputs (plugging in headphones, disabling a device, changing the default in Windows sound settings) is picked up on its own, with capture rebuilding against the new endpoint.
 
-### Picking an output device
+<a id="picking-an-output-device"></a>
+### Seleccionar un dispositivo de salida
 
 Set `source` to the full name of an output device to always capture that one instead. This is useful when an audio mixer such as SteelSeries Sonar, VoiceMeeter or VB-Cable plays music on a device that is not the Windows default:
 
@@ -24,9 +25,9 @@ If no active output device has that name (a typo, or the device is disabled or u
 
 Because of that, only audio going through the normal Windows shared-mixer path is visible. Anything routed through **ASIO**, or another driver model that bypasses the shared mixer for direct hardware access, never reaches this capture, since that audio doesn't pass through the default device's loopback path at all - a limitation of WASAPI loopback itself, not something specific to this widget. If an app is set to output via ASIO, the visualizer will sit silent for that app's audio while continuing to show anything else still playing through the normal output.
 
-## Shared options
+## Opciones compartidas
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `class_name` | string | `""` | Additional CSS class names for the widget container |
 | `source` | string | `"auto"` | Output device to capture. `"auto"` follows the Windows default device, anything else is the device's exact full name. See [Picking an output device](#picking-an-output-device) |
@@ -45,12 +46,13 @@ Because of that, only audio going through the normal Windows shared-mixer path i
 | `reverse` | boolean | `false` | Flip frequency direction |
 | `mirror` | boolean | `false` | Grow from the vertical center instead of the bottom edge, symmetric up and down. Applies to all three styles |
 | `edge_fade` | integer or array | `0` | Edge fade in pixels. Single value, or a `[left, right]` list of exactly two values. Negative values are treated as `0` |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings) |
-| `callbacks` | dict | [See below](#callbacks) | Mouse callbacks: `on_left`, `on_middle`, `on_right` |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) |
+| `callbacks` | dict | [Ver más abajo](#callbacks) | Acciones del ratón: `on_left`, `on_middle`, `on_right` |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -59,18 +61,18 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Style blocks
+## Bloques de estilos
 
 Only the block matching `style` is used; the others are ignored.
 
 ### `bars`
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `count` | integer | `24` | Number of bar columns (4–128). With `channels: stereo` the count is split between the two channels. Past roughly 40 the extra bars mostly subdivide the low end rather than add detail (see [Levels](#levels)) |
 | `width` | integer | `2` | Bar thickness in pixels (1–32) |
@@ -78,19 +80,20 @@ Only the block matching `style` is used; the others are ignored.
 
 ### `waves`
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `width` | integer | `80` | Total widget width in pixels (16–512). Spectrum point count is derived automatically |
 
 ### `dots`
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `count` | integer | `24` | Number of LED columns (4–128) |
 | `size` | integer | `2` | Block size in pixels (1–32) |
 | `gap` | integer | `4` | Gap between stacked blocks, also used between columns (0–32) |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   audio_visualizer:
@@ -123,13 +126,14 @@ Only the block matching `style` is used; the others are ignored.
         gap: 4
 ```
 
-## Styles
+## Estiloss
 
 - **bars**: sharp rectangular frequency bars.
 - **waves**: same spectrum as bars, connected into a filled outline. With stereo, left and right halves are drawn separately.
 - **dots**: LED-style stacked square blocks per column.
 
-## Levels
+<a id="levels"></a>
+## Niveles
 
 `auto_gain` (on by default) is an auto-sensitivity loop: it backs off quickly when a band saturates and creeps back up when there is headroom, with a hard ramp on startup so the level settles in under a second. The result is that a quiet track and a loud track look the same, and bars never sit pinned flat at the top.
 
@@ -137,7 +141,7 @@ Only the block matching `style` is used; the others are ignored.
 
 The bar heights stay roughly consistent as you change the `count`. More bars means finer frequency resolution, so the tallest bars reach about the same height either way but there are more short bars filling the gaps between peaks.
 
-## Channels
+## Canales
 
 - **`channels: mono`**: one spectrum across the strip, lowest to highest left to right. Use `mono_option` to pick `"average"`, `"left"`, or `"right"` as the input.
 - **`channels: stereo`**: mirrors both channels with low frequencies in the center (left half = L, right half = R).
@@ -145,7 +149,7 @@ The bar heights stay roughly consistent as you change the `count`. More bars mea
   - mono: highest to lowest left to right
   - stereo: bass moves to the outer edges, highs meet in the center
 
-## Style
+## Estilos
 
 ```css
 .audio-visualizer-widget {
@@ -161,7 +165,7 @@ The bar heights stay roughly consistent as you change the `count`. More bars mea
 }
 ```
 
-### Colors
+### Colores
 
 Colours come from `-qproperty-fillbrush` on `.audio-visualizer-canvas`. The value is
 a solid colour (`#89b4fa`) or a CSS gradient example (`linear-gradient(to top, #74c7ec, #89b4fa 50%, #cba6f7)`).
@@ -180,7 +184,7 @@ cover, so the direction works the same for every style:
 `to left` / `to right`. For `to top` / `to bottom` a short shape then sits over the middle of the
 ramp instead of the bottom.
 
-The `-qproperty-` dash follows the same convention as the [adaptive bar style](Styling#adaptive-bar-style):
+The `-qproperty-` dash follows the same convention as the [adaptive bar style](../Styling.md#adaptive-bar-style):
 CSS editors read it as a vendor prefix, and YASB strips it before Qt sees it.
 
 Qt reads a `qproperty` once, at polish. Changing the value and saving works with `watch_stylesheet`,

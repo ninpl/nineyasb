@@ -40,7 +40,7 @@ from nucleo.utilidades.win32.utils import disable_autostart, enable_autostart, i
 from ajustes import (
     APP_NAME,
     DEFAULT_CONFIG_DIRECTORY,
-    GITHUB_WIKI_URL,
+    GITHUB_DOCS_URL,
     SCRIPT_PATH,
 )
 
@@ -131,49 +131,49 @@ class Bandeja(QSystemTrayIcon):
                 AppendMenu(menu, MF_SEPARATOR, 0, "")
 
             if self._update_available:
-                add_item(hmenu, "Update Available", self._abrir_dialogo_actualizacion)
+                add_item(hmenu, "Actualización disponible", self._abrir_dialogo_actualizacion)
                 add_sep(hmenu)
 
-            add_item(hmenu, "Open Config", self.abrir_configuracion)
+            add_item(hmenu, "Abrir configuración", self.abrir_configuracion)
             if os.path.exists(CLOUD_EXE_PATH):
-                add_item(hmenu, "YASB Cloud", lambda: abrir_shell(CLOUD_EXE_PATH))
+                add_item(hmenu, "NineYASB Cloud", lambda: abrir_shell(CLOUD_EXE_PATH))
             if os.path.exists(THEME_EXE_PATH):
-                add_item(hmenu, "Get Themes", lambda: abrir_shell(THEME_EXE_PATH))
-            add_item(hmenu, "Reload YASB", self._reiniciar_aplicacion)
+                add_item(hmenu, "Obtener temas", lambda: abrir_shell(THEME_EXE_PATH))
+            add_item(hmenu, "Reiniciar NineYASB", self._reiniciar_aplicacion)
             add_sep(hmenu)
 
             if self.komorebi_enabled and self.gestor_ventanas_instalado("komorebi"):
                 km_sub = CreatePopupMenu()
                 if self.komorebi_start:
-                    add_item(km_sub, "Start Komorebi", partial(self._ejecutar_comando_gestor_ventanas, "Komorebi", self.komorebi_start))
+                    add_item(km_sub, "Iniciar Komorebi", partial(self._ejecutar_comando_gestor_ventanas, "Komorebi", self.komorebi_start))
                 if self.komorebi_stop:
-                    add_item(km_sub, "Stop Komorebi", partial(self._ejecutar_comando_gestor_ventanas, "Komorebi", self.komorebi_stop))
+                    add_item(km_sub, "Detener Komorebi", partial(self._ejecutar_comando_gestor_ventanas, "Komorebi", self.komorebi_stop))
                 if self.komorebi_reload:
-                    add_item(km_sub, "Reload Komorebi", partial(self._ejecutar_comando_gestor_ventanas, "Komorebi", self.komorebi_reload))
+                    add_item(km_sub, "Recargar Komorebi", partial(self._ejecutar_comando_gestor_ventanas, "Komorebi", self.komorebi_reload))
                 AppendMenu(hmenu, MF_POPUP, km_sub, "Komorebi")
                 add_sep(hmenu)
 
             if self.glazewm_enabled and self.gestor_ventanas_instalado("glazewm"):
                 gw_sub = CreatePopupMenu()
                 if self.glazewm_start:
-                    add_item(gw_sub, "Start GlazeWM", partial(self._ejecutar_comando_gestor_ventanas, "Glazewm", self.glazewm_start))
+                    add_item(gw_sub, "Iniciar GlazeWM", partial(self._ejecutar_comando_gestor_ventanas, "Glazewm", self.glazewm_start))
                 if self.glazewm_stop:
-                    add_item(gw_sub, "Stop GlazeWM", partial(self._ejecutar_comando_gestor_ventanas, "Glazewm", self.glazewm_stop))
+                    add_item(gw_sub, "Detener GlazeWM", partial(self._ejecutar_comando_gestor_ventanas, "Glazewm", self.glazewm_stop))
                 if self.glazewm_reload:
-                    add_item(gw_sub, "Reload GlazeWM", partial(self._ejecutar_comando_gestor_ventanas, "Glazewm", self.glazewm_reload))
+                    add_item(gw_sub, "Recargar GlazeWM", partial(self._ejecutar_comando_gestor_ventanas, "Glazewm", self.glazewm_reload))
                 AppendMenu(hmenu, MF_POPUP, gw_sub, "GlazeWM")
                 add_sep(hmenu)
 
             if AUTOSTART_FILE:
                 if self._comprobar_inicio():
-                    add_item(hmenu, "Disable Autostart", self._desactivar_inicio)
+                    add_item(hmenu, "Desactivar inicio automático", self._desactivar_inicio)
                 else:
-                    add_item(hmenu, "Enable Autostart", self._activar_inicio)
+                    add_item(hmenu, "Activar inicio automático", self._activar_inicio)
 
-            add_item(hmenu, "Help", lambda: self.abrir_en_navegador(GITHUB_WIKI_URL))
-            add_item(hmenu, "About", self._mostrar_dialogo_acerca_de)
+            add_item(hmenu, "Documentación", lambda: self.abrir_en_navegador(GITHUB_DOCS_URL))
+            add_item(hmenu, "Acerca de", self._mostrar_dialogo_acerca_de)
             add_sep(hmenu)
-            add_item(hmenu, "Exit", self._salir_aplicacion)
+            add_item(hmenu, "Salir", self._salir_aplicacion)
 
             bars = self._bar_manager.bars
             hwnd = int(bars[0].winId()) if bars else GetDesktopWindow()

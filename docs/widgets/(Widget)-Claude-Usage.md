@@ -1,4 +1,4 @@
-# Claude Usage Widget Options
+# Opciones del widget: Claude Usage
 
 Shows your Claude (Claude Code) subscription usage on the bar - the 5-hour and 7-day
 rolling limit utilization - with a popup menu that displays both windows as progress bars
@@ -10,7 +10,7 @@ The data is read from the same OAuth credentials the Claude Code CLI uses
 (`~/.claude/.credentials.json`) and fetched from Anthropic's usage endpoint. No API key or
 extra configuration is required as long as you are signed in to Claude Code.
 
-| Option            | Type    | Default | Description |
+| Opción            | Tipo    | Predeterminado | Descripción |
 |-------------------|---------|---------|-------------|
 | `label`           | string  | `'Claude {five_hour}%'` | The format string for the label. Supports the placeholders below. |
 | `label_alt`       | string  | `'Claude {seven_day}%'` | The alternative format string, toggled by the `toggle_label` callback. |
@@ -22,13 +22,14 @@ extra configuration is required as long as you are signed in to Claude Code.
 | `token_history`   | dict    | `{'enabled': false, ...}` | Optional local token-usage history. See [Token history](#token-history). |
 | `status`          | dict    | `{'enabled': false, ...}` | Optional Claude API status indicator. See [API status](#api-status). |
 | `tooltip`         | boolean | `true` | Whether to show a summary tooltip on hover. |
-| `callbacks`       | dict    | [See below](#callbacks) | Mouse-click callbacks. |
-| `menu`            | dict    | [See below](#menu-options) | Popup menu settings. |
-| `keybindings`     | list    | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `callbacks`       | dict    | [Ver más abajo](#callbacks) | Acciones al hacer clic. |
+| `menu`            | dict    | [Ver más abajo](#menu-options) | Popup menu settings. |
+| `keybindings`     | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -37,17 +38,18 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the usage menu.
 - `refresh` - Fetch the usage again now, bypassing `cache_ttl`.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -63,7 +65,7 @@ menu:
   unpin_icon: "\ue77a"
 ```
 
-## Placeholders
+## Marcadores
 
 The label is plain text by default. You can prepend a Nerd Font glyph in a `<span>` if you
 want an icon (e.g. `<span>\U000f06a9</span> {five_hour}%`), or embed your own image with an
@@ -107,7 +109,8 @@ claude_usage:
       offset_left: 0
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the label. Supports the placeholders listed above.
 - **label_alt:** The alternative format string, toggled with the `toggle_label` callback.
@@ -116,7 +119,7 @@ claude_usage:
 - **five_hour_reset_format / seven_day_reset_format:** How each window's reset line is phrased in the popup. `relative` shows a countdown (`Resets in 4h 11m`); `absolute` shows a local weekday and time (`Resets on Sat @ 6:00 AM`). The exact reset timestamp is always shown on the line below.
 - **reset_show_date:** In `absolute` mode, include the month/day in the reset line so the 5-hour and 7-day windows can be told apart when they fall on the same weekday. No effect in `relative` mode.
 - **tooltip:** Whether to show a summary tooltip on hover.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **menu:** A dictionary specifying the popup menu settings:
   - **blur:** Enable blur effect for the menu.
@@ -128,7 +131,7 @@ claude_usage:
   - **offset_top / offset_left:** Pixel offsets for fine positioning.
   - **pin_icon / unpin_icon:** Nerd Font glyphs for the pin button in the popup header. The button keeps the popup open and lets it be dragged when pinned.
 
-## Authentication
+## Autenticación
 
 The widget reuses Claude Code's existing OAuth session. It reads the access token from
 `%USERPROFILE%\.claude\.credentials.json` (or `$CLAUDE_CONFIG_DIR\.credentials.json` when
@@ -141,14 +144,15 @@ the last cached values; the `{stale}` placeholder shows a warning glyph until th
 refreshed by running any Claude Code command. The `refresh` action forces a re-fetch but
 cannot renew an expired token.
 
-## Refresh
+## Actualización
 
 The popup header has a refresh button that forces an immediate re-fetch, bypassing `cache_ttl`.
 The same action is available as the `refresh` callback for any mouse button. While the menu is
 open, its sections redraw in place when fresh data arrives. A refresh is ignored while a fetch
 is already in flight.
 
-## Per-model weekly caps
+<a id="per-model-weekly-caps"></a>
+## Límites semanales por modelo
 
 Some plans give one or more models their own weekly cap on top of the shared 5-hour/7-day
 windows (e.g. a separate Fable limit). When the usage endpoint reports one, the popup gains an
@@ -157,7 +161,8 @@ section, using the same progress bar, reset line and `low`/`medium`/`high` colou
 built-in windows. There is no config option for this: it is read directly from the API response
 and appears or disappears with your plan, so a model added later needs no widget update.
 
-## Token history
+<a id="token-history"></a>
+## Historial de tokens
 
 When `token_history.enabled` is `true`, the popup gains a **Tokens** section with a
 Session / Today / Week / Month / Year toggle, the selected period's total, and an optional
@@ -190,7 +195,8 @@ re-parsed only when its size or mtime changes) and runs off the UI thread.
 
 > Session is the most recently active session's whole lifetime, so it can span days and may exceed Today.
 
-## API status
+<a id="api-status"></a>
+## Estado de la API
 
 When `status.enabled` is `true`, the widget can show a coloured dot reflecting the public
 Claude API status (`status.claude.com`, no authentication). Use the `{status}` placeholder on
@@ -209,7 +215,7 @@ the bar, and/or an optional status line in the popup header (`show_in_menu`).
 - **icon:** (default `●`) The glyph used for the dot. Its colour comes from the `.status.<level>` class.
 - **poll_interval:** (default `300`) Seconds between status checks (60–3600).
 
-## Widget Style
+## Estilos del widget
 ```css
 .claude-usage {}
 .claude-usage .widget-container {}
@@ -264,7 +270,7 @@ the bar, and/or an optional status line in the popup header (`show_in_menu`).
 .claude-usage-menu .section .graph-container {}
 ```
 
-## Example Style
+## Ejemplo de estilos
 
 A full style covering every element, including the optional status, token-history and
 per-model rows. Matches the Windows 11 look the rest of the widgets (e.g. `control_center`)
@@ -434,6 +440,6 @@ colours to taste.
 .claude-usage-menu .section.tokens .model-rows .progress.model-4 .fill { background-color: #ff9d42; }
 ```
 
-## Preview of the Widget
-![Claude Usage YASB Widget](assets/9ab87198-c31d-44a7-b36f-7cb2cf8b0530.png)
+## Vista previa del widget
+![Claude Usage YASB Widget](../assets/9ab87198-c31d-44a7-b36f-7cb2cf8b0530.png)
 

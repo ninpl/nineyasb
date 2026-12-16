@@ -1,12 +1,12 @@
-# Weather Widget Options
+# Opciones del widget: Weather
 
 Shows the current weather conditions and temperature outside. You can customize the temperature units (Celsius or Fahrenheit), update intervals, and click to view detailed weather reports in your browser.
 
-| Option          | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`         | string  | `'{icon}'`                                                            | The format string for the weather label. You can use placeholders like `{temp}`, `{icon}`, etc. |
 | `label_alt`     | string  | `'{temp}'`                                                            | The alternative format string for the weather label. Useful for displaying additional weather details. |
-| `class_name`    | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`    | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `tooltip`      | boolean | `true`                                                                  | Whether to show a tooltip with the min and max temperatures.                |
 | `update_interval` | integer | `3600`                                                                 | The interval in seconds to update the weather data. Must be between 60 and 36000000. |
 | `hide_decimal`  | boolean | `false`                                                                 | Whether to hide the decimal part of the temperature. |
@@ -14,16 +14,17 @@ Shows the current weather conditions and temperature outside. You can customize 
 | `show_alerts`   | boolean | `false`                                                                 | Whether to show weather alerts. |
 | `units`         | string  | `'metric'`                                                              | The units for the weather data. Can be `'metric'` or `'imperial'`. |
 | `api_key`       | string  | `'0'`                                                                   | The API key for accessing the weather service. |
-| `icons`         | dict    | [See below](#icons-options) | A dictionary of icons for different weather conditions. |
-| `callbacks`     | dict    | [See below](#callbacks) | Callbacks for mouse events on the weather widget. |
-| `keybindings`   | list    | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `weather_card`  | dict    | [See below](#advanced-configuration) | Configuration for the weather card popup display. |
+| `icons`         | dict    | [Ver más abajo](#icons-options) | A dictionary of icons for different weather conditions. |
+| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events on the weather widget. |
+| `keybindings`   | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `weather_card`  | dict    | [Ver más abajo](#advanced-configuration) | Configuration for the weather card popup display. |
 
 > **note**: To use the weather widget, you need to obtain a free API key from [weatherapi.com](https://www.weatherapi.com/) and set it in the `api_key` option.
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -32,17 +33,17 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_card` - Open or close the weather card.
-- `update_label` - Refresh the label now.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `update_label`: actualiza la etiqueta ahora.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -156,11 +157,12 @@ weather:
         enable_debug: false
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the weather label. You can use placeholders like `{temp}`, `{min_temp}`, `{max_temp}`, `{feelslike}`, `{location}`, `{humidity}`, `{icon}`, `{conditions}`, `{wind}`, `{wind_dir}`, `{wind_degree}`, `{pressure}`, `{precip}`, `{uv}`, `{vis}`, `{cloud}`, `{hourly_chance_of_rain}`, `{hourly_chance_of_snow}`, `{daily_chance_of_rain}`, `{daily_chance_of_snow}`.
 - **label_alt:** The alternative format string for the weather label. Useful for displaying additional weather details.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **update_interval:** The interval in seconds to update the weather data. Must be between 60 and 36000000.
 - **hide_decimal:** Whether to hide the decimal part of the temperature.
 - **location:** The location for which to fetch the weather data. You can use example "USA Los Angeles 90006" {COUNTRY CITY ZIP_CODE}, or just city. Location can be set to `env`, this means you have to set `YASB_WEATHER_LOCATION` in environment variable or you can set it directly in the configuration file.
@@ -206,10 +208,10 @@ weather:
     - **snow_effect_intensity:** Intensity of the snow animation. (0.01 - 10.0, Default: 1.0)
     - **scale_with_chance:** Whether to scale the animation intensity with the chance of rain/snow.
     - **enable_debug:** Generate dummy hourly weather data for testing and styling.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .weather-widget {}
 .weather-widget.your_class {} /* If you are using class_name option */
@@ -336,5 +338,5 @@ weather:
 }
 ```
 
-## Preview of the Widget
-![Weather YASB Widget](assets/955689587-g4ejd6c7-22ab-6cde-9822-34789abcdef.png)
+## Vista previa del widget
+![Weather YASB Widget](../assets/955689587-g4ejd6c7-22ab-6cde-9822-34789abcdef.png)

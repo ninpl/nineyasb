@@ -1,21 +1,22 @@
-# Window Controls Widget Configuration
+<a id="button-labels-options"></a>
+# Configuración del widget: Window Controls
 
 Window Controls widget provides buttons for minimizing, maximizing/restoring, and closing the focused window, along with an optional label showing the application's name. It can be configured to only appear for maximized windows or for any focused window, and can be set to only respond to windows on the same monitor.
 
-| Option              | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `class_name`        | string  | `""`                                                                    | Additional CSS class name for the widget.                                   |
+| `class_name`        | string  | `""`                                                                    | Clase CSS adicional del widget.                                   |
 | `show_app_name`     | boolean | `false`                                                                 | Show the friendly application name (e.g., "Firefox", "Windows Terminal") as a label next to the buttons. |
 | `app_name_position` | string  | `"right"`                                                               | Position of the app name label relative to buttons. Valid values: `left`, `right`. |
 | `maximized_only`    | boolean | `true`                                                                  | When `true`, widget only appears for maximized windows. When `false`, appears for any focused window. |
 | `buttons`           | list    | `["minimize", "maximize", "close"]`                                     | Ordered list of buttons to display. Valid values: `minimize`, `maximize`, `close`. |
-| `button_labels`     | dict    | [See below](#button-labels-options) | Custom labels/icons for each button. |
+| `button_labels`     | dict    | [Ver más abajo](#button-labels-options) | Custom labels/icons for each button. |
 | `monitor_exclusive` | boolean | `true`                                                                  | Whether the widget should only respond to windows on the same monitor. |
 | `animation_duration`| integer | `120`                                                                   | The duration of the show/hide animation in milliseconds. Must be between 0 and 2000. Set to 0 to disable animation. |
 
 ## Boton Labels Options
 
-The `button_labels` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `button_labels` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 button_labels:
@@ -25,7 +26,8 @@ button_labels:
   close: "\uea71"
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 window_controls:
@@ -44,9 +46,10 @@ window_controls:
     animation_duration: 120
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **show_app_name:** When `true`, displays the friendly application name (e.g., "Firefox", "Windows Terminal", "Visual Studio Code") as a label next to the buttons.
 - **app_name_position:** Controls where the app name label appears relative to the buttons. Use `left` to show title before buttons, `right` (default) to show it after buttons.
 - **maximized_only:** When `true` (default), the widget only appears when a maximized window is focused, and hides when the window is restored. When `false`, the widget appears for any focused window regardless of its state.
@@ -56,8 +59,7 @@ window_controls:
 - **animation_duration:** The duration of the slide+fade animation when the widget appears or disappears, in milliseconds. Must be between 0 and 2000. Set to `0` to disable animation (instant show/hide).
 
 
-## Available Styles
-```css
+## Estilos disponibles```css
 .ventana-controls-widget {}
 .ventana-controls-widget.your_class {} /* If you are using class_name option */
 .ventana-controls-widget .widget-container {}
@@ -69,7 +71,7 @@ window_controls:
 .ventana-controls-widget .btn.close {}
 ```
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .ventana-controls-widget {
     padding: 0;
@@ -111,7 +113,7 @@ window_controls:
 .ventana-controls-widget .app-name {
     font-family: "Segoe UI";
     font-size: 12px;
-    padding-left: 4px;  
-    font-weight: 600;    
+    padding-left: 4px;
+    font-weight: 600;
 }
 ```

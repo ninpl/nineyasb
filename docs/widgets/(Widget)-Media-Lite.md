@@ -1,8 +1,8 @@
-# Media Lite Widget Options
+# Opciones del widget: Media Lite
 
 A vertical and minimal album-style media widget. Cover art and track info on the bar, with a popup player when you need the controls.
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
 | `class_name` | string | `""` | Extra CSS class on the widget. |
 | `show_thumbnail` | boolean | `true` | Show album art on the bar. |
@@ -13,11 +13,12 @@ A vertical and minimal album-style media widget. Cover art and track info on the
 | `thumbnail_corner_radius` | integer | `6` | Corner radius for the bar thumbnail. |
 | `max_label_size` | integer | `20` | Max characters for **both** title and artist on the bar. |
 | `tooltip` | boolean | `true` | Show tooltips on the bar (title + artist) and popup controls. |
-| `media_menu` | dict | [See below](#media-menu-options) | Popup menu options. |
-| `callbacks` | dict | [See below](#available-callbacks) | Mouse callbacks. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `media_menu` | dict | [Ver más abajo](#media-menu-options) | Popup menu options. |
+| `callbacks` | dict | [Ver más abajo](#available-callbacks) | Mouse callbacks. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 media_lite:
@@ -97,9 +98,9 @@ On the **bar**, a missing artist is hidden and the title is vertically centered 
 
 Source is a **16px app icon** (tooltip shows the app name). The volume icon **always stays in the layout**. When no app audio session is bound it gets class `unavailable` (dim via CSS). When bound: **hover** = vertical slider, **click** = mute/unmute, **wheel** = adjust level.
 
-## Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+## Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -108,9 +109,9 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-| Callback | Description |
+| Callback | Descripción |
 | --- | --- |
 | `toggle_media_menu` | Open / close the media popup. |
 | `toggle_play_pause` | Play or pause the current session. |
@@ -161,8 +162,7 @@ Available actions:
 .media-lite-menu .progress-slider::sub-page {}
 ```
 
-## Example CSS
-
+## Ejemplo de CSS
 ```css
 /* Bar */
 .media-lite-widget {
@@ -195,7 +195,7 @@ Available actions:
     min-width: 280px;
     max-width: 280px;
     background-color: rgba(32, 32, 32, 0.6);
-} 
+}
 .media-lite-menu .header {
     padding: 16px 16px 0 16px;
 }
@@ -294,7 +294,7 @@ Available actions:
 .media-lite-menu .btn.shuffle.active,
 .media-lite-menu .btn.repeat.active{
     color: #05ec4a;
-} 
+}
 .media-lite-menu .btn.disabled:hover,
 .media-lite-menu .btn.disabled {
     color: #999;
@@ -327,5 +327,5 @@ Available actions:
 }
 ```
 
-## Preview of the Widget
-![Media Lite YASB Widget](assets/c69d10a8-5a41-4b0a-8ea1-797c8c0b70c1.png)
+## Vista previa del widget
+![Media Lite YASB Widget](../assets/c69d10a8-5a41-4b0a-8ea1-797c8c0b70c1.png)

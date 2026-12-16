@@ -1,8 +1,8 @@
-# Custom Widget Configuration
+# Configuración del widget: Custom
 
 A blank canvas for whatever data you want to put on your bar. You give it a command or script to run, and it displays the output - perfect for showing your IP address, GPU temperature, stock prices, or anything else you can fetch from a terminal command. Works with plain text or JSON.
 
-| Option          | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`         | string  | Required                                | The format string for data, for example `"{data}"` |
 | `label_alt`     | string  | `""`    | The alternative format string. |
@@ -11,13 +11,14 @@ A blank canvas for whatever data you want to put on your bar. You give it a comm
 | `tooltip`       | boolean | `false`                                                                | Whether to show the tooltip on hover. |
 | `tooltip_label` | string  | `None`                                                                 | Custom format string for the tooltip. If not specified, shows raw data. |
 | `class_name`    | string  | Required                                                      | The CSS class name for the widget. |
-| `exec_options`  | dict    | [See below](#exec-options) | Execution options for custom widget. |
-| `keybindings`   | list    | `[]`                                                                   | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `callbacks`     | dict    | [See below](#callbacks) | Callbacks for mouse events. |
+| `exec_options`  | dict    | [Ver más abajo](#exec-options) | Execution options for custom widget. |
+| `keybindings`   | list    | `[]`                                                                   | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Callbacks for mouse events. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -26,16 +27,16 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `exec_custom` - Run the command from `exec_options` now.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Exec Options
 
-The `exec_options` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `exec_options` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 exec_options:
@@ -48,7 +49,7 @@ exec_options:
   encoding: null
 ```
 
-## Example Configuration to get IP Address
+## Ejemplo de configuración to get IP Address
 
 ```yaml
 ip_info:
@@ -70,7 +71,7 @@ ip_info:
       on_right: "exec cmd /c start https://ipinfo.io/{data[ip]} " # open ipinfo in browser
 ```
 
-## Example Configuration to get Nvidia Temp.
+## Ejemplo de configuración to get Nvidia Temp.
 
 ```yaml
 nvidia_temp:
@@ -86,7 +87,7 @@ nvidia_temp:
       hide_empty: false
 ```
 
-## Example Configuration to weather data
+## Ejemplo de configuración to weather data
 
 ```yaml
 weather:
@@ -102,7 +103,8 @@ weather:
       use_shell: false
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: (Required) The format string.
 - **label_alt**: The alternative format string. Default is `""`.
@@ -119,10 +121,10 @@ weather:
   - **hide_empty**: (boolean) If true, the widget hides itself when the output is empty or parsing fails. Default is `false`.
   - **use_shell**: (boolean) Whether to run the command inside a system shell. Default is `true`.
   - **encoding**: (string) Custom character encoding to decode the output (e.g., `utf-8`, `cp1252`). Default is `None`.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .custom-widget {}
 .custom-widget .widget-container {}

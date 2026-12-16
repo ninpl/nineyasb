@@ -71,7 +71,7 @@ class CloudWindow(VistaBase, QMainWindow):
 
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("YASB Cloud")
+        self.setWindowTitle('NineYASB Cloud')
         self.setMinimumSize(*MIN_SIZE)
         self._restore_geometry()
 
@@ -218,7 +218,7 @@ class CloudWindow(VistaBase, QMainWindow):
 
     def _on_signed_in(self, payload: dict[str, Any]) -> None:
         if not self._session.apply_login(payload):
-            self._on_sign_in_failed(BAD_SIGN_IN, "Could Not Sign In")
+            self._on_sign_in_failed(BAD_SIGN_IN, 'No se pudo iniciar sesión')
             return
         self._load_account()
 
@@ -291,7 +291,7 @@ class CloudWindow(VistaBase, QMainWindow):
 
     def _on_backups_failed(self, error: ApiError) -> None:
         self.vista_copias_seguridad.loading_failed()
-        self.vista_copias_seguridad.show_error(str(error), title="Could Not Load Backups")
+        self.vista_copias_seguridad.show_error(str(error), title='No se pudieron cargar las copias')
 
     def _on_backups(self, payload: dict[str, Any]) -> None:
         """The first page replaces, every page after it appends. Which one comes from the
@@ -333,8 +333,8 @@ class CloudWindow(VistaBase, QMainWindow):
             if not ok:
                 logger.warning("scheduled task could not be removed: %s", detail)
                 self.vista_copias_seguridad.show_error(
-                    f"Automatic backup was turned off, but its scheduled task could not be removed. {detail}",
-                    title="Could Not Remove The Task",
+                    f"La copia automática se desactivó, pero no se pudo eliminar su tarea programada. {detail}",
+                    title='No se pudo eliminar la tarea',
                 )
             return
 
@@ -346,8 +346,8 @@ class CloudWindow(VistaBase, QMainWindow):
             self.vista_ajustes.set_settings(replace(self._settings, auto_backup=False))
             self._store(replace(self._settings, auto_backup=False))
             self.vista_copias_seguridad.show_error(
-                f"Automatic backup could not be scheduled. {detail}",
-                title="Could Not Schedule Backups",
+                f"No se pudo programar la copia automática. {detail}",
+                title='No se pudieron programar las copias',
             )
             return
 
@@ -362,8 +362,8 @@ class CloudWindow(VistaBase, QMainWindow):
             return True
 
         self.vista_copias_seguridad.show_error(
-            "Your settings could not be saved, so they will be forgotten when YASB Cloud closes.",
-            title="Could Not Save Settings",
+            'No se pudieron guardar los ajustes; se perderán al cerrar NineYASB Cloud.',
+            title='No se pudieron guardar los ajustes',
         )
         return False
 
@@ -371,11 +371,11 @@ class CloudWindow(VistaBase, QMainWindow):
         """One rule per dialog. The same DialogoEntrada the note and rename use."""
         self._dialog = DialogoEntrada(
             parent=self,
-            title="Add Rule",
-            content="Files matching this pattern are left out of every backup:",
-            placeholder="e.g., *.env  or  secrets/*",
-            primary_button_text="Add",
-            close_button_text="Cancel",
+            title='Añadir regla',
+            content='Los archivos que coincidan con este patrón se excluirán de todas las copias:',
+            placeholder='p. ej., *.env o secretos/*',
+            primary_button_text='Añadir',
+            close_button_text='Cancelar',
         )
         self._dialog.accepted.connect(self.vista_ajustes.add_rule)
         self._dialog.show_dialog()
@@ -387,7 +387,7 @@ class CloudWindow(VistaBase, QMainWindow):
             everything = collect_files(root)
             kept = collect_files(root, self._settings.exclude)
         except SnapshotError as exc:
-            self.vista_copias_seguridad.show_error(str(exc), title="Could Not Read Your Configuration")
+            self.vista_copias_seguridad.show_error(str(exc), title='No se pudo leer la configuración')
             return
 
         removed = len(everything) - len(kept)
@@ -400,11 +400,11 @@ class CloudWindow(VistaBase, QMainWindow):
     def _handle_backup_now(self) -> None:
         self._dialog = DialogoEntrada(
             parent=self,
-            title="Backup Note",
-            content="Enter an optional label or note for this snapshot (max 100 chars):",
-            placeholder="e.g., My Custom Dark Theme Setup",
-            primary_button_text="Backup",
-            close_button_text="Cancel",
+            title='Nota de la copia',
+            content='Escribe una etiqueta o nota opcional para esta copia (máximo 100 caracteres):',
+            placeholder='p. ej., mi tema oscuro personalizado',
+            primary_button_text='Crear copia',
+            close_button_text='Cancelar',
         )
         self._dialog.accepted.connect(self._ops.backup)
         self._dialog.show_dialog()
@@ -414,10 +414,10 @@ class CloudWindow(VistaBase, QMainWindow):
         if snapshot is None:
             return
         self.vista_copias_seguridad.confirm(
-            "Restore this backup?",
-            "YASB will stop, your files will be replaced, and it will start again. "
-            "A copy of your current configuration is saved first.",
-            "Restore",
+            '¿Restaurar esta copia?',
+            'NineYASB se cerrará, reemplazará tus archivos y volverá a iniciarse. '
+            'Antes guardará una copia de tu configuración actual.',
+            'Restaurar',
             lambda: self._ops.restore(snapshot_id),
         )
 
@@ -425,7 +425,7 @@ class CloudWindow(VistaBase, QMainWindow):
         snapshot = self._snapshot(snapshot_id)
         if snapshot is None:
             return
-        chosen = QFileDialog.getExistingDirectory(self, "Choose where to save this backup")
+        chosen = QFileDialog.getExistingDirectory(self, 'Elige dónde guardar esta copia')
         if not chosen:
             return
 
@@ -440,23 +440,23 @@ class CloudWindow(VistaBase, QMainWindow):
             return
         self._dialog = DialogoEntrada(
             parent=self,
-            title="Edit Note",
-            content="Rename this snapshot so you can recognise it later",
+            title='Editar nota',
+            content='Cambia el nombre de esta copia para identificarla más adelante',
             text=snapshot.note,
-            placeholder="e.g., My Custom Dark Theme Setup",
-            primary_button_text="Save",
-            close_button_text="Cancel",
+            placeholder='p. ej., mi tema oscuro personalizado',
+            primary_button_text='Guardar',
+            close_button_text='Cancelar',
         )
         self._dialog.accepted.connect(partial(self._ops.save_note, snapshot))
         self._dialog.show_dialog()
 
     def _handle_share(self, snapshot_id: str) -> None:
         self.vista_copias_seguridad.confirm(
-            "Share publicly?",
-            "Anyone with the link can download this backup. Your configuration is published "
+            '¿Compartir públicamente?',
+            'Cualquiera que tenga el enlace podrá descargar esta copia. Se publicará tu configuración '
             "as it is, including any API keys or tokens it contains.\n\n"
-            "You can stop sharing at any time, which makes the link stop working.",
-            "Share",
+            'Puedes dejar de compartirla cuando quieras para invalidar el enlace.',
+            'Compartir',
             lambda: self._ops.share(snapshot_id),
             accent_action=True,
         )
@@ -503,8 +503,8 @@ class CloudWindow(VistaBase, QMainWindow):
         # read as the backup having been lost.
         def row_failed(_error: ApiError) -> None:
             self.vista_copias_seguridad.show_error(
-                "The backup was saved, but this list could not be updated. Reopen the window to see it.",
-                title="Backup Complete",
+                'La copia se guardó, pero no se pudo actualizar la lista. Vuelve a abrir la ventana para verla.',
+                title='Copia completada',
             )
 
         call.failed.connect(row_failed)
@@ -536,8 +536,8 @@ class CloudWindow(VistaBase, QMainWindow):
         self._mark_in_sync()
         if getattr(result, "bar_was_running", False) and not getattr(result, "bar_restarted", False):
             self.vista_copias_seguridad.show_error(
-                "Your configuration was restored, but YASB did not restart. Start it manually.",
-                title="Restore Complete",
+                'La configuración se restauró, pero NineYASB no se reinició. Inícialo manualmente.',
+                title='Restauración completada',
             )
 
     @override
@@ -554,15 +554,15 @@ def _reason(access: Access) -> str:
     # for three different states - writes fine, writes stopped, everything stopped - so
     # keying off the code alone reported a stopped subscription while backups still ran.
     if access.reason == "no_subscription":
-        return "No active subscription"
+        return 'Sin suscripción activa'
     if not access.can_read:
-        return "Subscription expired"
+        return 'Suscripción caducada'
     if not access.can_write:
         # Paired with the deletion date, so this half names the cause and that half the cost.
-        return "Subscription ended"
+        return 'Suscripción finalizada'
     if access.reason == "payment_past_due":
         # Still writable, so this states the problem without claiming anything is blocked.
-        return "Payment failed"
+        return 'El pago ha fallado'
     return ""
 
 
@@ -609,12 +609,12 @@ class Footer(QFrame):
         self._email = QLabel("")
         layout.addWidget(self._email, alignment=Qt.AlignmentFlag.AlignVCenter)
 
-        self._manage = Boton("Manage account", variant="default", font_size=13)
+        self._manage = Boton('Administrar cuenta', variant="default", font_size=13)
         self._manage.setFixedHeight(28)
         self._manage.clicked.connect(self.manage_requested.emit)
         layout.addWidget(self._manage)
 
-        self._sign_out = Boton("Sign out", variant="default", font_size=13)
+        self._sign_out = Boton('Cerrar sesión', variant="default", font_size=13)
         self._sign_out.setFixedHeight(28)
         self._sign_out.clicked.connect(self.sign_out_requested.emit)
         layout.addWidget(self._sign_out)
@@ -630,7 +630,7 @@ class Footer(QFrame):
 
         reason = _reason(account.access)
         if not reason:
-            reason = subscription.plan_id.title() if subscription else "No subscription"
+            reason = subscription.plan_id.title() if subscription else 'Sin suscripción'
 
         self._email.setText(account.email)
 
@@ -697,7 +697,7 @@ class SignInFlow(QObject):
         call.failed.connect(self._on_code_failed)
 
     def _on_code_failed(self, error: ApiError) -> None:
-        self.failed.emit(str(error), "Could Not Sign In")
+        self.failed.emit(str(error), 'No se pudo iniciar sesión')
 
     def cancel(self) -> None:
         self._poll.stop()
@@ -713,7 +713,7 @@ class SignInFlow(QObject):
             # Without it there is nothing to poll for. Starting anyway put a blank code on
             # screen and waited forever, which is the one outcome this class promises not to
             # have: exactly one of signed_in or failed, per attempt.
-            self.failed.emit(BAD_SIGN_IN, "Could Not Sign In")
+            self.failed.emit(BAD_SIGN_IN, 'No se pudo iniciar sesión')
             return
 
         # Refused rather than opened when it is not on our own site - see approve_uri. Treated
@@ -722,7 +722,7 @@ class SignInFlow(QObject):
         # the same dead wait the missing device_code above exists to prevent.
         self._verification_uri = approve_uri(payload)
         if not self._verification_uri:
-            self.failed.emit(BAD_SIGN_IN, "Could Not Sign In")
+            self.failed.emit(BAD_SIGN_IN, 'No se pudo iniciar sesión')
             return
 
         self._elapsed_ms = 0
@@ -738,7 +738,7 @@ class SignInFlow(QObject):
         self._elapsed_ms += POLL_INTERVAL_MS
         if self._elapsed_ms >= POLL_TIMEOUT_MS:
             self.cancel()
-            self.failed.emit(EXPIRED_CODE_APP, "Request Expired")
+            self.failed.emit(EXPIRED_CODE_APP, 'La solicitud ha caducado')
             return
 
         call = self._api.poll_device_token(self._device_code)
@@ -761,7 +761,7 @@ class SignInFlow(QObject):
             return
         self.cancel()
         message = {
-            "access_denied": "The request was denied in the browser.",
+            "access_denied": 'La solicitud se rechazó en el navegador.',
             "expired_token": EXPIRED_CODE_APP,
         }.get(error.code, str(error))
-        self.failed.emit(message, "Could Not Sign In")
+        self.failed.emit(message, 'No se pudo iniciar sesión')

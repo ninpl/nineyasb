@@ -1,15 +1,15 @@
-# Brightness Screen Widget Configuration
+# Configuración del widget: Brightness Screen
 
 Displays your screen's brightness level and lets you adjust it on the fly. You can change brightness by scrolling your mouse wheel, click to cycle through set levels, and set up a timer to auto-adjust for day and night. It also supports an interactive menu where you can control the brightness and contrast of all your connected monitors at once.
 
-| Option          | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`         | string  | `"{icon}"`                                                   | The format string for the brightness widget. |
 | `label_alt`     | string  | `"Brightness {percent}%"`                                          | The alternative format string for the brightness widget. |
 | `tooltip`  | boolean  | `True`        | Whether to show the tooltip on hover. |
 | `scroll_step`   | integer | `1`                                                                       | The step size for scrolling the brightness level. This value must be between 1 and 100. |
 | `invert_wheel`     | boolean     | `false`                  | Whether to invert wheel scroll direction (useful on laptop trackpads) |
-| `brightness_icons` | list  | [See below](#brightness-icons) | A list of icons representing different brightness levels. The icons are used based on the current brightness percentage. |
+| `brightness_icons` | list  | [Ver más abajo](#brightness-icons) | A list of icons representing different brightness levels. The icons are used based on the current brightness percentage. |
 | `brightness_toggle_level` | list | `[]` | The brightness levels to cycle through when the widget is clicked. |
 | `ddc_poll_interval` | integer | `60` | Seconds between background DDC/CI brightness polls for external monitors (`0`–`600`). `0` disables polling (popup still refreshes on open). Laptop panels use power events and do not use this. |
 | `auto_light` | boolean | `False` | Whether to automatically adjust the brightness icon based on the current brightness level. |
@@ -18,14 +18,15 @@ Displays your screen's brightness level and lets you adjust it on the fly. You c
 | `auto_light_day_level` | int | `100` | The brightness level at which the widget switches to the day. |
 | `auto_light_night_start_time` | string | `"20:00"` | The time at which the night starts. |
 | `auto_light_night_end_time` | string | `"06:30"` | The time at which the night ends. |
-| `brightness_menu` | dict | [See below](#brightness-menu-options) | Menu settings for the widget. |
-| `callbacks`     | dict    | [See below](#callbacks) | Callbacks for mouse events on the brightness widget. |
-| `progress_bar`       | dict    | [See below](#progress-bar-options) | Progress bar settings.    |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `brightness_menu` | dict | [Ver más abajo](#brightness-menu-options) | Menu settings for the widget. |
+| `callbacks`     | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el brillo. |
+| `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -34,14 +35,14 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_level_next` - Set the next brightness level from `brightness_toggle_level`.
 - `toggle_level_prev` - Set the previous brightness level from `brightness_toggle_level`.
 - `toggle_brightness_menu` - Open or close the brightness menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Brightness Icons
 
@@ -57,7 +58,7 @@ brightness_icons:
 
 ## Brightness Menu Options
 
-The `brightness_menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `brightness_menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 brightness_menu:
@@ -73,9 +74,10 @@ brightness_menu:
   brightness_icon: "\ue706"
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -90,7 +92,8 @@ progress_bar:
   animation: true
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
   brightness:
@@ -126,7 +129,8 @@ progress_bar:
         on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the label. You can use placeholders like `{icon}` or `{percent}` to dynamically insert information.
 - **label_alt:** The alternative format string for the brightness widget. Useful for displaying additional information like percentage.
 - **tooltip:** Whether to show the tooltip on hover.
@@ -151,7 +155,7 @@ progress_bar:
 - **auto_light_day_level:** The brightness level at which the widget switches to the day.
 - **auto_light_night_start_time:** The time at which the night starts.
 - **auto_light_night_end_time:** The time at which the night ends.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **progress_bar**: A dictionary containing settings for the progress bar. It includes:
   - **enabled**: Whether the progress bar is enabled.
@@ -164,7 +168,7 @@ progress_bar:
   - **background_color**: The background color of the progress bar.
   - **animation**: Whether to enable smooth change of the progress bar value.
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .brightness-widget {}
 .brightness-widget .widget-container {}
@@ -172,7 +176,7 @@ progress_bar:
 .brightness-widget .widget-container .icon {}
 ```
 
-## Style for the brightness popup menu
+## Estilos for the brightness popup menu
 ```css
 .brightness-menu {
     background-color: rgba(36, 36, 36, 0.75);
@@ -183,8 +187,8 @@ progress_bar:
     background-color: rgba(139, 69, 19, 0);
     margin: 12px;
 }
-/* 
-.monitor-0 is indexed as the first monitor row, 
+/*
+.monitor-0 is indexed as the first monitor row,
 adjust if you have multiple monitors and want to style them differently correctly.
 */
 .brightness-menu .monitor-row.monitor-0 {
@@ -206,7 +210,7 @@ adjust if you have multiple monitors and want to style them differently correctl
 .brightness-menu .deslizador-rows {
     background-color: rgba(255, 255, 255, 0.05);
     border-radius: 8px;
-    padding: 16px; 
+    padding: 16px;
 }
 .brightness-menu .deslizador-icon {
     font-family: "Segoe Fluent Icons";
@@ -218,11 +222,11 @@ adjust if you have multiple monitors and want to style them differently correctl
 /* optional styles for the brightness and contrast sliders */
 .brightness-slider::groove {}
 .contrast-slider::groove {}
-.brightness-slider::handle{} 
+.brightness-slider::handle{}
 .contrast-slider::handle{}
 
 /* Brightness progress bar styles if enabled */
-.brightness-widget .progress-container {} 
+.brightness-widget .progress-container {}
 ```
-## Preview of the Widget
-![Brightness YASB Widget](assets/97267927-44d7-4cf5-8c93-b2cff8c40817.png)
+## Vista previa del widget
+![Brightness YASB Widget](../assets/97267927-44d7-4cf5-8c93-b2cff8c40817.png)

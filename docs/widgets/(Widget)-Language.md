@@ -1,20 +1,21 @@
-# Language Widget Options
+# Opciones del widget: Language
 
 Shows your current keyboard language or layout - like EN, DE, or RU - and lets you switch between installed languages from a popup menu. Updates in real time when you change languages with a keyboard shortcut.
 
-| Option           | Type     | Default                        | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|
 | `label`          | string   | `"{lang[language_code]}-{lang[country_code]}"`              | The format string for the label. |
 | `label_alt`      | string   | `"{lang[full_name]}"`               | The alternative format string for the label. Useful for displaying the full language name. |
 | `update_interval`| integer  | `5`                            | The interval in seconds to update the language information. Must be between 1 and 3600. |
-| `class_name`      | string   | `""`                           | Additional CSS class name for the widget.                                    |
-| `callbacks`      | dict     | [See below](#callbacks) | The dictionary of callback functions for different mouse actions. |
-| `language_menu` | dict     | [See below](#language-menu-configuration) | Options for the language menu. |
-| `keybindings`   | list     | `[]`                           | Optional hotkeys. See [Keybindings](./Keybindings). |
+| `class_name`      | string   | `""`                           | Clase CSS adicional del widget.                                    |
+| `callbacks`      | dict     | [Ver más abajo](#callbacks) | The dictionary of callback functions for different mouse actions. |
+| `language_menu` | dict     | [Ver más abajo](#language-menu-configuration) | Options for the language menu. |
+| `keybindings`   | list     | `[]`                           | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -23,7 +24,7 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_label`: A function to toggle the label between the main and alternative formats.
 - `toggle_menu`: A function to toggle the visibility of the language selection menu.
@@ -33,7 +34,7 @@ Available actions:
 ## Language Menu Configuration
 The `language_menu` option allows you to configure the popup menu for language selection. It accepts the following keys:
 
-| Option              | Type     | Default      | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|----------|--------------|-----------------------------------------------------------------------------|
 | `blur`              | boolean  | `true`       | Enables a blur effect in the menu popup.                                    |
 | `round_corners`     | boolean  | `true`       | If `true`, the menu has rounded corners.                                    |
@@ -46,7 +47,8 @@ The `language_menu` option allows you to configure the popup menu for language s
 | `layout_icon`       | string   | `"\uf11c"`   | Icon displayed next to layout names in the menu.                            |
 | `show_layout_icon`  | boolean  | `true`       | Whether to show the layout icon next to each language entry.                |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 ```yaml
 language:
   type: "yasb.language.LanguageWidget"
@@ -71,16 +73,17 @@ language:
       layout_icon: "\uf11c"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the label. You can use placeholders like `{lang[language_code]}`, `{lang[country_code]}`, `{lang[full_name]}`, `{lang[native_country_name]}`, `{lang[native_lang_name]}`, `{lang[layout_name]}`, `{lang[full_layout_name]}`, `{lang[layout_country_name]}`, `{lang[iso_language_code]}`.
 - **label_alt:** The alternative format string for the label. Useful for displaying the full language name.
 - **update_interval:** The interval in seconds to update the language information. Must be between 1 and 3600.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **language_menu:** A dictionary containing options for the language selection menu. It includes options like `blur`, `round_corners`, `round_corners_type`, `border_color`, `alignment`, `direction`, `offset_top`, `offset_left`, `layout_icon`, and `show_layout_icon`.
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .language-widget {}
 .language-widget.your_class {} /* If you are using class_name option */
@@ -105,7 +108,7 @@ language:
 
 ```
 
-## Example Style for Menu
+## Ejemplo de estilos for Menu
 ```css
 .language-menu {
     background-color: rgba(17, 17, 27, 0.4);
@@ -172,5 +175,5 @@ language:
 }
 ```
 
-## Preview of the Widget
-![Language YASB Widget](assets/6b646834-fc98abfe-b297-ce61-4bce3683223c.png)
+## Vista previa del widget
+![Language YASB Widget](../assets/6b646834-fc98abfe-b297-ce61-4bce3683223c.png)

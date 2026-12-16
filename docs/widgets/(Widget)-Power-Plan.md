@@ -1,22 +1,22 @@
-# Power Plan Widget
-
+# Widget: Plan de energía
 Displays the name of the current Windows power plan and lets you switch between plans via a popup menu.
 
-## Options
+## Opciones
 
-| Option              | Type   | Default                                                      | Description                                                                            |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|--------|--------------------------------------------------------------|----------------------------------------------------------------------------------------|
 | `label`             | string | `"\uf0e7 {active_plan}"`                       | Main label template. Use `{active_plan}` to insert the active plan name.               |
 | `label_alt`         | string | `"\uf0e7 Power Plan"`                              | Alternate label (e.g. an icon) shown when toggled via `toggle_label`.                 |
-| `class_name`       | string | `""`                                                         | Additional CSS class name for the widget.                                              |
+| `class_name`       | string | `""`                                                         | Clase CSS adicional del widget.                                              |
 | `class_map`         | dict   | `{}`                                                         | Optional dictionary mapping localized/custom plan names or GUIDs to pure-ASCII CSS class names. |
-| `menu`              | dict   | [See below](#menu-options) | Popup menu options.                                                                    |
-| `keybindings`       | list   | `[]`                                                         | Optional hotkeys. See [Keybindings](./Keybindings).                                    |
-| `callbacks`         | dict   | [See below](#available-callbacks) | Click handlers: `on_left`, `on_middle`, `on_right`.                                    |
+| `menu`              | dict   | [Ver más abajo](#menu-options) | Popup menu options.                                                                    |
+| `keybindings`       | list   | `[]`                                                         | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                    |
+| `callbacks`         | dict   | [Ver más abajo](#available-callbacks) | Click handlers: `on_left`, `on_middle`, `on_right`.                                    |
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-| Option               | Type    | Default    | Description                                                  |
+| Opción | Tipo | Predeterminado | Descripción |
 |----------------------|---------|------------|--------------------------------------------------------------|
 | `blur`               | bool    | `true`     | Blur background behind the popup.                            |
 | `round_corners`      | bool    | `true`     | Enable rounded corners on the popup.                         |
@@ -27,7 +27,8 @@ Displays the name of the current Windows power plan and lets you switch between 
 | `offset_top`         | int     | `6`        | Vertical offset in pixels.                                   |
 | `offset_left`        | int     | `0`        | Horizontal offset in pixels.                                 |
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 power_plan:
@@ -50,19 +51,20 @@ power_plan:
       on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label**: Main label template. Use `{active_plan}` to insert the active plan name.
 - **label_alt**: Alternate label (e.g. an icon) shown when toggled via `toggle_label`.
-- **class_name**: Additional CSS class name for the widget. This allows for custom styling.
+- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
 - **class_map**: Optional dictionary mapping localized or custom power plan names (or GUIDs) to custom pure-ASCII CSS class names. This is extremely useful on localized Windows versions or when styling custom plans.
 - **menu**: Popup menu options.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#available-callbacks).
 
 
-## Available Callbacks
-
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+<a id="available-callbacks"></a>
+## Acciones disponibles
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -71,13 +73,12 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_label`: Toggles the visibility of the label.
 - `toggle_menu`: Toggles the visibility of the power plan menu popup.
 
-## Available Styles
-```css
+## Estilos disponibles```css
 .power-plan-widget {}
 .power-plan-widget.your_class {} /* If you are using class_name option */
 .power-plan-widget .widget-container {}
@@ -88,18 +89,18 @@ Available actions:
 .power-plan-menu .menu-content .boton {}
 ```
 
-> [!NOTE]  
+> [!NOTE]
 > To style the label and icon with different colors for each power plan, the widget resolves the active plan's CSS class using the plan's name (with spaces replaced by hyphens and lowercased).
-> 
+>
 > On standard English Windows installations, the default power plans naturally resolve to these predefined classes:
 > - `.balanced` (for Balanced)
 > - `.high-performance` (for High Performance)
 > - `.power-saver` (for Power Saver)
 > - `.ultimate-performance` (for Ultimate Performance, a premium/hidden plan)
-> 
+>
 > If you are using a localized version of Windows (e.g., Polish, where the balanced plan is named *Zrównoważony*) or want to customize your CSS classes, you can use the `class_map` option to map them back to these standard predefined classes.
-> 
-> **Example Configuration for Localized Windows:**
+>
+> **Ejemplo de configuración for Localized Windows:**
 > ```yaml
 > power_plan:
 >   type: "yasb.power_plan.PowerPlanWidget"
@@ -112,7 +113,7 @@ Available actions:
 > ```
 
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 .power-plan-widget {
@@ -168,5 +169,5 @@ Available actions:
 }
 ```
 
-## Preview of the Widget
-![Power Plan YASB Widget](assets/da938a64-cbbb7f87-81d0-5e53-942dcd03cd53.png)
+## Vista previa del widget
+![Power Plan YASB Widget](../assets/da938a64-cbbb7f87-81d0-5e53-942dcd03cd53.png)

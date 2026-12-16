@@ -1,27 +1,28 @@
-# Volume Widget Options
+# Opciones del widget: Volume
 
 Displays your speaker volume and mute status. You can adjust the volume by scrolling your mouse wheel, click to mute/unmute, and open a popup menu to switch audio devices, manage app-specific volumes, and open sound settings.
 
-| Option       | Type   | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------------|--------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`      | string | `'{icon} {level}'`                                                         | The format string for the volume label. You can use `{icon}` for the volume icon and `{level}` for the volume percentage. |
 | `label_alt`  | string | `'{icon} {level}'`                                                         | The alternative format string for the volume label. Useful for displaying additional volume details. |
-| `class_name`      | string | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`      | string | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `scroll_step`     | int     | `2`                  | The step size for volume adjustment when scrolling. The value is in percentage points (1-100). |
 | `invert_wheel`     | boolean     | `false`                  | Whether to invert wheel scroll direction (useful on laptop trackpads) |
 | `slider_beep`   | boolean | `true`              | Whether to play a sound when the volume slider is released. |
 | `mute_text` | string  | `'mute'` | Text used by `{level}` to indicate muted volume |
 | `tooltip`  | boolean  | `true`        | Whether to show the tooltip on hover. |
-| `icons` | dict  | [See below](#icons-options) | A dictionary of icons representing different volume levels. The icons are used based on the current volume percentage. |
-| `callbacks`  | dict   | [See below](#callbacks) | Callbacks for mouse events on the volume widget. |
-| `audio_menu` | dict | [See below](#audio-menu-options)  | Menu settings for the widget. |
-| `keybindings` | list | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `progress_bar`       | dict    | [See below](#progress-bar-options) | Progress bar settings.    |
+| `icons` | dict  | [Ver más abajo](#icons-options) | A dictionary of icons representing different volume levels. The icons are used based on the current volume percentage. |
+| `callbacks`  | dict   | [Ver más abajo](#callbacks) | Callbacks for mouse events on the volume widget. |
+| `audio_menu` | dict | [Ver más abajo](#audio-menu-options)  | Menu settings for the widget. |
+| `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `progress_bar`       | dict    | [Ver más abajo](#progress-bar-options) | Ajustes de la barra de progreso.    |
 
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -30,18 +31,18 @@ callbacks:
   on_right: "toggle_mute"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
-- `update_label` - Refresh the label now.
+- `toggle_label`: alterna entre `label` y `label_alt`.
+- `update_label`: actualiza la etiqueta ahora.
 - `toggle_mute` - Mute or unmute the speakers.
 - `toggle_volume_menu` - Open or close the audio menu.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -52,9 +53,10 @@ icons:
   100: "\uf028"
 ```
 
-## Progress Bar Options
+<a id="progress-bar-options"></a>
+## Opciones de la barra de progreso
 
-The `progress_bar` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `progress_bar` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 progress_bar:
@@ -69,7 +71,8 @@ progress_bar:
   animation: true
 ```
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 volume:
@@ -113,11 +116,12 @@ volume:
         toggle_down: "\uf078" # Icon for btn collapsed state
         toggle_up: "\uf077" # Icon for btn expanded state
 ```
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label**: The format string for the volume label. Available placeholders are `{icon}` for the volume icon and `{level}` for the volume percentage or muted text.
 - **label_alt**: The alternative format string for the volume label. Useful for displaying additional volume details.
-- **class_name**: Additional CSS class name for the widget. This allows for custom styling.
+- **class_name**: Clase CSS adicional del widget. This allows for custom styling.
 - **mute_text**: The text for `{level}` to display when the volume is muted. Default: "mute".
 - **tooltip**: Whether to show the tooltip on hover.
 - **scroll_step**: The step size for volume adjustment when scrolling. The value is in percentage points (1-100).
@@ -140,7 +144,7 @@ volume:
   - **app_icons**: A dictionary specifying icons for the toggle button to expand/collapse application volumes. It contains the following keys:
     - **toggle_down**: Icon for the button in the collapsed state.
     - **toggle_up**: Icon for the button in the expanded state.
-- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings**: A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **progress_bar**: A dictionary containing settings for the progress bar. It includes:
   - **enabled**: Whether the progress bar is enabled.
@@ -153,8 +157,7 @@ volume:
   - **background_color**: The background color of the progress bar.
   - **animation**: Whether to enable smooth change of the progress bar value.
 
-## Available Styles
-```css
+## Estilos disponibles```css
 .volume-widget {}
 .volume-widget.your_class {} /* If you are using class_name option */
 .volume-widget .widget-container {}
@@ -166,7 +169,7 @@ volume:
 .volume-widget .label.no-device {} /* Applied when no audio device is connected */
 .volume-widget .icon.no-device {} /* Applied when no audio device is connected */
 /* Volume progress bar styles if enabled */
-.volume-widget .progress-container {} 
+.volume-widget .progress-container {}
 /* Audio menu styles */
 .volume-widget .audio-menu {}
 /* System volume */
@@ -187,17 +190,17 @@ volume:
 .audio-menu .apps-container .app-volume:hover {}
 .audio-menu .apps-container .app-volume .app-label {} /* Application label */
 .audio-menu .apps-container .app-volume .app-icon-container .app-icon {} /* Application icon */
-.audio-menu .apps-container .app-volume .app-slider {} /* Application volume slider */  
+.audio-menu .apps-container .app-volume .app-slider {} /* Application volume slider */
 ```
 
-## Example Styles
+## Ejemplo de estiloss
 ```css
 .volume-widget .icon {
 	color: #74b0ff;;
 	margin:0 2px 0 0;
 }
 .audio-menu {
-    background-color:rgba(17, 17, 27, 0.4); 
+    background-color:rgba(17, 17, 27, 0.4);
     min-width: 300px;
 }
 /* System volume */
@@ -215,7 +218,7 @@ volume:
 }
 .audio-menu .audio-container .device.selected {
     background-color: rgba(255, 255, 255, 0.085);
-   
+
 }
 .audio-menu .audio-container .device:hover {
     background-color: rgba(255, 255, 255, 0.06);
@@ -235,7 +238,7 @@ volume:
 }
 .audio-menu .toggle-apps:hover {
     background-color: rgba(255, 255, 255, 0.15);
-    
+
 }
 /* Container for application volumes (if is enabled) */
 .audio-menu .apps-container {
@@ -257,5 +260,5 @@ volume:
 }
 ```
 
-## Preview of the Widget
-![Volume YASB Widget](assets/119849t2-ty6f89d1-as5e-9982-t6d7ddbdda70.png)
+## Vista previa del widget
+![Volume YASB Widget](../assets/119849t2-ty6f89d1-as5e-9982-t6d7ddbdda70.png)

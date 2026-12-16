@@ -1,8 +1,8 @@
-# Github Widget Options
+# Opciones del widget: Github
 
 Displays your unread GitHub notifications count in the status bar. It features a customizable notification dot overlay and opens an interactive popup menu where you can view your notifications by category, track comments on issues/PRs, and authenticate via OAuth.
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `label`             | string  | `'{icon}'` | The format string for the label. You can use placeholders like `{icon}` to dynamically insert icon information. |
 | `label_alt`         | string  | `'{data} Notifications'` | The alternative format string for the label. Useful for displaying additional notification details.             |
@@ -10,15 +10,15 @@ Displays your unread GitHub notifications count in the status bar. It features a
 | `update_interval`   | integer | `600` | The interval in seconds to update the notifications. Must be between 60 and 3600.                               |
 | `token`             | string  | `""` | GitHub personal access token. Leave empty to use OAuth sign-in, or set to `"env"` to read from `YASB_GITHUB_TOKEN`.   |
 | `max_notification`  | integer | `30` | The maximum number of notifications to display in the menu.                                                     |
-| `notification_dot`  | dict    | [See below](#notification-dot-options) | A dictionary specifying the notification dot settings for the widget. |
+| `notification_dot`  | dict    | [Ver más abajo](#notification-dot-options) | A dictionary specifying the notification dot settings for the widget. |
 | `hide_empty`        | boolean | `false` | Whether to hide the widget when there are no unread notifications.                                              |
 | `only_unread`       | boolean | `false` | Whether to show only unread notifications.                                                                      |
 | `show_comment_count`| boolean | `false` | Whether to request and display aggregated comment counts for supported notifications.                           |
 | `reason_filters`    | list    | `[]` | Optional list of notification reasons to include (e.g. `['mention', 'assign']`). Empty list returns all reasons. |
 | `max_field_size`    | integer | `100` | The maximum number of characters in the title before truncation.                                                |
-| `menu`              | dict    | [See below](#menu-options) | Menu settings for the widget.                                                                                   |
-| `keybindings`       | list    | `[]` | Optional hotkeys. See [Keybindings](./Keybindings). |
-| `icons`             | dict    | [See below](#icons-options) | Icons for different types of notifications in the menu.                                                         |
+| `menu`              | dict    | [Ver más abajo](#menu-options) | Menu settings for the widget.                                                                                   |
+| `keybindings`       | list    | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md). |
+| `icons`             | dict    | [Ver más abajo](#icons-options) | Icons for different types of notifications in the menu.                                                         |
 
 ```yaml
 github:
@@ -33,7 +33,7 @@ github:
       corner: "bottom_left" # Can be "top_left", "top_right", "bottom_left", "bottom_right"
       color: "red" # Can be hex color or string
       margin: [ 1, 1 ] # x and y margin for the dot
-    only_unread: false # Show only unread or all notifications; 
+    only_unread: false # Show only unread or all notifications;
     show_comment_count: false # Summarize comment totals for issues, PRs, and discussions
     reason_filters: [] # e.g. ['mention', 'assign'] to limit notifications by reason
     max_field_size: 54 # Max characters in title before truncation.
@@ -50,7 +50,7 @@ github:
 ```
 ## Notification Dot Options
 
-The `notification_dot` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `notification_dot` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 notification_dot:
@@ -62,9 +62,10 @@ notification_dot:
     - 1
 ```
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-The `menu` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `menu` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 menu:
@@ -87,7 +88,7 @@ menu:
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -106,7 +107,8 @@ icons:
   comment: "\uf41f"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 
 - **label:** The format string for the label. You can use placeholders like `{icon}` to dynamically insert icon information.
 - **label_alt:** The alternative format string for the label. Useful for displaying additional notification details.
@@ -124,7 +126,7 @@ icons:
   - **default:** The default icon for notification types not explicitly handled.
   - **github_logo:** The icon for the GitHub logo (used in empty state).
   - **comment:** The icon that prefixes the comment count badge when `show_comment_count` is enabled.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **tooltip:** Whether to show the tooltip on hover.
 - **update_interval:** The interval in seconds to update the notifications. Must be between 60 and 3600.
 - **token:** The GitHub personal access token. You can set `token: env` to read from the `YASB_GITHUB_TOKEN` environment variable, paste a [Personal Access Token (classic)](https://github.com/settings/tokens) directly, or leave it empty to sign in via OAuth when you click the widget.
@@ -150,10 +152,10 @@ icons:
   - **offset_left:** Set the offset from the left of the screen.
   - **show_categories:** Toggle grouping notifications by their GitHub type. When enabled, each group renders inside a `.section` container with a `.section-header` label.
   - **categories_order:** Optional list that defines the preferred order of categories when `show_categories` is enabled. Default `["PullRequest", "Issue", "CheckSuite", "Release", "Discussion"]`. Values are case-insensitive and must match GitHub notification types (for example `PullRequest`, `Issue`). Any categories not listed appear after the configured ones. Available categories include `PullRequest`, `Issue`, `CheckSuite`, `Release`, and `Discussion`.
-  
+
   When `show_categories` is enabled, the first and last notification card within each section gains the `.first` and `.last` classes. If categories are hidden, those classes are applied to the first and last items in the flat list instead. Use them to fine-tune spacing or borders.
 
-## Authentication
+## Autenticación
 
 The GitHub widget supports three ways to authenticate:
 
@@ -167,7 +169,7 @@ The GitHub widget supports three ways to authenticate:
 
 OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_token`. To sign out, simply delete this file and restart YASB.
 
-## Widget Style
+## Estilos del widget
 ```css
 .github-widget {}
 .github-widget .widget-container {}
@@ -203,7 +205,7 @@ OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_token`. To sign out, simp
 .github-menu .contents .item .comment-icon {} /* Comment icon */
 ```
 
-## Example Style for the Popup Menu
+## Ejemplo de estilos for the Popup Menu
 ```css
 .github-menu    {
     background-color:  rgba(17, 17, 27, 0.2);
@@ -249,7 +251,7 @@ OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_token`. To sign out, simp
 }
 .github-menu .contents .item .title {
     font-size: 14px;
-    font-weight: 600; 
+    font-weight: 600;
 }
 .github-menu .contents .item .description {
     font-size: 12px;
@@ -271,5 +273,5 @@ OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_token`. To sign out, simp
 }
 ```
 
-## Preview of the Widget
-![GitHub YASB Widget](assets/576054922-dc651bd1-dedc-5786-c62a7ebdca70.png)
+## Vista previa del widget
+![GitHub YASB Widget](../assets/576054922-dc651bd1-dedc-5786-c62a7ebdca70.png)

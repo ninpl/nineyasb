@@ -1,12 +1,12 @@
-# Active Window Widget Options
+# Opciones del widget: Active Window
 
 Shows the title of the window you are currently using right in your status bar. You can format the text however you like, switch between different label styles, automatically hide titles for specific apps, rewrite text patterns using rules, and even display the app's icon.
 
-| Option              | Type    | Default                                                                 | Description                                                                 |
+| Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`             | string  | `"{win[title]}"`                                                        | The label format for the active window.                                     |
 | `label_alt`         | string  | `"[class_name='{win[class_name]}' exe='{win[process][name]}' hwnd={win[hwnd]}]"` | The alternative label format for the active window.                        |
-| `class_name`        | string  | `""`                                                                                  | Additional CSS class name for the widget.                                    |
+| `class_name`        | string  | `""`                                                                                  | Clase CSS adicional del widget.                                    |
 | `label_no_window`   | string  | `None`                                                                  | The label to display when no window is active.                              |
 | `label_icon`        | boolean | `true`                                                                  | Whether to display an icon with the label.                                  |
 | `label_icon_size`   | integer | `16`                                                                    | The size of the icon displayed with the label.                              |
@@ -14,13 +14,14 @@ Shows the title of the window you are currently using right in your status bar. 
 | `max_length_ellipsis` | string | `"..."`                                                                | The ellipsis to use when the label text exceeds the maximum length.         |
 | `monitor_exclusive` | boolean | `true`                                                                  | Whether the widget should be exclusive to the monitor.                      |
 | `ignore_window`    | dict    | `{'classes': [], 'processes': [], 'titles': []}`                        | Windows to ignore based on class names, process names, and titles.          |
-| `callbacks`         | dict    | [See below](#callbacks) | Callbacks for mouse events on the widget.                        |
-| `rewrite`           | list    | `[]`                                                                    | List of rewrite rules for the widget. [See below](#rewrite-options)         |
-| `keybindings`       | list    | `[]`                                                                    | Optional hotkeys. See [Keybindings](./Keybindings).                         |
+| `callbacks`         | dict    | [Ver más abajo](#callbacks) | Acciones para los eventos del ratón en el widget.                        |
+| `rewrite`           | list    | `[]`                                                                    | List of rewrite rules for the widget. [Ver más abajo](#rewrite-options)         |
+| `keybindings`       | list    | `[]`                                                                    | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                         |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -29,13 +30,14 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 active_window:
@@ -52,10 +54,11 @@ active_window:
 
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label:** The format string for the active window title. You can use placeholders to dynamically insert window information. See [Label Format Placeholders](#label-format-placeholders) below.
 - **label_alt:** The alternative format string for the active window. Useful for displaying additional window details. Supports the same placeholders as `label`.
-- **class_name:** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name:** Clase CSS adicional del widget. This allows for custom styling.
 - **label_no_window:** The text to display when no window is active. If not specified, it defaults to an empty string.
 - **label_icon:** A boolean indicating whether to display the window icon.
 - **label_icon_size:** The size of the window icon in pixels.
@@ -65,13 +68,14 @@ active_window:
 - **ignore_window:** A dictionary specifying which windows to ignore. It contains three lists: classes, processes, and titles.
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 - **rewrite:** A list of rewrite rules for the widget. Rewrite rules are applied to `title`, `process.name`, and `app_name`. See [Rewrite Options](#rewrite-options) below.
-- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings:** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 
-## Label Format Placeholders
+<a id="label-format-placeholders"></a>
+## Marcadores de formato de etiqueta
 
 You can use the following placeholders in `label` and `label_alt`:
 
-| Placeholder | Description | Example |
+| Placeholder | Descripción | Example |
 |---|---|---|
 | `{win[title]}` | Window title | `"Document1 - Microsoft Word"` |
 | `{win[app_name]}` | Friendly application name (resolved from process). | `"Photos"` |
@@ -83,7 +87,7 @@ You can use the following placeholders in `label` and `label_alt`:
 | `{win[monitor_hwnd]}` | Monitor handle | `65537` |
 
 
-### Label Examples
+### Ejemplos de etiquetas
 ```yaml
 # Show just the window title
 label: "{win[title]}"
@@ -101,7 +105,8 @@ label: "{win[process][name]}: {win[title]}"
 label_alt: "[{win[app_name]}] class='{win[class_name]}' exe='{win[process][name]}' pid={win[process][pid]}"
 ```
 
-## Rewrite Options
+<a id="rewrite-options"></a>
+## Opciones de sustitución
 
 The `rewrite` option allows you to supply a list of search-and-replace rules to be applied, in order, to the window title. Each rule is a dict with the following schema:
 
@@ -111,7 +116,7 @@ The `rewrite` option allows you to supply a list of search-and-replace rules to 
 | `replacement`| string | yes      | None   | The replacement text; can use backrefs like `\1`, `\2`, etc.                                     |
 | `case`      | string  | no       | None   | If specified, the replacement will be converted to the specified case. Allowed values: `lower`, `upper`, `title`, `capitalize` |
 
-### Example
+### Ejemplo
 ```yaml
 active_window:
   type: "yasb.active_window.ActiveWindowWidget"
@@ -133,7 +138,7 @@ active_window:
         replacement: "🌎 \\2"
 ```
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .active-window-widget {}
 .active-window-widget.your_class {} /* If you are using class_name option */

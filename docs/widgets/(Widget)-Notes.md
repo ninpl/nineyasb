@@ -1,24 +1,25 @@
-# Notes Widget Configuration
+# Configuración del widget: Notes
 
 A quick note-taking utility that opens a scratchpad popup directly from your status bar. It lets you write, save, copy, and delete quick notes on the fly, showing how many notes you have, and can be configured to float anywhere on the screen.
 
-| Option                | Type     | Default Value                                                                   | Description                                                                                                                                     |
+| Opción | Type     | Default Value                                                                   | Description                                                                                                                                     |
 | --------------------- | -------- | -----------------------------------------                                       | --------------------------------------------------------------------------------------------------------------------------                      |
 | `label`               | String   | `<span>\udb82\udd0c</span> {count}`                                             | Primary label template, supports the `{count}` placeholder which is replaced with the number of notes.                                          |
 | `label_alt`           | String   | `{count} notes`                                                                 | Alternative label format used when switching widget modes.                                                                                      |
-| `class_name`          | String   | `""`                                                                            | Additional CSS class name for the widget.                                                                                                       |
+| `class_name`          | String   | `""`                                                                            | Clase CSS adicional del widget.                                                                                                       |
 | `data_path`           | String   | `""`                                                                            | Custom path to JSON file for storing notes. Leave empty to use default location (`~/.config/yasb/notes.json`). Supports `~` for home directory. |
 | `start_floating`      | Boolean  | `false`                                                                         | Whether the menu should start in floating mode.                                                                                                 |
 | `paste_plain_text`    | Boolean  | `false`                                                                         | If true, the widget will paste plain text from the clipboard by default, while Shift+Ctrl+V will paste rich text.                               |
 | `enter_to_add_note`   | Boolean  | `true`                                                                          | If true, pressing Enter in the input field will add a new note and Shift+Enter will add a new line.                                             |
-| `menu`                | Dict     | [See below](#menu-options) | Popup menu settings. See details below.                                                                                                         |
-| `icons`               | Dict     | [See below](#icons-options) | Icons used within the widget. See details below.                                                                                                |
-| `keybindings`         | List     | `[]`                                                                            | Optional hotkeys. See [Keybindings](./Keybindings).                                                                                             |
-| `callbacks`           | Dict     | [See below](#callbacks) | Maps mouse actions to widget functions (e.g., toggling the menu or label).                                                                      |
+| `menu`                | Dict     | [Ver más abajo](#menu-options) | Popup menu settings. See details below.                                                                                                         |
+| `icons`               | Dict     | [Ver más abajo](#icons-options) | Icons used within the widget. See details below.                                                                                                |
+| `keybindings`         | List     | `[]`                                                                            | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md).                                                                                             |
+| `callbacks`           | Dict     | [Ver más abajo](#callbacks) | Maps mouse actions to widget functions (e.g., toggling the menu or label).                                                                      |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -27,17 +28,18 @@ callbacks:
   on_right: "toggle_label"
 ```
 
-Available actions:
+Acciones disponibles:
 
-- `toggle_label` - Switch between `label` and `label_alt`.
+- `toggle_label`: alterna entre `label` y `label_alt`.
 - `toggle_menu` - Open or close the popup menu.
-- `update_label` - Refresh the label now.
-- `do_nothing` - Do nothing.
-- `exec <command>` - Run a command, for example `exec cmd.exe /c start ms-settings:network`.
+- `update_label`: actualiza la etiqueta ahora.
+- `do_nothing`: no hace nada.
+- `exec <command>`: ejecuta un comando, por ejemplo `exec cmd.exe /c start ms-settings:network`.
 
-## Menu Options
+<a id="menu-options"></a>
+## Opciones del menú
 
-| Option                | Type       | Default Value   | Description                                                                                    |
+| Opción | Type       | Default Value   | Description                                                                                    |
 | --------------------- | ---------- | --------------- | ---------------------------------------------------------------------------------------------- |
 | `blur`                | Boolean    | `true`          | Enables a blur effect in the menu popup.                                                       |
 | `round_corners`       | Boolean    | `true`          | If `true`, the menu has rounded corners.                                                       |
@@ -51,7 +53,7 @@ Available actions:
 
 ## Icons Options
 
-| Option                | Type       | Default Value    | Description                                                                                    |
+| Opción | Type       | Default Value    | Description                                                                                    |
 | --------------------- | ---------- | ---------------  | ---------------------------------------------------------------------------------------------- |
 | `note`                | String     | `"\ue70b"`      | Icon representing a note.                                                                      |
 | `delete`              | String     | `"\ue74d"`      | Icon used for the delete action.                                                               |
@@ -60,10 +62,11 @@ Available actions:
 | `float_off`           | String     | `"\ue923"`      | Icon shown when floating can be disabled.                                                      |
 | `close`               | String     | `"\ue8bb"`      | Icon for the close button in the header.                                                       |
 
-> [!IMPORTANT]  
-> This widget will save notes in JSON format in `.config/yasb/notes.json`. You can just backup this file to save your notes and restore them later. 
+> [!IMPORTANT]
+> This widget will save notes in JSON format in `.config/yasb/notes.json`. You can just backup this file to save your notes and restore them later.
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 
 ```yaml
 notes:
@@ -95,10 +98,11 @@ notes:
       on_right: "toggle_label"
 ```
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **label** Primary label template. It can include the `{count}` placeholder, which is dynamically replaced with the number of notes.
 - **label_alt** Alternative label format used when switching modes.
-- **class_name** Additional CSS class name for the widget. This allows for custom styling.
+- **class_name** Clase CSS adicional del widget. This allows for custom styling.
 - **data_path** Optional custom path to the JSON file where notes are stored. If empty or not specified, uses the default location (`~/.config/yasb/notes.json`). Supports `~` for home directory expansion (e.g., `~/Documents/my-notes.json` or `C:/Users/YourName/my-notes.json`).
 - **enter_to_add_note** If true, pressing Enter in the input field will add a new note and Shift+Enter will add a new line. If false it's reversed.
 - **paste_plain_text** If true, the widget will paste plain text from the clipboard by default, while Shift+Ctrl+V will paste rich text. If false it's reversed
@@ -119,11 +123,10 @@ notes:
   - **float_on**: Icon shown when floating can be enabled.
   - **float_off**: Icon shown when floating can be disabled.
   - **close**: Icon for the close button in the header.
-- **keybindings** A list of global hotkeys for this widget. See [Keybindings](./Keybindings).
+- **keybindings** A list of global hotkeys for this widget. See [Keybindings](../Keybindings.md).
 - **callbacks:** Mouse event callbacks. See [Callbacks](#callbacks).
 
-## Available Styles
-
+## Estilos disponibles
 ```css
 /* Main widget container */
 .notes-widget {}
@@ -179,7 +182,7 @@ notes:
 /* Boton pressed effect */
 ```
 
-## Example Style
+## Ejemplo de estilos
 ```css
 .notes-widget {
     padding: 0;
@@ -359,8 +362,8 @@ notes:
 ```
 
 
-## Preview of the Widget
-![Notes YASB Widget](assets/827491365-a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p5.png)
+## Vista previa del widget
+![Notes YASB Widget](../assets/827491365-a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p5.png)
 
-## Preview of the Widget (Floating Mode)
-![Notes YASB Widget (Floating Mode)](assets/827491365-a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p6.png)
+## Vista previa del widget (Floating Mode)
+![Notes YASB Widget (Floating Mode)](../assets/827491365-a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p6.png)

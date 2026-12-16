@@ -1,8 +1,7 @@
-# Systray Widget
-
+# Widget: Bandeja del sistema
 Puts your system tray icons directly in the status bar. You can pin important icons to keep them visible, collapse unpinned icons into a clean popup grid, set custom icon sizes, and hide specific apps you don't need to see.
 
-| Option                      | Type      | Default       | Description                                                                                                                   |
+| Opción | Tipo | Predeterminado | Descripción |
 | --------------------------- | --------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `class_name`                | string    | `'systray'`   | The class name for the base widget.                                                                                           |
 | `label_collapsed`           | string    | `'▼'`         | Label used for the collapse button when unpinned container is hidden.                                                         |
@@ -14,7 +13,7 @@ Puts your system tray icons directly in the status bar. You can pin important ic
 | `show_unpinned_button`      | boolean   | `true`        | Whether to show the collapse unpinned icons button.                                                                           |
 | `show_in_popup`             | boolean   | `false`       | Show unpinned icons in a popup grid instead of inline in the bar.                                                             |
 | `icons_per_row`             | integer   | `5`           | Number of icon columns in the popup grid, 1-12 (only used when `show_in_popup` is true).                                      |
-| `popup`                     | dict      | [See below](#popup-options) | Popup appearance settings (only used when `show_in_popup` is true).                                                           |
+| `popup`                     | dict      | [Ver más abajo](#popup-options) | Popup appearance settings (only used when `show_in_popup` is true).                                                           |
 | `show_battery`              | boolean   | `false`       | Whether to show battery icon (from the original systray).                                                                     |
 | `show_volume`               | boolean   | `false`       | Whether to show volume icon (from the original systray).                                                                      |
 | `show_network`              | boolean   | `false`       | Whether to show network icon (from the original systray).                                                                     |
@@ -24,7 +23,7 @@ Puts your system tray icons directly in the status bar. You can pin important ic
 
 
 ## Popup Options
-| Option                 | Type      | Default      | Description                                                                  |
+| Opción | Tipo | Predeterminado | Descripción |
 | ---------------------- | --------- | ------------ | ---------------------------------------------------------------------------- |
 | `blur`                 | boolean   | `true`       | Apply blur/acrylic effect to the popup background.                           |
 | `round_corners`        | boolean   | `true`       | Round the corners of the popup window.                                       |
@@ -36,7 +35,8 @@ Puts your system tray icons directly in the status bar. You can pin important ic
 | `offset_left`          | integer   | `0`          | Horizontal offset in pixels.                                                 |
 
 
-## Example Configuration
+<a id="example-configuration"></a>
+## Ejemplo de configuración
 ```yaml
 systray:
   type: "yasb.systray.SystrayWidget"
@@ -56,8 +56,7 @@ systray:
     hide_icons: [] # Optional, list of process names to hide (e.g. ["discord"])
 ```
 
-## Example Popup Mode Configuration
-When `show_in_popup` is enabled, unpinned icons are shown in a popup grid (similar to Windows) instead of inline in the bar. Pinned icons remain in the bar.
+## Ejemplo de configuración del modo emergenteWhen `show_in_popup` is enabled, unpinned icons are shown in a popup grid (similar to Windows) instead of inline in the bar. Pinned icons remain in the bar.
 ```yaml
 systray:
   type: "yasb.systray.SystrayWidget"
@@ -89,7 +88,8 @@ There are some limitations with the systray widget:
 ## Systray Hook vs Monitor
 The systray hook is a more reliable and performant way to monitor systray icons. However, since it's an `explorer.exe` process hook (dll injection) it can potentially have some issues with Defender or other AV programs. Setting `use_hook: false` will completely bypass this method and revert back to the original systray monitor window method that is much less intrusive, but has plenty of compatibility issues with other apps. If your AV blocks the dll (or deletes it) systray widget will automatically use legacy mode.
 
-## Description of Options
+<a id="description-of-options"></a>
+## Descripción de las opciones
 - **class_name:** The class name for the base widget. Can be changed if multiple systray widgets need to have different styling.
 - **label_collapsed:** Label used for the collapse button when unpinned container is hidden.
 - **label_expanded:** Label used for the collapse button when unpinned container is shown.
@@ -111,7 +111,7 @@ The systray hook is a more reliable and performant way to monitor systray icons.
 ## Debug Options
 Show unpinned button has a right click menu that allows you to refresh the systray icons.
 
-## Style
+## Estilos
 ```css
 .systray {} /* The base widget style */
 .systray .widget-container {} /* Style for the widget container */
@@ -127,8 +127,7 @@ Show unpinned button has a right click menu that allows you to refresh the systr
 .systray-popup-container {} /* Style for the popup grid container (when show_in_popup is true) */
 ```
 
-## Example CSS
-```css
+## Ejemplo de CSS```css
 .systray {
     background: transparent;
     border: none;
@@ -175,7 +174,7 @@ Show unpinned button has a right click menu that allows you to refresh the systr
 }
 
 /* Popup styles (when show_in_popup is true) */
- 
+
 /* The icon the drag is hovering over (drop target icon) */
 .systray-popup .boton.drag-over {
     background-color: rgba(255, 255, 255, 0.2);

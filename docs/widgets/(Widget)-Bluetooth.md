@@ -1,4 +1,4 @@
-# Bluetooth Widget Configuration
+# Configuración del widget: Bluetooth
 
 Shows Bluetooth status, connected devices, and a popup menu to browse paired/new devices.
 
@@ -7,7 +7,7 @@ Shows Bluetooth status, connected devices, and a popup menu to browse paired/new
 **Icons:** Default icon glyphs (bar `icons`, popup `device_icons`, battery, scan) use **Segoe Fluent Icons**. Set `font-family: 'Segoe Fluent Icons'` in CSS for those elements, or override the icon strings in config if you prefer another icon font.
 
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `label` | string | `"\ue702"` | Format string for the bar widget. |
 | `label_alt` | string | `"\ue702"` | Alternative format string. |
@@ -17,15 +17,15 @@ Shows Bluetooth status, connected devices, and a popup menu to browse paired/new
 | `max_length` | integer | `null` | Max label length before truncation. |
 | `max_length_ellipsis` | string | `"..."` | Ellipsis used when truncating. |
 | `tooltip` | boolean | `true` | Show tooltip on hover. |
-| `icons` | dict | [See below](#icons-options) | Bar icons for on / off / connected (Segoe Fluent by default; all three use `\ue702`). |
+| `icons` | dict | [Ver más abajo](#icons-options) | Bar icons for on / off / connected (Segoe Fluent by default; all three use `\ue702`). |
 | `device_aliases` | list | `[]` | Rename devices in the bar label. Each item has two required string keys: `name` (the device name as reported by Windows) and `alias` (the name to show). |
-| `keybindings` | list | `[]` | Optional keyboard shortcuts. See [Keybindings](./Keybindings). |
-| `callbacks` | dict | [See below](#callbacks) | Mouse callbacks (`on_middle` / `on_right` default to `do_nothing`). |
-| `menu_config` | dict | [See below](#menu-config) | Popup menu options. Nested keys (`labels`, `device_icons`, ...) can also be set partially - only override what you need. |
+| `keybindings` | list | `[]` | Optional keyboard shortcuts. See [Keybindings](../Keybindings.md). |
+| `callbacks` | dict | [Ver más abajo](#callbacks) | Mouse callbacks (`on_middle` / `on_right` default to `do_nothing`). |
+| `menu_config` | dict | [Ver más abajo](#menu-config) | Popup menu options. Nested keys (`labels`, `device_icons`, ...) can also be set partially - only override what you need. |
 
 ## Icons Options
 
-The `icons` option accepts the following keys. All keys are optional, the values shown are the defaults.
+La opción `icons` admite estas claves. Todas son opcionales; los valores mostrados son los predeterminados.
 
 ```yaml
 icons:
@@ -127,15 +127,16 @@ bluetooth:
 
 ### Label placeholders
 
-| Placeholder | Description |
+| Placeholder | Descripción |
 |-------------|-------------|
 | `{icon}` | Bar icon (`bluetooth_on` / `bluetooth_off` / `bluetooth_connected`). |
 | `{device_name}` | Connected device names (or `label_no_device`). |
 | `{device_count}` | Number of connected devices. |
 
-## Callbacks
+<a id="callbacks"></a>
+## Acciones de retorno
 
-The `callbacks` option maps mouse buttons (`on_left`, `on_middle`, `on_right`) to actions. All keys are optional, the values shown are the defaults.
+La opción `callbacks` asigna acciones a los botones del ratón (`on_left`, `on_middle`, `on_right`). Todas las claves son opcionales y los valores mostrados son los predeterminados.
 
 ```yaml
 callbacks:
@@ -144,15 +145,16 @@ callbacks:
   on_right: "do_nothing"
 ```
 
-Available actions:
+Acciones disponibles:
 
 - `toggle_menu` - open/close the Bluetooth devices popup
 - `toggle_label` - switch between `label` and `label_alt`
 - `exec cmd.exe /c start ms-settings:bluetooth` - open Windows Bluetooth settings
 
-## Menu Config
+<a id="menu-config"></a>
+## Configuración del menú
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `blur` | boolean | `true` | Acrylic blur on the popup. |
 | `round_corners` | boolean | `true` | Rounded popup corners. |
@@ -166,7 +168,7 @@ Available actions:
 | `device_icons` | dict | see defaults | Device-type icons (`headphones`, `headset`, `speaker`, `phone`, `tablet`, `laptop`, `computer`, `keyboard`, `mouse`, `controller`, `watch`, `camera`, `generic`), `scan` (footer search for new devices), and `battery` (`empty` / `low` / `medium` / `high` / `full`). Segoe Fluent Icons by default. |
 
 
-### How it works
+### Cómo funciona
 
 The bar and popup talk to Windows Bluetooth APIs for radio power, the paired list, live connection status, battery when available, and scanning for new devices. Opening the popup refreshes your paired list (usually quick). The footer scan icon runs a real Bluetooth inquiry for nearby unpaired devices (that part is slower by nature).
 
@@ -181,7 +183,7 @@ That is **not** loading or unloading drivers, and it is not ripping the adapter 
 - Status in the list follows Windows connection events. Audio can look connected or disconnected a moment before or after the Bluetooth ACL flag flips, the widget prefers the live Bluetooth status for the row, and uses audio state mainly to know when a connect/disconnect action finished.
 
 
-## Available Style Classes
+## Clases de estilo disponibles
 
 ```css
 .bluetooth-widget {}
@@ -200,7 +202,7 @@ That is **not** loading or unloading drivers, and it is not ripping the adapter 
 .bluetooth-widget .label.bt-connected {}
 ```
 
-## Available Style Classes for the Menu
+## Clases de estilo disponibles for the Menu
 
 ```css
 .bluetooth-menu {}
@@ -232,7 +234,7 @@ That is **not** loading or unloading drivers, and it is not ripping the adapter 
 .bluetooth-menu .footer .scan-icon {}
 ```
 
-## Example Style
+## Ejemplo de estilos
 
 ```css
 .bluetooth-widget .icon.bt-off,
@@ -381,5 +383,5 @@ That is **not** loading or unloading drivers, and it is not ripping the adapter 
 }
 ```
 
-## Preview of the Widget
-![Bluetooth YASB Widget](assets/0168475d-f51c-4232-b0e7-e89582d21be5.png)
+## Vista previa del widget
+![Bluetooth YASB Widget](../assets/0168475d-f51c-4232-b0e7-e89582d21be5.png)
