@@ -57,7 +57,7 @@ El `background-color` de `.yasb-bar` rellena la forma y mantiene tus colores act
 }
 ```
 
-| Property | Default | Description |
+| Propiedad | Predeterminado | Descripción |
 |----------|---------|-------------|
 | `-qproperty-railheight` | `4` | Altura de la línea que recorre el borde exterior. |
 | `-qproperty-islandradius` | `16` | Radio de la curva entre la línea y la isla. El máximo es `(height - railheight) / 2`; en una barra de 40 px con una línea de 4 px, el límite es `18`. |

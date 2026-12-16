@@ -11,32 +11,32 @@
 <a id="toggleswitch"></a>
 <a id="textblock"></a>
 <a id="stepindicator"></a>
-# UI Components
+# Componentes de interfaz
 
-YASB includes a built-in UI component system based on [WinUI3 design tokens](https://github.com/microsoft/microsoft-ui-xaml). These components handle theming, animations, and accessibility automatically. Use them when building widgets that need dialogs, buttons, toggles, or other interactive elements.
+YASB incluye un sistema de componentes de interfaz basado en los [tokens de diseño de WinUI 3](https://github.com/microsoft/microsoft-ui-xaml). Los componentes gestionan automáticamente los temas, las animaciones y la accesibilidad. Úsalos en widgets que necesiten diálogos, botones, interruptores u otros elementos interactivos.
 
-All components live in `src/nucleo/interfaz/components/` and share the same token-based theming from `src/nucleo/interfaz/tokens.py`.
+Los componentes están en `src/nucleo/interfaz/componentes/` y comparten el sistema de temas basado en tokens de `src/nucleo/interfaz/tokens.py`.
 
-## Components
+## Componentes
 
-| Component | Import | Description |
+| Componente | Importar | Descripción |
 |-----------|--------|-------------|
-| [Boton](#button) | `nucleo.interfaz.componentes.boton` | Boton with `default`, `accent` and `subtle` variants. |
-| [BotonDesplegable](#dropdownbutton) | `nucleo.interfaz.componentes.boton_desplegable` | Boton that opens a menu of actions. |
-| [Enlace](#link) | `nucleo.interfaz.componentes.enlace` | Hyperlink-style button. |
-| [BloqueTexto](#textblock) | `nucleo.interfaz.componentes.bloque_texto` | Label with preset typography variants. |
-| [CuadroTexto](#textbox) | `nucleo.interfaz.componentes.cuadro_texto` | Single-line text input with optional icon. |
-| [Interruptor](#toggleswitch) | `nucleo.interfaz.componentes.interruptor` | On/off switch, with or without a text label. |
-| [Deslizador](#slider) | `nucleo.interfaz.componentes.deslizador` | Horizontal slider with a value label. |
-| [ListaDesplegable](#dropdown) | `nucleo.interfaz.componentes.lista_desplegable` | Selector with a popup list. |
-| [Tarjeta](#card) | `nucleo.interfaz.componentes.tarjeta` | Container with hover and selection states. |
-| [BarraInformacion](#infobar) | `nucleo.interfaz.componentes.barra_informacion` | Inline notification with a severity icon. |
-| [DialogoContenido](#contentdialog) | `nucleo.interfaz.componentes.dialogo_contenido` | Modal dialog with up to three buttons. |
-| [DialogoEntrada](#inputdialog) | `nucleo.interfaz.componentes.dialogo_entrada` | Modal dialog with a text field. |
-| [IndicadorPaso](#stepindicator) | `nucleo.interfaz.componentes.indicador` | Dash-style step indicator. |
-| [Loader](#loader) | `nucleo.interfaz.componentes.cargador` | `CargadorCircular` and `LineaCarga` loading indicators. |
+| [Botón](#button) | `nucleo.interfaz.componentes.boton` | Botones con variantes `default`, `accent` y `subtle`. |
+| [Botón desplegable](#dropdownbutton) | `nucleo.interfaz.componentes.boton_desplegable` | Abre un menú de acciones. |
+| [Enlace](#link) | `nucleo.interfaz.componentes.enlace` | Botón con apariencia de hipervínculo. |
+| [Bloque de texto](#textblock) | `nucleo.interfaz.componentes.bloque_texto` | Etiqueta con variantes tipográficas predefinidas. |
+| [Cuadro de texto](#textbox) | `nucleo.interfaz.componentes.cuadro_texto` | Campo de texto de una línea con icono opcional. |
+| [Interruptor](#toggleswitch) | `nucleo.interfaz.componentes.interruptor` | Interruptor de encendido y apagado, con etiqueta o sin ella. |
+| [Deslizador](#slider) | `nucleo.interfaz.componentes.deslizador` | Deslizador horizontal con etiqueta de valor. |
+| [Lista desplegable](#dropdown) | `nucleo.interfaz.componentes.lista_desplegable` | Selector con una lista emergente. |
+| [Tarjeta](#card) | `nucleo.interfaz.componentes.tarjeta` | Contenedor con estados de selección y al pasar el puntero. |
+| [Barra de información](#infobar) | `nucleo.interfaz.componentes.barra_informacion` | Aviso en línea con un icono según su gravedad. |
+| [Diálogo de contenido](#contentdialog) | `nucleo.interfaz.componentes.dialogo_contenido` | Diálogo modal con hasta tres botones. |
+| [Diálogo de entrada](#inputdialog) | `nucleo.interfaz.componentes.dialogo_entrada` | Diálogo modal con un campo de texto. |
+| [Indicador de pasos](#stepindicator) | `nucleo.interfaz.componentes.indicador` | Indicador de pasos con forma de guiones. |
+| [Cargador](#loader) | `nucleo.interfaz.componentes.cargador` | Indicadores de carga `CargadorCircular` y `LineaCarga`. |
 
-Every constructor takes an optional `parent` argument. Signatures below list the arguments in order, with their defaults.
+Todos los constructores aceptan un argumento opcional `parent`. Las firmas siguientes muestran los argumentos en orden y sus valores predeterminados.
 
 ### Boton
 
@@ -66,7 +66,7 @@ save_btn.clicked.connect(self._on_save)
 
 ### BotonDesplegable
 
-A `Boton` that opens a menu of actions.
+Un `Boton` que abre un menú de acciones.
 
 ```python
 BotonDesplegable(
@@ -116,7 +116,7 @@ Enlace(
 BloqueTexto(text="", variant="body", parent=None)
 ```
 
-| Variant | Size | Weight |
+| Variante | Tamaño | Peso |
 |---------|------|--------|
 | `"title-large"` | 40px | DemiBold |
 | `"title"` | 28px | DemiBold |
@@ -316,9 +316,9 @@ loader.start()
 loader.stop()
 ```
 
-## Design Tokens
+## Tokens de diseño
 
-The token system provides 89 color tokens per theme (`dark` and `light`). Values are sourced from the WinUI3 `Common_themeresources_any.xaml`.
+El sistema ofrece 89 tokens de color para cada tema (`dark` y `light`). Sus valores proceden de `Common_themeresources_any.xaml` de WinUI 3.
 
 ```python
 from nucleo.interfaz.tema import obtener_tokens, clave_tema, es_modo_oscuro, FAMILIAS_FUENTE
@@ -328,7 +328,7 @@ tokens["text_primary"]         # "#ffffff" (dark) or "#e3000000" (light)
 tokens["accent_fill_default"]  # "#4cc2ff" (dark) or "#0078d4" (light)
 ```
 
-| Category | Common Tokens | Usage |
+| Categoría | Common Tokens | Uso |
 |----------|---------------|-------|
 | **Text Fill** | `text_primary`, `text_secondary`, `text_tertiary`, `text_disabled` | Label and body text |
 | **Accent Fill** | `accent_fill_default`, `accent_fill_secondary`, `accent_fill_tertiary` | Primary actions, highlights |
@@ -340,9 +340,9 @@ tokens["accent_fill_default"]  # "#4cc2ff" (dark) or "#0078d4" (light)
 | **System** | `system_success`, `system_caution`, `system_critical` | Status indicators |
 | **Layer** | `layer_default`, `layer_alt` | Section backgrounds |
 
-## Theme Reactivity
+## Adaptación al tema
 
-All components respond to OS theme changes automatically. To make your own widget theme-reactive:
+Todos los componentes responden automáticamente a los cambios del tema del sistema. Para adaptar tu widget:
 
 ```python
 from nucleo.interfaz.tema import obtener_tokens, clave_tema
@@ -366,9 +366,9 @@ class MyWidget(QWidget):
         self.setStyleSheet(f"color: {tokens['text_primary']};")
 ```
 
-## Tips for Contributors
+## Recomendaciones para contribuir
 
-- **Always use tokens** - never hardcode colors. Use `obtener_tokens()` to look up the current theme values.
-- **React to theme changes** - connect to `QApplication.instance().paletteChanged` and re-apply styles when the OS theme switches.
-- **Use `FAMILIAS_FUENTE`** - import from `nucleo.interfaz.tema` instead of hardcoding `"Segoe UI"`.
-- **Prefer existing components** - check if a component already exists before creating a new one. The system is designed to be reusable.
+- **Usa siempre los tokens:** evita fijar los colores en el código y consulta los valores del tema actual con `obtener_tokens()`.
+- **Responde a los cambios de tema:** conecta `QApplication.instance().paletteChanged` y vuelve a aplicar los estilos cuando cambie el tema del sistema.
+- **Usa `FAMILIAS_FUENTE`:** impórtalo desde `nucleo.interfaz.tema` en vez de fijar `"Segoe UI"`.
+- **Reutiliza los componentes:** comprueba si ya existe uno antes de crear otro; el sistema está diseñado para reutilizarlos.

@@ -1,6 +1,6 @@
 # Cómo crear un widget
 
-## 1. Create a class that inherits from the base widget class:
+## 1. Crea una clase que herede de la clase base de widgets
 
 ```py
 class MyWidget(BaseWidget):
@@ -10,25 +10,25 @@ class MyWidget(BaseWidget):
         # Your initialization code here
 ```
 
-## 2. Define options, callbacks, and layout:
+## 2. Define las opciones, las acciones de retorno y la disposición
 
--   Constructor only accepts one parameter: `config`.
--   `config` is a Pydantic `BaseModel` defined in `src/nucleo/validacion/widgets/`.
--   Handle animations, container padding, or special keys.
+-   El constructor solo acepta un parámetro: `config`.
+-   `config` es un `BaseModel` de Pydantic definido en `src/nucleo/validacion/widgets/`.
+-   Gestiona las animaciones, el relleno del contenedor y las teclas especiales.
 
-## 3. Set up the widget container and layout:
+## 3. Prepara el contenedor y la disposición del widget
 
-Use the `_init_container()` method inherited from `BaseWidget` to create the standard container:
+Usa el método `_init_container()` heredado de `BaseWidget` para crear el contenedor estándar:
 
 ```py
 self._init_container()
 ```
 
-This creates `self._widget_container_layout` (QHBoxLayout), `self._widget_container` (QFrame with class `"widget-container"`), adds it to `self.widget_layout`, and initializes `self._widgets` and `self._widgets_alt` as empty lists.
+Este método crea `self._widget_container_layout` (`QHBoxLayout`) y `self._widget_container` (`QFrame` con la clase `"widget-container"`), lo añade a `self.widget_layout` e inicializa `self._widgets` y `self._widgets_alt` como listas vacías.
 
-## 4. Use **self.build_widget_label(label, label_alt)** for dynamic labels:
+## 4. Usa **self.build_widget_label(label, label_alt)** para crear etiquetas dinámicas
 
--   This method (inherited from `BaseWidget`) allows you to create labels with icons and text dynamically.
+-   Este método (heredado de `BaseWidget`) permite crear etiquetas dinámicas con iconos y texto.
 
 ```py
 self.build_widget_label(self.config.label, self.config.label_alt)
@@ -38,7 +38,7 @@ or without alt label:
 self.build_widget_label(self.config.label, None)
 ```
 
--   Full signature:
+-   Firma completa:
 
 ```py
 self.build_widget_label(
@@ -49,30 +49,30 @@ self.build_widget_label(
 )
 ```
 
--   `content`: the primary label string. It can contain `<span>` elements, usually for icons.
--   `content_alt`: the optional alternative label string, hidden until you toggle it.
--   `label_placeholder`: text shown in the text labels until real data arrives.
--   `hide_icons`: hide the icon labels.
+-   `content`: texto de la etiqueta principal. Puede contener elementos `<span>`, normalmente para iconos.
+-   `content_alt`: texto alternativo opcional, oculto hasta que se active.
+-   `label_placeholder`: texto que se muestra mientras no haya datos reales.
+-   `hide_icons`: oculta las etiquetas de icono.
 
-How the string is turned into labels:
+La cadena se convierte en etiquetas de esta manera:
 
-1. The string is split at `<span>...</span>` elements.
-2. A span becomes a `QLabel` with the text inside it. Its CSS class comes from the span's `class` attribute and defaults to `icon`.
-3. Any other text becomes a `QLabel` with the class `label` (`label alt` for `content_alt`).
-4. All labels are center-aligned and added to the widget container layout. Cursors and other visuals are styled with CSS, not set in code.
-5. Labels from `content` are stored in `self._widgets` and shown. Labels from `content_alt` are stored in `self._widgets_alt` and hidden.
+1. Divide la cadena por los elementos `<span>...</span>`.
+2. Cada `span` se convierte en un `QLabel` con su contenido. La clase CSS procede del atributo `class` y, si falta, es `icon`.
+3. El resto del texto se convierte en un `QLabel` con la clase `label` (`label alt` para `content_alt`).
+4. Las etiquetas se centran y se añaden a la disposición del contenedor. Los cursores y demás aspectos visuales se definen en CSS.
+5. Las etiquetas de `content` se guardan en `self._widgets` y se muestran. Las de `content_alt` se guardan en `self._widgets_alt` y quedan ocultas.
 
-## 5. Create validation schema for your widget options:
+## 5. Crea el esquema de validación de las opciones del widget
 
--   validation files are located in `src/nucleo/validacion/widgets/`
--   `validation_schema` is Pydantic model that inherits from `CustomBaseModel` located in `src/nucleo/validacion/widgets/base_model.py`
--   `strict` typing is required for all fields in the validation model. Otherwise, Pydantic validation will fail.
--   main validation model name should be in the format of `<WidgetName>Config` for example `CpuConfig` or `BrightnessConfig`.
--   secondary validation models (also inherited from `CustomBaseModel`) must use the format `<WidgetName><FieldName>Config`, for example `BrightnessProgressBarConfig` or `NotesMenuConfig`.
--   model class names must be unique across the whole project. Deprecations in `src/nucleo/validacion/deprecation.py` are scoped by class name, so two widgets sharing a name like `MenuConfig` would silently apply each other's deprecated fields. Unique names also keep the generated `schema.json` readable.
--   `base_model.py` also contains shared models like `KeybindingConfig`, `CallbacksConfig`, etc.
--   if custom defaults are required for those shared models then a new secondary model should be defined and it should inherit from on of those base shared models.
--   mutable defaults are accepted in Pydantic models (for example `keybindings: list[KeybindingConfig] = []`). `default_factory` is not required unless specifically needed in that case.
+-   Los archivos de validación están en `src/nucleo/validacion/widgets/`.
+-   `validation_schema` debe ser un modelo Pydantic derivado de `CustomBaseModel`, definido en `src/nucleo/validacion/widgets/base_model.py`.
+-   Todos los campos del modelo deben tener tipos estrictos; de lo contrario, Pydantic rechazará la validación.
+-   El nombre del modelo principal debe seguir el formato `<NombreWidget>Config`, por ejemplo `CpuConfig` o `BrightnessConfig`.
+-   Los modelos secundarios (también derivados de `CustomBaseModel`) deben seguir el formato `<NombreWidget><NombreCampo>Config`, por ejemplo `BrightnessProgressBarConfig` o `NotesMenuConfig`.
+-   Los nombres de las clases de modelo deben ser únicos en todo el proyecto. Las obsolescencias de `src/nucleo/validacion/deprecation.py` se asocian al nombre de clase; si dos widgets usan `MenuConfig`, podrían aplicarse silenciosamente campos obsoletos equivocados. Los nombres únicos también mantienen legible el `schema.json` generado.
+-   `base_model.py` contiene modelos compartidos como `KeybindingConfig` y `CallbacksConfig`.
+-   Si necesitas valores predeterminados propios para un modelo compartido, define un modelo secundario que herede de ese modelo.
+-   Pydantic admite valores mutables predeterminados (por ejemplo, `keybindings: list[KeybindingConfig] = []`). No hace falta `default_factory` salvo que el caso lo requiera.
 
 ```py
 from nucleo.validacion.widgets.yasb.my_widget import MyWidgetConfig
@@ -106,24 +106,24 @@ class BrightnessConfig(CustomBaseModel):
     # other fields...
 ```
 
-For more information on Pydantic models refer to the [Pydantic documentation](https://docs.pydantic.dev/latest/usage/models/).
+Consulta la [documentación de Pydantic](https://docs.pydantic.dev/latest/usage/models/) para obtener más información sobre sus modelos.
 
-## 6. Use real-world examples for reference:
+## 6. Consulta ejemplos reales
 
 -   [`CustomWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/custom.py)
 -   [`ApplicationsWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/applications.py)
 -   [`HomeWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/home.py)
 -   [`CpuWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/cpu.py)
 
-## 7. Register callbacks and methods:
+## 7. Registra las acciones de retorno y los métodos
 
 ```py
 self.register_callback("toggle_label", self._toggle_label)
 ```
 
--   Implement your logic within these callbacks.
+-   Implementa la lógica dentro de estas acciones de retorno.
 
-## 8. Reference your new widget in your configuration:
+## 8. Añade el widget nuevo a la configuración
 
 ```yaml
 my_widget:
@@ -151,7 +151,7 @@ PopupWidget(
 )
 ```
 
-| Option | Default | Notes |
+| Opción | Predeterminado | Notes |
 |---|---|---|
 | `blur` | `False` | Blur effect |
 | `round_corners` | `False` | Rounded window corners |
@@ -293,7 +293,7 @@ def show_menu(self):
 
 When `pinnable=True`:
 
-| State | Click outside | Window loses focus | Drag |
+| Estado | Clic fuera | Pierde el foco | Arrastrar |
 |---|---|---|---|
 | `set_pinned(False)` | closes | closes | no |
 | `set_pinned(True)` | stays open | stays open | yes |
@@ -306,7 +306,7 @@ Use `IconService` for every app, window, process or file icon. It loads icons on
 
 Say where the icon comes from with one of these:
 
-| Source | For |
+| Origen | Uso |
 |---|---|
 | `WindowIcon(hwnd)` | An open window: the icon the window shows, as on the Windows taskbar. |
 | `ProcessIcon(pid)` | Any running process: the icon of the program it runs, or of its Store app. A process of another account, such as a system service, gives the icon of one of its windows, else the default app icon. |

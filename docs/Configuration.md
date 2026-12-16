@@ -161,7 +161,7 @@ glazewm:
 
 ### Estilo de la barra
 
-| Option    | Description |
+| Opción | Descripción |
 |-----------|-------------|
 | `"bar"`      | Predeterminado: un rectángulo sólido con el `background-color` de `.yasb-bar`. |
 | `"adaptive"` | La superficie sigue el contenido. Se dibuja un borde fino a lo largo de la barra y cada grupo (`left`, `center`, `right`) forma una isla alrededor de sus widgets. El espacio entre islas es transparente y deja ver el fondo. Puedes desactivar las islas desde la hoja de estilos para usar una barra de ancho completo. |
