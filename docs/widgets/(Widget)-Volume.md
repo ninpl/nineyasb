@@ -1,6 +1,6 @@
 # Opciones del widget: Volume
 
-Displays your speaker volume and mute status. You can adjust the volume by scrolling your mouse wheel, click to mute/unmute, and open a popup menu to switch audio devices, manage app-specific volumes, and open sound settings.
+Consulta y controla el volumen del sistema.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------------|--------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|

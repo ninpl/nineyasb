@@ -1,6 +1,6 @@
 # Configuración del widget: Clock
 
-Shows the current time in whatever format you like. You can cycle through different timezones, set up alarms, and open a built-in calendar that shows holidays and week numbers. The calendar can also show upcoming holidays for your country.
+Muestra la hora, la fecha, alarmas y temporizadores.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | ------------------- | ------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |

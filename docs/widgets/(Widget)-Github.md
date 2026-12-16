@@ -1,6 +1,6 @@
 # Opciones del widget: Github
 
-Displays your unread GitHub notifications count in the status bar. It features a customizable notification dot overlay and opens an interactive popup menu where you can view your notifications by category, track comments on issues/PRs, and authenticate via OAuth.
+Muestra notificaciones de GitHub.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
@@ -165,7 +165,7 @@ The GitHub widget supports three ways to authenticate:
 
 3. **Environment variable** - Set `token: env` and define the `YASB_GITHUB_TOKEN` environment variable with your token.
 
-### Token storage
+### Almacenamiento del token
 
 OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_token`. To sign out, simply delete this file and restart YASB.
 

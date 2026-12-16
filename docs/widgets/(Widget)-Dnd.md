@@ -1,6 +1,6 @@
 # Configuración del widget: Do Not Disturb
 
-A widget that allows you to monitor and toggle Windows Focus Assist (Do Not Disturb) directly from your status bar. Works natively on Windows 10 and Windows 11 via the undocumented `QuietHoursSettings` COM API.
+Consulta y cambia el modo de concentración de Windows.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | :--- | :--- | :--- | :--- |

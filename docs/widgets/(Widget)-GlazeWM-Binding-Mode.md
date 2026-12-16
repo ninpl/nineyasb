@@ -1,5 +1,5 @@
 # Widget: Modo de teclas de GlazeWM
-Displays the active shortcut binding mode in GlazeWM (like resize or pause modes). It lets you cycle through active modes or disable them with simple click actions, customize the mode icons, and auto-hides when no binding mode is active.
+Indica el modo de teclas de GlazeWM.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|

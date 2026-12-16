@@ -1,6 +1,6 @@
 # Opciones del widget: Applications
 
-A simple launcher that puts shortcut buttons for your favorite apps and tools right on the bar. You can launch any command or program with a click, set up custom icons (using text symbols or local images), and customize the hover tooltips.
+Abre aplicaciones configuradas.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|

@@ -1,6 +1,6 @@
 # Configuración del widget: GPU
 
-Keeps track of your graphics card's usage, memory, and temperature. You can display usage graphs, toggle between metric and imperial temperature units, set warning thresholds, and click it to open a detailed status popup.
+Muestra uso, temperatura y memoria de la GPU.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|

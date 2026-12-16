@@ -1,4 +1,6 @@
-# Widget: Papelera de reciclajeRecycle Bin widget is simple widget that shows the status of the recycle bin. It displays the number of items in the recycle bin and the total size of the items. The widget can be customized to show different icons and colors based on the status of the recycle bin.
+# Widget: Papelera de reciclaje
+
+Muestra y administra la papelera de reciclaje.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------|--------|---------|-----------------------------------------------------------------------------|

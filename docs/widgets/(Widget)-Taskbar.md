@@ -1,8 +1,8 @@
 # Configuración del widget: Taskbar
 
-Puts your running apps on the status bar, working just like a standard taskbar. You can pin your favorite apps, group every window of an app under one icon, drag and drop buttons to reorder them, hover to see window preview thumbnails, and right-click to minimize, focus, or close windows.
+Muestra y administra aplicaciones abiertas.
 
-| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `icon_size`           | integer  | 16                        | The size of icons |
 | `show_only_visible` | boolean | `false` | Whether to show only visible applications in the taskbar. |

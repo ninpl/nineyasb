@@ -1,6 +1,6 @@
 # Opciones del widget: Media
 
-A player control widget that shows you what song or video is currently playing. It displays album art, has inline media buttons (play, pause, skip), scrolls long titles, and opens a popup menu with a progress bar and player controls.
+Muestra información y controles multimedia.
 
 > [!NOTE]
 > Timeline and seeking only work if the player reports position and duration through the Windows media API. A lot of browsers and some apps don't, or they send junk values, so the seek slider can sit disabled, jump around, or not move at all. YASB just shows what the system gives us - if the source app doesn't expose a usable timeline, there isn't much we can do about it.

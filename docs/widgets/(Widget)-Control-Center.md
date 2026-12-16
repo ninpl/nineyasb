@@ -1,6 +1,6 @@
 # Configuración del widget: Control Center
 
-A customizable quick-settings control center. It sits in your status bar as a simple launcher icon and opens an interactive popup panel where you can toggle quick actions, adjust brightness and audio levels, check media playback, and manage power plans.
+Agrupa accesos rápidos, controles y ajustes del sistema.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---|---|---|---|
@@ -166,7 +166,8 @@ control_center:
 
 ---
 
-## Sections Configuration
+<a id="sections-configuration"></a>
+## Configuración de secciones
 
 ### System Controls (`system_controls`)
 Top bar showing profile photo and system shortcuts.

@@ -1,8 +1,8 @@
 # Configuración del widget: Battery
 
-Helps you keep an eye on your battery's charge level, remaining life, health, and charging status. It comes with clean circular or linear progress bars, blinking animations while charging, and alerts based on custom battery level thresholds.
+Muestra el estado y la carga de la batería.
 
-| Opción                  | Tipo    | Predeterminado                                      | Description                                                                 |
+| Opción                  | Tipo    | Predeterminado                                      | Descripción |
 |-------------------------|---------|----------------------------------------------|-----------------------------------------------------------------------------|
 | `label`                 | string  | `{icon}`                                     | Formato de la etiqueta principal.                                                   |
 | `label_alt`             | string  | `{percent}% \| remaining: {time_remaining}` | Formato de la etiqueta alternativa.                                               |
@@ -98,7 +98,7 @@ progress_bar:
 
 ## Marcadores de etiquetas
 
-| Placeholder           | Description                                      | Example Output |
+| Placeholder           | Descripción | Example Output |
 |-----------------------|--------------------------------------------------|----------------|
 | `{icon}`              | Battery icon based on current status             | `{icon}`       |
 | `{percent}`           | Current battery percentage                       | `75`           |

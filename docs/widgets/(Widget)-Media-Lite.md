@@ -1,6 +1,6 @@
 # Opciones del widget: Media Lite
 
-A vertical and minimal album-style media widget. Cover art and track info on the bar, with a popup player when you need the controls.
+Reproductor multimedia compacto.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |

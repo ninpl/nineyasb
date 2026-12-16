@@ -1,6 +1,8 @@
-# Widget: Control de Komorebi*This widget provides a control interface for Komorebi, allowing users to start, stop, and reload the application. It also includes options for running AutoHotKey and WHKD, as well as displaying the Komorebi version.*
+# Widget: Control de Komorebi
 
-| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
+Permite controlar Komorebi.
+
+| Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `"\udb80\uddd9"`                        | Icon or text label. |
 | `icons`           | dict  | `{'start': "\uead3", 'stop': "\uead7", 'reload': "\uead2"}`        | Boton icons. |

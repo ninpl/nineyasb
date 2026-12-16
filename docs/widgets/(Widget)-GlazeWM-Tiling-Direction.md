@@ -1,5 +1,5 @@
 # Widget: Dirección de mosaico de GlazeWM
-Shows whether new windows in GlazeWM will open side-by-side (horizontally) or stacked (vertically). It updates in real-time and lets you use custom labels or directional arrows.
+Muestra la dirección de mosaico de GlazeWM.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------|--------|-------------------------|-------------------------------------------------|

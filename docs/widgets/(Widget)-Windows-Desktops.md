@@ -1,5 +1,5 @@
 # Widget: Escritorios de Windows
-Displays your Windows virtual desktops in the status bar so you can switch between them. You can click to change desktops, see custom indicators for the active desktop and for desktops that still have windows open, and show names or numbers for each desktop.
+Administra los escritorios virtuales de Windows.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
@@ -49,7 +49,7 @@ callbacks:
 
 Acciones disponibles:
 
-| Callback               | Description                                                              |
+| Callback               | Descripción |
 |------------------------|--------------------------------------------------------------------------|
 | `activate_workspace`   | Switch to the desktop associated with the clicked button.                |
 | `toggle_context_menu`  | Show the right-click context menu options.                               |

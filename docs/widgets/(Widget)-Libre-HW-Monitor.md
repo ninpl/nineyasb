@@ -1,6 +1,6 @@
 # Configuración del widget: Libre Hardware Monitor
 
-Displays hardware stats (like CPU temperatures, fan speeds, and voltages) from a local Libre Hardware Monitor server. You can display real-time histograms, set warning levels, customize text precision, and click to view a complete hardware stats popup.
+Muestra sensores de Libre Hardware Monitor.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------------------------|---------|------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|

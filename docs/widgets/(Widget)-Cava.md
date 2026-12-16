@@ -1,6 +1,8 @@
 # Configuración del widget: Cava
 
-> NOTE: This widget requires `cava` version >= 0.10.4 to be installed on your system. You can install the latest MSI from the [Cava releases page](https://github.com/karlstav/cava/releases). Cava needs to be accessible in the system PATH. After installing, fully stop YASB and start it again (do not use restart) so that YASB can pick up the new environment variables. If it still does not work, restart your PC.
+> **Nota:** Este widget requiere `cava` 0.10.4 o posterior. Instala el MSI más reciente desde la [página de versiones de Cava](https://github.com/karlstav/cava/releases) y asegúrate de que `cava` esté en `PATH`. Después, cierra YASB por completo y vuelve a iniciarlo para que detecte las nuevas variables de entorno. Si sigue sin funcionar, reinicia el equipo.
+
+Muestra un visualizador de audio Cava.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|

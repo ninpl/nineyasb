@@ -1,5 +1,5 @@
 # Widget: Espacios de trabajo de GlazeWM
-Displays your GlazeWM workspaces so you can see which ones are active or have windows open. You can switch workspaces by scrolling, customize buttons for active/focused states, show app icons for running programs on the buttons, and see an offline status message if the window manager is closed.
+Muestra los espacios de trabajo de GlazeWM.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------------------------|---------|--------------------------------------------------|-----------------------------------------------------------------------------|

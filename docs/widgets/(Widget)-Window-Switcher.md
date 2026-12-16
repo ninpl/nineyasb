@@ -1,9 +1,9 @@
 # Widget: Selector de ventanas
-The Window Switcher is a fast, lightweight popup widget designed to let you easily cycle through and focus your currently open applications. It acts as a highly customizable, mouse-and-keyboard friendly alternative to the built-in Windows Alt-Tab menu.
+Cambia rápidamente entre aplicaciones abiertas.
 
 ## Opciones
 
-| Name | Type | Default | Descripción |
+| Name | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
 | label | string | `"\uf2d2"` | The icon or text displayed on the status bar. |
 | label_alt | string | `""` | The alternate label. |
@@ -17,21 +17,22 @@ The Window Switcher is a fast, lightweight popup widget designed to let you easi
 
 <a id="callbacks"></a>
 ### Acciones de retorno
-| Opción | Tipo | Default | Action |
+| Opción | Tipo | Predeterminado | Action |
 | --- | --- | --- | --- |
 | on_left | string | `"toggle_window_switcher"` | Toggles the window switcher. |
 | on_middle | string | `"do_nothing"` | Optional action. |
 | on_right | string | `"do_nothing"` | Optional action. |
 
-### Preview
-| Name | Type | Default | Descripción |
+<a id="preview"></a>
+### Vista previa
+| Name | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
 | enabled | boolean | `false` | Show live window previews. |
 | width | int | `240` | Preview width in pixels. Min 100, Max 360 |
 
 ### Popup
 Contains the styling parameters for the window switcher interface.
-| Name | Type | Default | Descripción |
+| Name | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
 | blur | boolean | `true` | Apply blur to the popup background. |
 | round_corners | boolean | `true` | Apply rounded corners to the popup. |

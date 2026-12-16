@@ -1,7 +1,7 @@
 # Widget: Monitor de servidores
-Monitors a list of remote servers to make sure they are online and their SSL certificates are valid. It alerts you about certificate expirations, sends desktop notifications when a server goes offline, and shows detailed server statuses in a popup menu.
+Comprueba el estado de servidores.
 
-| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `'{icon}'`                        | The format string for the widget. |
 | `label_alt`       | string  | `'{online}/{offline} of {total}'`        | The alternative format string for the widget. |

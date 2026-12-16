@@ -1,9 +1,5 @@
 # Widget: Monitor de glucosa
-Nightscout (also known as CGM in the Cloud) is an open-source cloud application used by people with diabetes and parents
-of kids with diabetes to visualize, store and share the data from their Continuous Glucose Monitoring sensors in
-real-time. Once setup, Nightscout acts as a central repository of blood glucose and insulin dosing/treatment data for a
-single person, allowing you to view the CGM graph and treatment data anywhere using just a web browser connected to the
-internet.
+Consulta datos de glucosa de Nightscout.
 
 There are several parts to this system. You need somewhere online to store, process and visualize this data (a
 Nightscout Site), something to upload CGM data to your Nightscout (an Uploader), and then optionally you can use other
@@ -14,7 +10,7 @@ Go to [Nightscout documentation](https://nightscout.github.io/nightscout/new_use
 This widget allows you to monitor someone's blood sugar level
 through [Nightscout CGM remote monitor](https://github.com/nightscout/cgm-remote-monitor) API.
 
-| Opción                  | Tipo    | Predeterminado                                                                                                                                                                                                                                        | Description                                                                                                                                          |
+| Opción                  | Tipo    | Predeterminado                                                                                                                                                                                                                                        | Descripción |
 |-------------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `label`                 | string  | `<span>\ud83e\ude78</span><span class='sgv'>{sgv}</span><span>{direction}</span>`                                                                                                                                                              | The format string for the widget.                                                                                                                    |
 | `error_label`           | string  | `<span>\ud83e\ude78</span>{error_message}`                                                                                                                                                                                                     | The format string for the error widget.                                                                                                              |

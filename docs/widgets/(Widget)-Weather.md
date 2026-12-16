@@ -1,6 +1,6 @@
 # Opciones del widget: Weather
 
-Shows the current weather conditions and temperature outside. You can customize the temperature units (Celsius or Fahrenheit), update intervals, and click to view detailed weather reports in your browser.
+Muestra las condiciones meteorológicas.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|

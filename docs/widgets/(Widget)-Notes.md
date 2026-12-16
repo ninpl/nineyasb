@@ -1,8 +1,8 @@
 # Configuración del widget: Notes
 
-A quick note-taking utility that opens a scratchpad popup directly from your status bar. It lets you write, save, copy, and delete quick notes on the fly, showing how many notes you have, and can be configured to float anywhere on the screen.
+Crea y administra notas.
 
-| Opción | Type     | Default Value                                                                   | Description                                                                                                                                     |
+| Opción | Tipo | Default Value                                                                   | Descripción |
 | --------------------- | -------- | -----------------------------------------                                       | --------------------------------------------------------------------------------------------------------------------------                      |
 | `label`               | String   | `<span>\udb82\udd0c</span> {count}`                                             | Primary label template, supports the `{count}` placeholder which is replaced with the number of notes.                                          |
 | `label_alt`           | String   | `{count} notes`                                                                 | Alternative label format used when switching widget modes.                                                                                      |
@@ -39,7 +39,7 @@ Acciones disponibles:
 <a id="menu-options"></a>
 ## Opciones del menú
 
-| Opción | Type       | Default Value   | Description                                                                                    |
+| Opción | Tipo | Default Value   | Descripción |
 | --------------------- | ---------- | --------------- | ---------------------------------------------------------------------------------------------- |
 | `blur`                | Boolean    | `true`          | Enables a blur effect in the menu popup.                                                       |
 | `round_corners`       | Boolean    | `true`          | If `true`, the menu has rounded corners.                                                       |
@@ -53,7 +53,7 @@ Acciones disponibles:
 
 ## Icons Options
 
-| Opción | Type       | Default Value    | Description                                                                                    |
+| Opción | Tipo | Default Value    | Descripción |
 | --------------------- | ---------- | ---------------  | ---------------------------------------------------------------------------------------------- |
 | `note`                | String     | `"\ue70b"`      | Icon representing a note.                                                                      |
 | `delete`              | String     | `"\ue74d"`      | Icon used for the delete action.                                                               |

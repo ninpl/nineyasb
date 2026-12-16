@@ -1,6 +1,6 @@
 # Configuración del widget: CPU
 
-Keeps track of your processor's speed and usage in real-time. It supports per-core usage histograms, custom warning colors, and circular progress meters. You can click it to open a popup menu that shows detailed stats and performance graphs over time.
+Muestra el uso y la información del procesador.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|

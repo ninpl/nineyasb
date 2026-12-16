@@ -1,6 +1,6 @@
 # Opciones del widget: Open-Meteo Weather
 
-Displays your local weather, temperature, and wind speed. It features a built-in search to easily find your location and opens an interactive weather card popup showing a 7-day forecast, UV index, rain probability, and humidity.
+Consulta la previsión meteorológica de Open-Meteo.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | ------------------ | ------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -42,7 +42,7 @@ Acciones disponibles:
 <a id="label-placeholders"></a>
 ## Marcadores de etiquetas
 
-| Placeholder                   | Description                                                       |
+| Placeholder                   | Descripción |
 | ----------------------------- | ----------------------------------------------------------------- |
 | `{temp}`                      | Current temperature                                               |
 | `{feelslike}`                 | Feels like temperature                                            |
@@ -65,7 +65,7 @@ Acciones disponibles:
 
 Default icon mapping (using Nerd Font glyphs):
 
-| Icon Key            | Default        | Weather Conditions                            |
+| Icon Key            | Predeterminado | Weather Conditions                            |
 | ------------------- | -------------- | --------------------------------------------- |
 | `sunnyDay`          | `\ue30d`       | Clear sky (day)                               |
 | `clearNight`        | `\ue32b`       | Clear sky (night)                             |

@@ -1,5 +1,5 @@
 # Widget: Bandeja del sistema
-Puts your system tray icons directly in the status bar. You can pin important icons to keep them visible, collapse unpinned icons into a clean popup grid, set custom icon sizes, and hide specific apps you don't need to see.
+Muestra iconos del área de notificación.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | --------------------------- | --------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -56,7 +56,9 @@ systray:
     hide_icons: [] # Optional, list of process names to hide (e.g. ["discord"])
 ```
 
-## Ejemplo de configuración del modo emergenteWhen `show_in_popup` is enabled, unpinned icons are shown in a popup grid (similar to Windows) instead of inline in the bar. Pinned icons remain in the bar.
+## Ejemplo de configuración del modo emergente
+
+Cuando `show_in_popup` está activado, los iconos sin fijar se muestran en una cuadrícula emergente, como en Windows, en vez de aparecer en línea en la barra. Los iconos fijados permanecen en la barra.
 ```yaml
 systray:
   type: "yasb.systray.SystrayWidget"

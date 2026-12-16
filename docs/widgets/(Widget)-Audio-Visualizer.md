@@ -1,6 +1,6 @@
 # Configuración del widget: Audio Visualizer
 
-Native audio visualizer for an output device (WASAPI loopback). No external audio app or process needed.
+Visualiza el audio de salida del sistema.
 
 ## Cómo captura el audio
 

@@ -1,6 +1,6 @@
 # Opciones del widget: Language
 
-Shows your current keyboard language or layout - like EN, DE, or RU - and lets you switch between installed languages from a popup menu. Updates in real time when you change languages with a keyboard shortcut.
+Muestra y permite cambiar el idioma de entrada.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|

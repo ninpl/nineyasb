@@ -1,5 +1,5 @@
 # Widget: Agrupador
-A handy container widget that groups multiple other widgets together in the bar. It helps you keep your status bar organized by sharing a single styled background, margins, and borders, and lets you collapse or expand the group with a toggle button.
+Agrupa varios widgets en un contenedor.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-----------------------------------------------------------|-----------------------------------------------------------------------|
@@ -20,7 +20,7 @@ A handy container widget that groups multiple other widgets together in the bar.
 | `label_position`    | string  | `"right"` | Position of collapse button: `"left"` or `"right"`.                   |
 
 ## Keybinding Actions
-| Action            | Description                                      |
+| Action            | Descripción |
 |-------------------|--------------------------------------------------|
 | `toggle_collapse` | Toggle the collapsed/expanded state of the grouper. |
 

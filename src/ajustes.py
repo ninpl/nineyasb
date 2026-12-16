@@ -17,7 +17,7 @@ GITHUB_URL = "https://github.com/ninpl/nineyasb"
 GITHUB_DOCS_URL = "https://github.com/ninpl/nineyasb/tree/v2/docs"
 GITHUB_THEME_URL = "https://github.com/amnweb/yasb-themes"
 WEBSITE_URL = "https://yasb.dev"
-WEBSITE_DOCS_URL = "https://docs.yasb.dev/latest"
+WEBSITE_DOCS_URL = "https://github.com/ninpl/nineyasb/blob/v2/docs/Home.md"
 # Configuration Settings
 DEFAULT_CONFIG_DIRECTORY = os.getenv("YASB_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config", "yasb")
 DEFAULT_STYLES_FILENAME = "styles.css"

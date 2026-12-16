@@ -1,4 +1,6 @@
-# Widget: Pila de Komorebi*This widget displays information about each window in the currently active Komorebi stack.*
+# Widget: Pila de Komorebi
+
+Muestra las ventanas de la pila actual.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|
@@ -71,7 +73,7 @@ komorebi_stack:
 
 The `rewrite` option allows you to supply a list of search-and-replace rules to be applied, in order, to window titles and process names. Each rule is a dict with the following schema:
 
-| Field       | Type    | Required | Default | Description                                                                                      |
+| Field       | Tipo | Required | Predeterminado | Descripción |
 |-------------|---------|----------|---------|--------------------------------------------------------------------------------------------------|
 | `pattern`   | string  | yes      | None   | A Python regular expression to match against the window title or process name. [More Info](https://docs.python.org/3/library/re.html)    |
 | `replacement`| string | yes      | None   | The replacement text; can use backrefs like `\1`, `\2`, etc.                                     |

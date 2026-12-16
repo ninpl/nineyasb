@@ -1,5 +1,5 @@
 # Widget: Acceso rápido
-The Quick Launch widget provides a Spotlight style search launcher accessible from the bar. It displays a centered popup where you can search for applications, perform calculations, convert currencies, search browser bookmarks, search the web, run system commands, open Windows Settings pages, kill processes, find files and more, all from a single unified search interface.
+Buscador configurable con proveedores y acciones.
 
 ## Widget Options
 
@@ -53,7 +53,7 @@ Acciones disponibles:
 
 The `screen` option of a keybinding selects the screen where the popup opens:
 
-| Mode        | Description                                                     |
+| Mode        | Descripción |
 | ----------- | --------------------------------------------------------------- |
 | `"active"`  | Show popup on the screen where the currently focused window is. |
 | `"cursor"`  | Show popup on the screen where the mouse cursor is.             |
@@ -238,7 +238,7 @@ A collection of common developer utilities accessible from Quick Launch. All ope
 
 **Available tools:**
 
-| Command  | Description                                        | Example                     |
+| Command  | Descripción | Example                     |
 | -------- | -------------------------------------------------- | --------------------------- |
 | `uuid`   | Generate UUID v4 values (optional count)           | `dev uuid` or `dev uuid 10` |
 | `hash`   | MD5, SHA1, SHA256, SHA512 hashes                   | `dev hash hello world`      |
@@ -289,7 +289,7 @@ Search files and folders on the system. Type `/` followed by a filename (e.g., `
 
 #### Backends
 
-| Backend        | Description                                                                                                                                                                                                             |
+| Backend        | Descripción |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `"auto"`       | Tries Everything first, then Index, then Disk as a final fallback.                                                                                                                                                      |
 | `"everything"` | Uses the bundled [Everything](https://www.voidtools.com/) SDK for instant indexed search. Requires the Everything process to be running. Supports installations via installer, portable, or [Scoop](https://scoop.sh/). |
@@ -346,7 +346,7 @@ Clicking a story opens it in your default browser. Right-click a story to open t
 
 **Available topics:**
 
-| Topic          | Description                                    |
+| Topic          | Descripción |
 | -------------- | ---------------------------------------------- |
 | `frontpage`    | Top stories on the HN front page               |
 | `newest`       | Most recently submitted stories                |
@@ -390,7 +390,7 @@ Provides local network interface details, public IP lookup, subnet calculator, I
 
 **Available tools:**
 
-| Command  | Description                                        | Example                  |
+| Command  | Descripción | Example                  |
 | -------- | -------------------------------------------------- | ------------------------ |
 | `info`   | Show local interfaces (IP, MAC, subnet mask)       | `ip info`                |
 | `public` | Fetch your external IP, ISP, location (online)     | `ip public`              |
@@ -464,7 +464,7 @@ Save and type text snippets into the previously focused window. Type `;` to see 
 
 Snippets support template variables that get resolved at the moment you use them:
 
-| Variable            | Description                                |
+| Variable            | Descripción |
 | ------------------- | ------------------------------------------ |
 | `{{date}}`          | Current date (default format: YYYY-MM-DD). |
 | `{{date:%d/%m/%Y}}` | Current date with a custom format.         |
@@ -575,7 +575,7 @@ Opens a web search in the default browser. Type `?` followed by a search query (
 
 Default engines:
 
-| Engine            | Description                         |
+| Engine            | Descripción |
 | ----------------- | ----------------------------------- |
 | `"google"`        | Google web search (default)         |
 | `"bing"`          | Bing web search                     |
@@ -635,7 +635,7 @@ Browse and launch Windows Terminal profiles. Type `wt` to list all available pro
 
 **Supported terminal variants:**
 
-| Variant                    | Package Family                                      |
+| Variante | Package Family                                      |
 | -------------------------- | --------------------------------------------------- |
 | Windows Terminal (Stable)  | `Microsoft.WindowsTerminal_8wekyb3d8bbwe`           |
 | Windows Terminal Preview   | `Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe`    |

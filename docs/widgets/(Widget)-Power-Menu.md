@@ -1,6 +1,6 @@
 <a id="popup-options-when-menu_style-popup"></a>
 # Widget: Menú de energía
-Gives you quick buttons to shut down, restart, sleep, lock, or log out of your PC. You can display your user avatar, check your PC's uptime, and choose between a full-screen blurred overlay or a compact popup menu.
+Ofrece opciones de energía y sesión.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------|-----------------------------------------------------------------------------|
@@ -52,7 +52,7 @@ Acciones disponibles:
 ## Botones disponibles
 Each button is defined as a key-value pair where the key is the action name and the value is a list of `[icon, label]`.
 
-| Boton Key        | Required | Description                                                         |
+| Boton Key        | Required | Descripción |
 |-------------------|----------|---------------------------------------------------------------------|
 | `shutdown`        | Yes      | Performs a hybrid shutdown (`shutdown /s /hybrid /t 0`).            |
 | `restart`         | Yes      | Restarts the system (`shutdown /r /t 0`).                           |

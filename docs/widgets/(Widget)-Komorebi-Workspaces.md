@@ -1,5 +1,5 @@
 # Widget: Espacios de trabajo de Komorebi
-Displays your Komorebi workspaces with clear indicators for active and populated states. You can switch workspaces by clicking or scrolling, toggle between tiling and floating layers, and see running app icons directly on the workspace buttons.
+Muestra los espacios de trabajo de Komorebi.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------------|---------|--------------------------|-----------------------------------------------------------------------------|

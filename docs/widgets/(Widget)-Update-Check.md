@@ -1,5 +1,5 @@
 # Widget: Comprobación de actualizaciones
-This widget checks for available updates using Windows Update, Winget, and Scoop.
+Comprueba actualizaciones de Windows, Winget y Scoop.
 
 > [!IMPORTANT]
 > - [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/) must be installed and configured for Winget update checking to work.

@@ -1,6 +1,6 @@
 # Widget: Visual Studio Code
 
-Shows a list of your recently opened projects in Visual Studio Code. It opens a clean popup list where you can quickly launch any of your recent folders or files in VS Code with a single click.
+Muestra espacios de trabajo recientes de VS Code.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|

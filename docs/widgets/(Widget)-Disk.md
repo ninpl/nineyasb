@@ -1,8 +1,8 @@
 # Configuración del widget: Disk
 
-Shows how much storage space you have left on your local drives. You can customize warning thresholds, add circular progress indicators, click to open a drive in File Explorer, and click to show a popup monitoring multiple drives at the same time.
+Muestra el espacio utilizado en los discos.
 
-| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `'{volume_label} {space[used][percent]}'`                        | The format string for the disk widget. |
 | `label_alt`       | string  | `'{volume_label} {space[used][gb]} / {space[total][gb]}'`        | The alternative format string for the disk widget. |
@@ -136,7 +136,7 @@ disk:
   - **background_color**: The background color of the progress bar.
   - **animation**: Whether to enable smooth change of the progress bar value.
 
-## Label Format Variables
+## Variables del formato de etiqueta
 The following variables can be used in `label` and `label_alt`:
 
 | Variable | Descripción | Example Output |

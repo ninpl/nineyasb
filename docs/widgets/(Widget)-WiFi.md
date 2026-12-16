@@ -1,6 +1,6 @@
 # Opciones del widget: WiFi
 
-Displays your Wi-Fi signal strength and the name of the network (SSID) you are connected to. It features custom icons for connection states and click actions to open network settings or toggle Wi-Fi.
+Muestra el estado y las redes Wi-Fi disponibles.
 
 | Opción | Tipo | Predeterminado | Descripción |
 | ---------------------     | --------- | -------------------------------------------------------------------------                | --------------------------------------------------------------- |

@@ -1,6 +1,6 @@
 # Configuración del widget: Bluetooth
 
-Shows Bluetooth status, connected devices, and a popup menu to browse paired/new devices.
+Muestra el estado de Bluetooth y los dispositivos.
 
 **You only need the minimal config below.** Every option has a built-in default, omit anything you do not want to change. The full example later is a reference of those defaults, not something you must copy into your config.
 
@@ -125,7 +125,7 @@ bluetooth:
         scan: "\ue72c"
 ```
 
-### Label placeholders
+### Marcadores de etiquetas
 
 | Placeholder | Descripción |
 |-------------|-------------|

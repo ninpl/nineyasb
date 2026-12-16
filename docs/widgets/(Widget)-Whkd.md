@@ -1,6 +1,6 @@
 # Opciones del widget: WHKD
 
-Whkd is a simple hotkey daemon for Windows that reacts to input events by executing commands. More information can be found [here](https://github.com/LGUG2Z/whkd).
+Whkd es un servicio de atajos de teclado para Windows que ejecuta comandos al detectar pulsaciones. Consulta el [repositorio de Whkd](https://github.com/LGUG2Z/whkd).
 
 | Opción | Tipo | Predeterminado | Descripción |
 |------------------|----------|--------------------------------|-----------------------------------------------------------------------------|

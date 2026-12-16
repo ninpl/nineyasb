@@ -1,6 +1,6 @@
 # Configuración del widget: Home Menu
 
-A start button for your status bar that opens a customizable launcher menu. You can add quick shortcuts to your favorite apps, folders, websites, and standard power actions (like sleep or shutdown) in a clean, styled popup menu.
+Menú personalizable de accesos directos.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|

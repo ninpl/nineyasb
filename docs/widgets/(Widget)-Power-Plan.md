@@ -1,5 +1,5 @@
 # Widget: Plan de energía
-Displays the name of the current Windows power plan and lets you switch between plans via a popup menu.
+Muestra y cambia el plan de energía.
 
 ## Opciones
 

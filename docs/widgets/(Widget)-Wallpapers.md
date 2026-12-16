@@ -1,6 +1,6 @@
 # Opciones del widget: Wallpapers
 
-Change your desktop wallpaper from the bar. Click the widget to open a gallery of your images, then double click one to set it.
+Administra los fondos de pantalla.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------------|----------|----------------|-----------------------------------------------------------------------------|
@@ -121,7 +121,7 @@ It shows up around 4K and above, and not on every change. Smaller images are app
 
 The gallery opens as a single row across the middle of the screen. Your desktop stays visible around it. Set `gallery.type`:
 
-| Type | Looks like |
+| Tipo | Looks like |
 |------|------------|
 | `default` | Thumbnails at a fixed size, with a border on the selected one. |
 | `magnified` | A tight row. The selected thumbnail grows and pushes its neighbours aside. |

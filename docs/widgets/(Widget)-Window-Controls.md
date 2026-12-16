@@ -1,7 +1,7 @@
 <a id="button-labels-options"></a>
 # Configuración del widget: Window Controls
 
-Window Controls widget provides buttons for minimizing, maximizing/restoring, and closing the focused window, along with an optional label showing the application's name. It can be configured to only appear for maximized windows or for any focused window, and can be set to only respond to windows on the same monitor.
+Minimiza, maximiza y cierra la ventana activa.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|

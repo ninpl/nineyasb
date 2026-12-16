@@ -1,6 +1,6 @@
 # Opciones del widget: Active Window
 
-Shows the title of the window you are currently using right in your status bar. You can format the text however you like, switch between different label styles, automatically hide titles for specific apps, rewrite text patterns using rules, and even display the app's icon.
+Muestra el título de la ventana activa.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |---------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
@@ -110,7 +110,7 @@ label_alt: "[{win[app_name]}] class='{win[class_name]}' exe='{win[process][name]
 
 The `rewrite` option allows you to supply a list of search-and-replace rules to be applied, in order, to the window title. Each rule is a dict with the following schema:
 
-| Field       | Type    | Required | Default | Description                                                                                      |
+| Field       | Tipo | Required | Predeterminado | Descripción |
 |-------------|---------|----------|---------|--------------------------------------------------------------------------------------------------|
 | `pattern`   | string  | yes      | None   | A Python regular expression to match against the raw window title. [More Info](https://docs.python.org/3/library/re.html)    |
 | `replacement`| string | yes      | None   | The replacement text; can use backrefs like `\1`, `\2`, etc.                                     |

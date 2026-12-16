@@ -1,5 +1,5 @@
 # Widget: Tareas
-The Todo widget provides a simple task management interface directly in your YASB bar. It displays the number of tasks, completed tasks, and allows you to add, check, categorize, and delete tasks. The widget is highly customizable with icons, categories, and menu options. Widget data is stored in a JSON file (`todo.json`) in the YASB config directory.
+Organiza tareas y listas pendientes.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |----------------|---------|----------------------------------------------|-----------------------------------------------------------------------------|

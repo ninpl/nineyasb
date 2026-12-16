@@ -1,6 +1,6 @@
 # Opciones del widget: OBS
 
-ObsWidget is a custom widget that integrates with OBS (Open Broadcaster Software) via WebSocket to display and control recording, streaming, virtual camera, studio mode, current scene name, and live stream statistics.
+Muestra información de OBS Studio.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|

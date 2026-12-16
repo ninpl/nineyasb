@@ -1,10 +1,6 @@
 # Opciones del widget: Claude Usage
 
-Shows your Claude (Claude Code) subscription usage on the bar - the 5-hour and 7-day
-rolling limit utilization - with a popup menu that displays both windows as progress bars
-together with their reset times (a countdown plus the exact reset timestamp). Any per-model
-weekly cap your plan has (e.g. a separate Fable limit) shows up as an extra bar automatically;
-see [Per-model weekly caps](#per-model-weekly-caps).
+Muestra el consumo de la suscripción de Claude Code en los periodos móviles de cinco horas y siete días. El menú emergente presenta el progreso, los reinicios y los límites semanales por modelo.
 
 The data is read from the same OAuth credentials the Claude Code CLI uses
 (`~/.claude/.credentials.json`) and fetched from Anthropic's usage endpoint. No API key or

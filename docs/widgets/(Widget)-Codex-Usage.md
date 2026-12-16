@@ -1,8 +1,5 @@
 # Widget: Uso de Codex
-Display the remaining percentage in the rate-limit windows reported by the Codex CLI. The
-widget uses Codex's app-server protocol, so it never reads `~/.codex/auth.json`, copies access
-tokens, or calls a private web endpoint. Fetching runs in a background thread and the last
-normalized result is cached when Codex is temporarily unavailable.
+Muestra el porcentaje disponible en los periodos de límite que informa Codex CLI. Usa el protocolo app-server de Codex; no lee `~/.codex/auth.json`, no copia tokens de acceso ni consulta endpoints web privados.
 
 ## Requisitos
 

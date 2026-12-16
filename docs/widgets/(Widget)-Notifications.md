@@ -1,8 +1,8 @@
 # Configuración del widget: Notifications
 
-Displays the number of Windows notifications in your status bar. Clicking it opens a menu with the notifications Windows holds, grouped by app, and you can set it to auto-hide when you have no new notifications.
+Muestra las notificaciones de Windows.
 
-| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `"{count} new notifications"`                        | The format string for the notifications widget.     |
 | `label_alt`       | string  | `"{count} new notifications"`        | The alternative format string for the notifications widget. |
@@ -148,7 +148,8 @@ Acciones disponibles:
 }
 ```
 
-## Menu Style
+<a id="menu-style"></a>
+## Estilos del menú
 ```css
 .notification-menu {} /* The menu, set its size here */
 .notification-menu .header {}

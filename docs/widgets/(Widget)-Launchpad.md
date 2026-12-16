@@ -1,6 +1,6 @@
 # Widget: Launchpad
 
-The Launchpad widget provides a customizable application launcher grid for quick access to your applications. It allows you to launch, add, edit, or remove applications from a visually organized popup. Launchpad supports drag-and-drop functionality, search, app grouping, and context menus for managing your applications. It supports UWP apps, executables, and URLs, making it a versatile tool for accessing your favorite programs.
+Organiza accesos rápidos a aplicaciones.
 
 ## Opciones
 

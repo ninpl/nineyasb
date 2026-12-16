@@ -1,6 +1,6 @@
 # Widget: Copilot
 
-The Copilot widget displays your GitHub Copilot AI credits billing usage with a detailed menu showing statistics, usage breakdown by model, and a daily usage chart.
+Muestra estadísticas de GitHub Copilot.
 
 > **Nota:** This widget requires a **GitHub Copilot Pro**, **Pro+**, or **Max** subscription. The free tier is not supported due to API limitations.
 
@@ -31,11 +31,11 @@ The Copilot widget supports three ways to authenticate:
 
 3. **Environment variable** - Set `token: env` and define the `YASB_COPILOT_TOKEN` environment variable with your token.
 
-### Token storage
+### Almacenamiento del token
 
 OAuth tokens are stored in `%LOCALAPPDATA%\YASB\github_copilot_token`. To sign out, simply delete this file and restart YASB.
 
-## Configuration
+## Configuración
 
 ```yaml
 copilot:
@@ -83,7 +83,8 @@ copilot:
 | `keybindings` | list | `[]` | Atajos de teclado opcionales. Consulta [Combinaciones de teclas](../Keybindings.md) |
 | `callbacks` | dict | [Ver más abajo](#callbacks) | Mouse callbacks, see [Callbacks](#callbacks) |
 
-### Menu
+<a id="menu"></a>
+### Menú
 
 The `menu` option controls the popup. All keys are optional, the values below are the defaults.
 
@@ -164,7 +165,7 @@ The following placeholders can be used in `label` and `label_alt`:
 .copilot-widget .icon.critical {}
 ```
 
-### Menu Classes
+### Clases del menú
 
 ```css
 /* Menu container */

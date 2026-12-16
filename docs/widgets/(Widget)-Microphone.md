@@ -1,8 +1,8 @@
 # Configuración del widget: Microphone
 
-Shows your microphone volume and mute status. You can adjust the recording level by scrolling your mouse wheel, click to mute/unmute, and click to open a popup where you can choose input devices and adjust levels.
+Muestra y controla el micrófono.
 
-| Opción            | Tipo    | Predeterminado                                                                 | Description                                                                 |
+| Opción            | Tipo    | Predeterminado                                                                 | Descripción |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `'{icon}'`                        | The format string for the microphone widget. Displays icon or level. |
 | `label_alt`       | string  | `'{icon} {level}%'`       | The alternative format string for the microphone widget. Displays icon or level. |

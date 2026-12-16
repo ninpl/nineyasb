@@ -1,7 +1,7 @@
 <a id="menu-configuration-layout_menu"></a>
 # Komorebi Layout
 
-Shows the active window arrangement layout in Komorebi (like BSP, columns, rows, or floating). You can click to cycle layouts, toggle monocle or floating states, or open a menu to select a layout with descriptive icons.
+Muestra el diseño actual de Komorebi.
 
 | Opción | Tipo | Predeterminado | Descripción |
 |-----------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
