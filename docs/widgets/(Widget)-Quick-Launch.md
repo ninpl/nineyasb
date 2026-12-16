@@ -948,7 +948,7 @@ quick_launch:
 	border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 /* Search loader line color */
-.quick-launch-popup .search .loader-line {
+.quick-launch-popup .search .cargador-line {
 	color: #449bff;
 }
 .quick-launch-popup .search .search-icon {

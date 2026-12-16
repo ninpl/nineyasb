@@ -106,8 +106,8 @@ komorebi_workspaces:
 .komorebi-workspaces .ws-btn.empty {} /*Style for empty workspace buttons.*/
 .komorebi-workspaces .ws-btn.populated {} /*Style for buttons which contain window and are not empty.*/
 .komorebi-workspaces .ws-btn.active {} /*Style for the active workspace button.*/
-.komorebi-workspaces .ws-btn.button-1 {} /*Style for first button.*/
-.komorebi-workspaces .ws-btn.button-2 {} /*Style for second  button.*/
+.komorebi-workspaces .ws-btn.boton-1 {} /*Style for first button.*/
+.komorebi-workspaces .ws-btn.boton-2 {} /*Style for second  button.*/
 .komorebi-workspaces .float-override {} /*Style for float override text and icon.*/
 .komorebi-workspaces .workspace-layer {} /*Style for workspace layer text and icon.*/
 .komorebi-workspaces .workspace-layer.tiling {} /*Style for workspace layer text and icon when in tiling mode.*/

@@ -8,12 +8,12 @@ from PyQt6.QtCore import QEventLoop, QPoint, QTimer
 from PyQt6.QtGui import QContextMenuEvent
 from PyQt6.QtWidgets import QApplication, QMenu
 
-from core.bar import Bar
-from core.bar_helper import AppBarManager
-from core.utils.win32 import app_bar
-from core.validation.bar import BarConfig
+from nucleo.barra import Barra
+from nucleo.ayudante_barra import AdministradorBarraAplicacion
+from nucleo.utilidades.win32 import app_bar
+from nucleo.validacion.bar import ConfiguracionBarra
 
-type MakeBar = Callable[..., Bar]
+type MakeBar = Callable[..., Barra]
 
 
 class _FakeAppBar:
@@ -37,32 +37,32 @@ def _wait(ms: int) -> None:
 def registered_bars(monkeypatch: pytest.MonkeyPatch) -> list[int]:
     registered: list[int] = []
 
-    def register_bar(self: AppBarManager, hwnd: int, bar_widget: Bar) -> None:
+    def registrar_barra(self: AdministradorBarraAplicacion, hwnd: int, bar_widget: Barra) -> None:
         registered.append(hwnd)
 
-    def unregister_bar(self: AppBarManager, hwnd: int) -> None:
+    def anular_registro_barra(self: AdministradorBarraAplicacion, hwnd: int) -> None:
         pass
 
-    monkeypatch.setattr(AppBarManager, "register_bar", register_bar)
-    monkeypatch.setattr(AppBarManager, "unregister_bar", unregister_bar)
+    monkeypatch.setattr(AdministradorBarraAplicacion, "registrar_barra", registrar_barra)
+    monkeypatch.setattr(AdministradorBarraAplicacion, "anular_registro_barra", anular_registro_barra)
     return registered
 
 
 @pytest.fixture
 def make_bar(qapp: QApplication, monkeypatch: pytest.MonkeyPatch, registered_bars: list[int]) -> Iterator[MakeBar]:
     monkeypatch.setattr(app_bar, "Win32AppBar", _FakeAppBar)
-    bars: list[Bar] = []
+    bars: list[Barra] = []
 
-    def make(**config: Any) -> Bar:
+    def make(**config: Any) -> Barra:
         screen = QApplication.primaryScreen()
         assert screen is not None
-        bar = Bar(
+        bar = Barra(
             bar_id="test-bar",
             bar_name="test-bar",
             bar_screen=screen,
             stylesheet="",
             widgets={"left": [], "center": [], "right": []},
-            config=BarConfig.model_validate(config),
+            config=ConfiguracionBarra.model_validate(config),
             init=True,
         )
         bars.append(bar)
@@ -115,7 +115,7 @@ def test_bar_lifecycle(make_bar: MakeBar, config: dict[str, Any]):
     assert bar.isVisible()
     assert cast(_FakeAppBar, bar.app_bar_manager).calls[0] == "create"
 
-    bar.position_bar()
+    bar.posicionar_barra()
     bar.show()
     assert bar.isVisible()
 
@@ -140,7 +140,7 @@ def test_auto_hide_sets_up_its_manager(make_bar: MakeBar):
     bar = make_bar(window_flags={"auto_hide": True})
 
     assert bar.autohide_manager is not None
-    assert bar.autohide_manager.is_enabled()
+    assert bar.autohide_manager.esta_activado()
 
 
 def test_hide_on_maximized_starts_the_watcher(make_bar: MakeBar):
@@ -153,7 +153,7 @@ def test_auto_width_uses_its_manager(make_bar: MakeBar):
     bar = make_bar(dimensions={"width": "auto"})
 
     assert bar._auto_width_manager is not None
-    bar._auto_width_manager.sync()
+    bar._auto_width_manager.sincronizar()
 
 
 @pytest.mark.parametrize(
@@ -181,7 +181,7 @@ def test_animations_run_to_completion(make_bar: MakeBar, animation_type: str):
     _wait(120)
     assert not bar.isVisible()
 
-    bar.show_bar()
+    bar.mostrar_barra()
     _wait(120)
     assert bar.isVisible()
 
@@ -199,6 +199,6 @@ def test_context_menu(make_bar: MakeBar, enabled: bool):
         return
     assert len(menus) >= 1
     texts = [action.text() for action in menus[0].actions() if action.text()]
-    assert texts[0] == "Bar: test-bar"
-    assert {"Task Manager", "Take Screenshot", "Enable Auto Hide", "Reload Bar", "Exit"} <= set(texts)
+    assert texts[0] == "Barra: test-bar"
+    assert {"Administrador de tareas", "Hacer captura de pantalla", "Activar ocultación automática", "Recargar barra", "Salir"} <= set(texts)
     menus[0].close()

@@ -55,7 +55,7 @@ Add the widget configuration to your `config.yaml`:
 ```yaml
 widgets:
   window_switcher:
-    type: "yasb.window_switcher.WindowSwitcherWidget"
+    type: "yasb.ventana_switcher.WindowSwitcherWidget"
     options:
       label: "<span>\uf2d2</span>"
       icon_size: 64
@@ -79,19 +79,19 @@ widgets:
 Because this is a really simple widget, all of the styling classes used by the widget and its components are included in this example below. You can use this as a starting point for styling the window switcher overlay in your `styles.css`.
 
 ```css
-.window-switcher-widget {}
-.window-switcher-widget .label {}
-.window-switcher-widget .icon {
+.ventana-switcher-widget {}
+.ventana-switcher-widget .label {}
+.ventana-switcher-widget .icon {
     font-family: "JetBrainsMono NFP"
 }
 
 /* Styling for the popup container */
-.window-switcher-popup {
+.ventana-switcher-popup {
     background-color: rgba(18, 19, 20, 0.4);
     padding: 10px;
 }
 /* Styling for each window item */
-.window-switcher-popup .item {
+.ventana-switcher-popup .item {
     background-color: rgba(255, 255, 255, 0.05);
     border-radius: 8px;
     margin: 5px;
@@ -100,18 +100,18 @@ Because this is a really simple widget, all of the styling classes used by the w
     border: 4px solid transparent
 }
 /* Hover or keyboard-focus effect */
-.window-switcher-popup .item.active {
+.ventana-switcher-popup .item.active {
     border: 4px solid #049afd;
 }
 /* Preview title */
-.window-switcher-popup .item-title {
+.ventana-switcher-popup .item-title {
     color: #ffffff;
     font-size: 13px;
     font-family: "Segoe UI";
     padding-bottom: 4px;
 }
 /* Window title text styling */
-.window-switcher-popup .title {
+.ventana-switcher-popup .title {
     padding: 10px 10px 5px 10px;
     color: #ffffff;
     font-size: 12px;

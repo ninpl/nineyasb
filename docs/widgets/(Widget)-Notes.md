@@ -164,19 +164,19 @@ notes:
 .notes-menu .input-copy-button {}
 .notes-menu .input-copy-button:hover {}
 .notes-menu .input-copy-button:pressed {}
-/* Button to delete a note */
+/* Boton to delete a note */
 .notes-menu .delete-button {}
-/* Button hover effect */
+/* Boton hover effect */
 .notes-menu .delete-button:hover {}
-/* Button pressed effect */
+/* Boton pressed effect */
 .notes-menu .delete-button:pressed {}
-/* Button to copy text */
+/* Boton to copy text */
 .notes-menu .copy-button {}
-/* Button hover effect */
+/* Boton hover effect */
 .notes-menu .copy-button:hover {}
-/* Button pressed effect */
+/* Boton pressed effect */
 .notes-menu .copy-button:pressed {}
-/* Button pressed effect */
+/* Boton pressed effect */
 ```
 
 ## Example Style

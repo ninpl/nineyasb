@@ -203,15 +203,15 @@ adjust if you have multiple monitors and want to style them differently correctl
     margin-bottom: 8px;
 }
 /* Container for the sliders to create a grouped appearance including icons and sliders */
-.brightness-menu .slider-rows {
+.brightness-menu .deslizador-rows {
     background-color: rgba(255, 255, 255, 0.05);
     border-radius: 8px;
     padding: 16px; 
 }
-.brightness-menu .slider-icon {
+.brightness-menu .deslizador-icon {
     font-family: "Segoe Fluent Icons";
 }
-.brightness-menu .slider-row {
+.brightness-menu .deslizador-row {
     margin: 4px 0;
     padding: 8px 0px;
 }

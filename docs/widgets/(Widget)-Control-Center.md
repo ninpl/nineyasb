@@ -240,36 +240,36 @@ Common class names for styling the control center. Each section is wrapped in `.
 
 /* System controls profile image, settings and power buttons */
 .control-center-menu .section.system-controls {}
-.control-center-menu .section.system-controls .button {}
-.control-center-menu .section.system-controls .button.profile-image {}
-.control-center-menu .section.system-controls .button.settings {}
-.control-center-menu .section.system-controls .button.power {}
+.control-center-menu .section.system-controls .boton {}
+.control-center-menu .section.system-controls .boton.profile-image {}
+.control-center-menu .section.system-controls .boton.settings {}
+.control-center-menu .section.system-controls .boton.power {}
 
 /* Quick actions grid */
 .control-center-menu .section.quick-actions {}
-.control-center-menu .section.quick-actions .button {}
-.control-center-menu .section.quick-actions .button.active {}
-.control-center-menu .section.quick-actions .button .icon {}
-.control-center-menu .section.quick-actions .button .title {}
+.control-center-menu .section.quick-actions .boton {}
+.control-center-menu .section.quick-actions .boton.active {}
+.control-center-menu .section.quick-actions .boton .icon {}
+.control-center-menu .section.quick-actions .boton .title {}
 
 /* Sliders brightness, volume, microphone */
-.control-center-menu .section.sliders {}
-.control-center-menu .section.sliders .slider {}
-.control-center-menu .section.sliders .slider.brightness {}
-.control-center-menu .section.sliders .slider.volume {}
-.control-center-menu .section.sliders .slider.microphone {}
-.control-center-menu .section.sliders .slider .icon {}
-.control-center-menu .section.sliders .slider .slider-control {}
-.control-center-menu .section.sliders .slider .value {}
-.control-center-menu .section.sliders .slider .source-selector {}
+.control-center-menu .section.deslizadors {}
+.control-center-menu .section.deslizadors .deslizador {}
+.control-center-menu .section.deslizadors .deslizador.brightness {}
+.control-center-menu .section.deslizadors .deslizador.volume {}
+.control-center-menu .section.deslizadors .deslizador.microphone {}
+.control-center-menu .section.deslizadors .deslizador .icon {}
+.control-center-menu .section.deslizadors .deslizador .deslizador-control {}
+.control-center-menu .section.deslizadors .deslizador .value {}
+.control-center-menu .section.deslizadors .deslizador .source-selector {}
 
 /* Power plan and mode selectors */
 .control-center-menu .section.power {}
-.control-center-menu .section.power .button.plan-name {}
-.control-center-menu .section.power .button.mode-name {}
-.control-center-menu .section.power .button .title {}
-.control-center-menu .section.power .button .subtext {}
-.control-center-menu .section.power .button .icon {}
+.control-center-menu .section.power .boton.plan-name {}
+.control-center-menu .section.power .boton.mode-name {}
+.control-center-menu .section.power .boton .title {}
+.control-center-menu .section.power .boton .subtext {}
+.control-center-menu .section.power .boton .icon {}
 
 /* Media */
 .control-center-menu .section.media {}
@@ -278,11 +278,11 @@ Common class names for styling the control center. Each section is wrapped in `.
 .control-center-menu .section.media .title {}
 .control-center-menu .section.media .subtext {}
 .control-center-menu .section.media .controls {}
-.control-center-menu .section.media .button {}
-.control-center-menu .section.media .button.prev {}
-.control-center-menu .section.media .button.play {}
-.control-center-menu .section.media .button.next {}
-.control-center-menu .section.media .button.disabled {}
+.control-center-menu .section.media .boton {}
+.control-center-menu .section.media .boton.prev {}
+.control-center-menu .section.media .boton.play {}
+.control-center-menu .section.media .boton.next {}
+.control-center-menu .section.media .boton.disabled {}
 ```
 
 > [!NOTE]
@@ -311,7 +311,7 @@ which is 16 pixels same as the other sections. */
 .control-center-menu .section.system-controls {
     padding: 12px 16px 0 16px;
 }
-.control-center-menu .section.sliders {
+.control-center-menu .section.deslizadors {
     padding: 16px;
 }
 .control-center-menu .section.media,
@@ -321,55 +321,55 @@ which is 16 pixels same as the other sections. */
 }
 
 /* SHARED SEGOE FLUENT ICONS */
-.control-center-menu .section.system-controls .button,
-.control-center-menu .section.quick-actions .button .icon,
-.control-center-menu .section.sliders .slider .icon,
-.control-center-menu .section.sliders .slider .source-selector,
+.control-center-menu .section.system-controls .boton,
+.control-center-menu .section.quick-actions .boton .icon,
+.control-center-menu .section.deslizadors .deslizador .icon,
+.control-center-menu .section.deslizadors .deslizador .source-selector,
 .control-center-menu .section.power .plan-name .icon,
 .control-center-menu .section.power .mode-name .icon,
-.control-center-menu .section.media .button {
+.control-center-menu .section.media .boton {
     font-family: "Segoe Fluent Icons";
     font-weight: 400;
 }
 
 /* SHARED HOVER & TRANSITION TRANSITIONS */
-.control-center-menu .section.quick-actions .button .icon,
-.control-center-menu .section.system-controls .button,
-.control-center-menu .section.sliders .slider .source-selector,
+.control-center-menu .section.quick-actions .boton .icon,
+.control-center-menu .section.system-controls .boton,
+.control-center-menu .section.deslizadors .deslizador .source-selector,
 .control-center-menu .section.power .plan-name,
 .control-center-menu .section.power .mode-name,
-.control-center-menu .section.media .button {
+.control-center-menu .section.media .boton {
     transition: background-color 0.08s, opacity 0.08s;
     opacity: 1;
 }
 
 /* SHARED CLICKED / PRESSED STATES */
-.control-center-menu .section.system-controls .button:clicked,
-.control-center-menu .section.system-controls .button:pressed,
-.control-center-menu .section.quick-actions .button .icon:clicked,
-.control-center-menu .section.quick-actions .button .icon:pressed,
-.control-center-menu .section.sliders .slider .source-selector:clicked,
-.control-center-menu .section.sliders .slider .source-selector:pressed,
+.control-center-menu .section.system-controls .boton:clicked,
+.control-center-menu .section.system-controls .boton:pressed,
+.control-center-menu .section.quick-actions .boton .icon:clicked,
+.control-center-menu .section.quick-actions .boton .icon:pressed,
+.control-center-menu .section.deslizadors .deslizador .source-selector:clicked,
+.control-center-menu .section.deslizadors .deslizador .source-selector:pressed,
 .control-center-menu .section.power .plan-name:clicked,
 .control-center-menu .section.power .plan-name:pressed,
 .control-center-menu .section.power .mode-name:clicked,
 .control-center-menu .section.power .mode-name:pressed,
-.control-center-menu .section.media .button:clicked,
-.control-center-menu .section.media .button:pressed {
+.control-center-menu .section.media .boton:clicked,
+.control-center-menu .section.media .boton:pressed {
     opacity: 0.5;
 }
 
 /* SHARED DISABLED STATES */
-.control-center-menu .section.quick-actions .button.disabled .title,
-.control-center-menu .section.quick-actions .button.disabled .icon,
-.control-center-menu .section.sliders .slider.disabled,
-.control-center-menu .section.media .button.disabled,
-.control-center-menu .section.media .button.disabled:hover {
+.control-center-menu .section.quick-actions .boton.disabled .title,
+.control-center-menu .section.quick-actions .boton.disabled .icon,
+.control-center-menu .section.deslizadors .deslizador.disabled,
+.control-center-menu .section.media .boton.disabled,
+.control-center-menu .section.media .boton.disabled:hover {
     opacity: 0.5;
 }
 
 /* SYSTEM CONTROLS */
-.control-center-menu .section.system-controls .button {
+.control-center-menu .section.system-controls .boton {
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     min-height: 32px;
@@ -380,16 +380,16 @@ which is 16 pixels same as the other sections. */
     color: rgb(255, 255, 255);
     transition: background-color 0.08s, opacity 0.08s;
 }
-.control-center-menu .section.system-controls .button:hover {
+.control-center-menu .section.system-controls .boton:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
 
 /* QUICK ACTIONS */
-.control-center-menu .section.quick-actions .button {
+.control-center-menu .section.quick-actions .boton {
     margin: 0 4px;
     cursor: pointer;
 }
-.control-center-menu .section.quick-actions .button .icon {
+.control-center-menu .section.quick-actions .boton .icon {
     font-size: 16px;
     background-color: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -397,29 +397,29 @@ which is 16 pixels same as the other sections. */
     border-radius: 6px;
     color: rgb(255, 255, 255); 
 }
-.control-center-menu .section.quick-actions .button .icon:hover {
+.control-center-menu .section.quick-actions .boton .icon:hover {
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.control-center-menu .section.quick-actions .button.active .icon {
+.control-center-menu .section.quick-actions .boton.active .icon {
     background-color: #47AFF5;
     border: 1px solid #47AFF5;
     color: #000;
 }
-.control-center-menu .section.quick-actions .button.active .icon:hover {
+.control-center-menu .section.quick-actions .boton.active .icon:hover {
     background-color: #42a0df;
     border: 1px solid #42a0df;
     color: #000;
 }
-.control-center-menu .section.quick-actions .button.disabled .icon:hover {
+.control-center-menu .section.quick-actions .boton.disabled .icon:hover {
     background-color: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.control-center-menu .section.quick-actions .button.active .icon:pressed {
+.control-center-menu .section.quick-actions .boton.active .icon:pressed {
     background-color: #3795d3;
     border: 1px solid #3795d3;
 }
-.control-center-menu .section.quick-actions .button .title {
+.control-center-menu .section.quick-actions .boton .title {
     font-size: 12px;
     margin: 4px 0 8px 0;
     padding: 0;
@@ -428,24 +428,24 @@ which is 16 pixels same as the other sections. */
 }
 
 /* SLIDERS */
-.control-center-menu .section.sliders .slider {
+.control-center-menu .section.deslizadors .deslizador {
     background: transparent;
     border: none;
     min-height: 34px;
     margin: 0 4px 0 4px;
 }
-.control-center-menu .section.sliders .slider .icon {
+.control-center-menu .section.deslizadors .deslizador .icon {
     font-size: 16px;
     color: rgb(255, 255, 255);
     min-width: 36px;
 }
-.control-center-menu .section.sliders .slider .value {
+.control-center-menu .section.deslizadors .deslizador .value {
     min-width: 36px;
     font-size: 12px;
     font-weight: 600;
     color: rgb(255, 255, 255);
 }
-.control-center-menu .section.sliders .slider .source-selector {
+.control-center-menu .section.deslizadors .deslizador .source-selector {
     font-size: 12px;
     color: rgba(255, 255, 255, 0.6);
     width: 24px;
@@ -454,7 +454,7 @@ which is 16 pixels same as the other sections. */
     background-color: rgba(255, 255, 255, 0);
     margin-left: 4px;
 }
-.control-center-menu .section.sliders .slider .source-selector:hover {
+.control-center-menu .section.deslizadors .deslizador .source-selector:hover {
     background-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -515,7 +515,7 @@ which is 16 pixels same as the other sections. */
     font-weight: 600;
     color: rgba(255, 255, 255, 0.5);
 }
-.control-center-menu .section.media .button {
+.control-center-menu .section.media .boton {
     font-size: 14px;
     background-color: rgba(255, 255, 255, 0);
     min-width: 32px;
@@ -525,11 +525,11 @@ which is 16 pixels same as the other sections. */
     border-radius: 6px;
     margin: 0 0 0 4px;
 }
-.control-center-menu .section.media .button:hover {
+.control-center-menu .section.media .boton:hover {
     background-color: rgba(255, 255, 255, 0.06);
 }
-.control-center-menu .section.media .button.disabled,
-.control-center-menu .section.media .button.disabled:hover {
+.control-center-menu .section.media .boton.disabled,
+.control-center-menu .section.media .boton.disabled:hover {
     background-color: rgba(255, 255, 255, 0);
 }
 

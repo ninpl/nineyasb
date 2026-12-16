@@ -6,7 +6,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = REPO_ROOT / "src"
-CORE_ROOT = SRC_ROOT / "core"
+NUCLEO_ROOT = SRC_ROOT / "nucleo"
 
 
 @dataclass(frozen=True)
@@ -31,7 +31,7 @@ def _module_name(path: Path) -> str:
 
 @cache
 def core_modules() -> tuple[SourceModule, ...]:
-    return tuple(SourceModule(_module_name(path), path) for path in sorted(CORE_ROOT.rglob("*.py")))
+    return tuple(SourceModule(_module_name(path), path) for path in sorted(NUCLEO_ROOT.rglob("*.py")))
 
 
 @cache
@@ -62,4 +62,4 @@ def all_subclasses[T](cls: type[T]) -> list[type[T]]:
 
 
 def defined_in_core(cls: type) -> bool:
-    return cls.__module__ == "core" or cls.__module__.startswith("core.")
+    return cls.__module__ == "nucleo" or cls.__module__.startswith("nucleo.")

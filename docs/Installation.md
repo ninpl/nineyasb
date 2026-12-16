@@ -3,7 +3,7 @@
 ## Requirements
 - Windows 10 & 11
 - Default YASB theme uses Segoe Fluent Icons font, which is included in Windows 11 by default. **Windows 10 users** need to download and install the font manually from [Microsoft](https://aka.ms/SegoeFluentIcons).
-- For custom themes, It's recommended to install Nerd Fonts, which provides a large collection of patched fonts with additional glyphs/icons. You can download and install Nerd Fonts from their [official website](https://www.nerdfonts.com/). Recommended [JetBrainsMono Propo](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip) 
+- For custom themes, It's recommended to install Nerd Fonts, which provides a large collection of patched fonts with additional glyphs/icons. You can download and install Nerd Fonts from their [official website](https://www.nerdfonts.com/). Recommended [JetBrainsMono Propo](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip)
 
 ## Installation (stable release)
 1. Go to the [releases page](https://github.com/amnweb/yasb/releases).
@@ -55,7 +55,7 @@ choco install yasb
   - `pip install -e .[dev]` (for development installation)
   - `pip install -e .[dev,packaging]` (for packaging development installation)
 - Start the application:
-  - run `python src/main.py`
+  - run `python src/principal.py`
 
 
 ## Build from source
@@ -104,4 +104,4 @@ Here is what the wizard handles for you:
 Once you finish, the wizard creates a default `config.yaml` and `styles.css` in your configuration folder and starts the bar.
 
 > [!TIP]
-> If you ever want to run the Setup Wizard again to build a fresh configuration, you can delete `config.yaml` and `styles.css` from your configuration folder, or open your terminal and run `yasbc reset`.
+> If you ever want to run the Setup Wizard again to build a fresh configuration, you can delete `config.yaml` and `styles.css` from your configuration folder, or open your terminal and run `yasbc reset`.

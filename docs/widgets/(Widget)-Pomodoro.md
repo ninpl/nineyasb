@@ -203,12 +203,12 @@ Available actions:
 .pomodoro-menu .header {} /*Style for menu header.*/
 .pomodoro-menu .status {} /*Style for status text.*/
 .pomodoro-menu .session {} /*Style for session counter.*/
-.pomodoro-menu .button {} /*Style for buttons.*/
-.pomodoro-menu .button.start {} /*Style for start button.*/
-.pomodoro-menu .button.reset {} /*Style for reset button.*/
-.pomodoro-menu .button.pause {} /*Style for pause button.*/
-.pomodoro-menu .button:hover {} /*Style for button hover effect.*/
-.pomodoro-menu .button:pressed {} /*Style for button pressed effect.*/
+.pomodoro-menu .boton {} /*Style for buttons.*/
+.pomodoro-menu .boton.start {} /*Style for start button.*/
+.pomodoro-menu .boton.reset {} /*Style for reset button.*/
+.pomodoro-menu .boton.pause {} /*Style for pause button.*/
+.pomodoro-menu .boton:hover {} /*Style for button hover effect.*/
+.pomodoro-menu .boton:pressed {} /*Style for button pressed effect.*/
 
 /* Pomodoro progress bar styles if enabled */
 .pomodoro-widget .progress-container {} 
@@ -256,27 +256,27 @@ Available actions:
     font-size: 12px;
     color: #a6adc8;
 }
-.pomodoro-menu .button {
+.pomodoro-menu .boton {
     background-color: #3f4053;
     color: #cdd6f4;
     border: none;
     border-radius: 4px;
     padding: 6px 12px;
 }
-.pomodoro-menu .button.start {
+.pomodoro-menu .boton.start {
     background-color: #3f4053;
 }
-.pomodoro-menu .button.reset {
+.pomodoro-menu .boton.reset {
     background-color: #3f4053;
 }
-.pomodoro-menu .button:hover {
+.pomodoro-menu .boton:hover {
     background-color: rgba(255, 255, 255, 0.158);
 }
-.pomodoro-menu .button.pause {
+.pomodoro-menu .boton.pause {
     background-color: #a6e3a1;
     color: #1e1e2e;
 }
-.pomodoro-menu .button:pressed {
+.pomodoro-menu .boton:pressed {
     background-color: #5a5b6e;
 }
 ```

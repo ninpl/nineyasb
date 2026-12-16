@@ -1,4 +1,4 @@
-"""Structural guards for the core.cloud package.
+"""Structural guards for the nucleo.nube package.
 
 YASB Cloud ships as a separate executable and must stay decoupled from the bar. These
 tests fail loudly the first time someone reaches across the line, which is much cheaper
@@ -12,26 +12,26 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[2] / "src"
-CLOUD = SRC / "core" / "cloud"
+CLOUD = SRC / "nucleo" / "nube"
 
 ALLOWED_PREFIXES = (
-    "core.cloud",
-    "core.ui",
-    "core.utils.win32",
-    "core.utils.system",
-    "core.utils.utilities",
+    "nucleo.nube",
+    "nucleo.interfaz",
+    "nucleo.utilidades.win32",
+    "nucleo.utilidades.sistema",
+    "nucleo.utilidades.herramientas",
     # Leaf helper for opening URLs in the browser; depends only on stdlib and
-    # core.utils.win32, so it drags nothing from the bar in behind it.
-    "core.utils.shell_utils",
-    # Same shape: a process-table lookup over core.utils.win32 and nothing else. Used to
+    # nucleo.utilidades.win32, so it drags nothing from the bar in behind it.
+    "nucleo.utilidades.utilidades_shell",
+    # Same shape: a process-table lookup over nucleo.utilidades.win32 and nothing else. Used to
     # tell whether the bar is running before a restore stops it.
-    "core.utils.process",
-    "settings",
+    "nucleo.utilidades.procesos",
+    "ajustes",
 )
 """Everything else in the tree is off limits - bar, widgets, setup, validation, events."""
 
 ENCRYPTION_STDLIB_ONLY = CLOUD / "encryption"
-"""The encryption package must not depend on Qt or anything outside core.cloud."""
+"""The encryption package must not depend on Qt or anything outside nucleo.nube."""
 
 
 def _encryption_modules() -> list[Path]:
@@ -65,7 +65,7 @@ def _imported_names(path: Path) -> set[str]:
 
 
 def _is_first_party(module: str) -> bool:
-    return module.split(".")[0] in {"core", "settings"}
+    return module.split(".")[0] in {"nucleo", "ajustes"}
 
 
 def test_cloud_only_imports_allowed_first_party_modules():
@@ -77,7 +77,7 @@ def test_cloud_only_imports_allowed_first_party_modules():
             if not any(name == prefix or name.startswith(prefix + ".") for prefix in ALLOWED_PREFIXES):
                 violations.append(f"{path.relative_to(SRC)} imports {name}")
 
-    assert not violations, "core.cloud reached outside its allowed dependencies:\n  " + "\n  ".join(violations)
+    assert not violations, "nucleo.nube reached outside its allowed dependencies:\n  " + "\n  ".join(violations)
 
 
 def test_encryption_has_no_qt_or_cross_package_dependency():
@@ -87,8 +87,8 @@ def test_encryption_has_no_qt_or_cross_package_dependency():
             root = name.split(".")[0]
             if root in {"PyQt6", "PySide6", "qasync"}:
                 violations.append(f"{path.relative_to(SRC)} imports {name} (encryption must stay Qt-free)")
-            elif _is_first_party(name) and not name.startswith("core.cloud"):
-                violations.append(f"{path.relative_to(SRC)} imports {name} (encryption may only use core.cloud)")
+            elif _is_first_party(name) and not name.startswith("nucleo.nube"):
+                violations.append(f"{path.relative_to(SRC)} imports {name} (encryption may only use nucleo.nube)")
 
     assert not violations, "encryption package dependency violations:\n  " + "\n  ".join(violations)
 
@@ -115,7 +115,7 @@ def test_encryption_uses_no_third_party_packages():
     for path in _encryption_modules():
         for name in _imported_names(path):
             root = name.split(".")[0]
-            if root in stdlib or name.startswith("core.cloud") or name.startswith("."):
+            if root in stdlib or name.startswith("nucleo.nube") or name.startswith("."):
                 continue
             violations.append(f"{path.relative_to(SRC)} imports third-party {name}")
 
@@ -130,7 +130,7 @@ PEM_MARKERS = ("BEGIN PRIVATE KEY", "BEGIN RSA PRIVATE KEY", "BEGIN OPENSSH PRIV
 
 
 def test_no_secrets_or_credentials_are_hardcoded():
-    """core/cloud ships on GitHub. Nothing resembling embedded key material may live in it.
+    """nucleo/nube ships on GitHub. Nothing resembling embedded key material may live in it.
 
     Only module-level constants assigned a literal are flagged: that is what an embedded
     credential actually looks like. Names of locals and parameters are irrelevant.

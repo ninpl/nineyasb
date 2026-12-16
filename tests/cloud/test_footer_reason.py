@@ -9,8 +9,8 @@ writable, read-only, and closed. Reading the code alone would tell someone whose
 only being retried that their backups had stopped.
 """
 
-from core.cloud.models import Access
-from core.cloud.ui.window import _reason
+from nucleo.nube.models import Access
+from nucleo.nube.interfaz.ventana import _reason
 
 
 def test_a_retrying_payment_names_the_problem_without_claiming_backups_stopped():

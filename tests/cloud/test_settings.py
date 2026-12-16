@@ -1,4 +1,4 @@
-"""Tests for core.cloud.settings.
+"""Tests for nucleo.nube.settings.
 
     python -m pytest tests/cloud/test_settings.py -q
 
@@ -18,14 +18,14 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[2] / "src"
 
 
-from core.cloud import settings
-from core.cloud.settings import Settings
+from nucleo.nube import settings
+from nucleo.nube.settings import Settings
 
 _WRITER = f"""
 import os, sys
 sys.path.insert(0, r"{SRC}")
 os.environ["LOCALAPPDATA"] = sys.argv[1]
-from core.cloud.settings import Settings, save
+from nucleo.nube.settings import Settings, save
 rules = tuple("rule-%d/*.conf" % i for i in range(100))
 for _ in range(60):
     save(Settings(exclude=rules, auto_backup=sys.argv[2] == "on"))

@@ -168,7 +168,7 @@ icons:
     padding-top: 8px;
     color: #cdd6f4
 }
-.server-menu-header .loader-line {
+.server-menu-header .cargador-line {
     color: #2d8fff;
 }
 .server-menu-container {

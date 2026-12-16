@@ -91,7 +91,7 @@ obs:
 
 Each button in the widget responds to left click:
 
-| Button | Left Click Action |
+| Boton | Left Click Action |
 |--------|-------------------|
 | Record button | Toggle recording (start/stop) |
 | Virtual camera button | Toggle virtual camera on/off |

@@ -171,7 +171,7 @@ Available actions:
 .notification-menu .contents .empty {}
 .notification-menu .contents .empty .icon {}
 .notification-menu .contents .empty .text {}
-.notification-menu .contents .empty .link {}
+.notification-menu .contents .empty .enlace {}
 .notification-menu .footer {}
 .notification-menu .footer .label {}
 ```
@@ -314,7 +314,7 @@ Available actions:
     color: rgba(255, 255, 255, 0.79);
     margin-top: 12px;
 }
-.notification-menu .contents .empty .link {
+.notification-menu .contents .empty .enlace {
     font-family: "Segoe UI";
     font-size: 12px;
     color: #4cc2ff;

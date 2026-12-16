@@ -52,7 +52,7 @@ Available actions:
 
 Each button is defined as a key-value pair where the key is the action name and the value is a list of `[icon, label]`.
 
-| Button Key        | Required | Description                                                         |
+| Boton Key        | Required | Description                                                         |
 |-------------------|----------|---------------------------------------------------------------------|
 | `shutdown`        | Yes      | Performs a hybrid shutdown (`shutdown /s /hybrid /t 0`).            |
 | `restart`         | Yes      | Restarts the system (`shutdown /r /t 0`).                           |
@@ -144,21 +144,21 @@ power_menu:
 .power-menu-popup .profile-info .profile-avatar {}
 .power-menu-popup .profile-info .profile-username {}
 .power-menu-popup .profile-info .profile-account-type {}
-.power-menu-popup .buttons {}
-.power-menu-popup .button {}
-.power-menu-popup .button.hover {}
-.power-menu-popup .button .label {}
-.power-menu-popup .button .icon {}
+.power-menu-popup .botons {}
+.power-menu-popup .boton {}
+.power-menu-popup .boton.hover {}
+.power-menu-popup .boton .label {}
+.power-menu-popup .boton .icon {}
 /* Styles for specific buttons */
-.power-menu-popup .button.cancel {}
-.power-menu-popup .button.shutdown {}
-.power-menu-popup .button.restart {}
-.power-menu-popup .button.signout {}
-.power-menu-popup .button.hibernate {}
-.power-menu-popup .button.sleep {}
-.power-menu-popup .button.lock {}
-.power-menu-popup .button.force-shutdown {}
-.power-menu-popup .button.force-restart {}
+.power-menu-popup .boton.cancel {}
+.power-menu-popup .boton.shutdown {}
+.power-menu-popup .boton.restart {}
+.power-menu-popup .boton.signout {}
+.power-menu-popup .boton.hibernate {}
+.power-menu-popup .boton.sleep {}
+.power-menu-popup .boton.lock {}
+.power-menu-popup .boton.force-shutdown {}
+.power-menu-popup .boton.force-restart {}
 ```
 
 ### Compact Popup Mode
@@ -170,20 +170,20 @@ power_menu:
 .power-menu-compact .profile-info .profile-account-type {}
 .power-menu-compact .profile-info .profile-email {}
 .power-menu-compact .profile-info .manage-accounts {}
-.power-menu-compact .buttons {} /* Container for the buttons */
-.power-menu-compact .button {}
-.power-menu-compact .button.hover {}
-.power-menu-compact .button .icon {}
-.power-menu-compact .button .label {}
+.power-menu-compact .botons {} /* Container for the buttons */
+.power-menu-compact .boton {}
+.power-menu-compact .boton.hover {}
+.power-menu-compact .boton .icon {}
+.power-menu-compact .boton .label {}
 /* Styles for specific buttons */
-.power-menu-compact .button.shutdown {}
-.power-menu-compact .button.restart {}
-.power-menu-compact .button.signout {}
-.power-menu-compact .button.hibernate {}
-.power-menu-compact .button.sleep {}
-.power-menu-compact .button.lock {}
-.power-menu-compact .button.force-shutdown {}
-.power-menu-compact .button.force-restart {}
+.power-menu-compact .boton.shutdown {}
+.power-menu-compact .boton.restart {}
+.power-menu-compact .boton.signout {}
+.power-menu-compact .boton.hibernate {}
+.power-menu-compact .boton.sleep {}
+.power-menu-compact .boton.lock {}
+.power-menu-compact .boton.force-shutdown {}
+.power-menu-compact .boton.force-restart {}
 ```
 
 ## Example Styles
@@ -198,7 +198,7 @@ power_menu:
     background-color: rgba(255, 255, 255, 0.04);
     padding: 32px;
 }
-.power-menu-popup .button {
+.power-menu-popup .boton {
     padding: 0;
     min-width: 140px;
     max-width: 140px;
@@ -207,22 +207,22 @@ power_menu:
     background-color: #ffffff11;
     border: 8px solid rgba(255, 255, 255, 0)
 }
-.power-menu-popup .button.hover {
+.power-menu-popup .boton.hover {
     background-color: #0969b8;
     border: 8px solid #0969b8;
 }
-.power-menu-popup .button .label {
+.power-menu-popup .boton .label {
     font-size: 13px;
     font-weight: 600;
     font-family: 'Segoe UI';
     color: #a9a9ac;
 }
-.power-menu-popup .button .icon {
+.power-menu-popup .boton .icon {
     font-size: 32px;
     color: rgba(255, 255, 255, 0.4)
 }
-.power-menu-popup .button.hover .label,
-.power-menu-popup .button.hover .icon {
+.power-menu-popup .boton.hover .label,
+.power-menu-popup .boton.hover .icon {
     color: #ffffff
 }
 .power-menu-popup .profile-info {
@@ -305,35 +305,35 @@ power_menu:
 .power-menu-compact .manage-accounts:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
-.power-menu-compact .buttons {
+.power-menu-compact .botons {
     background-color: rgba(255, 255, 255, 0.05);
     margin: 0 12px 12px 12px;
     border-radius: 8px;
 }
-.power-menu-compact .button {
+.power-menu-compact .boton {
     padding: 8px 16px;
     background-color: transparent;
     border: none;
     border-radius: 0;
 }
-.power-menu-compact .button.hover {
+.power-menu-compact .boton.hover {
     background-color: rgba(255, 255, 255, 0.1);
 }
-.power-menu-compact .button.lock.hover {
+.power-menu-compact .boton.lock.hover {
     border-top-right-radius: 8px;
     border-top-left-radius: 8px;
 }
-.power-menu-compact .button.shutdown.hover {
+.power-menu-compact .boton.shutdown.hover {
     border-bottom-right-radius: 8px;
     border-bottom-left-radius: 8px;
 }
-.power-menu-compact .button .icon {
+.power-menu-compact .boton .icon {
     font-size: 14px;
     color: rgba(255, 255, 255, 0.4);
     padding-right: 10px;
     min-width: 20px;
 }
-.power-menu-compact .button .label {
+.power-menu-compact .boton .label {
     font-size: 13px;
     font-weight: 500;
     font-family: "Segoe UI";

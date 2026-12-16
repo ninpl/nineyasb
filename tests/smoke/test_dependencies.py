@@ -9,7 +9,7 @@ from packaging.utils import canonicalize_name
 from tests.support.source import REPO_ROOT
 
 BLOCKED_PACKAGES = {
-    "pywin32": "YASB calls Windows through ctypes, use the bindings in src/core/utils/win32/bindings",
+    "pywin32": "YASB calls Windows through ctypes, use the bindings in src/nucleo/utilidades/win32/bindings",
 }
 
 _BLOCKED = {canonicalize_name(name): reason for name, reason in BLOCKED_PACKAGES.items()}

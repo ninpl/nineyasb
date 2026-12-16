@@ -1,4 +1,4 @@
-"""Tests for core.cloud.autobackup.
+"""Tests for nucleo.nube.autobackup.
 
     python -m pytest tests/cloud/test_autobackup.py -q
 
@@ -15,9 +15,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from core.cloud import autobackup, state
-from core.cloud import run_auto_backup as runner
-from core.cloud.settings import Settings
+from nucleo.nube import autobackup, state
+from nucleo.nube import run_auto_backup as runner
+from nucleo.nube.settings import Settings
 
 
 def _point_at(monkeypatch: pytest.MonkeyPatch, tmp: Path) -> None:

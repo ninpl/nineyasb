@@ -44,33 +44,33 @@ def _map(**fields: str | Offset | None) -> FieldMap:
 
 
 STRUCTS: dict[str, Sdk | Vendored] = {
-    "core.utils.win32.structs.MSG": Sdk(fields=_map(pt_x="pt.x", pt_y="pt.y")),
-    "core.utils.win32.structs.WNDCLASS": Sdk("WNDCLASSW"),
-    "core.utils.win32.structs.PROCESSENTRY32": Sdk("PROCESSENTRY32W"),
-    "core.utils.win32.structs.PDH_FMT_COUNTERVALUE_DOUBLE": Sdk("PDH_FMT_COUNTERVALUE", _map(padding=None)),
-    "core.utils.win32.structs.PDH_FMT_COUNTERVALUE_LARGE": Sdk("PDH_FMT_COUNTERVALUE", _map(padding=None)),
-    "core.utils.win32.structs.IP_ADAPTER_ADDRESSES": Sdk("IP_ADAPTER_ADDRESSES_LH", prefix=True),
-    "core.utils.win32.structs.IP_ADAPTER_UNICAST_ADDRESS": Sdk("IP_ADAPTER_UNICAST_ADDRESS_LH"),
-    "core.utils.win32.structs.WLAN_PROFILE_INFO_LIST": Sdk(prefix=True),
-    "core.utils.win32.structs.ACCENTPOLICY": Vendored("ACCENTPOLICY"),
-    "core.utils.win32.structs.WINDOWCOMPOSITIONATTRIBDATA": Vendored("WINDOWCOMPOSITIONATTRIBDATA"),
-    "core.utils.win32.structs.SYSTEM_MEMORY_LIST_INFORMATION": Vendored("SYSTEM_MEMORY_LIST_INFORMATION"),
-    "core.utils.win32.structs.NOTIFYICONDATA": Vendored("NOTIFYICONDATA32"),
-    "core.utils.win32.structs.NOFITYICONDATA_0": Vendored("NOTIFYICONDATA32_0"),
-    "core.utils.win32.structs.SHELLTRAYDATA": Vendored("SHELLTRAYDATA"),
-    "core.utils.win32.structs.WINNOTIFYICONIDENTIFIER": Vendored("WINNOTIFYICONIDENTIFIER"),
-    "core.utils.win32.structs.SHELLEXECUTEINFO": Sdk("SHELLEXECUTEINFOW", _map(hIconOrMonitor="hIcon")),
-    "core.utils.win32.structs.INPUT": Sdk(fields=_map(_input=Offset("mi"))),
-    "core.utils.win32.structs.INPUT_UNION": Vendored("INPUT_UNION"),
-    "core.utils.win32.structs.PROPVARIANT": Sdk(fields=_map(data=Offset("pwszVal"))),
-    "core.utils.win32.structs.PROPVARIANT_UNION": Vendored("PROPVARIANT_UNION"),
-    "core.utils.win32.structs.WAVEFORMATEXTENSIBLE": Sdk(
+    "nucleo.utilidades.win32.structs.MSG": Sdk(fields=_map(pt_x="pt.x", pt_y="pt.y")),
+    "nucleo.utilidades.win32.structs.WNDCLASS": Sdk("WNDCLASSW"),
+    "nucleo.utilidades.win32.structs.PROCESSENTRY32": Sdk("PROCESSENTRY32W"),
+    "nucleo.utilidades.win32.structs.PDH_FMT_COUNTERVALUE_DOUBLE": Sdk("PDH_FMT_COUNTERVALUE", _map(padding=None)),
+    "nucleo.utilidades.win32.structs.PDH_FMT_COUNTERVALUE_LARGE": Sdk("PDH_FMT_COUNTERVALUE", _map(padding=None)),
+    "nucleo.utilidades.win32.structs.IP_ADAPTER_ADDRESSES": Sdk("IP_ADAPTER_ADDRESSES_LH", prefix=True),
+    "nucleo.utilidades.win32.structs.IP_ADAPTER_UNICAST_ADDRESS": Sdk("IP_ADAPTER_UNICAST_ADDRESS_LH"),
+    "nucleo.utilidades.win32.structs.WLAN_PROFILE_INFO_LIST": Sdk(prefix=True),
+    "nucleo.utilidades.win32.structs.ACCENTPOLICY": Vendored("ACCENTPOLICY"),
+    "nucleo.utilidades.win32.structs.WINDOWCOMPOSITIONATTRIBDATA": Vendored("WINDOWCOMPOSITIONATTRIBDATA"),
+    "nucleo.utilidades.win32.structs.SYSTEM_MEMORY_LIST_INFORMATION": Vendored("SYSTEM_MEMORY_LIST_INFORMATION"),
+    "nucleo.utilidades.win32.structs.NOTIFYICONDATA": Vendored("NOTIFYICONDATA32"),
+    "nucleo.utilidades.win32.structs.NOFITYICONDATA_0": Vendored("NOTIFYICONDATA32_0"),
+    "nucleo.utilidades.win32.structs.SHELLTRAYDATA": Vendored("SHELLTRAYDATA"),
+    "nucleo.utilidades.win32.structs.WINNOTIFYICONIDENTIFIER": Vendored("WINNOTIFYICONIDENTIFIER"),
+    "nucleo.utilidades.win32.structs.SHELLEXECUTEINFO": Sdk("SHELLEXECUTEINFOW", _map(hIconOrMonitor="hIcon")),
+    "nucleo.utilidades.win32.structs.INPUT": Sdk(fields=_map(_input=Offset("mi"))),
+    "nucleo.utilidades.win32.structs.INPUT_UNION": Vendored("INPUT_UNION"),
+    "nucleo.utilidades.win32.structs.PROPVARIANT": Sdk(fields=_map(data=Offset("pwszVal"))),
+    "nucleo.utilidades.win32.structs.PROPVARIANT_UNION": Vendored("PROPVARIANT_UNION"),
+    "nucleo.utilidades.win32.structs.WAVEFORMATEXTENSIBLE": Sdk(
         fields=_map(wValidBitsPerSample="Samples.wValidBitsPerSample")
     ),
-    "core.utils.win32.bindings.adl.ADLTemperature": Vendored("ADLTemperature"),
-    "core.utils.win32.bindings.adl.ADLFanSpeedValue": Vendored("ADLFanSpeedValue"),
-    "core.utils.win32.bindings.adl.ADLODNFanControl": Vendored("ADLODNFanControl"),
-    "core.utils.win32.bindings.nvml.nvmlMemory_t": Vendored("nvmlMemory_t"),
+    "nucleo.utilidades.win32.bindings.adl.ADLTemperature": Vendored("ADLTemperature"),
+    "nucleo.utilidades.win32.bindings.adl.ADLFanSpeedValue": Vendored("ADLFanSpeedValue"),
+    "nucleo.utilidades.win32.bindings.adl.ADLODNFanControl": Vendored("ADLODNFanControl"),
+    "nucleo.utilidades.win32.bindings.nvml.nvmlMemory_t": Vendored("nvmlMemory_t"),
 }
 
 # C declarations for the types above that no SDK header declares. Copy them from the header that
@@ -182,8 +182,8 @@ COM_INTERFACES: dict[str, str] = {}
 # Modules that keep their own ctypes code instead of using the bindings, structs.py and constants.py,
 # by module name prefix.
 OWN_CTYPES_MODULES: dict[str, str] = {
-    "core.cloud": "YASB Cloud stays independent of the rest of YASB",
-    "core.widgets.services.windows_desktops.interfaces": "undocumented interfaces, built per Windows build",
+    "nucleo.nube": "YASB Cloud stays independent of the rest of YASB",
+    "nucleo.widgets.servicios.windows_desktops.interfaces": "undocumented interfaces, built per Windows build",
 }
 
 
@@ -193,14 +193,14 @@ def keeps_own_ctypes(module: str) -> bool:
 
 # comtypes interfaces with no SDK declaration to check against.
 UNDOCUMENTED_INTERFACES: dict[str, str] = {
-    "core.utils.win32.bindings.shell32.IQuietHoursSettings": "undocumented shell interface",
-    "core.utils.win32.bindings.shell32.ITipInvocation": "undocumented shell interface",
-    "core.widgets.services.windows_desktops.interfaces.IApplicationView": "undocumented shell interface",
-    "core.widgets.services.windows_desktops.interfaces.IApplicationViewChangeListener": "undocumented shell interface",
-    "core.widgets.services.windows_desktops.interfaces.IApplicationViewCollection": "undocumented shell interface",
-    "core.widgets.services.windows_desktops.interfaces.IVirtualDesktop2": "undocumented shell interface",
-    "core.widgets.services.windows_desktops.interfaces.IVirtualDesktopNotificationService": "undocumented shell interface",
-    "core.widgets.services.windows_desktops.interfaces.IVirtualDesktopPinnedApps": "undocumented shell interface",
+    "nucleo.utilidades.win32.bindings.shell32.IQuietHoursSettings": "undocumented shell interface",
+    "nucleo.utilidades.win32.bindings.shell32.ITipInvocation": "undocumented shell interface",
+    "nucleo.widgets.servicios.windows_desktops.interfaces.IApplicationView": "undocumented shell interface",
+    "nucleo.widgets.servicios.windows_desktops.interfaces.IApplicationViewChangeListener": "undocumented shell interface",
+    "nucleo.widgets.servicios.windows_desktops.interfaces.IApplicationViewCollection": "undocumented shell interface",
+    "nucleo.widgets.servicios.windows_desktops.interfaces.IVirtualDesktop2": "undocumented shell interface",
+    "nucleo.widgets.servicios.windows_desktops.interfaces.IVirtualDesktopNotificationService": "undocumented shell interface",
+    "nucleo.widgets.servicios.windows_desktops.interfaces.IVirtualDesktopPinnedApps": "undocumented shell interface",
 }
 
 # Python constant -> SDK name, for constants the code names differently from the headers.
@@ -227,13 +227,13 @@ CONSTANT_ALIASES: dict[str, str] = {
 
 # Struct fields whose sign differs from the SDK header on purpose, as "<struct>.<field>": reason.
 FIELD_SIGN_EXCEPTIONS: dict[str, str] = {
-    "core.utils.win32.structs.BATTERY_QUERY_INFORMATION.AtRate": (
+    "nucleo.utilidades.win32.structs.BATTERY_QUERY_INFORMATION.AtRate": (
         "a negative mW discharge rate: Microsoft Learn and batclass.h use LONG, poclass.h declares ULONG"
     ),
 }
 
 # Constants from vendor SDKs in the bindings, by name pattern. constants.py gets no exceptions: an
-# undocumented Windows value goes in core/utils/win32/undocumented.py.
+# undocumented Windows value goes in nucleo/utilidades/win32/undocumented.py.
 CONSTANTS_NOT_IN_SDK: dict[str, str] = {
     "EVERYTHING_*": "voidtools Everything SDK",
     "NVML_*": "NVIDIA Management Library",

@@ -102,14 +102,14 @@ komorebi_stack:
 ```css
 .komorebi-stack {} /*Style for widget.*/
 .komorebi-stack .widget-container {} /*Style for widget container.*/
-.komorebi-stack .window {} /*Style for buttons.*/
-.komorebi-stack .window .label {} /*Style for the window label.*/
-.komorebi-stack .window .icon {} /*Style for the window icon.*/
-.komorebi-stack .window.active {} /*Style for the active window button.*/
-.komorebi-stack .window.active .label {} /*Style for the active window label.*/
-.komorebi-stack .window.active .icon {} /*Style for the active window icon.*/
-.komorebi-stack .window.button-1 {} /*Style for first button.*/
-.komorebi-stack .window.button-2 {} /*Style for second  button.*/
+.komorebi-stack .ventana {} /*Style for buttons.*/
+.komorebi-stack .ventana .label {} /*Style for the window label.*/
+.komorebi-stack .ventana .icon {} /*Style for the window icon.*/
+.komorebi-stack .ventana.active {} /*Style for the active window button.*/
+.komorebi-stack .ventana.active .label {} /*Style for the active window label.*/
+.komorebi-stack .ventana.active .icon {} /*Style for the active window icon.*/
+.komorebi-stack .ventana.boton-1 {} /*Style for first button.*/
+.komorebi-stack .ventana.boton-2 {} /*Style for second  button.*/
 .komorebi-stack .offline-status{} /*Style for offline status label.*/
 .komorebi-stack .no-window{} /*Style for no window label.*/
 ```
@@ -123,13 +123,13 @@ komorebi_stack:
     background-color: #282936; 
     border-radius: 4px;
 }
-.komorebi-stack .window {
+.komorebi-stack .ventana {
     background-color: transparent;
     border: none;
     margin: 0px 8px;
     padding: 0 4px;
 }
-.komorebi-stack .window.active {
+.komorebi-stack .ventana.active {
     background-color: #45475a;
     border-radius: 4px;
     height: auto;

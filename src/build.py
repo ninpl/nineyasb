@@ -3,8 +3,8 @@ import os
 
 from cx_Freeze import Executable, setup  # pyright: ignore[reportUnknownVariableType, reportMissingTypeStubs]
 
-from core.utils.system import detect_architecture
-from settings import APP_ID, BUILD_VERSION, RELEASE_CHANNEL
+from nucleo.utilidades.sistema import detectar_arquitectura
+from ajustes import APP_ID, BUILD_VERSION, RELEASE_CHANNEL
 
 icon_ico = "assets/images/app_icon.ico"
 icon_png = "assets/images/app_icon.png"
@@ -15,7 +15,7 @@ if RELEASE_CHANNEL != "stable":
     if os.path.exists("assets/images/app_icon_preview.png"):
         icon_png = "assets/images/app_icon_preview.png"
 
-arch_info = detect_architecture()
+arch_info = detectar_arquitectura()
 if not arch_info:
     raise RuntimeError("Unsupported or undetected architecture. Cannot build MSI package.")
 
@@ -26,9 +26,9 @@ everything_dll_name = "EverythingARM64.dll" if display_arch == "ARM64" else "Eve
 
 build_options = {
     "packages": [
-        "core.widgets.yasb",
-        "core.widgets.komorebi",
-        "core.widgets.glazewm",
+        "nucleo.widgets.yasb",
+        "nucleo.widgets.komorebi",
+        "nucleo.widgets.glazewm",
     ],
     "constants": [f"ARCHITECTURE='{display_arch}'"],
     "silent_level": 1,
@@ -52,9 +52,9 @@ build_options = {
         ("assets/images/media.png", "assets/images/media.png"),
         ("assets/sound/notification01.wav", "assets/sound/notification01.wav"),
         ("assets/sound/notification02.wav", "assets/sound/notification02.wav"),
-        (f"core/widgets/services/quick_launch/providers/resources/{everything_dll_name}", f"lib/{everything_dll_name}"),
-        (f"core/widgets/services/systray/hook/{hook_dll_name}", f"lib/{hook_dll_name}"),
-        ("core/widgets/services/quick_launch/providers/resources/emoji.json", "lib/emoji.json"),
+        (f"nucleo/widgets/servicios/quick_launch/providers/resources/{everything_dll_name}", f"lib/{everything_dll_name}"),
+        (f"nucleo/widgets/servicios/systray/hook/{hook_dll_name}", f"lib/{hook_dll_name}"),
+        ("nucleo/widgets/servicios/quick_launch/providers/resources/emoji.json", "lib/emoji.json"),
     ],
 }
 
@@ -115,7 +115,7 @@ bdist_msi_options = {
 
 executables = [
     Executable(
-        "main.py",
+        "principal.py",
         base="gui",
         icon=icon_ico,
         shortcut_name="YASB",
@@ -124,20 +124,20 @@ executables = [
         target_name="yasb",
     ),
     Executable(
-        "core/ui/views/themes.py",
+        "nucleo/interfaz/vistas/temas.py",
         base="gui",
         icon=icon_ico,
         copyright=f"Copyright (C) {datetime.datetime.now().year} AmN",
         target_name="yasb_themes",
     ),
     Executable(
-        "cli.py",
+        "consola.py",
         base="Console",
         copyright=f"Copyright (C) {datetime.datetime.now().year} AmN",
         target_name="yasbc",
     ),
     Executable(
-        "core/cloud/app.py",
+        "nucleo/nube/app.py",
         base="gui",
         icon=icon_ico,
         copyright=f"Copyright (C) {datetime.datetime.now().year} AmN",

@@ -99,7 +99,7 @@ The tests also run on every pull request, and the bot comments with any failures
 
 `README.md` is kept up to date by the maintainer. If you add a widget, document it in `docs/widgets/` and leave the README alone.
 
-`schema.json` is an **auto-generated file** produced from the Pydantic validation models (see `src/core/validation/export_schema.py`). It is regenerated and committed automatically by CI ([`.github/workflows/update-schema.yaml`](https://github.com/amnweb/yasb/blob/main/.github/workflows/update-schema.yaml)) when a release is published.
+`schema.json` is an **auto-generated file** produced from the Pydantic validation models (see `src/nucleo/validacion/export_schema.py`). It is regenerated and committed automatically by CI ([`.github/workflows/update-schema.yaml`](https://github.com/amnweb/yasb/blob/main/.github/workflows/update-schema.yaml)) when a release is published.
 
 
 ### Types of Contributions

@@ -219,7 +219,7 @@ jobs:
       - name: Update Release Channel
         run: |
           .\venv\Scripts\Activate
-          $settingsPath = 'src/settings.py'
+          $settingsPath = 'src/ajustes.py'
           $content = Get-Content $settingsPath -Raw
           $replacement = 'RELEASE_CHANNEL = "pr-' + $env:PR_NUMBER + '"'
           $content = $content -replace 'RELEASE_CHANNEL = "[^"]*"', $replacement
@@ -288,7 +288,7 @@ jobs:
       - name: Update Release Channel
         run: |
           .\venv\Scripts\Activate
-          $settingsPath = 'src/settings.py'
+          $settingsPath = 'src/ajustes.py'
           $content = Get-Content $settingsPath -Raw
           $replacement = 'RELEASE_CHANNEL = "pr-' + $env:PR_NUMBER + '"'
           $content = $content -replace 'RELEASE_CHANNEL = "[^"]*"', $replacement

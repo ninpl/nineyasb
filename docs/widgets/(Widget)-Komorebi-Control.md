@@ -4,7 +4,7 @@
 | Option            | Type    | Default                                                                 | Description                                                                 |
 |-------------------|---------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `label`           | string  | `"\udb80\uddd9"`                        | Icon or text label. |
-| `icons`           | dict  | `{'start': "\uead3", 'stop': "\uead7", 'reload': "\uead2"}`        | Button icons. |
+| `icons`           | dict  | `{'start': "\uead3", 'stop': "\uead7", 'reload': "\uead2"}`        | Boton icons. |
 | `run_ahk`         | boolean | `false`                                                                  | Whether to run AutoHotKey.                                          |
 | `run_whkd`        | boolean | `false`                                                                  | Whether to run WHKD.                                                |
 | `run_masir`       | boolean | `false`                                                                  | Whether to run Masir.                                                |
@@ -76,7 +76,7 @@ komorebi_menu:
 ## Description of Options
 
 - **label:** Icon or text label.
-- **icons:** Button icons.
+- **icons:** Boton icons.
   - **start:** Icon for the start button.
   - **stop:** Icon for the stop button.
   - **reload:** Icon for the reload button.
@@ -105,13 +105,13 @@ komorebi_menu:
 .komorebi-control-widget .widget-container .icon {}
 /* Komorebi Menu */
 .komorebi-control-menu {}
-.komorebi-control-menu .button {}
-.komorebi-control-menu .button:hover {}
-.komorebi-control-menu .button.start {}
-.komorebi-control-menu .button.stop {}
-.komorebi-control-menu .button.reload {}
-.komorebi-control-menu .button.active {}
-.komorebi-control-menu .button:disabled {}
+.komorebi-control-menu .boton {}
+.komorebi-control-menu .boton:hover {}
+.komorebi-control-menu .boton.start {}
+.komorebi-control-menu .boton.stop {}
+.komorebi-control-menu .boton.reload {}
+.komorebi-control-menu .boton.active {}
+.komorebi-control-menu .boton:disabled {}
 .komorebi-control-menu .footer {}
 .komorebi-control-menu .footer .text {}
 ``` 
@@ -126,19 +126,19 @@ komorebi_menu:
 .komorebi-control-menu {
     background-color: rgba(17, 17, 27, 0.2);
 }
-.komorebi-control-menu .button {
+.komorebi-control-menu .boton {
     color: rgba(162, 177, 199, 0.4);
     padding: 8px 16px;
     font-size: 32px;
     border-radius: 8px;
     background-color: rgba(255, 255, 255, 0.04);
 }
-.komorebi-control-menu .button.active {
+.komorebi-control-menu .boton.active {
     color: rgb(228, 228, 228);
     background-color: rgba(255, 255, 255, 0.04);
 }
-.komorebi-control-menu .button:disabled,
-.komorebi-control-menu .button.active:disabled {
+.komorebi-control-menu .boton:disabled,
+.komorebi-control-menu .boton.active:disabled {
     background-color: rgba(255, 255, 255, 0.01);
     color: rgba(255, 255, 255, 0.2);
 }

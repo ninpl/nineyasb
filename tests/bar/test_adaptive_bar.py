@@ -9,11 +9,11 @@ from PyQt6.QtCore import QEventLoop, QPoint, QTimer
 from PyQt6.QtGui import QColor, QImage
 from PyQt6.QtWidgets import QApplication, QLabel
 
-from core.bar import Bar
-from core.bar_style import AdaptiveBarFrame
-from core.utils.win32 import app_bar
-from core.validation.bar import BarConfig
-from core.widgets.base import BaseWidget
+from nucleo.barra import Barra
+from nucleo.estilo_barra import MarcoBarraAdaptable
+from nucleo.utilidades.win32 import app_bar
+from nucleo.validacion.bar import ConfiguracionBarra
+from nucleo.widgets.base import BaseWidget
 
 BAR_HEIGHT = 30
 RAIL = 4
@@ -23,7 +23,7 @@ BACKGROUND = QColor(200, 0, 0)
 BORDER = QColor(0, 0, 255)
 
 type Groups = dict[str, list[BaseWidget]]
-type MakeBar = Callable[..., Bar]
+type MakeBar = Callable[..., Barra]
 
 
 class _FakeAppBar:
@@ -47,27 +47,27 @@ def _widget(width: int, name: str | None = None) -> BaseWidget:
     return widget
 
 
-def _frame(bar: Bar) -> AdaptiveBarFrame:
+def _frame(bar: Barra) -> MarcoBarraAdaptable:
     frame = bar.bar_frame
-    assert isinstance(frame, AdaptiveBarFrame)
+    assert isinstance(frame, MarcoBarraAdaptable)
     return frame
 
 
 @pytest.fixture
 def make_bar(qapp: QApplication, monkeypatch: pytest.MonkeyPatch) -> Iterator[MakeBar]:
     monkeypatch.setattr(app_bar, "Win32AppBar", _FakeAppBar)
-    bars: list[Bar] = []
+    bars: list[Barra] = []
 
-    def make(css: str = "", groups: Groups | None = None, rules: str = "", **config: Any) -> Bar:
+    def make(css: str = "", groups: Groups | None = None, rules: str = "", **config: Any) -> Barra:
         screen = QApplication.primaryScreen()
         assert screen is not None
-        bar = Bar(
+        bar = Barra(
             bar_id="adaptive",
             bar_name="adaptive",
             bar_screen=screen,
             stylesheet=f".bar {{ background: rgb(200, 0, 0); qproperty-railheight: {RAIL}; {css} }} {rules}",
             widgets={"left": [], "center": [], "right": [], **(groups or {})},
-            config=BarConfig.model_validate(
+            config=ConfiguracionBarra.model_validate(
                 {
                     "style": "adaptive",
                     "style_adaptive_exclude": [EXCLUDED],
@@ -120,11 +120,11 @@ def _painted(color: QColor, expected: QColor) -> bool:
     return color.alpha() > 200 and all(abs(a - b) < 40 for a, b in channels)
 
 
-def _broken_rules(bar: Bar, position: str, islands: bool, edge_radius: int, border: bool) -> list[str]:
+def _broken_rules(bar: Barra, position: str, islands: bool, edge_radius: int, border: bool) -> list[str]:
     frame = _frame(bar)
     problems: list[str] = []
     width, height = frame.width(), frame.height()
-    overhang = frame.edge_overhang
+    overhang = frame.saliente_borde
     spans = frame._islands
 
     if spans != frame._island_spans():
@@ -136,7 +136,7 @@ def _broken_rules(bar: Bar, position: str, islands: bool, edge_radius: int, bord
 
     band_top = overhang if position == "bottom" else 0
     band_bottom = band_top + BAR_HEIGHT
-    click = frame.click_rect()
+    click = frame.rectangulo_clic()
     if (click.top(), click.height()) != (band_top, BAR_HEIGHT):
         problems.append(f"clicks are taken in {click.getRect()}, the bar is rows {band_top}-{band_bottom - 1}")
 
@@ -247,7 +247,7 @@ def test_the_edge_curves_need_a_full_width_bar(make_bar: MakeBar, dimensions: di
         dimensions={**dimensions, "height": BAR_HEIGHT},
     )
 
-    assert _frame(bar).edge_overhang == 0
+    assert _frame(bar).saliente_borde == 0
     assert bar.height() == BAR_HEIGHT
 
 

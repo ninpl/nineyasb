@@ -1,4 +1,4 @@
-"""Tests for core.cloud.encryption.
+"""Tests for nucleo.nube.encryption.
 
 Written as plain asserts so they run with no test-runner dependency:
 
@@ -17,16 +17,16 @@ import secrets
 import tempfile
 from pathlib import Path
 
-from core.cloud.encryption.cng import GcmKey
-from core.cloud.encryption.dpapi import protect, unprotect
-from core.cloud.encryption.stream import (
+from nucleo.nube.encryption.cng import GcmKey
+from nucleo.nube.encryption.dpapi import protect, unprotect
+from nucleo.nube.encryption.stream import (
     TAG_LEN,
     SnapshotInfo,
     decrypt_snapshot,
     encrypt_snapshot,
     read_snapshot_header,
 )
-from core.cloud.errors import CryptoError, FormatError, IntegrityError
+from nucleo.nube.errors import CryptoError, FormatError, IntegrityError
 
 
 def new_key() -> bytes:

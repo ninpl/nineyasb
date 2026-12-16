@@ -13,7 +13,7 @@ class MyWidget(BaseWidget):
 ## 2. Define options, callbacks, and layout:
 
 -   Constructor only accepts one parameter: `config`.
--   `config` is a Pydantic `BaseModel` defined in `src/core/validation/widgets/`.
+-   `config` is a Pydantic `BaseModel` defined in `src/nucleo/validacion/widgets/`.
 -   Handle animations, container padding, or special keys.
 
 ## 3. Set up the widget container and layout:
@@ -64,18 +64,18 @@ How the string is turned into labels:
 
 ## 5. Create validation schema for your widget options:
 
--   validation files are located in `src/core/validation/widgets/`
--   `validation_schema` is Pydantic model that inherits from `CustomBaseModel` located in `src/core/validation/widgets/base_model.py`
+-   validation files are located in `src/nucleo/validacion/widgets/`
+-   `validation_schema` is Pydantic model that inherits from `CustomBaseModel` located in `src/nucleo/validacion/widgets/base_model.py`
 -   `strict` typing is required for all fields in the validation model. Otherwise, Pydantic validation will fail.
 -   main validation model name should be in the format of `<WidgetName>Config` for example `CpuConfig` or `BrightnessConfig`.
 -   secondary validation models (also inherited from `CustomBaseModel`) must use the format `<WidgetName><FieldName>Config`, for example `BrightnessProgressBarConfig` or `NotesMenuConfig`.
--   model class names must be unique across the whole project. Deprecations in `src/core/validation/deprecation.py` are scoped by class name, so two widgets sharing a name like `MenuConfig` would silently apply each other's deprecated fields. Unique names also keep the generated `schema.json` readable.
+-   model class names must be unique across the whole project. Deprecations in `src/nucleo/validacion/deprecation.py` are scoped by class name, so two widgets sharing a name like `MenuConfig` would silently apply each other's deprecated fields. Unique names also keep the generated `schema.json` readable.
 -   `base_model.py` also contains shared models like `KeybindingConfig`, `CallbacksConfig`, etc.
 -   if custom defaults are required for those shared models then a new secondary model should be defined and it should inherit from on of those base shared models.
 -   mutable defaults are accepted in Pydantic models (for example `keybindings: list[KeybindingConfig] = []`). `default_factory` is not required unless specifically needed in that case.
 
 ```py
-from core.validation.widgets.yasb.my_widget import MyWidgetConfig
+from nucleo.validacion.widgets.yasb.my_widget import MyWidgetConfig
 
 class MyWidget(BaseWidget):
     validation_schema = MyWidgetConfig
@@ -110,10 +110,10 @@ For more information on Pydantic models refer to the [Pydantic documentation](ht
 
 ## 6. Use real-world examples for reference:
 
--   [`CustomWidget`](https://github.com/amnweb/yasb/blob/main/src/core/widgets/yasb/custom.py)
--   [`ApplicationsWidget`](https://github.com/amnweb/yasb/blob/main/src/core/widgets/yasb/applications.py)
--   [`HomeWidget`](https://github.com/amnweb/yasb/blob/main/src/core/widgets/yasb/home.py)
--   [`CpuWidget`](https://github.com/amnweb/yasb/blob/main/src/core/widgets/yasb/cpu.py)
+-   [`CustomWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/custom.py)
+-   [`ApplicationsWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/applications.py)
+-   [`HomeWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/home.py)
+-   [`CpuWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/cpu.py)
 
 ## 7. Register callbacks and methods:
 
@@ -134,7 +134,7 @@ my_widget:
 
 ## 9. Using `PopupWidget` for dropdown menus
 
-`PopupWidget` is in `core.utils.utilities`. It creates a frameless popup window with a fade animation. You attach it to a bar widget and it closes when the user clicks outside or switches to another window.
+`PopupWidget` is in `nucleo.utilidades.utilities`. It creates a frameless popup window with a fade animation. You attach it to a bar widget and it closes when the user clicks outside or switches to another window.
 
 ### Constructor options
 
@@ -164,7 +164,7 @@ Build the popup, add your content, call `adjustSize()` and `setPosition()`, then
 
 ```py
 from PyQt6.QtWidgets import QLabel, QVBoxLayout
-from core.utils.utilities import PopupWidget
+from nucleo.utilidades.utilities import PopupWidget
 
 def show_menu(self):
     self._menu = PopupWidget(
@@ -230,8 +230,8 @@ Use `pinnable=True` when you want a pin button that keeps the popup open. When p
 
 ```py
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout
-from core.utils.utilities import PopupWidget, refresh_widget_style
-from core.utils.tooltip import set_tooltip
+from nucleo.utilidades.utilities import PopupWidget, refresh_widget_style
+from nucleo.utilidades.tooltip import set_tooltip
 
 def show_menu(self):
     self._menu = PopupWidget(
@@ -321,14 +321,14 @@ Use the source that matches what the widget shows:
 -   Something the user opens from a path, such as a Start menu shortcut, a pinned folder or an exe: `FileIcon(path)`. Pass the shortcut itself, not its target: a shortcut can have an icon of its own.
 
 ```py
-from core.utils.icons.service import IconService, WindowIcon
+from nucleo.utilidades.iconos.service import IconService, WindowIcon
 
 class MyWidget(BaseWidget):
     def __init__(self, config: MyWidgetConfig):
         super().__init__(class_name="my-widget")
         ...
         self._icons = IconService.instance()
-        self._icons.icons_changed.connect(self._update_icon)
+        self._icons.iconos_changed.connect(self._update_icon)
 
     def _update_icon(self):
         pixmap = self._icons.get_icon(WindowIcon(self._hwnd), 16, self.devicePixelRatioF())
@@ -344,7 +344,7 @@ class MyWidget(BaseWidget):
 -   `grayscale=True` returns a gray version, for example for a muted app.
 -   Call these from the UI thread.
 
-To save an icon to a file, for example when the user adds an app, use `load_icon(source, size).image` from `core.utils.icons.sources`. It returns a PIL image and waits for Windows, so do not call it while painting or on a timer.
+To save an icon to a file, for example when the user adds an app, use `load_icon(source, size).image` from `nucleo.utilidades.iconos.sources`. It returns a PIL image and waits for Windows, so do not call it while painting or on a timer.
 
 ## 11. Python Code Style
 

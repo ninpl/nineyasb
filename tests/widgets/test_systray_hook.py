@@ -10,15 +10,15 @@ from uuid import uuid4
 import pytest
 from PyQt6.QtWidgets import QApplication
 
-from core.utils.win32.bindings.kernel32 import CloseHandle, CreateFile, WaitForSingleObject, WaitNamedPipe, WriteFile
-from core.utils.win32.constants import (
+from nucleo.utilidades.win32.bindings.kernel32 import CloseHandle, CreateFile, WaitForSingleObject, WaitNamedPipe, WriteFile
+from nucleo.utilidades.win32.constants import (
     ERROR_BROKEN_PIPE,
     FILE_ATTRIBUTE_NORMAL,
     GENERIC_WRITE,
     INVALID_HANDLE_VALUE,
     OPEN_EXISTING,
 )
-from core.widgets.services.systray import systray_hook
+from nucleo.widgets.servicios.systray import systray_hook
 
 
 @pytest.fixture

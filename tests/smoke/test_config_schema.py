@@ -1,8 +1,8 @@
 import pytest
 from pydantic import BaseModel
 
-from core.validation.config import YasbConfig
-from core.widgets.registry import WIDGET_REGISTRY
+from nucleo.validacion.config import YasbConfig
+from nucleo.widgets.registry import WIDGET_REGISTRY
 from tests.support.source import import_core_modules
 
 

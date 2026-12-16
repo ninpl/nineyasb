@@ -34,8 +34,8 @@ Add a file named `test_<something>.py` to the folder that fits. Each test is a f
 starts with `test_` and checks things with `assert`. This one is from `cloud/test_footer_reason.py`:
 
 ```python
-from core.cloud.models import Access
-from core.cloud.ui.window import _reason
+from nucleo.nube.models import Access
+from nucleo.nube.interfaz.ventana import _reason
 
 
 def test_never_having_subscribed_is_not_an_expiry():
@@ -44,7 +44,7 @@ def test_never_having_subscribed_is_not_an_expiry():
 
 A few things that help:
 
-- `src` is on the import path, so import YASB code as `core.something`.
+- `src` is on the import path, so import YASB code as `nucleo.something`.
 - Ask for the `qapp` fixture if your test creates Qt widgets.
 - Use pytest's `tmp_path` for files and `monkeypatch` to swap a function or an environment variable
   for one test.
@@ -58,7 +58,7 @@ A mistake in ctypes code doesn't raise a Python error. If a struct is missing a 
 is declared to return 4 bytes when Windows returns 8, YASB reads garbage or crashes without a
 traceback. The tests in `win32/` catch that before it ships.
 
-They collect every ctypes struct, function declaration and constant in `src/core`, then ask the
+They collect every ctypes struct, function declaration and constant in `src/nucleo`, then ask the
 Windows SDK about each one: its size, its field offsets, its return and argument types, its value.
 To get those answers they write a small C++ program, compile it with Visual Studio's compiler and run
 it. Then they compare the answers with our Python code. If `MIB_IF_ROW2` were missing its last field,
@@ -77,11 +77,11 @@ Some checks in `win32/` don't need the compiler:
 
 - Every function we use must exist in its DLL (`user32.dll` has `GetWindowLongW` but no `GetWindowLong`).
 - Every function we call has `argtypes` and `restype`.
-- Only the modules in `src/core/utils/win32/bindings` load DLLs, each with its own `WinDLL`. Nothing uses
+- Only the modules in `src/nucleo/utilidades/win32/bindings` load DLLs, each with its own `WinDLL`. Nothing uses
   `ctypes.windll`, `oledll` or `cdll`.
 - Structs live in `structs.py` and COM interfaces in the bindings. `OWN_CTYPES_MODULES` in `specs.py` lists
   the modules that keep their own ctypes code.
-- Errors are read with `GetLastError()` from `core.utils.win32.bindings.kernel32`.
+- Errors are read with `GetLastError()` from `nucleo.utilidades.win32.bindings.kernel32`.
 - `test_bindings.py` and `test_window_actions.py` run the bindings and the window helpers on real Windows.
 
 With the compiler, one more check fails on an integer constant outside `constants.py`, `undocumented.py`
@@ -96,7 +96,7 @@ and the bindings when the Windows SDK declares its name.
 | `known_issues.py` | Problems we know about but haven't fixed yet | Only to delete entries |
 | `probe.py` | Writes, compiles and runs the C++ program | Only its `HEADERS` list, when a check asks for it |
 | `msvc.py` | Finds Visual Studio's compiler | No |
-| `foreign.py`, `discovery.py` | Find the ctypes code in `src/core` | No |
+| `foreign.py`, `discovery.py` | Find the ctypes code in `src/nucleo` | No |
 | `abi.py` | Compares Python types with C types | No |
 | `conftest.py` | Runs the C++ program once and caches its answers | No |
 
@@ -108,9 +108,9 @@ and the bindings when the Windows SDK declares its name.
 | `BatteryLifePercent: c_byte is signed int(1), BatteryLifePercent is unsigned int(1): signedness differs` | Use a type with the SDK's sign (`BYTE` here), or 255 reads back as -1. Enum fields may use either sign. |
 | `argtypes has 4 entries, the SDK takes 5 parameters` | Fix the function's `argtypes`. |
 | `restype c_int is signed int(4), the SDK returns signed int(8)` | Fix the function's `restype`. |
-| `X returns pointer(8) but has no restype` | Declare `restype` and `argtypes`, like the files in `src/core/utils/win32/bindings` do. |
+| `X returns pointer(8) but has no restype` | Declare `restype` and `argtypes`, like the files in `src/nucleo/utilidades/win32/bindings` do. |
 | `user32.dll does not export GetWindowLong` | Call the name the DLL really has, here `GetWindowLongW`. |
-| `X is not declared by the SDK headers` | Check the spelling. If it's right, add its header to `HEADERS` in `win32/probe.py` (Microsoft Learn lists the header under Requirements). An undocumented Windows value goes in `src/core/utils/win32/undocumented.py`. Only undocumented functions (`NOT_IN_SDK`) and vendor SDK constants (`CONSTANTS_NOT_IN_SDK`) go in `specs.py`. |
+| `X is not declared by the SDK headers` | Check the spelling. If it's right, add its header to `HEADERS` in `win32/probe.py` (Microsoft Learn lists the header under Requirements). An undocumented Windows value goes in `src/nucleo/utilidades/win32/undocumented.py`. Only undocumented functions (`NOT_IN_SDK`) and vendor SDK constants (`CONSTANTS_NOT_IN_SDK`) go in `specs.py`. |
 
 ### Known issues
 

@@ -85,7 +85,7 @@ Available actions:
 .power-plan-widget .icon {}
 .power-plan-menu {}
 .power-plan-menu .menu-content {}
-.power-plan-menu .menu-content .button {}
+.power-plan-menu .menu-content .boton {}
 ```
 
 > [!NOTE]  
@@ -148,7 +148,7 @@ Available actions:
 .power-plan-menu .menu-content {
     margin: 10px;
 }
-.power-plan-menu .menu-content .button {
+.power-plan-menu .menu-content .boton {
     background-color: transparent;
     font-weight: 600;
     font-size: 13px;
@@ -159,10 +159,10 @@ Available actions:
     border-radius: 4px;
     text-align: left;
 }
-.power-plan-menu .menu-content  .button:hover {
+.power-plan-menu .menu-content  .boton:hover {
     background-color: rgba(255, 255, 255, 0.05);
 }
-.power-plan-menu .menu-content .button.active {
+.power-plan-menu .menu-content .boton.active {
     background-color: rgba(0, 120, 212, 0.1);
     border: 1px solid rgba(0, 120, 212, 0.4);
 }

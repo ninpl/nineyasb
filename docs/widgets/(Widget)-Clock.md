@@ -212,24 +212,24 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
 .clock-popup .clock-input-time {}
 .clock-popup .clock-input-time.colon {}
 .clock-popup .alarm-input-title {}
-.clock-popup .button {}
-.clock-popup .button.day {}
-.clock-popup .button.quick-option {}
-.clock-popup .button.is-alarm-enabled {}
-.clock-popup .button.is-alarm-disabled {}
-.clock-popup .button.save {}
-.clock-popup .button.cancel {}
-.clock-popup .button.delete {}
-.clock-popup .button.start {}
-.clock-popup .button.alarm.small {}
-.clock-popup .button.timer.small {}
+.clock-popup .boton {}
+.clock-popup .boton.day {}
+.clock-popup .boton.quick-option {}
+.clock-popup .boton.is-alarm-enabled {}
+.clock-popup .boton.is-alarm-disabled {}
+.clock-popup .boton.save {}
+.clock-popup .boton.cancel {}
+.clock-popup .boton.delete {}
+.clock-popup .boton.start {}
+.clock-popup .boton.alarm.small {}
+.clock-popup .boton.timer.small {}
 
 /* Active alarm popup styles */
 .active-alarm-window {}
 .active-alarm-window .alarm-title-icon {}
 .active-alarm-window .alarm-title {}
 .active-alarm-window .alarm-info {}
-.active-alarm-window .button {}
+.active-alarm-window .boton {}
 
 /* Context menu styles use global styles. For more info, see https://github.com/amnweb/yasb/wiki/Styling#context-menu-styling */
 ```
@@ -313,8 +313,8 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
     background-color: transparent;
     padding-left: 16px;
 }
-.clock-popup.calendar .extended-container .button.alarm.small,
-.clock-popup.calendar .extended-container .button.timer.small {
+.clock-popup.calendar .extended-container .boton.alarm.small,
+.clock-popup.calendar .extended-container .boton.timer.small {
     min-width: 32px;
     min-height: 16px;
     font-size: 12px;
@@ -369,7 +369,7 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
 }
 
 /* Dialog Buttons */
-.clock-popup .button {
+.clock-popup .boton {
     border-radius: 4px;
     font-family: 'Segoe UI';
     font-weight: 600;
@@ -379,56 +379,56 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
     margin: 4px 0;
     background-color: rgba(255, 255, 255, 0.1);
 }
-.clock-popup .button.save,
-.clock-popup .button.start,
-.clock-popup .button.delete,
-.clock-popup .button.cancel {
+.clock-popup .boton.save,
+.clock-popup .boton.start,
+.clock-popup .boton.delete,
+.clock-popup .boton.cancel {
     min-width: 120px;
 }
 
-.clock-popup .button.save,
-.clock-popup .button.start {
+.clock-popup .boton.save,
+.clock-popup .boton.start {
     background-color: rgba(0, 110, 255, 0.5);
     margin-right: 8px;
 }
 
-.clock-popup .button.save:hover,
-.clock-popup .button.start:hover {
+.clock-popup .boton.save:hover,
+.clock-popup .boton.start:hover {
     background-color: rgba(0, 110, 255, 0.7);
 }
-.clock-popup .button.delete {
+.clock-popup .boton.delete {
     background-color: rgba(255, 80, 80, 0.5);
 }
-.clock-popup .button.delete:hover {
+.clock-popup .boton.delete:hover {
     background-color: rgba(255, 80, 80, 0.7);
 }
-.clock-popup .button.is-alarm-enabled {
+.clock-popup .boton.is-alarm-enabled {
     background-color: rgba(0, 110, 255, 0.5);
 }
-.clock-popup .button.is-alarm-enabled:hover {
+.clock-popup .boton.is-alarm-enabled:hover {
     background-color: rgba(0, 110, 255, 0.7);
 }
-.clock-popup .button.is-alarm-disabled {
+.clock-popup .boton.is-alarm-disabled {
     background-color: rgba(255, 255, 255, 0.2);
 }
-.clock-popup .button.day {
+.clock-popup .boton.day {
     background-color: rgba(255, 255, 255, 0.1);
     max-height: 20px;
     min-height: 20px;
 }
-.clock-popup .button.day:checked {
+.clock-popup .boton.day:checked {
     background-color: rgba(0, 110, 255, 0.5);
 }
-.clock-popup .button.quick-option {
+.clock-popup .boton.quick-option {
     background-color: rgba(255, 255, 255, 0.1);
 }
-.clock-popup .button.quick-option:checked {
+.clock-popup .boton.quick-option:checked {
     background-color: rgba(0, 110, 255, 0.5);
 }
-.clock-popup .button:hover {
+.clock-popup .boton:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
-.clock-popup .button:disabled {
+.clock-popup .boton:disabled {
     background-color: rgba(100, 100, 100, 0.2);
     color: rgba(150, 150, 150, 0.7);
 }
@@ -477,7 +477,7 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
     color: #b2b6c0;
     margin-bottom: 32px;
 }
-.active-alarm-window .button {
+.active-alarm-window .boton {
     border-radius: 4px;
     font-family: 'Segoe UI';
     font-weight: 600;
@@ -487,7 +487,7 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
     margin: 0 4px;
     background-color: rgba(255, 255, 255, 0.1);
 }
-.active-alarm-window .button:hover {
+.active-alarm-window .boton:hover {
     background-color: rgba(255, 255, 255, 0.3);
 }
 ```

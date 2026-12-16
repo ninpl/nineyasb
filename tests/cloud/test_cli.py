@@ -14,10 +14,10 @@ attempted with no connection leaves the credentials on disk.
 import os
 import tempfile
 
-from core.cloud import cli
-from core.cloud.api import ApiError
-from core.cloud.constants import SESSION_FILE, VAULT_FILE
-from core.cloud.session import Session
+from nucleo.nube import cli
+from nucleo.nube.api import ApiError
+from nucleo.nube.constants import SESSION_FILE, VAULT_FILE
+from nucleo.nube.session import Session
 
 
 class _Client:

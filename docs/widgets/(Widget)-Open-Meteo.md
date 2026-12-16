@@ -254,7 +254,7 @@ The location is stored in `%LOCALAPPDATA%/YASB/weather.json`. Each widget instan
 
 To change the location, click on the **location name / current temperature** displayed at the very top of the weather card. This will reset the widget and show the location search dialog again.
 
-## Forecast Card
+## Forecast Tarjeta
 
 The weather card shows:
 

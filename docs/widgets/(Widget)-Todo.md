@@ -201,17 +201,17 @@ todo:
 /* todo-menu dialog styles */
 .todo-menu .app-dialog {}
 .todo-menu .app-dialog .category-container {}
-.todo-menu .app-dialog .buttons-container {}
+.todo-menu .app-dialog .botons-container {}
 .todo-menu .app-dialog .title-field {}
 .todo-menu .app-dialog .desc-field {}
 .todo-menu .app-dialog .title-field:focus {}
 .todo-menu .app-dialog .desc-field:focus {}
-.todo-menu .app-dialog .buttons-container .button {}
-.todo-menu .app-dialog .button {}
-.todo-menu .app-dialog .button:pressed {}
-.todo-menu .app-dialog .button.add {}
-.todo-menu .app-dialog .button.add:pressed {}
-.todo-menu .app-dialog .button.cancel {}
+.todo-menu .app-dialog .botons-container .boton {}
+.todo-menu .app-dialog .boton {}
+.todo-menu .app-dialog .boton:pressed {}
+.todo-menu .app-dialog .boton.add {}
+.todo-menu .app-dialog .boton.add:pressed {}
+.todo-menu .app-dialog .boton.cancel {}
 .todo-menu .app-dialog .warning-message {}
 .todo-menu .app-dialog .category-button {}
 .todo-menu .app-dialog .category-button.urgent {}
@@ -412,7 +412,7 @@ todo:
     font-family: 'Segoe UI';
     background-color: #202020;
 }
-.todo-menu .app-dialog .buttons-container {
+.todo-menu .app-dialog .botons-container {
     background-color: #171717;
     margin-top: 16px;
     border-top: 1px solid #000;
@@ -441,7 +441,7 @@ todo:
 .todo-menu .app-dialog .desc-field:focus {
     border-bottom-color: #4cc2ff;
 }
-.todo-menu .app-dialog .button {
+.todo-menu .app-dialog .boton {
     background-color: #2d2d2d;
     border: none;
     border-radius: 4px;
@@ -455,28 +455,28 @@ todo:
     min-height: 28px;
     outline: none;
 }
-.todo-menu .app-dialog .buttons-container .button {
+.todo-menu .app-dialog .botons-container .boton {
     margin: 10px 0 5px 0px;
     font-size: 13px;
 }
-.todo-menu .app-dialog .button:focus {
+.todo-menu .app-dialog .boton:focus {
     border: 2px solid #adadad;
 }
-.todo-menu .app-dialog .button:focus,
-.todo-menu .app-dialog .button:hover {
+.todo-menu .app-dialog .boton:focus,
+.todo-menu .app-dialog .boton:hover {
     background-color: #4A4A4A;
 }
-.todo-menu .app-dialog .button:pressed {
+.todo-menu .app-dialog .boton:pressed {
     background-color: #3A3A3A;
 }
-.todo-menu .app-dialog .button.add {
+.todo-menu .app-dialog .boton.add {
     background-color: #0078D4;
 }
-.todo-menu .app-dialog .button.add:focus,
-.todo-menu .app-dialog .button.add:hover {
+.todo-menu .app-dialog .boton.add:focus,
+.todo-menu .app-dialog .boton.add:hover {
     background-color: #0066B2;
 }
-.todo-menu .app-dialog .button.add:pressed {
+.todo-menu .app-dialog .boton.add:pressed {
     background-color: #00509E;
 }
 .todo-menu .app-dialog .warning-message {

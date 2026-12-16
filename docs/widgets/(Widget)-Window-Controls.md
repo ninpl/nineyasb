@@ -13,7 +13,7 @@ Window Controls widget provides buttons for minimizing, maximizing/restoring, an
 | `monitor_exclusive` | boolean | `true`                                                                  | Whether the widget should only respond to windows on the same monitor. |
 | `animation_duration`| integer | `120`                                                                   | The duration of the show/hide animation in milliseconds. Must be between 0 and 2000. Set to 0 to disable animation. |
 
-## Button Labels Options
+## Boton Labels Options
 
 The `button_labels` option accepts the following keys. All keys are optional, the values shown are the defaults.
 
@@ -29,7 +29,7 @@ button_labels:
 
 ```yaml
 window_controls:
-  type: "yasb.window_controls.WindowControlsWidget"
+  type: "yasb.ventana_controls.WindowControlsWidget"
   options:
     show_app_name: true
     app_name_position: "left"
@@ -58,24 +58,24 @@ window_controls:
 
 ## Available Styles
 ```css
-.window-controls-widget {}
-.window-controls-widget.your_class {} /* If you are using class_name option */
-.window-controls-widget .widget-container {}
-.window-controls-widget .app-name {}
-.window-controls-widget .btn {}
-.window-controls-widget .btn.minimize {}
-.window-controls-widget .btn.maximize {}
-.window-controls-widget .btn.restore {}
-.window-controls-widget .btn.close {}
+.ventana-controls-widget {}
+.ventana-controls-widget.your_class {} /* If you are using class_name option */
+.ventana-controls-widget .widget-container {}
+.ventana-controls-widget .app-name {}
+.ventana-controls-widget .btn {}
+.ventana-controls-widget .btn.minimize {}
+.ventana-controls-widget .btn.maximize {}
+.ventana-controls-widget .btn.restore {}
+.ventana-controls-widget .btn.close {}
 ```
 
 ## Example Style
 ```css
-.window-controls-widget {
+.ventana-controls-widget {
     padding: 0;
     margin: 0;
 }
-.window-controls-widget .btn {
+.ventana-controls-widget .btn {
     font-family: "JetBrainsMono NFP";
     font-size: 18px;
     min-width: 18px;
@@ -84,31 +84,31 @@ window_controls:
     background-color: transparent;
     border: none;
 }
-.window-controls-widget .btn.minimize {
+.ventana-controls-widget .btn.minimize {
     color: #FFBD2E;
 }
-.window-controls-widget .btn.minimize:hover {
+.ventana-controls-widget .btn.minimize:hover {
     color: #ffc853;
 }
-.window-controls-widget .btn.maximize {
+.ventana-controls-widget .btn.maximize {
     color: #28C840;
 }
-.window-controls-widget .btn.maximize:hover {
+.ventana-controls-widget .btn.maximize:hover {
     color: #60ff78;
 }
-.window-controls-widget .btn.restore {
+.ventana-controls-widget .btn.restore {
     color: #28C840;
 }
-.window-controls-widget .btn.restore:hover {
+.ventana-controls-widget .btn.restore:hover {
     color: #60ff78;
 }
-.window-controls-widget .btn.close {
+.ventana-controls-widget .btn.close {
     color: #FF5F57;
 }
-.window-controls-widget .btn.close:hover {
+.ventana-controls-widget .btn.close:hover {
     color: #ff8a84;
 }
-.window-controls-widget .app-name {
+.ventana-controls-widget .app-name {
     font-family: "Segoe UI";
     font-size: 12px;
     padding-left: 4px;  

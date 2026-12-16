@@ -36,14 +36,14 @@ jobs:
     - name: Generate schema.json
       run: |
         .\venv\Scripts\Activate
-        python src/core/validation/export_schema.py
+        python src/nucleo/validacion/export_schema.py
       shell: pwsh
 
     - name: Get version
       id: get_version
       run: |
         .\venv\Scripts\Activate
-        $version = (Get-Content src/settings.py | Select-String -Pattern 'BUILD_VERSION\s*=\s*"([^"]+)"').Matches.Groups[1].Value
+        $version = (Get-Content src/ajustes.py | Select-String -Pattern 'BUILD_VERSION\s*=\s*"([^"]+)"').Matches.Groups[1].Value
         echo "VERSION=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
       shell: pwsh
 

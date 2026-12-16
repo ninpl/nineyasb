@@ -212,7 +212,7 @@ If you want to use different styles for the context menu, you can target the `.l
     font-family: 'Segoe UI';
     background-color: #202020;
 }
-.launchpad .app-dialog .buttons-container {
+.launchpad .app-dialog .botons-container {
     background-color: #171717;
     margin-top: 16px;
     border-top: 1px solid #000;
@@ -247,7 +247,7 @@ If you want to use different styles for the context menu, you can target the `.l
 .launchpad .app-dialog .icon-field:focus {
     border-bottom-color: #4cc2ff;
 }
-.launchpad .app-dialog .button {
+.launchpad .app-dialog .boton {
     background-color: #2d2d2d;
     border: none;
     border-radius: 4px;
@@ -261,42 +261,42 @@ If you want to use different styles for the context menu, you can target the `.l
     min-height: 28px;
     outline: none;
 }
-.launchpad .app-dialog .buttons-container .button {
+.launchpad .app-dialog .botons-container .boton {
     margin: 10px 0 5px 0px;
     font-size: 13px;
 }
-.launchpad .app-dialog .button:focus {
+.launchpad .app-dialog .boton:focus {
     border: 2px solid #adadad;
 }
-.launchpad .app-dialog .button:focus,
-.launchpad .app-dialog .button:hover {
+.launchpad .app-dialog .boton:focus,
+.launchpad .app-dialog .boton:hover {
     background-color: #4A4A4A;
 }
-.launchpad .app-dialog .button:pressed {
+.launchpad .app-dialog .boton:pressed {
     background-color: #3A3A3A;
 }
-.launchpad .app-dialog .button.add,
-.launchpad .app-dialog .button.save {
+.launchpad .app-dialog .boton.add,
+.launchpad .app-dialog .boton.save {
     background-color: #0078D4;
 }
-.launchpad .app-dialog .button.add:focus,
-.launchpad .app-dialog .button.save:focus,
-.launchpad .app-dialog .button.add:hover,
-.launchpad .app-dialog .button.save:hover {
+.launchpad .app-dialog .boton.add:focus,
+.launchpad .app-dialog .boton.save:focus,
+.launchpad .app-dialog .boton.add:hover,
+.launchpad .app-dialog .boton.save:hover {
     background-color: #0066B2;
 }
-.launchpad .app-dialog .button.add:pressed,
-.launchpad .app-dialog .button.save:pressed {
+.launchpad .app-dialog .boton.add:pressed,
+.launchpad .app-dialog .boton.save:pressed {
     background-color: #00509E;
 }
-.launchpad .app-dialog .button.delete {
+.launchpad .app-dialog .boton.delete {
     background-color: #bd2d14;
 }
-.launchpad .app-dialog .button.delete:focus,
-.launchpad .app-dialog .button.delete:hover {
+.launchpad .app-dialog .boton.delete:focus,
+.launchpad .app-dialog .boton.delete:hover {
     background-color: #b30f00;
 }
-.launchpad .app-dialog .button.delete:pressed {
+.launchpad .app-dialog .boton.delete:pressed {
     background-color: #a00b00;
 }
 .launchpad .app-dialog .warning-message {

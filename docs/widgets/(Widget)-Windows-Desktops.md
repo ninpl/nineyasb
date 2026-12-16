@@ -97,10 +97,10 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
 .windows-desktops .ws-btn {} /*Style for buttons.*/
 .windows-desktops .ws-btn.active {} /*Style for the active workspace button.*/
 .windows-desktops .ws-btn.populated {} /*Style for buttons of other desktops that have windows open.*/
-.windows-workspaces .ws-btn.button-1 {} /*Style for first button.*/
-.windows-workspaces .ws-btn.button-2 {} /*Style for second  button.*/
-.windows-workspaces .ws-btn.active.button-1 {} /*Style for the active first workspace button.*/
-.windows-workspaces .ws-btn.active.button-2 {} /*Style for the active second workspace button.*/
+.windows-workspaces .ws-btn.boton-1 {} /*Style for first button.*/
+.windows-workspaces .ws-btn.boton-2 {} /*Style for second  button.*/
+.windows-workspaces .ws-btn.active.boton-1 {} /*Style for the active first workspace button.*/
+.windows-workspaces .ws-btn.active.boton-2 {} /*Style for the active second workspace button.*/
 
 .windows-desktops .context-menu {} /*Style for context menu.*/
 .windows-desktops .context-menu .menu-item {} /*Style for context menu items.*/
@@ -113,9 +113,9 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
 .windows-desktops-popup .popup-title {} /*Style for rename dialog title.*/
 .windows-desktops-popup .popup-description {} /*Style for rename dialog description.*/
 .windows-desktops-popup .rename-input {} /*Style for rename dialog input.*/
-.windows-desktops-popup .button {} /*Style for rename dialog buttons.*/
-.windows-desktops-popup .button.save {} /*Style for rename dialog save button.*/
-.windows-desktops-popup .button.cancel {} /*Style for rename dialog cancel button.*/
+.windows-desktops-popup .boton {} /*Style for rename dialog buttons.*/
+.windows-desktops-popup .boton.save {} /*Style for rename dialog save button.*/
+.windows-desktops-popup .boton.cancel {} /*Style for rename dialog cancel button.*/
 ```
 
 ### Example
@@ -202,7 +202,7 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
 .windows-desktops-popup .rename-input:focus {
     border: 1px solid #4cc2ff;
 }
-.windows-desktops-popup .button {
+.windows-desktops-popup .boton {
     border-radius: 4px;
     font-family: "Segoe UI Variable", "Segoe UI";
     font-size: 13px;
@@ -211,15 +211,15 @@ Avoid combinations of `win` with a number key: Windows already uses them for tas
     margin: 4px 0;
     background-color: rgb(43, 43, 43);
 }
-.windows-desktops-popup .button.save {
+.windows-desktops-popup .boton.save {
     margin-right: 8px;
     color: #000000;
     background-color: #4cc2ff;
 }
-.windows-desktops-popup .button:hover {
+.windows-desktops-popup .boton:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
-.windows-desktops-popup .button.save:hover {
+.windows-desktops-popup .boton.save:hover {
     background-color: #48b2e9;
 }
 ```

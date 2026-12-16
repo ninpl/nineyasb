@@ -118,9 +118,9 @@ Show unpinned button has a right click menu that allows you to refresh the systr
 .systray .unpinned-container {} /* Style for container with unpinned systray icons */
 .systray .pinned-container {} /* Style for container with pinned systray icons */
 .systray .pinned-container[forceshow=true] {} /* Style for pinned container when it is forced to show during dragging operation */
-.systray .button {} /* Style for the individual systray buttons/icons */
-.systray .button.dragging {} /* Style for the icon currently being dragged */
-.systray .button.drag-over {} /* Style for the icon being hovered over during a drag */
+.systray .boton {} /* Style for the individual systray buttons/icons */
+.systray .boton.dragging {} /* Style for the icon currently being dragged */
+.systray .boton.drag-over {} /* Style for the icon being hovered over during a drag */
 .systray .pinned-container.drop-target {} /* Style for the pinned container when it is an empty drop target */
 .systray .unpinned-visibility-btn {} /* Style for the 'collapse unpinned icons' button */
 .systray-popup {} /* Style for the popup window (when show_in_popup is true) */
@@ -140,18 +140,18 @@ Show unpinned button has a right click menu that allows you to refresh the systr
 .systray .pinned-container {
     background: transparent;
 }
-.systray .button {
+.systray .boton {
     border-radius: 4px;
     padding: 2px;
 }
 
-.systray .button:hover {
+.systray .boton:hover {
     background: rgba(255, 255, 255, 0.2);
 }
 /* Icon being dragged, we already apply some transparency to it so you don't need to use it */
-.systray .button.dragging {}
+.systray .boton.dragging {}
 
-.systray .button.drag-over {
+.systray .boton.drag-over {
      background: rgba(255, 255, 255, 0.4);
 }
 
@@ -177,11 +177,11 @@ Show unpinned button has a right click menu that allows you to refresh the systr
 /* Popup styles (when show_in_popup is true) */
  
 /* The icon the drag is hovering over (drop target icon) */
-.systray-popup .button.drag-over {
+.systray-popup .boton.drag-over {
     background-color: rgba(255, 255, 255, 0.2);
 }
 /* Icon being dragged, we already apply some transparency to it so you don't need to use it */
-.systray-popup .button.dragging {}
+.systray-popup .boton.dragging {}
 
 .systray .pinned-container.pinned-container.drop-target {
     background-color: rgba(255, 255, 255, 0.1);
@@ -190,13 +190,13 @@ Show unpinned button has a right click menu that allows you to refresh the systr
     background-color: rgba(48, 48, 48, 0.6);
     padding: 4px;
 }
-.systray-popup .button {
+.systray-popup .boton {
     padding: 10px;
     margin: 0;
     border: 0;
     border-radius: 6px;
 }
-.systray-popup .button:hover {
+.systray-popup .boton:hover {
     background-color: rgba(255, 255, 255, 0.05);
 }
 ```

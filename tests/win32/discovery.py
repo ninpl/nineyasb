@@ -22,10 +22,10 @@ from tests.support.source import (
 from tests.win32 import foreign, specs
 from tests.win32.probe import StructRequest, VtableRequest
 
-CONSTANT_MODULES = re.compile(r"^core\.utils\.win32\.(constants|bindings(\..+)?)$")
+CONSTANT_MODULES = re.compile(r"^nucleo\.utilidades\.win32\.(constants|bindings(\..+)?)$")
 _CONSTANT_NAME = re.compile(r"^[A-Z][A-Z0-9_]+$")
 DECLARATION_MODULES = re.compile(
-    r"^core\.utils\.win32\.(constants|undocumented|registry_keys|structs|bindings(\..+)?)$"
+    r"^nucleo\.utilidades\.win32\.(constants|undocumented|registry_keys|structs|bindings(\..+)?)$"
 )
 _ENUM_BASES = frozenset({"Enum", "IntEnum", "Flag", "IntFlag", "StrEnum"})
 

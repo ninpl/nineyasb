@@ -10,9 +10,9 @@ from typing import Any
 import pytest
 from PyQt6.QtWidgets import QApplication, QLabel, QWidget
 
-from core.validation.widgets.yasb.custom import CustomConfig
-from core.widgets.yasb import custom
-from core.widgets.yasb.custom import CustomWidget, CustomWorker
+from nucleo.validacion.widgets.yasb.custom import CustomConfig
+from nucleo.widgets.yasb import custom
+from nucleo.widgets.yasb.custom import CustomWidget, CustomWorker
 
 type MakeWidget = Callable[..., CustomWidget]
 

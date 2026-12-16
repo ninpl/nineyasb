@@ -13,7 +13,7 @@ from typing import cast
 
 from PyQt6.QtNetwork import QNetworkReply, QNetworkRequest
 
-from core.cloud.api import error_from, reply_error, save_reply
+from nucleo.nube.api import error_from, reply_error, save_reply
 
 
 def _body(code: str, message: str) -> bytes:

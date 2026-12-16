@@ -14,12 +14,12 @@ import pytest
 from PyQt6.QtGui import QCloseEvent
 from PyQt6.QtWidgets import QApplication
 
-from core.cloud.api import ApiClient
-from core.cloud.constants import BUSY_MESSAGE
-from core.cloud.models import Account
-from core.cloud.session import Session
-from core.cloud.ui.window import CloudWindow, Operations
-from core.cloud.workers import config_lock
+from nucleo.nube.api import ApiClient
+from nucleo.nube.constants import BUSY_MESSAGE
+from nucleo.nube.models import Account
+from nucleo.nube.session import Session
+from nucleo.nube.interfaz.ventana import CloudWindow, Operations
+from nucleo.nube.workers import config_lock
 
 
 @pytest.fixture
@@ -110,7 +110,7 @@ def test_closing_the_window_cancels_rather_than_refusing(qapp: QApplication, clo
     window = CloudWindow()
     window._session.master_key = bytes(32)
     warned: list[str] = []
-    window.backups_view.show_error = lambda message, title="Error": warned.append(title)
+    window.vista_copias_seguridad.show_error = lambda message, title="Error": warned.append(title)
 
     window._ops.restore("any-snapshot-id")
     assert window._ops._active is not None
