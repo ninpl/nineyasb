@@ -141,7 +141,7 @@ todo:
 
 
 > [!IMPORTANT]  
-> Todo widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](https://github.com/amnweb/yasb/wiki/Styling#context-menu-styling).
+> Todo widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
 > If you want to use different styles for the context menu, you can target the `.todo-menu .context-menu` class to customize the appearance of the Todo widget menu.
 
 ## Available Styles

@@ -267,7 +267,7 @@ class WeatherWidget(BaseWidget):
                 frame_day.clicked.connect(partial(switch_hourly_data, i))
             frame_day.setProperty("class", "weather-card-day")
             if i == 0:
-                name = "Today"
+                name = "Hoy"
                 min_temp = self._weather_data["{min_temp}"]
                 max_temp = self._weather_data["{max_temp}"]
             else:

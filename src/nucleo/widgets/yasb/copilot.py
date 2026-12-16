@@ -497,7 +497,7 @@ class CopilotWidget(BaseWidget):
         icon_lbl = QLabel(self.config.icons.copilot)
         icon_lbl.setProperty("class", "empty-icon")
 
-        msg = QLabel("Loading usage data...")
+        msg = QLabel("Cargando datos de uso...")
         msg.setProperty("class", "empty-message")
 
         center = QVBoxLayout()

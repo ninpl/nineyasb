@@ -1593,7 +1593,7 @@ class ClockWidget(BaseWidget):
         was_exclusive = qgroup.exclusive()
         qgroup.setExclusive(False)
 
-        for btn in qgroup.botons():
+        for btn in qgroup.buttons():
             btn.setChecked(False)
 
         qgroup.setExclusive(was_exclusive)

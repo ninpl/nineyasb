@@ -196,7 +196,7 @@ class DraggableAppButton(QFrame):
     def mouseMoveEvent(self, a0: QMouseEvent | None) -> None:
         if a0 is None:
             return
-        if a0.botons() & Qt.MouseButton.LeftButton:
+        if a0.buttons() & Qt.MouseButton.LeftButton:
             if not self._dragging:
                 if not self._maybe_start_drag(a0):
                     a0.accept()

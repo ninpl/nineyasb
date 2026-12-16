@@ -261,7 +261,7 @@ class WslProvider(BaseProvider):
             is_pending = d["name"] in self._pending
             version_part = f" · WSL{d['version']}" if d["version"] else ""
             badge = " · Default" if d["is_default"] else ""
-            enter_hint = "Stop" if is_running else "Start"
+            enter_hint = "Stop" if is_running else "Iniciar"
             results.append(
                 ProviderResult(
                     title=d["name"],
@@ -349,7 +349,7 @@ class WslProvider(BaseProvider):
             actions.append(ProviderMenuAction(id="open_shell", label="Open shell"))
             actions.append(ProviderMenuAction(id="stop", label="Stop", separator_before=True))
         else:
-            actions.append(ProviderMenuAction(id="start", label="Start"))
+            actions.append(ProviderMenuAction(id="start", label="Iniciar"))
             actions.append(ProviderMenuAction(id="open_shell", label="Open shell"))
         if not is_default:
             actions.append(ProviderMenuAction(id="set_default", label="Set as default", separator_before=True))

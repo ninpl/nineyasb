@@ -112,7 +112,7 @@ class OverlayWidget(AnimatedWidget):
         if minutes > 0:
             parts.append(f"{minutes} min")
 
-        label = QLabel(f"Uptime {' '.join(parts)}", self)
+        label = QLabel(f"Tiempo activo {' '.join(parts)}", self)
         label.setProperty("class", "uptime")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout = QVBoxLayout(self)
@@ -174,7 +174,7 @@ class PowerMenuWidget(BaseWidget):
                 self.config.blur_background,
                 self.config.animation_duration,
                 self.config.boton_row,
-                self.config.botons.model_dump(exclude_none=True),
+                self.config.buttons.model_dump(exclude_none=True),
                 self.config.show_user,
                 self.config.profile_image_size,
             )
@@ -275,7 +275,7 @@ class PowerMenuWidget(BaseWidget):
             buttons_layout.setContentsMargins(0, 0, 0, 0)
 
             power_operations = PowerOperations(self._popup)
-            buttons = self.config.botons.model_dump(exclude_none=True)
+            buttons = self.config.buttons.model_dump(exclude_none=True)
             for button_name, button_info in buttons.items():
                 if button_name == "cancel":
                     continue

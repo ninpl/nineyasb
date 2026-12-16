@@ -826,7 +826,7 @@ class QuickLaunchWidget(BaseWidget):
         empty_icon.setProperty("class", "results-empty-icon")
         empty_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
         empty_inner.addWidget(empty_icon)
-        empty_hint = QLabel("Type to search...")
+        empty_hint = QLabel("Escribe para buscar...")
         empty_hint.setProperty("class", "results-empty-text")
         empty_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
         empty_inner.addWidget(empty_hint)
@@ -946,7 +946,7 @@ class QuickLaunchWidget(BaseWidget):
                 self._set_compact_visible(False)
                 return
             self._set_empty_icon(ICON_SEARCH_MAIN)
-            popup.empty_hint.setText("Type to search...")
+            popup.empty_hint.setText("Escribe para buscar...")
             popup.results_view.setVisible(False)
             popup.empty_widget.setVisible(True)
             return
@@ -1246,9 +1246,9 @@ class QuickLaunchWidget(BaseWidget):
         btn_layout.setSpacing(4)
         btn_layout.addStretch()
 
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = QPushButton("Cancelar")
         cancel_btn.setProperty("class", "preview-btn")
-        save_btn = QPushButton("Save")
+        save_btn = QPushButton("Guardar")
         save_btn.setProperty("class", "preview-btn save")
 
         def collect_and_save(_checked: bool = False, _result: ProviderResult = result) -> None:
@@ -1438,19 +1438,19 @@ class QuickLaunchWidget(BaseWidget):
         clipboard_has_text = bool(clipboard and clipboard.text())
 
         # Text editing actions
-        cut_action = QAction("Cut", menu)
+        cut_action = QAction("Cortar", menu)
         menu.addAction(cut_action)
         cut_action.setEnabled(has_selection)
-        copy_action = QAction("Copy", menu)
+        copy_action = QAction("Copiar", menu)
         menu.addAction(copy_action)
         copy_action.setEnabled(has_selection)
-        paste_action = QAction("Paste", menu)
+        paste_action = QAction("Pegar", menu)
         menu.addAction(paste_action)
         paste_action.setEnabled(clipboard_has_text)
 
         menu.addSeparator()
 
-        select_all_action = QAction("Select All", menu)
+        select_all_action = QAction("Seleccionar todo", menu)
         menu.addAction(select_all_action)
         select_all_action.setEnabled(has_text)
 
@@ -1458,14 +1458,14 @@ class QuickLaunchWidget(BaseWidget):
 
         # Lock / Unlock position
         if self._position_locked:
-            lock_action = menu.addAction("Unlock position")
+            lock_action = menu.addAction("Desbloquear posición")
         else:
-            lock_action = menu.addAction("Lock position")
+            lock_action = menu.addAction("Bloquear posición")
 
         # Reset to centre (only visible when a custom position is saved)
         reset_action = None
         if self._saved_position is not None:
-            reset_action = menu.addAction("Reset position")
+            reset_action = menu.addAction("Restablecer posición")
 
         global_pos = search.mapToGlobal(pos)
         # Native menus ignore widget setCursor - override is the only way

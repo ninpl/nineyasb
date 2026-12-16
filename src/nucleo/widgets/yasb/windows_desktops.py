@@ -89,12 +89,12 @@ class WorkspaceButton(QPushButton):
         menu.setProperty("class", "context-menu")
         # Apply Windows rounded corners to the QMenu when it is shown
 
-        act_rename = QAction("Rename", self)
+        act_rename = QAction("Cambiar nombre", self)
         act_rename.triggered.connect(self.rename_desktop)
         menu.addAction(act_rename)
 
         if len(WindowsDesktopService.get_desktops()) > 1:
-            act_delete = QAction("Delete", self)
+            act_delete = QAction("Eliminar", self)
             act_delete.triggered.connect(self.delete_desktop)
             menu.addAction(act_delete)
 
@@ -214,7 +214,7 @@ class WorkspaceButton(QPushButton):
         title_label.setProperty("class", "popup-title")
         container_layout.addWidget(title_label)
 
-        desc_label = QLabel("Enter a new name for this desktop.")
+        desc_label = QLabel("Escribe un nombre nuevo para este escritorio.")
         desc_label.setProperty("class", "popup-description")
         container_layout.addWidget(desc_label)
 
@@ -227,9 +227,9 @@ class WorkspaceButton(QPushButton):
 
         container_layout.addWidget(name_edit)
 
-        rename_btn = QPushButton("Rename")
+        rename_btn = QPushButton("Cambiar nombre")
         rename_btn.setProperty("class", "button save")
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = QPushButton("Cancelar")
         cancel_btn.setProperty("class", "button cancel")
 
         def do_rename():

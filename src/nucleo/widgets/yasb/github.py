@@ -177,7 +177,7 @@ class GithubWidget(BaseWidget):
                     label.setProperty("class", "label")
                 label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 if not self.github_token and self.config.tooltip:
-                    set_tooltip(label, "Error: Token not configured")
+                    set_tooltip(label, "Error: token no configurado")
                 self._widget_container_layout.addWidget(label)
 
                 widgets.append(label)
@@ -225,7 +225,7 @@ class GithubWidget(BaseWidget):
                 icon = re.sub(r"<span.*?>|</span>", "", part).strip()
                 current_widget.setText(icon)
                 if self.config.tooltip:
-                    set_tooltip(current_widget, f"Notifications {notification_count}")
+                    set_tooltip(current_widget, f"Notificaciones: {notification_count}")
                 # Update class based on notification count
                 current_classes = current_widget.property("class").split()
                 notification_class = "new-notification"
@@ -588,7 +588,7 @@ class GithubWidget(BaseWidget):
             footer_layout.setSpacing(0)
 
             # Left side - unread count
-            footer_label = QLabel(f"Unread notifications ({notifications_unread_count})")
+            footer_label = QLabel(f"Notificaciones sin leer ({notifications_unread_count})")
             footer_label.setProperty("class", "label")
             footer_layout.addWidget(footer_label)
 

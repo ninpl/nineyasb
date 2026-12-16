@@ -231,12 +231,12 @@ class ExampleProvider(BaseProvider):
             {
                 "title": "YASB Documentation",
                 "description": "Official wiki and guides",
-                "url": "https://github.com/amnweb/yasb/wiki",
+                "url": "https://github.com/ninpl/nineyasb/wiki",
             },
             {
                 "title": "YASB GitHub Repository",
                 "description": "Source code and issues",
-                "url": "https://github.com/amnweb/yasb",
+                "url": "https://github.com/ninpl/nineyasb",
             },
             {
                 "title": "Python Documentation",

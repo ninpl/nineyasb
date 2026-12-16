@@ -23,7 +23,7 @@ class GlazewmBindingModeWidget(BaseWidget):
         self._hide_if_no_active = config.hide_if_no_active
         self._label_if_no_active = config.label_if_no_active
         self._default_icon = config.default_icon
-        self._icons = config.iconos
+        self._icons = config.icons
         self._binding_modes_to_cycle_through = config.binding_modes_to_cycle_through
         self._current_binding_mode_index = 0
 

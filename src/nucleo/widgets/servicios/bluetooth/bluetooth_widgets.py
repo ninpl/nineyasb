@@ -104,7 +104,7 @@ class BluetoothItem(QFrame):
         actions = QHBoxLayout(self._actions)
         actions.setContentsMargins(0, 0, 0, 0)
         actions.setSpacing(0)
-        self.connect_button = QPushButton("Connect", self._actions)
+        self.connect_button = QPushButton("Conectar", self._actions)
         self.connect_button.setProperty("class", "connect")
         self.connect_button.clicked.connect(self._on_action_clicked)
         actions.addStretch(1)

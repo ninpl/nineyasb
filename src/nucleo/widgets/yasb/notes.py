@@ -203,7 +203,7 @@ class NotesWidget(BaseWidget):
                 self._add_note_to_menu(note, self.scroll_layout)
         else:
             # Show empty state
-            empty_label = QLabel("No notes yet!")
+            empty_label = QLabel("Todavía no hay notas")
             empty_label.setProperty("class", "empty-list")
             empty_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.scroll_layout.addWidget(empty_label)
@@ -297,7 +297,7 @@ class NotesWidget(BaseWidget):
         header_layout.setSpacing(0)
         header_layout.setContentsMargins(8, 4, 8, 4)
 
-        header_title = QLabel("Notes")
+        header_title = QLabel("Notas")
         header_title.setProperty("class", "header-title")
         header_layout.addWidget(header_title)
 
@@ -319,7 +319,7 @@ class NotesWidget(BaseWidget):
             self._close_menu,
             visible=False,
         )
-        set_tooltip(self.close_btn, "Close window", position="top")
+        set_tooltip(self.close_btn, "Cerrar ventana", position="top")
         header_layout.addWidget(self.close_btn)
 
         layout.addWidget(header_widget)
@@ -358,7 +358,7 @@ class NotesWidget(BaseWidget):
 
         # Text input field
         self.note_input = NoteTextEdit(self)
-        self.note_input.setPlaceholderText("Type your note here...")
+        self.note_input.setPlaceholderText("Escribe tu nota aquí...")
         self.note_input.setProperty("class", "note-input")
 
         # Restore pending content if any
@@ -384,13 +384,13 @@ class NotesWidget(BaseWidget):
         button_layout.setSpacing(5)
 
         # Add Note button
-        self.add_button = QPushButton("Add Note")
+        self.add_button = QPushButton("Añadir nota")
         self.add_button.setProperty("class", "add-button")
         self.add_button.clicked.connect(self.add_note_from_input)
         button_layout.addWidget(self.add_button)
 
         # Cancel button (hidden by default)
-        self.cancel_button = QPushButton("Cancel")
+        self.cancel_button = QPushButton("Cancelar")
         self.cancel_button.setProperty("class", "cancel-button")
         self.cancel_button.clicked.connect(self._cancel_editing)
         self.cancel_button.hide()
@@ -398,7 +398,7 @@ class NotesWidget(BaseWidget):
 
         # If we are in edit mode, update buttons
         if self.editing_note:
-            self.add_button.setText("Save Changes")
+            self.add_button.setText("Guardar cambios")
             self.cancel_button.show()
 
         input_layout.addWidget(button_container)
@@ -486,7 +486,7 @@ class NotesWidget(BaseWidget):
                     self.notes[i] = note_data
                     break
             self.editing_note = None  # Reset edit mode
-            self.add_button.setText("Add Note")
+            self.add_button.setText("Añadir nota")
             self.cancel_button.hide()
         else:
             # Add new note
@@ -587,7 +587,7 @@ class NotesWidget(BaseWidget):
         self.note_input.setFocus()
 
         # Update UI to show we're in edit mode
-        self.add_button.setText("Save Changes")
+        self.add_button.setText("Guardar cambios")
         self.cancel_button.show()
 
     def _delete_note(self, note: dict[str, str]) -> None:
@@ -607,7 +607,7 @@ class NotesWidget(BaseWidget):
         """Cancel editing mode"""
         self.editing_note = None
         self.note_input.clear()
-        self.add_button.setText("Add Note")
+        self.add_button.setText("Añadir nota")
         self.cancel_button.hide()
 
     def _copy_note(self, note: dict[str, str]) -> None:

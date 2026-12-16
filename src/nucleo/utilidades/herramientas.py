@@ -289,7 +289,7 @@ class WidgetEmergente(QWidget):
             and self._pinnable
             and self._pinned
             and self._drag_pos is not None
-            and a0.botons() & Qt.MouseButton.LeftButton
+            and a0.buttons() & Qt.MouseButton.LeftButton
         ):
             self.move(a0.globalPosition().toPoint() - self._drag_pos)
             a0.accept()

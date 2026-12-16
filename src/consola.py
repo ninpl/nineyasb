@@ -384,11 +384,11 @@ class ManejadorConsola:
 
                     # Community
                     * Join the Discord https://discord.gg/qkeunvBFgX - Chat, ask questions, share your desktops and more...
-                    * GitHub discussions https://github.com/amnweb/yasb/discussions - Ask questions, share your ideas and more...
+                    * GitHub discussions https://github.com/ninpl/nineyasb/discussions - Ask questions, share your ideas and more...
 
                     # Documentation
-                    * Read the docs https://github.com/amnweb/yasb/wiki - how to configure and use YASB
-                    * Read the FAQ https://github.com/amnweb/yasb/wiki/FAQ
+                    * Read the docs https://github.com/ninpl/nineyasb/wiki - how to configure and use YASB
+                    * Read the FAQ https://github.com/ninpl/nineyasb/wiki/FAQ
                     
                     # Support the project
                     * Consider sponsoring the project on GitHub Sponsors or Buy Me a Coffee
@@ -907,9 +907,9 @@ class ManejadorCanalesConsola:
 
         if target_channel == "preview":
             print("  * Bugs and instability may be present in preview channel")
-            print("  * Read the changelog: https://github.com/amnweb/yasb/releases/tag/preview")
+            print("  * Read the changelog: https://github.com/ninpl/nineyasb/releases/tag/preview")
         else:
-            print("  * Read the changelog: https://github.com/amnweb/yasb/releases")
+            print("  * Read the changelog: https://github.com/ninpl/nineyasb/releases")
 
         print()
 
@@ -1018,10 +1018,10 @@ class ManejadorActualizacionesConsola:
                 print(
                     f"Found {Formato.cyan}YASB Reborn{Formato.reset} Preview {release_info.version.replace('preview-', '')}"
                 )
-                print("Changelog https://github.com/amnweb/yasb/releases/tag/preview")
+                print("Changelog https://github.com/ninpl/nineyasb/releases/tag/preview")
             else:
                 print(f"Found {Formato.cyan}YASB Reborn{Formato.reset} Version {release_info.version}")
-                print("Changelog https://github.com/amnweb/yasb/releases/latest")
+                print("Changelog https://github.com/ninpl/nineyasb/releases/latest")
             # Ask the user if they want to continue with the update
             try:
                 user_input = input("\nDo you want to continue with the update? (Y/n): ").strip().lower()

@@ -337,8 +337,8 @@ class MediaWidget(BaseWidget):
         self._progress_slider.setProperty("class", "progress-slider")
         self._progress_slider.setMinimum(0)
         self._progress_slider.setMaximum(1000)
-        self._progress_slider.deslizadorPressed.connect(self._on_slider_pressed)
-        self._progress_slider.deslizadorReleased.connect(self._on_slider_released)
+        self._progress_slider.sliderPressed.connect(self._on_slider_pressed)
+        self._progress_slider.sliderReleased.connect(self._on_slider_released)
         self._progress_slider.valueChanged.connect(self._on_slider_value_changed)
 
         time_slider_layout.addWidget(self._progress_slider)
@@ -351,9 +351,9 @@ class MediaWidget(BaseWidget):
 
         icons = menu.iconos
         self._popup_shuffle_label = self._make_btn("btn shuffle", icons.shuffle, self.media.toggle_shuffle, "Reproducción aleatoria")
-        self._popup_prev_label = self._make_btn("btn prev", icons.prev_track, self.media.prev, "Previous")
+        self._popup_prev_label = self._make_btn("btn prev", icons.prev_track, self.media.prev, "Anterior")
         self._popup_play_button = self._make_btn("btn play", icons.play, self.media.play_pause, "Play")
-        self._popup_next_label = self._make_btn("btn next", icons.next_track, self.media.next, "Next")
+        self._popup_next_label = self._make_btn("btn next", icons.next_track, self.media.next, "Siguiente")
         self._popup_repeat_label = self._make_btn("btn repeat", icons.repeat, self.media.cycle_repeat, "Repeat")
 
         control_layout.addStretch(1)
@@ -488,7 +488,7 @@ class MediaWidget(BaseWidget):
     def _apply_transport(self, session: SessionState) -> None:
         if not es_qobject_valido(self.dialog):
             return
-        icons = self.config.media_menu.iconos
+        icons = self.config.media_menu.icons
         playing = session.is_playing
 
         self._popup_play_button.setText(icons.pause if playing else icons.play)
@@ -496,7 +496,7 @@ class MediaWidget(BaseWidget):
             "class", f"btn play{' disabled' if not session.controls_play_enabled else ''}"
         )
         actualizar_estilo_widget(self._popup_play_button)
-        self._set_tip(self._popup_play_button, "Pause" if playing else "Play")
+        self._set_tip(self._popup_play_button, "Pausar" if playing else "Play")
 
         self._popup_prev_label.setProperty(
             "class", f"btn prev{' disabled' if not session.controls_prev_enabled else ''}"
@@ -971,7 +971,7 @@ class MediaWidget(BaseWidget):
     def _update_volume_icon(self):
         if not es_qobject_valido(self._volume_icon):
             return
-        icons = self.config.media_menu.iconos
+        icons = self.config.media_menu.icons
         volume_interface = self._get_volume_interface()
         if not volume_interface:
             self._volume_icon.setText(icons.volume)
@@ -1053,7 +1053,7 @@ class VolumeHoverWidget(QFrame):
         self.icon = QLabel(self)
         self.icon.setProperty("class", "volume-button")
         self.icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.icon.setText(media_widget.config.media_menu.iconos.volume)
+        self.icon.setText(media_widget.config.media_menu.icons.volume)
         layout.addWidget(self.icon)
 
         self.deslizador_popup = QFrame(media_widget.dialog)

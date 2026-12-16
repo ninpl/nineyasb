@@ -433,8 +433,8 @@ class MediaWidget(BaseWidget):
             self._progress_slider.setValue(0)
 
         # Connect slider events
-        self._progress_slider.deslizadorPressed.connect(self._on_slider_pressed)
-        self._progress_slider.deslizadorReleased.connect(self._on_slider_released)
+        self._progress_slider.sliderPressed.connect(self._on_slider_pressed)
+        self._progress_slider.sliderReleased.connect(self._on_slider_released)
         self._progress_slider.valueChanged.connect(self._on_slider_value_changed)
 
         # Initialize seeking flag

@@ -428,11 +428,11 @@ class CodexUsageWidget(BaseWidget):
         stats_layout = QHBoxLayout(stats)
         stats_layout.setContentsMargins(0, 0, 0, 0)
         stats_layout.setSpacing(0)
-        used = QLabel("--% used")
+        used = QLabel("--% utilizado")
         used.setProperty("class", "used")
         stats_layout.addWidget(used)
         stats_layout.addStretch()
-        remaining = QLabel("--% remaining")
+        remaining = QLabel("--% restante")
         remaining.setProperty("class", "remaining unknown")
         stats_layout.addWidget(remaining)
         layout.addWidget(stats)
@@ -525,7 +525,7 @@ class CodexUsageWidget(BaseWidget):
             card_title = QLabel("Reinicio completo")
             card_title.setProperty("class", "reset-credit-title")
             card_layout.addWidget(card_title)
-            expiration = QLabel("Expires --")
+            expiration = QLabel("Caduca --")
             expiration.setProperty("class", "reset-credit-expiration")
             card_layout.addWidget(expiration)
             card.setVisible(False)
@@ -543,7 +543,7 @@ class CodexUsageWidget(BaseWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        title = QLabel("Models · 30 days")
+        title = QLabel("Modelos · 30 días")
         title.setProperty("class", "section-title")
         layout.addWidget(title)
 
@@ -634,7 +634,7 @@ class CodexUsageWidget(BaseWidget):
         activity_header_layout = QHBoxLayout(activity_header)
         activity_header_layout.setContentsMargins(0, 0, 0, 0)
         activity_header_layout.setSpacing(4)
-        activity_title = QLabel("Activity")
+        activity_title = QLabel("Actividad")
         activity_title.setProperty("class", "activity-title")
         activity_header_layout.addWidget(activity_title)
         activity_header_layout.addStretch()
@@ -892,7 +892,7 @@ class CodexUsageWidget(BaseWidget):
         if not show_navigation:
             return
         overview_title = "Overview" if self.config.menu.show_overview else "Details"
-        titles = {"overview": overview_title, "resets": "Resets", "models": "Models", "activity": "Activity"}
+        titles = {"overview": overview_title, "resets": "Resets", "models": "Modelos", "activity": "Actividad"}
         self._page_previous.setEnabled(index > 0)
         self._page_next.setEnabled(index < len(visible_pages) - 1)
         self._page_indicator.setText(f"{titles[self._current_page]}  ·  {index + 1} / {len(visible_pages)}")
@@ -1034,7 +1034,7 @@ class CodexUsageWidget(BaseWidget):
             credits = self._data.get("credits")
             self._detail_widgets["credits"].setText(str(credits if credits is not None else "--"))
             self._detail_widgets["updated"].setText(self._fmt_updated(self._data.get("fetched_at")))
-            self._detail_widgets["status"].setText("Cached" if stale else "Live")
+            self._detail_widgets["status"].setText("En caché" if stale else "En vivo")
             self._detail_widgets["status"].setProperty("class", f"value status {'stale' if stale else 'live'}")
             error = str(self._data.get("error") or "") if stale else ""
             self._detail_widgets["error"].setText(error)

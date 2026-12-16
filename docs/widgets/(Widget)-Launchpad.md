@@ -156,7 +156,7 @@ The Launchpad widget is a powerful application launcher designed for quick acces
 > The Launchpad widget supports autocomplete for application names when adding or editing apps. In most cases, the icon will be extracted automatically for executables and shortcuts. However, for some applications (especially certain UWP apps or unusual shortcuts), icon extraction may not always succeed. If this happens, you can manually select an icon file.
 
 > [!IMPORTANT]  
-> Launchpad widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](https://github.com/amnweb/yasb/wiki/Styling#context-menu-styling).
+> Launchpad widget uses the `QMenu` for the context menu, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Context Menu Styling](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
 If you want to use different styles for the context menu, you can target the `.launchpad .context-menu` class to customize the appearance of the Launchpad widget menu.
 
 ## Example Style

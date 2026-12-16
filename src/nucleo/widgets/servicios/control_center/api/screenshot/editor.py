@@ -1031,7 +1031,7 @@ class ScreenshotEditorDialog(VistaBase, QDialog):
         self._zoom_auto = True
         self._applying_auto_zoom = False
 
-        self.setWindowTitle("Edit Screenshot")
+        self.setWindowTitle("Editar captura de pantalla")
         self.setWindowFlag(Qt.WindowType.WindowContextHelpButtonHint, False)
         self.setWindowFlag(Qt.WindowType.Window, True)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -1118,7 +1118,7 @@ class ScreenshotEditorDialog(VistaBase, QDialog):
         self._btn_redo.clicked.connect(self._canvas.redo)
         bar.addWidget(self._btn_redo)
 
-        self._btn_clear = self._make_icon_button(SVG_CLEAR_ALL, "Clear all edits")
+        self._btn_clear = self._make_icon_button(SVG_CLEAR_ALL, "Borrar todos los cambios")
         self._btn_clear.clicked.connect(self._canvas.clear_all)
         bar.addWidget(self._btn_clear)
 
@@ -1126,7 +1126,7 @@ class ScreenshotEditorDialog(VistaBase, QDialog):
         self._btn_copy.clicked.connect(self._copy)
         bar.addWidget(self._btn_copy)
 
-        self._btn_save = self._make_icon_button(SVG_SAVE, "Save as")
+        self._btn_save = self._make_icon_button(SVG_SAVE, "Guardar como")
         self._btn_save.clicked.connect(self._save)
         bar.addWidget(self._btn_save)
 
@@ -1153,7 +1153,7 @@ class ScreenshotEditorDialog(VistaBase, QDialog):
 
     def _update_title(self) -> None:
         sz = self._canvas.image_size()
-        self.setWindowTitle(f"Edit Screenshot - {sz.width()} x {sz.height()}")
+        self.setWindowTitle(f"Editar captura de pantalla - {sz.width()} × {sz.height()}")
 
     def _icon_dpr(self) -> float:
         return float(self.devicePixelRatioF())

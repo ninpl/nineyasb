@@ -26,8 +26,8 @@ from nucleo.utilidades.herramientas import NotificadorToast, obtener_identificad
 from ajustes import APP_ID, BUILD_VERSION, IS_FROZEN, RELEASE_CHANNEL, SCRIPT_PATH
 
 # GitHub API configuration
-GITHUB_API_URL = "https://api.github.com/repos/amnweb/yasb/releases/latest"
-GITHUB_API_PREVIEW_URL = "https://api.github.com/repos/amnweb/yasb/releases/tags/preview"
+GITHUB_API_URL = "https://api.github.com/repos/ninpl/nineyasb/releases/latest"
+GITHUB_API_PREVIEW_URL = "https://api.github.com/repos/ninpl/nineyasb/releases/tags/preview"
 GITHUB_FALLBACK_URL = "https://api.yasb.dev/github-meta.json"
 USER_AGENT_HEADER = {"User-Agent": "YASB Updater"}
 CHECK_INTERVAL = 60 * 60  # 60 minutes
@@ -424,10 +424,10 @@ def iniciar_comprobador_actualizaciones() -> None:
 
                 # Determine launch URL and message based on channel
                 if update_service.canal_actual == "preview":
-                    launch_url = "https://github.com/amnweb/yasb/releases/tag/preview"
+                    launch_url = "https://github.com/ninpl/nineyasb/releases/tag/preview"
                     message = "New preview build is available!"
                 else:
-                    launch_url = "https://github.com/amnweb/yasb/releases/latest"
+                    launch_url = "https://github.com/ninpl/nineyasb/releases/latest"
                     message = f"New version {release_info.version} is available!"
 
                 toaster.show(

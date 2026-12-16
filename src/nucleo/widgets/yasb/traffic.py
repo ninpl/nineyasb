@@ -370,14 +370,14 @@ class TrafficWidget(BaseWidget):
         header_layout.setContentsMargins(0, 0, 0, 0)
         header_layout.setSpacing(0)
 
-        header_label = QLabel("Network Traffic")
+        header_label = QLabel("Tráfico de red")
         header_label.setProperty("class", "title")
         header_label.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         header_layout.addWidget(header_label)
 
         header_layout.addStretch()
 
-        reset_button = QPushButton("Reset All")
+        reset_button = QPushButton("Restablecer todo")
         reset_button.setProperty("class", "reset-button")
         set_tooltip(reset_button, "Reset all traffic data")
         reset_button.clicked.connect(self._reset_traffic_data)
@@ -461,7 +461,7 @@ class TrafficWidget(BaseWidget):
             layout.addWidget(container)
 
         if self.config.menu.show_interface_name:
-            interface_label = QLabel(f"Network Interface: {self.config.interface.capitalize()}")
+            interface_label = QLabel(f"Interfaz de red: {self.config.interface.capitalize()}")
             interface_label.setProperty("class", "interface-info")
             interface_label.setWordWrap(True)
             interface_label.setAlignment(Qt.AlignmentFlag.AlignCenter)

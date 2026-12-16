@@ -240,7 +240,7 @@ class PomodoroWidget(BaseWidget):
         try:
             for inst in PomodoroWidget._instances:
                 if hasattr(inst, "_dialog") and inst._dialog is not None and inst._dialog.isVisible():
-                    inst._toggle_button.setText("Pause")
+                    inst._toggle_button.setText("Pausar")
                     inst._toggle_button.setProperty("class", "button pause")
                     actualizar_estilo_widget(inst._toggle_button)
         except RuntimeError:
@@ -254,7 +254,7 @@ class PomodoroWidget(BaseWidget):
         try:
             for inst in PomodoroWidget._instances:
                 if hasattr(inst, "_dialog") and inst._dialog is not None and inst._dialog.isVisible():
-                    inst._toggle_button.setText("Start")
+                    inst._toggle_button.setText("Iniciar")
                     inst._toggle_button.setProperty("class", "button start")
                     actualizar_estilo_widget(inst._toggle_button)
                     inst._progress_gauge.setStatusText(f"Paused\n{inst._format_time(inst._remaining_time)}")
@@ -278,7 +278,7 @@ class PomodoroWidget(BaseWidget):
                     inst._progress_gauge.setValue(0, skip_animation=True)
                     inst._progress_gauge.setStatusText(f"Work\n{inst._format_time(self.config.work_duration * 60)}")
 
-                    inst._toggle_button.setText("Start")
+                    inst._toggle_button.setText("Iniciar")
                     inst._toggle_button.setProperty("class", "button start")
                     actualizar_estilo_widget(inst._toggle_button)
         except RuntimeError:
@@ -371,7 +371,7 @@ class PomodoroWidget(BaseWidget):
     def _show_desktop_notification(self):
         try:
             self._icon_path = os.path.join(SCRIPT_PATH, "assets", "images", "app_transparent.png")
-            title = "Pomodoro Timer"
+            title = "Temporizador Pomodoro"
             message = "Break time!" if not self._is_break else "Work time!"
             toaster = NotificadorToast()
             toaster.show(self._icon_path, title, message)
@@ -404,7 +404,7 @@ class PomodoroWidget(BaseWidget):
         header_widget.setLayout(header_layout)
 
         # Add header title
-        title_label = QLabel("Pomodoro Timer")
+        title_label = QLabel("Temporizador Pomodoro")
         title_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignCenter)
         title_label.setProperty("class", "header")
         header_layout.addWidget(title_label)
@@ -456,19 +456,19 @@ class PomodoroWidget(BaseWidget):
         button_widget.setLayout(button_layout)
 
         # Start/Pause button
-        self._toggle_button = QPushButton("Pause" if self._is_running else "Start")
+        self._toggle_button = QPushButton("Pausar" if self._is_running else "Iniciar")
         self._toggle_button.setProperty("class", "button " + ("pause" if self._is_running else "start"))
         self._toggle_button.clicked.connect(self._toggle_timer)
         button_layout.addWidget(self._toggle_button)
 
         # Reset button
-        reset_button = QPushButton("Reset")
+        reset_button = QPushButton("Reiniciar")
         reset_button.setProperty("class", "button reset")
         reset_button.clicked.connect(self._reset_timer)
         button_layout.addWidget(reset_button)
 
         # Skip button (to next phase)
-        skip_button = QPushButton("Skip")
+        skip_button = QPushButton("Saltar")
         skip_button.setProperty("class", "button skip")
         skip_button.clicked.connect(self._skip_to_next_phase)
         button_layout.addWidget(skip_button)

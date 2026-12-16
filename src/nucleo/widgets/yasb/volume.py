@@ -400,7 +400,7 @@ class VolumeWidget(BaseWidget):
         # Connect slider value change to volume control
         self.volume_slider.valueChanged.connect(self._on_slider_value_changed)
         # Connect slider release to hide tooltip and optionally beep
-        self.volume_slider.deslizadorReleased.connect(self._on_slider_released)
+        self.volume_slider.sliderReleased.connect(self._on_slider_released)
 
         slider_row.addWidget(self.volume_slider)
 
@@ -504,7 +504,7 @@ class VolumeWidget(BaseWidget):
                     partial(self._set_app_volume, session_info["volume_interface"], slider=app_slider)
                 )
                 # Connect slider release to hide tooltip
-                app_slider.deslizadorReleased.connect(self._on_slider_released)
+                app_slider.sliderReleased.connect(self._on_slider_released)
 
                 if self.config.audio_menu.show_app_icons and icon_frame and icon_label:
                     self._app_icon_rows.setdefault(session_info["pid"], []).append((icon_label, app_slider))

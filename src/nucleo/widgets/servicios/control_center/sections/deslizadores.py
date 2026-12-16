@@ -151,7 +151,7 @@ class SlidersSectionWidget(QFrame):
         slider.setValue(initial_value)
         slider.valueChanged.connect(callback)
         if key == "volume":
-            slider.deslizadorReleased.connect(self._on_volume_slider_released)
+            slider.sliderReleased.connect(self._on_volume_slider_released)
         layout.addWidget(slider, 1)
 
         value_label = QLabel(initial_text, row)

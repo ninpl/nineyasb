@@ -228,7 +228,7 @@ class ServerMonitor(BaseWidget):
 
         # Add refresh time
         refresh_time = "Never" if not self._last_refresh_time else self._get_time_ago()
-        refresh_label = QLabel(f"Last check {refresh_time}")
+        refresh_label = QLabel(f"Última comprobación {refresh_time}")
         refresh_label.setProperty("class", "refresh-time")
         header_layout.addWidget(refresh_label)
 
@@ -308,7 +308,7 @@ class ServerMonitor(BaseWidget):
         label_item = header_layout.itemAt(0) if header_layout else None
         refresh_label = label_item.widget() if label_item else None
         if isinstance(refresh_label, QLabel):
-            refresh_label.setText(f"Last check {self._get_time_ago()}")
+            refresh_label.setText(f"Última comprobación {self._get_time_ago()}")
 
     def _trigger_reload(self):
         self._set_menu_loader(True)
@@ -347,7 +347,7 @@ class ServerMonitor(BaseWidget):
             loading_layout = QVBoxLayout(loading_widget)
             loading_layout.setContentsMargins(0, 0, 0, 0)
 
-            placeholder = QLabel("Checking servers...\nThis may take a few seconds.")
+            placeholder = QLabel("Comprobando servidores...\nEsto puede tardar unos segundos.")
             placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
             placeholder.setProperty("class", "placeholder")
 

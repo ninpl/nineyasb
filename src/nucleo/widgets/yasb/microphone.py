@@ -346,7 +346,7 @@ class MicrophoneWidget(BaseWidget):
         except Exception:
             self.volume_slider.setValue(0)
         self.volume_slider.valueChanged.connect(self._on_slider_value_changed)
-        self.volume_slider.deslizadorReleased.connect(self._on_slider_released)
+        self.volume_slider.sliderReleased.connect(self._on_slider_released)
         slider_row.addWidget(self.volume_slider)
 
         global_layout.addLayout(slider_row)

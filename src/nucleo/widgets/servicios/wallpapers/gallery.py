@@ -150,7 +150,7 @@ class GalleryWindow(QMainWindow):
         apply_qmenu_style(menu)
         menu.setProperty("class", "context-menu")
 
-        action_all = QAction("Set on all screens", menu)
+        action_all = QAction("Establecer en todas las pantallas", menu)
         menu.addAction(action_all)
         action_all.triggered.connect(lambda: self.apply_wallpaper(image_path, None))
 
@@ -158,7 +158,7 @@ class GalleryWindow(QMainWindow):
         if len(monitor_ids) > 1:
             menu.addSeparator()
             for position, monitor_id in enumerate(monitor_ids):
-                action = QAction(f"Set on screen {position + 1}", menu)
+                action = QAction(f"Establecer en la pantalla {position + 1}", menu)
                 menu.addAction(action)
                 action.triggered.connect(partial(self.apply_wallpaper, image_path, monitor_id))
 

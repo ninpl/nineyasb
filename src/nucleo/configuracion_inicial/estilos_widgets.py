@@ -264,37 +264,37 @@ BASE_WIDGET_STYLE: str = """\
 .power-menu-compact .manage-accounts:hover {
     background-color: var(--yasb-white-alpha-15);
 }
-.power-menu-compact .botons {
+.power-menu-compact .buttons {
     margin: 0 12px 12px 12px;
     border-radius: 8px;
     background-color: rgba(0, 0, 0, 0.2);
     border: 1px solid var(--yasb-white-alpha-10);
 }
-.power-menu-compact .boton {
+.power-menu-compact .button {
     padding: 8px 16px;
     background-color: transparent;
     border: none;
     border-radius: 0;
 }
-.power-menu-compact .boton.hover {
+.power-menu-compact .button.hover {
     background-color: var(--yasb-white-alpha-03);
 }
-.power-menu-compact .boton.lock.hover {
+.power-menu-compact .button.lock.hover {
     border-top-right-radius: 8px;
     border-top-left-radius: 8px;
 }
-.power-menu-compact .boton.shutdown.hover {
+.power-menu-compact .button.shutdown.hover {
     border-bottom-right-radius: 8px;
     border-bottom-left-radius: 8px;
 }
-.power-menu-compact .boton .icon {
+.power-menu-compact .button .icon {
     font-size: 16px;
     font-weight: 400;
     color: var(--yasb-fg-muted);
     padding-right: 10px;
     min-width: 20px;
 }
-.power-menu-compact .boton .label {
+.power-menu-compact .button .label {
     font-size: 13px;
     font-weight: 500;
     font-family: var(--system-font);

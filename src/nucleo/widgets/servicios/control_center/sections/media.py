@@ -111,7 +111,7 @@ class MediaSectionWidget(QFrame):
 
         self._prev_btn = _MediaButton(controls_frame)
         self._prev_btn.setProperty("class", "button prev")
-        self._prev_btn.setText(config.iconos.prev_track)
+        self._prev_btn.setText(config.icons.prev_track)
         self._prev_btn.data = self._media.prev
 
         self._play_btn = _MediaButton(controls_frame)
@@ -120,7 +120,7 @@ class MediaSectionWidget(QFrame):
 
         self._next_btn = _MediaButton(controls_frame)
         self._next_btn.setProperty("class", "button next")
-        self._next_btn.setText(config.iconos.next_track)
+        self._next_btn.setText(config.icons.next_track)
         self._next_btn.data = self._media.next
 
         controls_layout.addWidget(self._prev_btn)

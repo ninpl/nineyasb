@@ -233,7 +233,7 @@ class GpuWidget(BaseWidget):
         if data is not None and (has_temp or has_power):
             stat_rows.append(
                 (
-                    "Temperature" if has_temp else None,
+                    "Temperatura" if has_temp else None,
                     "temp",
                     f"{data.temp}°C" if has_temp else "",
                     "Consumo eléctrico" if has_power else None,
@@ -270,7 +270,7 @@ class GpuWidget(BaseWidget):
             graph_container = popup.graph.parentWidget()
             if isinstance(main_layout, QVBoxLayout) and graph_container is not None:
                 graph_idx = main_layout.indexOf(graph_container)
-                util_label = QLabel("Utilization")
+                util_label = QLabel("Uso")
                 util_label.setProperty("class", "graph-title first")
                 main_layout.insertWidget(graph_idx, util_label)
 
@@ -279,7 +279,7 @@ class GpuWidget(BaseWidget):
         if menu.show_graph and has_temp and isinstance(main_layout, QVBoxLayout):
             stats_index = main_layout.count() - 1
 
-            temp_label = QLabel("Temperature")
+            temp_label = QLabel("Temperatura")
             temp_label.setProperty("class", "graph-title")
             main_layout.insertWidget(stats_index, temp_label)
             stats_index += 1

@@ -6,14 +6,14 @@
 - For custom themes, It's recommended to install Nerd Fonts, which provides a large collection of patched fonts with additional glyphs/icons. You can download and install Nerd Fonts from their [official website](https://www.nerdfonts.com/). Recommended [JetBrainsMono Propo](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip)
 
 ## Installation (stable release)
-1. Go to the [releases page](https://github.com/amnweb/yasb/releases).
+1. Go to the [releases page](https://github.com/ninpl/nineyasb/releases).
 2. Choose the architecture that matches your system (x64 or ARM64).
 3. Download the `yasb-{version}-{architecture}.msi` installer.
 4. Run the installer and follow the on-screen instructions.
 
 
 ## Installation (latest development build)
-1. Go to the [pre-release](https://github.com/amnweb/yasb/releases/tag/preview)
+1. Go to the [pre-release](https://github.com/ninpl/nineyasb/releases/tag/preview)
 2. Choose the architecture that matches your system (x64 or ARM64).
 3. Download the `yasb-preview-{architecture}.msi` installer.
 4. Run the installer and follow the on-screen instructions.
@@ -59,7 +59,7 @@ choco install yasb
 
 
 ## Build from source
-- Clone the repository: `git clone https://github.com/amnweb/yasb`
+- Clone the repository: `git clone https://github.com/ninpl/nineyasb`
 - Navigate to the project directory: `cd yasb`
 - Install the required dependencies: `pip install -e .[packaging]`
 - Navigate to the `src` directory: `cd src`

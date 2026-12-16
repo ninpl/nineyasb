@@ -191,7 +191,7 @@ class EmojiProvider(BaseProvider):
             return []
         pinned = self.is_pinned(emoji)
         return [
-            ProviderMenuAction(id="copy", label="Copy"),
+            ProviderMenuAction(id="copy", label="Copiar"),
             ProviderMenuAction(id="toggle_pin", label="Unpin emoji" if pinned else "Pin emoji"),
         ]
 

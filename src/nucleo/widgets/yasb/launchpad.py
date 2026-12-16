@@ -224,7 +224,7 @@ class AppDialog(QDialog):
         # Title field
         self.title_edit = QLineEdit()
         self.lineedit_context_menu(self.title_edit)
-        self.title_edit.setPlaceholderText("Enter application title...")
+        self.title_edit.setPlaceholderText("Escribe el nombre de la aplicación...")
         self.title_edit.setText(self.app_data.get("title", ""))
         self.title_edit.setProperty("class", "title-field")
         self.title_edit.returnPressed.connect(self._on_title_edit_return)
@@ -238,7 +238,7 @@ class AppDialog(QDialog):
             h1 = QHBoxLayout()
             self.path_edit = QLineEdit()
             self.lineedit_context_menu(self.path_edit)
-            self.path_edit.setPlaceholderText("Application executable, command or url...")
+            self.path_edit.setPlaceholderText("Ejecutable, comando o URL de la aplicación...")
             self.path_edit.setText(self.app_data.get("path", ""))
             self.path_edit.setProperty("class", "path-field")
             self.path_edit.returnPressed.connect(self.accept)
@@ -247,7 +247,7 @@ class AppDialog(QDialog):
             self.path_edit.editingFinished.connect(self._fetch_url_info)
             h1.addWidget(self.path_edit)
 
-            browse_btn = QPushButton("Browse")
+            browse_btn = QPushButton("Examinar")
             browse_btn.setProperty("class", "button")
             browse_btn.clicked.connect(self.browse_path)
             h1.addWidget(browse_btn)
@@ -258,7 +258,7 @@ class AppDialog(QDialog):
             h2 = QHBoxLayout()
             self.icon_edit = QLineEdit()
             self.lineedit_context_menu(self.icon_edit)
-            self.icon_edit.setPlaceholderText("Icon file path...")
+            self.icon_edit.setPlaceholderText("Ruta del archivo de icono...")
             self.icon_edit.setText(self.app_data.get("icon", ""))
             self.icon_edit.setProperty("class", "icon-field")
             self.icon_edit.returnPressed.connect(self.accept)
@@ -275,7 +275,7 @@ class AppDialog(QDialog):
         # Group field
         self.group_edit = QLineEdit()
         self.lineedit_context_menu(self.group_edit)
-        self.group_edit.setPlaceholderText("Group name..." if show_only_group else "Group (optional)...")
+        self.group_edit.setPlaceholderText("Nombre del grupo..." if show_only_group else "Grupo (opcional)...")
         # Set group from app_data, or use default_group if provided
         group_value = self.app_data.get("group", "") or self.default_group or ""
         self.group_edit.setText(group_value)
@@ -317,12 +317,12 @@ class AppDialog(QDialog):
         button_layout = QHBoxLayout(button_container)
         button_layout.setContentsMargins(0, 0, 0, 0)
 
-        self.cancel_btn = QPushButton("Cancel")
+        self.cancel_btn = QPushButton("Cancelar")
         self.cancel_btn.setProperty("class", "button")
         self.cancel_btn.clicked.connect(self.reject)
         button_layout.addWidget(self.cancel_btn)
 
-        self.add_btn = QPushButton("Save" if self.is_edit_mode else "Add")
+        self.add_btn = QPushButton("Guardar" if self.is_edit_mode else "Añadir")
         self.add_btn.setProperty("class", f"button {'save' if self.is_edit_mode else 'add'}")
         self.add_btn.clicked.connect(self.accept)
         button_layout.addWidget(self.add_btn)
@@ -387,7 +387,7 @@ class AppDialog(QDialog):
             dialog_title = self.windowTitle()
             icon_path = self.icon_edit.text().strip()
             if not icon_path or not os.path.isfile(icon_path):
-                self.setWindowTitle("Fetching website info...")
+                self.setWindowTitle("Obteniendo información del sitio web...")
 
                 def on_icon_fetched(icon: str | None, title: str | None) -> None:
                     self.setWindowTitle(dialog_title)
@@ -665,7 +665,7 @@ class AppIconFrame(QFrame):
     def mouseMoveEvent(self, a0: QMouseEvent | None) -> None:
         if a0 is None or self._drag_start_position is None:
             return
-        if a0.botons() & Qt.MouseButton.LeftButton:
+        if a0.buttons() & Qt.MouseButton.LeftButton:
             if (a0.pos() - self._drag_start_position).manhattanLength() >= QApplication.startDragDistance():
                 drag = QDrag(self)
                 mime_data = QMimeData()
@@ -1579,7 +1579,7 @@ class LaunchpadWidget(BaseWidget):
 
         if not filtered_apps:
             no_apps_label = QLabel(
-                f"No applications found<div style='font-size:14pt;margin-top:12px;font-weight:400'>press <b>{self.config.shortcuts.add_app}</b> to add new apps</div>"
+                f"No se encontraron aplicaciones<div style='font-size:14pt;margin-top:12px;font-weight:400'>pulsa <b>{self.config.shortcuts.add_app}</b> para añadir aplicaciones</div>"
             )
             no_apps_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             no_apps_label.setTextFormat(Qt.TextFormat.RichText)
@@ -1834,13 +1834,13 @@ class LaunchpadWidget(BaseWidget):
         apply_qmenu_style(menu)
         menu.setProperty("class", "context-menu")
 
-        open_action = QAction(f"Open {group_name}", menu_parent)
+        open_action = QAction(f"Abrir {group_name}", menu_parent)
         open_action.triggered.connect(lambda: self._open_group(group_name, parent_widget.apps_in_group))
         menu.addAction(open_action)
 
         menu.addSeparator()
 
-        rename_action = QAction("Rename Group", menu_parent)
+        rename_action = QAction("Cambiar nombre del grupo", menu_parent)
         rename_action.triggered.connect(lambda: self._rename_group(group_name))
         menu.addAction(rename_action)
 
@@ -1858,7 +1858,7 @@ class LaunchpadWidget(BaseWidget):
         dialog = AppDialog(
             parent=self._launchpad_popup,
             app_data={"group": old_group},
-            title="Rename Group",
+            title="Cambiar nombre del grupo",
             all_groups=self._get_all_groups(),
             show_only_group=True,
         )
@@ -2076,7 +2076,7 @@ class LaunchpadWidget(BaseWidget):
     def _warning_dialog(self, message: str):
         """Show a warning dialog with a message"""
         dialog = QDialog(self._launchpad_popup if self._launchpad_popup else None)
-        dialog.setWindowTitle("Warning")
+        dialog.setWindowTitle("Aviso")
         dialog.setMinimumSize(400, 150)
         dialog.setWindowFlags(
             Qt.WindowType.Dialog
@@ -2108,7 +2108,7 @@ class LaunchpadWidget(BaseWidget):
         button_layout = QHBoxLayout(button_container)
         button_layout.setContentsMargins(0, 0, 0, 0)
 
-        ok_btn = QPushButton("OK")
+        ok_btn = QPushButton("Aceptar")
         ok_btn.setProperty("class", "button")
         ok_btn.clicked.connect(dialog.accept)
         button_layout.addWidget(ok_btn)
@@ -2121,7 +2121,7 @@ class LaunchpadWidget(BaseWidget):
     def _delete_app(self, app_data: AppData):
         """Delete an app with modern styled confirmation dialog"""
         dialog = QDialog(self._launchpad_popup if self._launchpad_popup else None)
-        dialog.setWindowTitle("Delete App")
+        dialog.setWindowTitle("Eliminar aplicación")
         dialog.setMinimumSize(400, 150)
         dialog.setWindowFlags(
             Qt.WindowType.Dialog
@@ -2141,7 +2141,7 @@ class LaunchpadWidget(BaseWidget):
         content_layout.setContentsMargins(20, 20, 20, 0)
         content_layout.setSpacing(0)
 
-        message_label = QLabel(f"Are you sure you want to delete '{app_data.get('title', 'Unknown')}'?")
+        message_label = QLabel(f"¿Seguro que quieres eliminar '{app_data.get('title', 'Desconocida')}'?")
         message_label.setWordWrap(True)
         message_label.setProperty("class", "message")
         content_layout.addWidget(message_label)
@@ -2152,7 +2152,7 @@ class LaunchpadWidget(BaseWidget):
         button_layout = QHBoxLayout(button_container)
         button_layout.setContentsMargins(0, 0, 0, 0)
 
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = QPushButton("Cancelar")
         cancel_btn.setProperty("class", "button")
         cancel_btn.clicked.connect(dialog.reject)
         button_layout.addWidget(cancel_btn)

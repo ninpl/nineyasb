@@ -114,6 +114,6 @@ On the next launch, YASB will automatically start the interactive **Setup Wizard
 
 ## Getting Help
 
-- Check the [Wiki](https://github.com/amnweb/yasb/wiki)
+- Check the [Wiki](https://github.com/ninpl/nineyasb/wiki)
 - Join [Discord](https://discord.gg/qkeunvBFgX)
-- Open an [issue](https://github.com/amnweb/yasb/issues)
+- Open an [issue](https://github.com/ninpl/nineyasb/issues)

@@ -135,7 +135,7 @@ class CpuWidget(BaseWidget):
             graph_container = popup.graph.parentWidget()
             if isinstance(main_layout, QVBoxLayout) and graph_container is not None:
                 graph_idx = main_layout.indexOf(graph_container)
-                util_label = QLabel("Utilization")
+                util_label = QLabel("Uso")
                 util_label.setProperty("class", "graph-title")
                 main_layout.insertWidget(graph_idx, util_label)
 

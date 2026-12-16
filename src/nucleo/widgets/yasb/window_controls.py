@@ -32,7 +32,7 @@ from ajustes import APP_BAR_TITLE
 
 CURRENT_PROCESS_ID = os.getpid()
 
-IGNORED_TITLES = ["", " ", "FolderView", "Program Manager", "python", "pythonw", "YasbBar", "Search", "Start"]
+IGNORED_TITLES = ["", " ", "FolderView", "Program Manager", "python", "pythonw", "YasbBar", "Search", "Iniciar"]
 IGNORED_CLASSES = [
     "WorkerW",
     "TopLevelWindowForOverflowXamlIsland",
@@ -207,7 +207,7 @@ class WindowControlsWidget(BaseWidget):
 
         # Create buttons in configured order
         self._buttons: dict[str, QPushButton] = {}
-        for btn_name in self.config.botons:
+        for btn_name in self.config.buttons:
             label_text = getattr(self.config.boton_labels, btn_name, btn_name)
             btn = QPushButton(label_text)
             btn.setProperty("class", f"btn {btn_name}")

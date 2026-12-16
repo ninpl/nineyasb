@@ -54,7 +54,7 @@ class KeybindsDialog(QDialog):
         # Filter input
         self.filter_input = QLineEdit()
         self.filter_input.setProperty("class", "filter-input")
-        self.filter_input.setPlaceholderText("Type to filter keybinds...")
+        self.filter_input.setPlaceholderText("Escribe para filtrar los atajos...")
         self.filter_input.textChanged.connect(self.update_display)
         self.main_layout.addWidget(self.filter_input)
 

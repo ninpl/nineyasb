@@ -286,7 +286,7 @@ Common class names for styling the control center. Each section is wrapped in `.
 ```
 
 > [!NOTE]
-> The `.context-menu` class is used by global configurations. For general customization, refer to [Styling.md](https://github.com/amnweb/yasb/wiki/Styling#context-menu-styling).
+> The `.context-menu` class is used by global configurations. For general customization, refer to [Styling.md](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
 > If you need a widget-specific context menu style for the Control Center, you can scope the rules using a selector like `.control-center-menu .context-menu`.
 
 ### Full CSS Example

@@ -23,7 +23,7 @@ class ObsWidget(BaseWidget):
     def __init__(self, config: ObsConfig):
         super().__init__(class_name="obs-widget")
 
-        self._icons = config.iconos.model_dump()
+        self._icons = config.icons.model_dump()
         self._connection = config.connection.model_dump()
         self._hide_when_not_recording = config.hide_when_not_recording
         self._blinking_icon = config.blinking_icon

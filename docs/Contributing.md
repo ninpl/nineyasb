@@ -14,7 +14,7 @@ Thank you for your interest in contributing to YASB! This guide will help you ge
 
 1. **Fork and Clone the Repository**
 ```bash
-git clone https://github.com/amnweb/yasb.git
+git clone https://github.com/ninpl/nineyasb.git
 cd yasb
 ```
 
@@ -28,15 +28,15 @@ pip install -e .[dev]
 pre-commit install
 ```
 4. **VS Code Setup (Recommended)**
-   The project includes VS Code workspace configuration in [.vscode/](https://github.com/amnweb/yasb/blob/main/.vscode/):
+   The project includes VS Code workspace configuration in [.vscode/](https://github.com/ninpl/nineyasb/blob/main/.vscode/):
    
-   - **Recommended Extensions** ([.vscode/extensions.json](https://github.com/amnweb/yasb/blob/main/.vscode/extensions.json)):
+   - **Recommended Extensions** ([.vscode/extensions.json](https://github.com/ninpl/nineyasb/blob/main/.vscode/extensions.json)):
      - `charliermarsh.ruff` - Ruff linter and formatter
      - `ms-python.python` - Python language support
      - `ms-python.vscode-pylance` - Advanced Python IntelliSense
      - `ms-python.debugpy` - Python debugging
 
-   - **Workspace Settings** ([.vscode/settings.json](https://github.com/amnweb/yasb/blob/main/.vscode/settings.json)):
+   - **Workspace Settings** ([.vscode/settings.json](https://github.com/ninpl/nineyasb/blob/main/.vscode/settings.json)):
      - Excludes `__pycache__` directories from file explorer and search
      - Configures Ruff as the default Python formatter
      - Enables auto-fix and import organization on save
@@ -57,7 +57,7 @@ YASB uses several tools to maintain code quality:
 
 ### Pre-commit Configuration
 
-The [.pre-commit-config.yaml](https://github.com/amnweb/yasb/blob/main/.pre-commit-config.yaml) includes:
+The [.pre-commit-config.yaml](https://github.com/ninpl/nineyasb/blob/main/.pre-commit-config.yaml) includes:
 - Ruff linting and formatting with auto-fix enabled
 
 ### Linting and Formatting
@@ -91,7 +91,7 @@ python -m pytest
 
 In VS Code, the **Testing** panel lists every test, and the icon next to each one runs or debugs it on its own. It uses the Python interpreter selected in VS Code, so install the `dev` extras there.
 
-The tests also run on every pull request, and the bot comments with any failures. The checks that compare ctypes code with the Windows SDK need Visual Studio or the Build Tools with the **Desktop development with C++** workload; without it they are skipped locally and still run in CI. See [tests/README.md](https://github.com/amnweb/yasb/blob/main/tests/README.md) for what each test guards against and what to do when one fails.
+The tests also run on every pull request, and the bot comments with any failures. The checks that compare ctypes code with the Windows SDK need Visual Studio or the Build Tools with the **Desktop development with C++** workload; without it they are skipped locally and still run in CI. See [tests/README.md](https://github.com/ninpl/nineyasb/blob/main/tests/README.md) for what each test guards against and what to do when one fails.
 
 ## Contributing Guidelines
 
@@ -99,7 +99,7 @@ The tests also run on every pull request, and the bot comments with any failures
 
 `README.md` is kept up to date by the maintainer. If you add a widget, document it in `docs/widgets/` and leave the README alone.
 
-`schema.json` is an **auto-generated file** produced from the Pydantic validation models (see `src/nucleo/validacion/export_schema.py`). It is regenerated and committed automatically by CI ([`.github/workflows/update-schema.yaml`](https://github.com/amnweb/yasb/blob/main/.github/workflows/update-schema.yaml)) when a release is published.
+`schema.json` is an **auto-generated file** produced from the Pydantic validation models (see `src/nucleo/validacion/export_schema.py`). It is regenerated and committed automatically by CI ([`.github/workflows/update-schema.yaml`](https://github.com/ninpl/nineyasb/blob/main/.github/workflows/update-schema.yaml)) when a release is published.
 
 
 ### Types of Contributions
@@ -130,4 +130,4 @@ We welcome contributions that use AI tools (e.g., GitHub Copilot, ChatGPT, or si
 We welcome contributions that leverage AI as an assistive tool, but the contributor is fully responsible for the quality and correctness of the submitted code.
 
 ### Creating a New Widget
-Follow the [Writing Widget](https://github.com/amnweb/yasb/wiki/Writing-Widget) guide for detailed instructions.
+Follow the [Writing Widget](https://github.com/ninpl/nineyasb/wiki/Writing-Widget) guide for detailed instructions.

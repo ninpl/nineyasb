@@ -162,7 +162,7 @@ class VSCodeWidget(BaseWidget):
 
         self._search_input = QLineEdit()
         self._search_input.setProperty("class", "input")
-        self._search_input.setPlaceholderText("Search...")
+        self._search_input.setPlaceholderText("Buscar...")
         self._search_input.setClearButtonEnabled(True)
         self._search_input.textChanged.connect(self._on_search_changed)
         search_bar_layout.addWidget(self._search_input)
@@ -224,7 +224,7 @@ class VSCodeWidget(BaseWidget):
         return scroll_area
 
     def _create_no_recents_label(self):
-        no_recent_label = QLabel("No recent workspaces found.")
+        no_recent_label = QLabel("No se encontraron espacios de trabajo recientes.")
         no_recent_label.setProperty("class", "no-recent")
         no_recent_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         no_recent_label.setContentsMargins(0, 20, 0, 20)

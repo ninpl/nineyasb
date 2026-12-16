@@ -152,7 +152,7 @@ _SETTINGS_PAGES: list[_SettingsPage] = [
     },
     {
         "keywords": ["start menu", "start"],
-        "title": "Start",
+        "title": "Iniciar",
         "description": "Personalization > Start",
         "icon": ICON_SETTINGS_PAGE_START,
         "uri": "ms-settings:personalization-start",

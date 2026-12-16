@@ -910,7 +910,7 @@ def resolve_tier() -> int:
     tried = ", ".join(str(MANAGER_GUID_BY_TIER[t]) for t in PROBE_ORDER)
     raise VirtualDesktopUnsupportedError(
         f"No supported IVirtualDesktopManagerInternal interface found on build {build}. "
-        f"Tried: {tried}. Please report this at https://github.com/amnweb/yasb/issues"
+        f"Se intentó: {tried}. Informa del problema en https://github.com/ninpl/nineyasb/issues"
     )
 
 

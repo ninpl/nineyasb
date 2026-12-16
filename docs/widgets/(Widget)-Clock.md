@@ -231,7 +231,7 @@ Clock format https://docs.python.org/3/library/time.html#time.strftime
 .active-alarm-window .alarm-info {}
 .active-alarm-window .boton {}
 
-/* Context menu styles use global styles. For more info, see https://github.com/amnweb/yasb/wiki/Styling#context-menu-styling */
+/* Context menu styles use global styles. For more info, see https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling */
 ```
 
 ## Example Style for the Calendar

@@ -110,10 +110,10 @@ For more information on Pydantic models refer to the [Pydantic documentation](ht
 
 ## 6. Use real-world examples for reference:
 
--   [`CustomWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/custom.py)
--   [`ApplicationsWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/applications.py)
--   [`HomeWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/home.py)
--   [`CpuWidget`](https://github.com/amnweb/yasb/blob/main/src/nucleo/widgets/yasb/cpu.py)
+-   [`CustomWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/custom.py)
+-   [`ApplicationsWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/applications.py)
+-   [`HomeWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/home.py)
+-   [`CpuWidget`](https://github.com/ninpl/nineyasb/blob/main/src/nucleo/widgets/yasb/cpu.py)
 
 ## 7. Register callbacks and methods:
 

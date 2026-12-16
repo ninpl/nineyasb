@@ -312,7 +312,7 @@ class BrightnessWidget(BaseWidget):
         self._sliders[key] = bright_slider
         self._slider_types[key] = "brightness"
         bright_slider.valueChanged.connect(partial(self._on_monitor_slider_changed, key))
-        bright_slider.deslizadorReleased.connect(partial(self._on_monitor_slider_released, key))
+        bright_slider.sliderReleased.connect(partial(self._on_monitor_slider_released, key))
         bright_row.addWidget(bright_slider, 1)
 
         sliders_layout.addWidget(bright_row_widget)
@@ -353,7 +353,7 @@ class BrightnessWidget(BaseWidget):
         self._sliders[key] = contrast_slider
         self._slider_types[key] = "contrast"
         contrast_slider.valueChanged.connect(partial(self._on_monitor_slider_changed, key))
-        contrast_slider.deslizadorReleased.connect(partial(self._on_monitor_slider_released, key))
+        contrast_slider.sliderReleased.connect(partial(self._on_monitor_slider_released, key))
         contrast_row.addWidget(contrast_slider, 1)
         sliders_layout.addWidget(contrast_row_widget)
         return True

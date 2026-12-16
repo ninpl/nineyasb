@@ -1,4 +1,3 @@
-import atexit
 import logging
 import os
 import re
@@ -120,7 +119,6 @@ class ActiveWindowWidget(BaseWidget):
 
         self._update_throttle_ms = 250  # Minimum ms between updates for high-frequency classes
 
-        atexit.register(self._stop_events)
         try:
             self.destroyed.connect(self._on_destroyed)  # type: ignore[attr-defined]
         except Exception:
@@ -173,8 +171,6 @@ class ActiveWindowWidget(BaseWidget):
         else:
             self.hide()
 
-    def _stop_events(self) -> None:
-        self._event_service.clear()
 
     def _on_focus_change_workspaces(self, event: str) -> None:
         # Temporary fix for MoveWindow event from Komorebi: MoveWindow event is not sending enough data to know on which monitor the window is being moved also animation is a problem and because of that we are using singleShot to try catch the window after the animation is done and this will run only on MoveWindow event

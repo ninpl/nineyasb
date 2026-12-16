@@ -1130,7 +1130,7 @@ quick_launch:
 > This widget uses SVG icons by default, which cannot be styled with CSS. Also, keep in mind that styling may be limited for certain elements.
 
 > [!IMPORTANT]  
-> Quick Launch widget uses the `QMenu`, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Styling](https://github.com/amnweb/yasb/wiki/Styling#context-menu-styling).
+> Quick Launch widget uses the `QMenu`, which supports various styles. You can customize the appearance of the menu using CSS styles. For more information on styling, refer to the [Styling](https://github.com/ninpl/nineyasb/wiki/Styling#context-menu-styling).
 
 ## Preview of the Widget
 

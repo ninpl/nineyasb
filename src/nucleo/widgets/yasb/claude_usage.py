@@ -19,7 +19,7 @@ from nucleo.widgets.servicios.claude_usage.token_history import TokenHistoryServ
 
 _TOKEN_PERIODS: list[tuple[str, str]] = [
     ("session", "Session"),
-    ("today", "Today"),
+    ("today", "Hoy"),
     ("week", "Week"),
     ("month", "Month"),
     ("year", "Year"),
@@ -519,7 +519,7 @@ class ClaudeUsageWidget(BaseWidget):
             container_layout = QVBoxLayout(self._model_container)
             container_layout.setContentsMargins(0, 0, 0, 0)
             container_layout.setSpacing(0)
-            model_title = QLabel("Models")
+            model_title = QLabel("Modelos")
             model_title.setProperty("class", "title")
             container_layout.addWidget(model_title)
             rows = QFrame()

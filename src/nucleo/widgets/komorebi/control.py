@@ -290,7 +290,7 @@ class KomorebiControlWidget(BaseWidget):
             # If the menu is open, show a transient starting message
             if hasattr(self, "_version_label") and self.dialog is not None and self.dialog.isVisible():
                 try:
-                    self._version_label.setText("Starting...")
+                    self._version_label.setText("Iniciando...")
                 except Exception:
                     pass
             self._run_komorebi_command(command)
@@ -311,7 +311,7 @@ class KomorebiControlWidget(BaseWidget):
             command = f"{self._komorebic.komorebic_path} stop {stop_flags} && {self._komorebic.komorebic_path} start {start_flags}"
             if hasattr(self, "_version_label") and self.dialog is not None and self.dialog.isVisible():
                 try:
-                    self._version_label.setText("Reloading...")
+                    self._version_label.setText("Recargando...")
                 except Exception:
                     pass
             try:

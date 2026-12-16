@@ -448,7 +448,7 @@ class DialogoActualizacion(VistaBase, QDialog):
         # Display changelog
         changelog = release_info.changelog.strip() or "_No se incluyeron notas de cambios._"
         changelog = convert_img_tags(changelog)
-        html = md_to_html(strip_commit_links(changelog, repo_url="https://github.com/amnweb/yasb"))
+        html = md_to_html(strip_commit_links(changelog, repo_url="https://github.com/ninpl/nineyasb"))
         self._mostrar_rueda_carga(True)
         self.changelog_view.establecer_html_y_cargar_imagenes(html)
 

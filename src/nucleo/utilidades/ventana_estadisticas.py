@@ -72,7 +72,7 @@ class VentanaEmergenteAnclable(WidgetEmergente):
             a0 is not None
             and self.is_pinned
             and self._drag_pos is not None
-            and a0.botons() & Qt.MouseButton.LeftButton
+            and a0.buttons() & Qt.MouseButton.LeftButton
         ):
             self.move(a0.globalPosition().toPoint() - self._drag_pos)
             a0.accept()

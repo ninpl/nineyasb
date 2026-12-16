@@ -224,7 +224,7 @@ def main(full: bool = False) -> int:
 
     print(f"\n{len(results) - failed}/{len(results)} checks passed on build {version.build}, tier {tier}")
     if failed:
-        print("Please report this output at https://github.com/amnweb/yasb/issues")
+        print("Envía este resultado a https://github.com/ninpl/nineyasb/issues")
     return 1 if failed else 0
 
 

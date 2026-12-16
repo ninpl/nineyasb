@@ -167,7 +167,7 @@ def convert_img_tags(text: str) -> str:
 def strip_commit_links(changelog: str, repo_url: str = "") -> str:
     """Convert raw GitHub commit/PR/compare URLs in *changelog* to markdown links.
 
-    If *repo_url* is given (e.g. ``https://github.com/amnweb/yasb``), bare
+    If *repo_url* is given (e.g. ``https://github.com/ninpl/nineyasb``), bare
     commit hashes at the end of a line are also converted.
     """
     if not changelog:

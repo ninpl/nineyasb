@@ -48,7 +48,7 @@ class BaseProvider(ABC):
     name: str = ""
     display_name: str = ""
     icon: str = ""
-    input_placeholder: str = "Type to search..."
+    input_placeholder: str = "Escribe para buscar..."
 
     def __init__(self, config: dict[str, Any] | None = None):
         self.config = config or {}

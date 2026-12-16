@@ -132,7 +132,7 @@ class OpenMeteoWidget(BaseWidget):
                 self._start_weather_fetcher(delayed=is_cache_valid)
         else:
             self._set_label_text("Setup location")
-            logging.info("No saved location for %s. Awaiting user setup.", self._widget_id)
+            logging.info("No hay una ubicación guardada para %s. A la espera de que configures el widget.", self._widget_id)
 
         # Clean up stale entries once all widgets have initialized
         OpenMeteoWidget._pending_init_count -= 1
@@ -228,18 +228,18 @@ class OpenMeteoWidget(BaseWidget):
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(12)
 
-        title = QLabel("Setup Location")
+        title = QLabel("Configurar ubicación")
         title.setProperty("class", "search-head")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
-        info = QLabel("Search for a location to set your weather widget")
+        info = QLabel("Busca una ubicación para configurar el widget del tiempo")
         info.setProperty("class", "search-description")
         info.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(info)
 
         search_input = QLineEdit()
-        search_input.setPlaceholderText("Search location...")
+        search_input.setPlaceholderText("Buscar ubicación...")
         search_input.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
         search_input.setProperty("class", "search-input")
         search_input.setMinimumWidth(280)
@@ -336,7 +336,7 @@ class OpenMeteoWidget(BaseWidget):
         icon_label.setProperty("class", "no-data-icon")
         icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        info_label = QLabel("Weather data not available")
+        info_label = QLabel("Datos meteorológicos no disponibles")
         info_label.setProperty("class", "no-data-text")
         info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -521,9 +521,9 @@ class OpenMeteoWidget(BaseWidget):
             frame_day.setProperty("class", "open-meteo-card-day")
 
             if i == 0:
-                day_text = "Today"
+                day_text = "Hoy"
             elif i == 1:
-                day_text = "Tomorrow"
+                day_text = "Mañana"
             else:
                 day_text = weather_data.get(f"{{day{i}_full_name}}", "")
             min_temp = weather_data[f"{{day{i}_min_temp}}"]

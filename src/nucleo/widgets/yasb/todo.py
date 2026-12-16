@@ -890,7 +890,7 @@ class TaskFrame(QFrame):
     def mouseMoveEvent(self, a0: QMouseEvent | None) -> None:
         if a0 is None:
             return
-        if self._drag_start_position is not None and a0.botons() & Qt.MouseButton.LeftButton:
+        if self._drag_start_position is not None and a0.buttons() & Qt.MouseButton.LeftButton:
             if (a0.pos() - self._drag_start_position).manhattanLength() >= 1:
                 drag = QDrag(self)
                 mime_data = QMimeData()

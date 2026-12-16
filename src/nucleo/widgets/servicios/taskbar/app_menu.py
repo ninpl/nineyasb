@@ -285,32 +285,32 @@ def show_context_menu(taskbar_widget: TaskbarWidget, hwnd: int, pos: QPoint) -> 
 
         # Open App (only show for pinned apps, not for running non-pinned apps)
         if is_pinned and not is_explorer:
-            open_action = QAction("Open app", menu)
+            open_action = QAction("Abrir aplicación", menu)
             menu.addAction(open_action)
             open_action.triggered.connect(lambda: taskbar_widget.launch_pinned_app(hwnd))
 
         # Pin/Unpin
         if is_pinned:
             menu.addSeparator()
-            pin_action = QAction("Unpin from taskbar", menu)
+            pin_action = QAction("Desanclar de la barra de tareas", menu)
             menu.addAction(pin_action)
             if is_pinned_only:
                 pin_action.triggered.connect(lambda: taskbar_widget.unpin_pinned_only_app(unique_id or "", hwnd))
             else:
                 pin_action.triggered.connect(lambda: taskbar_widget.unpin_app(hwnd))
         else:
-            pin_action = QAction("Pin to taskbar", menu)
+            pin_action = QAction("Anclar a la barra de tareas", menu)
             menu.addAction(pin_action)
             pin_action.triggered.connect(lambda: taskbar_widget.pin_app(hwnd))
             menu.addSeparator()
 
         # End task and Close window (only for running apps)
         if not is_pinned_only and IsWindow(hwnd):
-            end_task_action = QAction("End task", menu)
+            end_task_action = QAction("Finalizar tarea", menu)
             menu.addAction(end_task_action)
             end_task_action.triggered.connect(lambda: close_application(hwnd, force=True))
 
-            close_action = QAction("Close window", menu)
+            close_action = QAction("Cerrar ventana", menu)
             menu.addAction(close_action)
             close_action.triggered.connect(lambda: close_application(hwnd))
 
@@ -321,7 +321,7 @@ def show_context_menu(taskbar_widget: TaskbarWidget, hwnd: int, pos: QPoint) -> 
                     for group_hwnd in hwnds:
                         close_application(group_hwnd)
 
-                close_all_action = QAction("Close all windows", menu)
+                close_all_action = QAction("Cerrar todas las ventanas", menu)
                 menu.addAction(close_all_action)
                 close_all_action.triggered.connect(close_all)
 
@@ -401,15 +401,15 @@ def _add_recycle_bin_menu_items(menu: QMenu, on_launch_callback: LaunchCallback)
 
     menu.addSeparator()
 
-    # Add "Empty Recycle Bin" option
-    empty_action = QAction("Empty Recycle Bin", menu)
+    # Add "Vaciar papelera" option
+    empty_action = QAction("Vaciar papelera", menu)
     menu.addAction(empty_action)
 
     # Check if Recycle Bin is empty and disable the option if it is
     is_empty = num_items == 0 and size_bytes == 0
     empty_action.setEnabled(not is_empty)
     if is_empty:
-        empty_action.setToolTip("Recycle Bin is already empty")
+        empty_action.setToolTip("La papelera ya está vacía")
 
     empty_action.triggered.connect(_empty_recycle_bin)
     menu.addSeparator()

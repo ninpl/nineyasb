@@ -30,10 +30,10 @@ class ScreenshotToolbar(QFrame):
         self._icon_color = UI["text"]
         self._icon_size = QSize(16, 16)
         self._action_svgs = (
-            ("copy", SVG_COPY, "Copy"),
-            ("save", SVG_SAVE, "Save as"),
-            ("edit", SVG_EDIT, "Edit"),
-            ("cancel", SVG_CANCEL, "Cancel"),
+            ("copy", SVG_COPY, "Copiar"),
+            ("save", SVG_SAVE, "Guardar como"),
+            ("edit", SVG_EDIT, "Editar"),
+            ("cancel", SVG_CANCEL, "Cancelar"),
         )
 
         layout = QHBoxLayout(self)
